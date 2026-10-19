@@ -20,9 +20,9 @@ class TestR2Plus1DTraining(unittest.TestCase):
         self.assertFalse(hasattr(model, "weapon_head"))
         self.assertFalse(hasattr(model, "object_head"))
 
-    def test_model_accepts_video_clip_in_tchw_batch_format(self):
+    def test_model_accepts_confirmed_video_input_contract(self):
         model = build_model(pretrained=False).eval()
-        clip = torch.zeros(1, 3, 16, 112, 112)
+        clip = torch.zeros(1, 3, 32, 224, 224)
 
         with torch.inference_mode():
             output = model(clip)

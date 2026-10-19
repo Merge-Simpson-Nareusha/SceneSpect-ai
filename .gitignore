@@ -8,3 +8,11 @@ YOLO_model_test-prompt/
 docs-Idea_define_task-prompt/
 AGENTS.md
 VOICE_api_test-prompt/
+/261016-01-agent-workflow-plugin/
+/secret-docs
+/261013-rwf-2000-data
+/261013-rwf-2000-results
+/261019-01-r2plus1d-training/
+/261019-02-violence-dataset/sources/originals/*.mp4
+/261019-02-violence-dataset/clips/**/*.mp4
+/261019-02-violence-dataset/review/

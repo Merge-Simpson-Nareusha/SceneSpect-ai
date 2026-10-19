@@ -1,0 +1,9 @@
+{
+  "video": "sources/originals/0mJV2BFUrvc.mp4",
+  "model": "models/yolo11n-pose.pt",
+  "sampled_frames": 23,
+  "frames_with_people": 18,
+  "detected_people_total": 35,
+  "person_instances_with_keypoints": 35,
+  "warning": "Pose output is auxiliary evidence only and must not generate violence labels."
+}

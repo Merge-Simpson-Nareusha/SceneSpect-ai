@@ -32,3 +32,7 @@
 - smoke 학습의 loss·NaN·checkpoint 저장
 - calibration/test 분리 확인
 - GPU peak VRAM·throughput 측정
+
+## 2026-10-20 진행 검증
+
+원격 Jupyter Python 3.8.10 / PyTorch 1.9.0+cu111에서 `python -m unittest discover -s tests -v`를 실행했고 exit 0이었다. 모델 입력 계약, 구버전 torchvision factory, 16-frame sampling 및 Kinetics transform, 잘못된 frame shape 거부를 확인했다. 이전 3-test 기록은 당시 실행 결과로 유지한다. 실제 AVI decode는 아직 확인하지 않았다.

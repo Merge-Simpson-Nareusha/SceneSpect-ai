@@ -30,10 +30,10 @@ def sweep(clips, base: Config = Config(), grid=GRID):
     return sorted(out, key=lambda x: (x[0], x[1]), reverse=True)
 
 
-def run(manifest, model, cache_dir, out, split="train", base: Config = Config()):
+def run(manifest, model, cache_dir, out, split="train", base: Config = Config(), device=None):
     root = Path(manifest).parent.parent
     rows = [r for r in map(json.loads, Path(manifest).read_text().splitlines()) if r["split"] == split]
-    clips = [(r["label"], *load_or_extract(root / r["file_path"], model, cache_dir, base.target_fps)) for r in rows]
+    clips = [(r["label"], *load_or_extract(root / r["file_path"], model, cache_dir, base.target_fps, device)) for r in rows]
     ranked = sweep(clips, base)
     best = ranked[0]
     default = next(x for x in ranked if x[2] == base)

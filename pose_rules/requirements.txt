@@ -1,0 +1,4 @@
+numpy
+opencv-python-headless
+ultralytics>=8.4  # YOLO26 지원 버전. Python 3.8 미지원 시 환경 확인 필요
+torch

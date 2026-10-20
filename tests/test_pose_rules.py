@@ -68,3 +68,45 @@ def test_sweep_picks_config_that_separates_classes():
     miss = [{1: person(-300, wrist=(-250, 50)), 2: person(100)} for _ in range(7)]
     ranked = sweep([(1, hit, DT), (0, miss, DT)], Config(), {"theta_d": (0.6,)})
     assert ranked[0][0] == 1.0
+
+
+def test_pipeline_runs_end_to_end_and_blocks_second_test_run(tmp_path, monkeypatch):
+    import json
+
+    import pytest
+
+    from pose_rules import cache, pipeline
+
+    rows = []
+    for split in ("train", "test"):
+        for label in (0, 1):
+            cid = f"{split}{label}"
+            (tmp_path / "clips").mkdir(exist_ok=True)
+            (tmp_path / "clips" / f"{cid}.mp4").write_bytes(b"")
+            rows.append({"clip_id": cid, "split": split, "label": label, "file_path": f"clips/{cid}.mp4"})
+    (tmp_path / "manifests").mkdir()
+    (tmp_path / "manifests" / "manifest.jsonl").write_text("\n".join(json.dumps(r) for r in rows))
+
+    wx = [-60, -20, 20, 60, 60, 60, 60]
+    hit = [{1: person(-100, wrist=(x, 50)), 2: person(100, hip_dx=h)} for x, h in zip(wx, [0, 0, 0, 0, 10, 20, 30])]
+    miss = [{1: person(-300, wrist=(-250, 50)), 2: person(100)} for _ in range(7)]
+    monkeypatch.setattr(cache, "extract_frames", lambda path, *a: (hit if path.stem.endswith("1") else miss, DT))
+    monkeypatch.setattr(pipeline, "limit_gpu", lambda *a: None)
+
+    _, tested = pipeline.run(tmp_path, "m.pt", tmp_path / "out")
+    assert tested["metrics"]["accuracy"] == 1.0 and (tmp_path / "out" / "REPORT.md").exists()
+    with pytest.raises(FileExistsError):
+        pipeline.run(tmp_path, "m.pt", tmp_path / "out")
+
+
+def test_check_dataset_reports_missing_class(tmp_path):
+    import json
+
+    import pytest
+
+    from pose_rules.pipeline import check_dataset
+
+    (tmp_path / "manifests").mkdir()
+    (tmp_path / "manifests" / "manifest.jsonl").write_text(json.dumps({"split": "train", "label": 0, "file_path": "x.mp4"}))
+    with pytest.raises(ValueError, match="폭력/비폭력"):
+        check_dataset(tmp_path)

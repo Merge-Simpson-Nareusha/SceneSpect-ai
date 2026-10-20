@@ -1,0 +1,35 @@
+{
+  "valid_clip_count": 19,
+  "label_counts": {
+    "0": 11,
+    "1": 8
+  },
+  "split_counts": {
+    "train": 8,
+    "test": 8,
+    "val": 3
+  },
+  "source_groups": 5,
+  "errors": [
+    "NZxGYkV_-p0__nz-nv-150-154: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-nv-250-254: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-nv-435-439: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-v-296-300: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-v-330-334: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-v-390-394: clip review_status is not approved",
+    "NZxGYkV_-p0__nz-v-414-418: clip review_status is not approved",
+    "riZyfarT8v0__riz-nv-120-124: clip review_status is not approved",
+    "riZyfarT8v0__riz-nv-150-154: clip review_status is not approved",
+    "riZyfarT8v0__riz-nv-170-174: clip review_status is not approved",
+    "riZyfarT8v0__riz-v-204-208: clip review_status is not approved",
+    "riZyfarT8v0__riz-v-280-284: clip review_status is not approved",
+    "riZyfarT8v0__riz-v-350-354: clip review_status is not approved",
+    "riZyfarT8v0__riz-v-386-390: clip review_status is not approved",
+    "0mJV2BFUrvc__short-nv-004-008: clip review_status is not approved",
+    "0mJV2BFUrvc__short-nv-010-014: clip review_status is not approved",
+    "0mJV2BFUrvc__short-nv-016-020: clip review_status is not approved",
+    "94S3w376w90__walk-nv-1883-1887: clip review_status is not approved",
+    "9JO_MciLlg4__walk-nv-0763-0767: clip review_status is not approved"
+  ],
+  "status": "blocked_or_failed"
+}

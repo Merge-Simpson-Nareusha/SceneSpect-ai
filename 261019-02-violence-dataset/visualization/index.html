@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Violence Dataset — Build Snapshot</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #131a2e;
+      --panel-2: #1a2340;
+      --text: #edf2ff;
+      --muted: #98a5c4;
+      --line: #2b3759;
+      --blue: #7aa2ff;
+      --green: #60d394;
+      --red: #ff7b8a;
+      --amber: #ffc56b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: radial-gradient(circle at top right, #202c58 0, var(--bg) 42%);
+      font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    main { max-width: 1180px; margin: 0 auto; padding: 42px 22px 70px; }
+    h1, h2, p { margin-top: 0; }
+    h1 { font-size: clamp(30px, 5vw, 54px); line-height: 1.05; letter-spacing: -0.04em; margin-bottom: 14px; }
+    h2 { font-size: 19px; margin-bottom: 16px; }
+    .eyebrow { color: var(--blue); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 12px; }
+    .lede, .muted { color: var(--muted); }
+    .hero { display: grid; grid-template-columns: 1.4fr .8fr; gap: 20px; align-items: end; margin-bottom: 28px; }
+    .status { border: 1px solid #674052; background: #2a1827; border-radius: 18px; padding: 18px; }
+    .status strong { display: block; color: var(--amber); font-size: 18px; margin-bottom: 5px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .card, .panel { border: 1px solid var(--line); background: rgba(19, 26, 46, .9); border-radius: 16px; }
+    .card { padding: 17px; }
+    .metric { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.04em; }
+    .metric-label { color: var(--muted); font-size: 13px; }
+    .panel { padding: 20px; margin-top: 18px; }
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .step { position: relative; padding: 15px; min-height: 112px; border-radius: 13px; background: var(--panel-2); border: 1px solid var(--line); }
+    .step::after { content: "→"; position: absolute; right: -17px; top: 42px; color: var(--blue); font-size: 24px; z-index: 2; }
+    .step:last-child::after { display: none; }
+    .step-no { color: var(--blue); font-weight: 800; }
+    .step-title { display: block; font-weight: 750; margin: 9px 0 4px; }
+    .step small { color: var(--muted); }
+    .bars { display: grid; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 44px; gap: 10px; align-items: center; }
+    .bar-track { height: 12px; background: #252e49; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: inherit; }
+    .bar-fill.train { background: var(--blue); width: 41.2%; }
+    .bar-fill.val { background: var(--amber); width: 17.6%; }
+    .bar-fill.test { background: var(--green); width: 41.2%; }
+    .bar-fill.zero { background: var(--blue); width: 52.9%; }
+    .bar-fill.one { background: var(--red); width: 47.1%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; color: var(--muted); font-size: 13px; margin-top: 14px; }
+    .dot { width: 9px; height: 9px; display: inline-block; border-radius: 50%; margin-right: 5px; }
+    .dot.blue { background: var(--blue); } .dot.red { background: var(--red); } .dot.green { background: var(--green); } .dot.amber { background: var(--amber); }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .source-list { display: grid; gap: 10px; }
+    .source { padding: 13px; background: var(--panel-2); border-radius: 12px; border: 1px solid var(--line); }
+    .source-top { display:flex; justify-content:space-between; gap: 12px; }
+    .source code { color: #cbd7ff; }
+    .pill { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 700; background: #27345b; color: #cbd7ff; }
+    .pill.warn { background: #513829; color: var(--amber); }
+    .controls { display: flex; gap: 9px; flex-wrap: wrap; margin-bottom: 14px; }
+    button { border: 1px solid var(--line); color: var(--text); background: var(--panel-2); border-radius: 999px; padding: 8px 13px; cursor: pointer; }
+    button.active, button:hover { border-color: var(--blue); color: #fff; background: #26365f; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+    td { font-size: 13px; }
+    td code { color: #cbd7ff; }
+    a { color: var(--blue); }
+    .label-0 { color: var(--blue); font-weight: 700; }
+    .label-1 { color: var(--red); font-weight: 700; }
+    .foot { margin-top: 18px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 820px) { .hero, .two-col { grid-template-columns: 1fr; } .grid { grid-template-columns: repeat(2, 1fr); } .pipeline { grid-template-columns: 1fr 1fr; } .step:nth-child(2)::after { display: none; } }
+    @media (max-width: 520px) { .grid, .pipeline { grid-template-columns: 1fr; } .step::after { display: none; } }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">temporary build snapshot · 2026-10-19</div>
+        <h1>실사 폭력 영상<br>데이터셋 구축 결과</h1>
+        <p class="lede">허가된 원본 3개에서 구간을 후보 Clip으로 추출하고, 원본 단위로 Train / Val / Test를 분리한 현재 상태입니다.</p>
+      </div>
+      <div class="status">
+        <strong>검증 상태: BLOCKED</strong>
+        모든 라벨이 <code>ai_provisional</code>입니다. 사람 승인 전에는 최종 학습·평가 데이터셋으로 사용할 수 없습니다.
+      </div>
+    </section>
+
+    <section class="grid" aria-label="핵심 수치">
+      <div class="card"><span class="metric">3</span><span class="metric-label">원본 영상</span></div>
+      <div class="card"><span class="metric">17</span><span class="metric-label">생성 후보 Clip</span></div>
+      <div class="card"><span class="metric">9 / 8</span><span class="metric-label">비폭력 / 폭력</span></div>
+      <div class="card"><span class="metric">32 × 224</span><span class="metric-label">입력 계약 (frames × px)</span></div>
+    </section>
+
+    <section class="panel">
+      <h2>구축 흐름</h2>
+      <div class="pipeline">
+        <div class="step"><span class="step-no">01</span><span class="step-title">원본 확보</span><small>허가 확인된 YouTube MP4 3개<br>원본 파일은 덮어쓰지 않음</small></div>
+        <div class="step"><span class="step-no">02</span><span class="step-title">구간 검토</span><small>폭력 / 비폭력 후보 17개<br>현재는 AI 사전 검토 상태</small></div>
+        <div class="step"><span class="step-no">03</span><span class="step-title">Clip 추출</span><small>4초 구간, Manifest와 SHA-256 기록<br>실제 디코딩 검사 완료</small></div>
+        <div class="step"><span class="step-no">04</span><span class="step-title">사람 승인 대기</span><small>17개 전부 승인 전<br>최종 검증이 차단됨</small></div>
+      </div>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <h2>Split 분포</h2>
+        <div class="bars">
+          <div class="bar-row"><span>Train</span><div class="bar-track"><div class="bar-fill train"></div></div><strong>7</strong></div>
+          <div class="bar-row"><span>Val</span><div class="bar-track"><div class="bar-fill val"></div></div><strong>3</strong></div>
+          <div class="bar-row"><span>Test</span><div class="bar-track"><div class="bar-fill test"></div></div><strong>7</strong></div>
+        </div>
+        <div class="legend"><span><i class="dot blue"></i>NZxGYkV_-p0 → Train</span><span><i class="dot amber"></i>0mJV2BFUrvc → Val</span><span><i class="dot green"></i>riZyfarT8v0 → Test</span></div>
+        <p class="foot">같은 원본의 Clip이 서로 다른 Split에 섞이지 않도록 원본 단위로 분리했습니다.</p>
+      </section>
+
+      <section class="panel">
+        <h2>Label 분포</h2>
+        <div class="bars">
+          <div class="bar-row"><span>0 · 비폭력</span><div class="bar-track"><div class="bar-fill zero"></div></div><strong>9</strong></div>
+          <div class="bar-row"><span>1 · 폭력</span><div class="bar-track"><div class="bar-fill one"></div></div><strong>8</strong></div>
+        </div>
+        <div class="legend"><span><i class="dot blue"></i>이동·대치·일반 행동</span><span><i class="dot red"></i>타격·발차기·몸싸움</span></div>
+        <p class="foot">현재 라벨은 정답 확정값이 아니라 사람이 확인해야 하는 후보값입니다.</p>
+      </section>
+    </div>
+
+    <section class="panel">
+      <h2>원본별 결과</h2>
+      <div class="source-list">
+        <div class="source"><div class="source-top"><code>NZxGYkV_-p0</code><span class="pill">train · 7 clips</span></div><span class="muted">비폭력 3 · 폭력 4 · 1920×1080 · 30fps</span></div>
+        <div class="source"><div class="source-top"><code>0mJV2BFUrvc</code><span class="pill">val · 3 clips</span></div><span class="muted">비폭력 3 · 폭력 0 · 608×1080 · 30fps</span></div>
+        <div class="source"><div class="source-top"><code>riZyfarT8v0</code><span class="pill">test · 7 clips</span></div><span class="muted">비폭력 3 · 폭력 4 · 1280×720 · 약 24fps</span></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>현재 Manifest 후보 목록</h2>
+      <div class="controls" role="group" aria-label="필터">
+        <button class="active" data-filter="all">전체 17</button>
+        <button data-filter="train">Train 7</button>
+        <button data-filter="val">Val 3</button>
+        <button data-filter="test">Test 7</button>
+        <button data-filter="1">폭력 8</button>
+        <button data-filter="0">비폭력 9</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Clip</th><th>구간</th><th>Label</th><th>Split</th><th>Review</th><th>파일</th></tr></thead>
+          <tbody id="clip-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="foot">이 화면은 현재 Manifest의 스냅샷을 보여주는 임시 시각화입니다. Pose 정보와 댓글은 포함하지 않았고, 학습·Fine-tuning도 실행하지 않았습니다.</p>
+  </main>
+  <script>
+    const clips = [
+      ['NZxGYkV_-p0__nz-nv-150-154',150,154,0,'train','clips/non_violent/NZxGYkV_-p0__nz-nv-150-154.mp4'],
+      ['NZxGYkV_-p0__nz-nv-250-254',250,254,0,'train','clips/non_violent/NZxGYkV_-p0__nz-nv-250-254.mp4'],
+      ['NZxGYkV_-p0__nz-nv-435-439',435,439,0,'train','clips/non_violent/NZxGYkV_-p0__nz-nv-435-439.mp4'],
+      ['NZxGYkV_-p0__nz-v-296-300',296,300,1,'train','clips/violent/NZxGYkV_-p0__nz-v-296-300.mp4'],
+      ['NZxGYkV_-p0__nz-v-330-334',330,334,1,'train','clips/violent/NZxGYkV_-p0__nz-v-330-334.mp4'],
+      ['NZxGYkV_-p0__nz-v-390-394',390,394,1,'train','clips/violent/NZxGYkV_-p0__nz-v-390-394.mp4'],
+      ['NZxGYkV_-p0__nz-v-414-418',414,418,1,'train','clips/violent/NZxGYkV_-p0__nz-v-414-418.mp4'],
+      ['riZyfarT8v0__riz-nv-120-124',120,124,0,'test','clips/non_violent/riZyfarT8v0__riz-nv-120-124.mp4'],
+      ['riZyfarT8v0__riz-nv-150-154',150,154,0,'test','clips/non_violent/riZyfarT8v0__riz-nv-150-154.mp4'],
+      ['riZyfarT8v0__riz-nv-170-174',170,174,0,'test','clips/non_violent/riZyfarT8v0__riz-nv-170-174.mp4'],
+      ['riZyfarT8v0__riz-v-204-208',204,208,1,'test','clips/violent/riZyfarT8v0__riz-v-204-208.mp4'],
+      ['riZyfarT8v0__riz-v-280-284',280,284,1,'test','clips/violent/riZyfarT8v0__riz-v-280-284.mp4'],
+      ['riZyfarT8v0__riz-v-350-354',350,354,1,'test','clips/violent/riZyfarT8v0__riz-v-350-354.mp4'],
+      ['riZyfarT8v0__riz-v-386-390',386,390,1,'test','clips/violent/riZyfarT8v0__riz-v-386-390.mp4'],
+      ['0mJV2BFUrvc__short-nv-004-008',4,8,0,'val','clips/non_violent/0mJV2BFUrvc__short-nv-004-008.mp4'],
+      ['0mJV2BFUrvc__short-nv-010-014',10,14,0,'val','clips/non_violent/0mJV2BFUrvc__short-nv-010-014.mp4'],
+      ['0mJV2BFUrvc__short-nv-016-020',16,20,0,'val','clips/non_violent/0mJV2BFUrvc__short-nv-016-020.mp4']
+    ];
+    const table = document.querySelector('#clip-table');
+    function render(filter = 'all') {
+      table.innerHTML = clips.filter(c => filter === 'all' || c[4] === filter || String(c[3]) === filter).map(c => `
+        <tr><td><code>${c[0]}</code></td><td>${c[1]}–${c[2]}s</td><td class="label-${c[3]}">${c[3]} · ${c[3] ? '폭력' : '비폭력'}</td><td>${c[4]}</td><td><span class="pill warn">ai_provisional</span></td><td><a href="../${c[5]}" target="_blank" rel="noreferrer">열기</a></td></tr>
+      `).join('');
+    }
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-filter]').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      render(button.dataset.filter);
+    }));
+    render();
+  </script>
+</body>
+</html>

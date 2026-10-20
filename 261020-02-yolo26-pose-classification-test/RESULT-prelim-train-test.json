@@ -1,0 +1,199 @@
+{
+  "splits": [
+    "train",
+    "test"
+  ],
+  "tau": 1.0,
+  "metrics": {
+    "n": 16,
+    "accuracy": 0.6875,
+    "precision": 0.7142857142857143,
+    "recall": 0.625,
+    "f1": 0.6666666666666666,
+    "roc_auc": 0.8125,
+    "confusion_matrix": {
+      "tp": 5,
+      "fp": 2,
+      "fn": 3,
+      "tn": 6
+    }
+  },
+  "clips": [
+    {
+      "clip_id": "NZxGYkV_-p0__nz-nv-150-154",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-nv-250-254",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-nv-435-439",
+      "label": 0,
+      "score": 0.2970600128173828,
+      "pred": 0,
+      "rules": {
+        "punch": 0.2970600128173828,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-v-296-300",
+      "label": 1,
+      "score": 5.786749770243962,
+      "pred": 1,
+      "rules": {
+        "punch": 5.786749770243962,
+        "kick": 1.008035944427454,
+        "push": 1.151542754801379
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-v-330-334",
+      "label": 1,
+      "score": 1.5769400199254353,
+      "pred": 1,
+      "rules": {
+        "punch": 1.5769400199254353,
+        "kick": 0.0,
+        "push": 0.7941032858990618
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-v-390-394",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "NZxGYkV_-p0__nz-v-414-418",
+      "label": 1,
+      "score": 0.36105787281968144,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.36105787281968144,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-nv-120-124",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-nv-150-154",
+      "label": 0,
+      "score": 1.1043227040446126,
+      "pred": 1,
+      "rules": {
+        "punch": 1.1043227040446126,
+        "kick": 1.0109312169916265,
+        "push": 0.7471117816213229
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-nv-170-174",
+      "label": 0,
+      "score": 0.05459869784904879,
+      "pred": 0,
+      "rules": {
+        "punch": 0.05459869784904879,
+        "kick": 0.04904169067841233,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-v-204-208",
+      "label": 1,
+      "score": 0.03764370479350744,
+      "pred": 0,
+      "rules": {
+        "punch": 0.03090938032437021,
+        "kick": 0.03764370479350744,
+        "push": 0.027828738142459543
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-v-280-284",
+      "label": 1,
+      "score": 3.169209926159351,
+      "pred": 1,
+      "rules": {
+        "punch": 3.169209926159351,
+        "kick": 0.7093187451176919,
+        "push": 0.6550564044779591
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-v-350-354",
+      "label": 1,
+      "score": 3.0892998785459374,
+      "pred": 1,
+      "rules": {
+        "punch": 3.0892998785459374,
+        "kick": 0.0,
+        "push": 0.6710491948185044
+      }
+    },
+    {
+      "clip_id": "riZyfarT8v0__riz-v-386-390",
+      "label": 1,
+      "score": 3.2936966978943905,
+      "pred": 1,
+      "rules": {
+        "punch": 2.2781379581685917,
+        "kick": 3.2936966978943905,
+        "push": 0.8894815080612012
+      }
+    },
+    {
+      "clip_id": "94S3w376w90__walk-nv-1883-1887",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0,
+      "rules": {
+        "punch": 0.0,
+        "kick": 0.0,
+        "push": 0.0
+      }
+    },
+    {
+      "clip_id": "9JO_MciLlg4__walk-nv-0763-0767",
+      "label": 0,
+      "score": 1.447083293980454,
+      "pred": 1,
+      "rules": {
+        "punch": 1.447083293980454,
+        "kick": 0.3626925592667293,
+        "push": 0.576208012214428
+      }
+    }
+  ]
+}

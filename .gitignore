@@ -8,3 +8,4 @@ __pycache__/
 /261019-02-violence-dataset/sources/originals/*.mp4
 /261019-02-violence-dataset/clips/**/*.mp4
 /261019-02-violence-dataset/review/
+261020-02-yolo26-pose-classification-test/pose_cache/

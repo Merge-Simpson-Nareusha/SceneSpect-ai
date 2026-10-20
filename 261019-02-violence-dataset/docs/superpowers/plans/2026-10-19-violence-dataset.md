@@ -23,7 +23,7 @@
 - 권한이 `unconfirmed`인 YouTube 원본이 실수로 다운로드되지 않는가 — source gate 테스트.
 - 동일 원본의 clip이 split을 가로지르지 않는가 — group leakage 테스트.
 - FFmpeg가 만든 파일이 실제로 디코딩 가능한가 — ffprobe/프레임 검증.
-- 현재 결정된 32×224 입력 계약이 코드·문서·smoke test에 일관되게 반영되는가.
+- 현재 결정된 Kinetics native 16×112 입력 계약이 코드·문서·smoke test에 일관되게 반영되는가.
 - 판정 보류 구간이 학습 라벨로 들어가지 않는가 — `review_status` gate 테스트.
 
 ---
@@ -40,7 +40,7 @@
 
 - [x] YouTube 공개 메타데이터와 로컬 저장소의 R(2+1)D-18 코드·checkpoint 기록을 대조한다.
 - [x] 사용자 확인 권한을 `permission_status=confirmed`와 `rights_basis`로 세 원본에 기록하고 다운로드했다.
-- [x] 코드 테스트의 16 frames/112×112, 기존 실행 기록의 stride 2/112×112, 설계 문서의 16 frames/112×112, checkpoint 기록의 32 frames/224×224를 분리해 불일치로 문서화한다.
+- [x] first RWF-2000 baseline의 학습 계약을 Kinetics native 16 frames/112×112로 정정하고, third-party checkpoint의 32 frames/224×224는 별도 비교 이력으로 분리한다.
 - [x] 원본 영상 3개만으로 신뢰 가능한 train/val/test 분할이 불가능하다는 판단을 기록한다.
 
 ### Task 2: 승인 구간 기반 클립 추출기
@@ -72,7 +72,7 @@
 
 - [x] clip 존재·읽기 가능성·duration·frame rate·resolution을 ffprobe와 ffmpeg로 검사한다.
 - [x] source group 단위 split 중복과 duplicate SHA-256을 검사한다.
-- [x] 사용자 결정으로 32×224 입력 계약을 확정하고, 기존 16×112 기록은 과거 실행 이력으로 분리해 남긴다.
+- [x] 사용자 결정으로 Kinetics native 16×112 입력 계약을 확정하고, third-party checkpoint의 32×224 기록은 비교 이력으로 분리해 남긴다.
 - [x] 템플릿/미승인 라벨을 거부하고, 검증 결과를 summary에 기록한다.
 
 ### Task 4: Pose Detection 보조 검토와 최종 문서

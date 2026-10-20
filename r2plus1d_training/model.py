@@ -3,7 +3,12 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from torch import nn
-from torchvision.models.video import R2Plus1D_18_Weights, r2plus1d_18
+from torchvision.models.video import r2plus1d_18
+
+try:
+    from torchvision.models.video import R2Plus1D_18_Weights
+except ImportError:  # torchvision < 0.13
+    R2Plus1D_18_Weights = None
 
 
 ACTION_LABELS = ("non_violent", "violent")
@@ -28,13 +33,15 @@ def build_model(
 ) -> nn.Module:
     """Build the dedicated action-only R(2+1)D-18 classifier.
 
-    The model exposes one classifier head for temporal action labels. Object
-    detection and weapon-specific heads are intentionally not part of this
-    model. Set ``pretrained=False`` for offline tests or smoke runs.
+    The model exposes one classifier head for temporal action labels. Set
+    ``pretrained=False`` for offline tests or smoke runs.
     """
 
     action_labels = _validate_action_labels(labels)
-    weights = R2Plus1D_18_Weights.KINETICS400_V1 if pretrained else None
-    model = r2plus1d_18(weights=weights)
+    if R2Plus1D_18_Weights is None:
+        model = r2plus1d_18(pretrained=pretrained)
+    else:
+        weights = R2Plus1D_18_Weights.KINETICS400_V1 if pretrained else None
+        model = r2plus1d_18(weights=weights)
     model.fc = nn.Linear(model.fc.in_features, len(action_labels))
     return model

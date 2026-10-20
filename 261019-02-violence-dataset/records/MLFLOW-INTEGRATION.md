@@ -17,7 +17,7 @@
 
 - 이번 작업에는 MLflow 패키지 설치, Tracking Server 설정, 학습 run 생성은 추가하지 않는다.
 - 이유: 현재 라벨이 사람 승인 전(`ai_provisional`)이고 validation 상태가 `blocked_or_failed`이므로 MLflow에 최종 데이터셋으로 기록할 확정 run이 없다.
-- 최종 라벨 승인 후 첫 run에서 `manifest.jsonl` 경로, Manifest SHA-256, source group 수, clip 수, 클래스 분포, 입력 계약(`32 frames / 224×224`)을 dataset input과 artifact로 기록한다.
+- 첫 RWF-2000 run에서 train/validation split manifest, Manifest SHA-256, 클래스 분포, 입력 계약(`16 frames / 112×112`, Kinetics native)을 dataset input과 artifact로 기록한다.
 - Test split은 threshold 선정이나 학습 run에 입력하지 않고, 최종 평가 run에서만 별도로 참조한다.
 
 ## 재개 조건

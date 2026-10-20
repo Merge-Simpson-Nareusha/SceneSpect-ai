@@ -1,0 +1,2 @@
+{"source_video_id":"0mJV2BFUrvc","start_sec":2.5,"end_sec":3.7,"label":1,"review_status":"human_confirmed","training_eligibility":"uncertain","notes":"User identified violent action in the original Short; do not train until a clean clip boundary is extracted and reviewed."}
+{"source_video_id":"0mJV2BFUrvc","start_sec":3.7,"end_sec":22.054,"label":0,"review_status":"human_confirmed","training_eligibility":"uncertain","notes":"User identified non-violent action from 3.7 seconds; all current Short-derived clips remain uncertain because of source quality."}

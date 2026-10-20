@@ -35,7 +35,7 @@ python3 scripts/validate_dataset.py --dataset-root .
 
 ## 모델 호환성
 
-기존 기록에는 `16 frames / 112x112` 실행 이력이 있지만, 현재 작업의 입력 계약은 `32 frames / 224x224`로 확정했다. 자세한 내용은 `records/MODEL-COMPATIBILITY.md`를 참고한다.
+첫 RWF-2000 baseline의 입력 계약은 Kinetics native `16 frames / 112×112`로 확정했다. 이 후보 데이터셋은 해당 baseline 학습에 사용하지 않는다. 자세한 내용은 `records/MODEL-COMPATIBILITY.md`를 참고한다.
 
 ## Pose Detection
 

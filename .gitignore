@@ -13,6 +13,9 @@ VOICE_api_test-prompt/
 /261013-rwf-2000-data
 /261013-rwf-2000-results
 /261019-01-r2plus1d-training/
+/261019-03-r2plus1d-training-dashboard/
+/261019-04-r2plus1d-decision-handoff/
+/261020-01-r2plus1d-next-steps/
 /261019-02-violence-dataset/sources/originals/*.mp4
 /261019-02-violence-dataset/clips/**/*.mp4
 /261019-02-violence-dataset/review/

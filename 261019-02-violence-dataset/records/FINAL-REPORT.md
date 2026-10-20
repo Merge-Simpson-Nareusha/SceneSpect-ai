@@ -13,7 +13,7 @@
 
 ## 전처리·호환성
 
-원본은 MP4로 추출하며, clip 추출 시 원본을 덮어쓰지 않는다. 실제 원본 규격은 `records/SOURCE-ACCESS.md`에 기록했다. 현재 R(2+1)D-18 입력 계약은 `32 frames / 224×224`로 확정했으며, 정규화·sampling 세부값은 별도 transform smoke test가 필요하다.
+원본은 MP4로 추출하며, clip 추출 시 원본을 덮어쓰지 않는다. 실제 원본 규격은 `records/SOURCE-ACCESS.md`에 기록했다. 첫 RWF-2000 baseline의 입력 계약은 Kinetics native `16 frames / 112×112`이며, transform smoke test로 구현을 확인해야 한다.
 
 ## Pose
 

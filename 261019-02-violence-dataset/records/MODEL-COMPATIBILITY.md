@@ -4,18 +4,18 @@
 
 - `r2plus1d_training/model.py`: torchvision R(2+1)D-18 기반 2-class action-only 모델
 - `tests/test_r2plus1d_training.py`: 현재 결정된 입력 shape `(1, 3, 32, 224, 224)`를 검사
-- `261019-01-r2plus1d-training/README.md`: resize `[128,171]` 후 center crop `112x112`, 16 frames 기록
-- `261013-rwf-2000-results/261013-01-rwf2000-r2plus1d-inference-result.md`: evaluator 실행 `16 frames / 112x112 / stride 2`
-- checkpoint 기록에는 `32 frames / 224x224`가 별도로 남아 있지만, checkpoint 자체에는 입력 shape 메타데이터가 없다.
+- `261019-01-r2plus1d-training/README.md`: 현재 계약인 Kinetics native `16 frames / 112×112`를 기록
+- `261013-rwf-2000-results/261013-01-rwf2000-r2plus1d-inference-result.md`: third-party checkpoint를 쓴 과거 CPU 실행 기록
+- third-party checkpoint 기록에는 `32 frames / 224×224`가 남아 있으나, 이번 baseline에는 사용하지 않는다.
 
 ## 현재 결정
 
-이번 데이터셋의 입력 계약은 **32 frames / 224×224**로 확정한다. 모델 입력은 `(N, C, T, H, W) = (N, 3, 32, 224, 224)`를 사용한다.
+첫 RWF-2000 baseline의 입력 계약은 **16 frames / 112×112**로 확정한다. 모델 입력은 `(N, C, T, H, W) = (N, 3, 16, 112, 112)`를 사용한다. resize `[128, 171]`, center crop `112×112`, Kinetics-400 공식 mean/std를 적용한다. (AI 가정; GPU smoke 검증 필요)
 
-기존 `16×112` evaluator 기록은 과거 실행 기록으로 보존하지만 현재 데이터셋의 기준으로 사용하지 않는다. 정규화 mean/std와 temporal sampling stride는 별도 transform 구현을 확인한 뒤 추가 확정한다.
+과거 third-party checkpoint 실행 기록은 별도 비교용으로 보존하지만, 첫 baseline의 성능 선택에 사용하지 않는다. 16 frame의 temporal sampling 구현과 공식 mean/std 적용은 transform smoke에서 확인한다.
 
 ## 결론
 
-이번 데이터셋은 원본 구간을 MP4 clip으로 보존하고, 입력 프레임 수·해상도 계약은 32×224로 기록한다. 다만 사람 라벨 승인과 실제 transform smoke test가 남아 있어 “checkpoint-native 전처리가 모두 검증된 완성 학습셋”은 아니다.
+이번 후보 데이터셋은 원본 구간을 MP4 clip으로 보존한다. 첫 RWF-2000 baseline과 분리하며, 현재 후보의 사람 라벨 승인 전 상태는 유지한다.
 
-모델 사용 전 32×224 입력으로 checkpoint smoke test를 실행하고, 학습 당시 transform의 정규화·sampling 설정을 확인한다. 이번 작업에서는 학습을 실행하지 않았다.
+모델 사용 전 RWF-2000에서 Kinetics native 입력으로 checkpoint smoke test를 실행하고, 공식 transform의 구현을 확인한다. 이번 후보 데이터셋에서는 학습을 실행하지 않았다.

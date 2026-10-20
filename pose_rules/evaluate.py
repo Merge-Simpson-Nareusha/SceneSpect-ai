@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 
+from .cache import load_or_extract
 from .classify import predict, score_clip
 from .config import Config
 
@@ -25,14 +26,12 @@ def metrics(labels, scores, cfg: Config = Config()):
             "roc_auc": auc, "confusion_matrix": {"tp": tp, "fp": fp, "fn": fn, "tn": tn}}
 
 
-def run(manifest, model, out, splits=("test",), cfg: Config = Config()):
-    from .extract import extract_frames
-
+def run(manifest, model, out, splits=("test",), cfg: Config = Config(), cache_dir="pose_cache"):
     root = Path(manifest).parent.parent
     rows = [r for r in map(json.loads, Path(manifest).read_text().splitlines()) if r["split"] in splits]
     clips = []
     for r in rows:
-        frames, dt = extract_frames(root / r["file_path"], model, cfg.target_fps)
+        frames, dt = load_or_extract(root / r["file_path"], model, cache_dir, cfg.target_fps)
         score, parts = score_clip(frames, dt, cfg)
         clips.append({"clip_id": r["clip_id"], "label": r["label"], "score": score, "pred": predict(score, cfg), "rules": parts})
     result = {"splits": list(splits), "tau": cfg.tau, "metrics": metrics([c["label"] for c in clips], [c["score"] for c in clips], cfg), "clips": clips}

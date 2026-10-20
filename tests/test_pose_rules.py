@@ -56,3 +56,15 @@ def test_metrics():
     m = metrics([1, 1, 0, 0], [2.0, 0.4, 0.2, 1.5])
     assert m["confusion_matrix"] == {"tp": 1, "fp": 1, "fn": 1, "tn": 1}
     assert m["accuracy"] == 0.5 and m["roc_auc"] == 0.75
+
+
+def test_sweep_picks_config_that_separates_classes():
+    from pose_rules.config import Config
+    from pose_rules.tune import sweep
+
+    wx = [-60, -20, 20, 60, 60, 60, 60]
+    hip = [0, 0, 0, 0, 10, 20, 30]
+    hit = [{1: person(-100, wrist=(x, 50)), 2: person(100, hip_dx=h)} for x, h in zip(wx, hip)]
+    miss = [{1: person(-300, wrist=(-250, 50)), 2: person(100)} for _ in range(7)]
+    ranked = sweep([(1, hit, DT), (0, miss, DT)], Config(), {"theta_d": (0.6,)})
+    assert ranked[0][0] == 1.0

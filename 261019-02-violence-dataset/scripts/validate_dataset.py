@@ -100,7 +100,7 @@ def main() -> int:
                 errors.append(f"{clip_id}: clip review_status is not approved")
             if row.get("label") not in (0, 1):
                 errors.append(f"{clip_id}: label must be 0 or 1")
-            if row.get("split") not in {"train", "val", "test"}:
+            if row.get("split") not in {"train", "val", "test", "limit_case"}:
                 errors.append(f"{clip_id}: invalid split")
             source_splits[source.get("source_group", source_id)].add(row.get("split"))
             if not path.is_file():

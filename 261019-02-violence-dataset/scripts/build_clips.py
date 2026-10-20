@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 LABEL_NAMES = {0: "non_violent", 1: "violent"}
-SPLITS = {"train", "val", "test"}
+SPLITS = {"train", "val", "test", "limit_case"}
 
 
 def load_jsonl(path: Path) -> list[dict]:

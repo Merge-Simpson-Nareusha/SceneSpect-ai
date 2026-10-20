@@ -3,7 +3,6 @@ __pycache__/
 *.py[cod]
 .DS_Store
 *.pt
-/secret-docs
 /261013-rwf-2000-data
 /261013-rwf-2000-results
 /261019-02-violence-dataset/sources/originals/*.mp4

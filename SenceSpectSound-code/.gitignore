@@ -1,0 +1,23 @@
+# 설치 환경 및 모델/음성 캐시
+.venv/
+venv/
+work/
+__pycache__/
+*.py[cod]
+
+# 실행 결과: 모든 내용 제외 (.gitkeep 포함)
+outputs/
+output/
+
+# 이전 로컬 코드와 개인 설정
+backup/
+.DS_Store
+.env
+.env.*
+!.env.example
+.idea/
+
+# 도구 캐시 및 실행 로그
+.pytest_cache/
+.ruff_cache/
+*.log

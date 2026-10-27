@@ -1,3 +1,4 @@
+#Description: 비디오 경로, 모델 설정, 탐색 임계값 등 전역 설정값을 관리하는 파일입니다.
 from pathlib import Path
 
 VIDEO_PATH = Path("output/videos/video.f699.mp4")

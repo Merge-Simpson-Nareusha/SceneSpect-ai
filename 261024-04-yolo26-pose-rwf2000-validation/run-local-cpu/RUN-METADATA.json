@@ -1,0 +1,48 @@
+{
+  "device": "cpu",
+  "target_fps": 10.0,
+  "tune_split": "train",
+  "eval_split": "validation",
+  "grid_size": 81,
+  "train_rows": 1440,
+  "validation_rows": 160,
+  "python_version": "3.12.0",
+  "platform": "macOS-26.4-arm64-arm-64bit",
+  "torch_version": "2.14.0",
+  "ultralytics_version": "8.4.157",
+  "mps_available": false,
+  "cpu_count": 10,
+  "command": "./.venv/bin/python -u -c \"from pose_rules.rwf2000 import run; run('261013-rwf-2000-data/extracted/RWF-2000','261020-01-r2plus1d-next-steps/train-validation-manifest.jsonl','261020-02-yolo26-pose-classification-test/models/yolo26m-pose.pt','261024-04-yolo26-pose-rwf2000-validation/run-local-cpu',device='cpu',cache_dir='261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache_pathsafe')\"",
+  "model_path": "261020-02-yolo26-pose-classification-test/models/yolo26m-pose.pt",
+  "model_sha256": "2fbf16367022256a226035695c5c389384c6706e8bb8ab8fcd0e7976f05443c4",
+  "manifest_path": "261020-01-r2plus1d-next-steps/train-validation-manifest.jsonl",
+  "manifest_sha256": "6d496ad7d8454306543babc81196adae1d244873802ea12f404e0470905f6b5b",
+  "manifest_label_counts": {
+    "train": {
+      "violent": 720,
+      "non_violent": 720
+    },
+    "validation": {
+      "violent": 80,
+      "non_violent": 80
+    }
+  },
+  "original_val_folder_used": false,
+  "cache_key": "sha256(resolved video path)+model stem+target fps",
+  "cache_dir": "261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache_pathsafe",
+  "cache_files": 1600,
+  "pose_rules_sha256": {
+    "pose_rules/__init__.py": "58a6daf15336d83988f952fe255b10b22d6c60bcb9584cef1e1cccb374a5d2e0",
+    "pose_rules/cache.py": "de064ffeb0a80f1ec2fde70c2365989ffef4384b29d8fe2e7a9347a33abd998a",
+    "pose_rules/classify.py": "2c4c6845bbb7f4db628b9dc34c39c09c1bc43d781bd4999e4e8891fe6de97cd3",
+    "pose_rules/config.py": "3d2ec9c0b968e8ed64851c2809525060b859a123b372dcd7b45052aaf90840c4",
+    "pose_rules/evaluate.py": "cf2d68d34d375b444f77d46e375c7f5e21deb354d3fc2c5e360df4a85c718606",
+    "pose_rules/extract.py": "4540fbd743cc4ba0f2634359aae62c75abeb106a1bc7f2096e8a105b0f090de5",
+    "pose_rules/features.py": "160b64f197bb286f47f33889771638438bcc0cffe4dca7f4b77d3b44e63bed6f",
+    "pose_rules/pipeline.py": "4a15e293b5d326721ecf2333313a04c810ef358381648a5136030a66b7ca163e",
+    "pose_rules/rules.py": "a3117cc41dd356a916a6125e1873ec9875823211554f6952c09c0d7dc328a159",
+    "pose_rules/rwf2000.py": "5dfb76f3d38d416819a1c50d81674dcce9678cc29db498adc7a3f21ee31d1f1d",
+    "pose_rules/tune.py": "7bdd5dd959360a7f232cd0236b8da5f5d4bc4bbfc007471c8336860a8ba4b3b9"
+  },
+  "result_sha256": "6b76415ffd08066ae61f04f0de0f62dc72be37260a41a964873c9767ebe36c86"
+}

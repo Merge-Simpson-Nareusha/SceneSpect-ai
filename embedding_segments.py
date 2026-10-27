@@ -1,4 +1,5 @@
-# !!!!!!! 이코드는 코드 나누기전 원본
+
+import argparse
 import cv2
 import json
 import time
@@ -14,11 +15,9 @@ from transformers import CLIPModel, CLIPProcessor
 # 1. 설정
 # ==========================================
 
-VIDEO_PATH = Path("output/videos/video.f699.mp4")
-
-OUTPUT_PATH = Path(
-    "output/scenes/embedding_change_candidates.json"
-)
+BASE_DIR = Path(__file__).resolve().parent
+DEFAULT_VIDEO_PATH = BASE_DIR / "output" / "videos" / "video.f699.mp4"
+DEFAULT_OUTPUT_PATH = BASE_DIR / "output" / "scenes" / "embedding_change_candidates.json"
 
 # 1차 탐색: 0.2초 간격
 INTERVAL = 0.2
@@ -583,16 +582,50 @@ def evaluate_results(predicted, ground_truth, tolerance):
 # ==========================================
 
 def main():
+    parser = argparse.ArgumentParser(
+        description="영상 파일의 장면 전환 후보 시점을 탐지합니다."
+    )
+    parser.add_argument(
+        "video",
+        nargs="?",
+        help="분석할 영상 파일 경로 (예: /Users/name/Desktop/video.mp4)",
+    )
+    parser.add_argument(
+        "--output",
+        help="결과 JSON 저장 경로 (선택 사항)",
+    )
+    args = parser.parse_args()
+
+    # 영상 경로를 지정하면 해당 파일을 분석하고,
+    # 지정하지 않으면 기존 기본 영상 경로를 사용합니다.
+    video_path = (
+        Path(args.video).expanduser().resolve()
+        if args.video
+        else DEFAULT_VIDEO_PATH
+    )
+
+    # 서로 다른 영상을 분석해도 결과가 덮어써지지 않도록
+    # 입력 영상 이름을 결과 파일 이름에 사용합니다.
+    if args.output:
+        output_path = Path(args.output).expanduser().resolve()
+    elif args.video:
+        output_path = (
+            BASE_DIR / "output" / "scenes"
+            / f"{video_path.stem}_embedding_change_candidates.json"
+        )
+    else:
+        output_path = DEFAULT_OUTPUT_PATH
+
     start_time = time.perf_counter()
 
-    if not VIDEO_PATH.exists():
+    if not video_path.is_file():
         raise FileNotFoundError(
-            f"영상 파일을 찾을 수 없습니다: {VIDEO_PATH}"
+            f"영상 파일을 찾을 수 없습니다: {video_path}"
         )
 
     device = get_device()
 
-    print(f"영상: {VIDEO_PATH.resolve()}")
+    print(f"영상: {video_path}")
     print(f"장치: {device}")
 
     print("CLIP 모델 로딩...")
@@ -606,7 +639,7 @@ def main():
     ).to(device)
 
     frames, histograms, timestamps, duration, fps = (
-        extract_frames(VIDEO_PATH)
+        extract_frames(video_path)
     )
 
     if len(frames) < 2:
@@ -635,7 +668,7 @@ def main():
     # 2차 정밀 탐색
     final_candidates = refine_candidates(
         coarse_candidates,
-        VIDEO_PATH,
+        video_path,
         fps,
         duration
     )
@@ -650,7 +683,7 @@ def main():
     elapsed = time.perf_counter() - start_time
 
     result = {
-        "video": str(VIDEO_PATH),
+        "video": str(video_path),
         "duration_seconds": round(duration, 3),
         "fps": round(fps, 3),
         "method": "CLIP + HSV Histogram + Frame Refinement",
@@ -674,13 +707,13 @@ def main():
         "candidates": final_candidates
     }
 
-    OUTPUT_PATH.parent.mkdir(
+    output_path.parent.mkdir(
         parents=True,
         exist_ok=True
     )
 
     with open(
-        OUTPUT_PATH,
+        output_path,
         "w",
         encoding="utf-8"
     ) as file:
@@ -698,7 +731,7 @@ def main():
     print(f"병합 후 후보: {len(coarse_candidates)}개")
     print(f"최종 후보: {len(final_candidates)}개")
     print(f"전체 처리 시간: {elapsed:.2f}초")
-    print(f"저장 위치: {OUTPUT_PATH.resolve()}")
+    print(f"저장 위치: {output_path.resolve()}")
 
     if evaluation["evaluated"]:
         print("\n========== 평가 결과 ==========")

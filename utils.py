@@ -1,3 +1,4 @@
+#Description: 실행 장치(CPU/GPU/MPS) 설정 및 HSV 색상 히스토그램 계산 등 공통 유틸리티 함수를 제공합니다.
 import cv2
 import torch
 

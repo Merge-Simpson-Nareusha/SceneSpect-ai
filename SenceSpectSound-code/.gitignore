@@ -5,7 +5,11 @@ work/
 __pycache__/
 *.py[cod]
 
-# 실행 결과: 모든 내용 제외 (.gitkeep 포함)
+# 넣은 영상은 용량이 크므로 제외 (폴더 유지용 .gitkeep만 추적)
+videos/*
+!videos/.gitkeep
+
+# 실행 결과: 모든 내용 제외
 outputs/
 output/
 

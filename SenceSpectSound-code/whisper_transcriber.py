@@ -1,35 +1,27 @@
-"""Whisper Medium와 Whisper + Silero VAD 전사."""
+"""Whisper Medium(A)와 Whisper + Silero VAD(B) 전사"""
 
 import dataclasses
-import gc
 import time
-
-from utils import format_timestamp, save_json
-from vad import analyze_vad, get_whisper_vad_options
-from transcript_export import export_transcript
 
 from config import (
     CPU_THREADS,
     NAMES,
-    OUT,
-    RUN,
-    START,
     WHISPER_COMPUTE_TYPE,
     WHISPER_DEVICE,
     WHISPER_MODEL_SIZE,
     WHISPER_OPTIONS,
     WORK,
 )
+from transcript_export import export_transcript
+from utils import format_timestamp, save_json
+from vad import analyze_vad, get_whisper_vad_options
 
 
-def transcribe_whisper(keys=("A", "C")):
-    """한 모델 인스턴스로 A(VAD 없음)와 C(Silero VAD)를 차례로 실행합니다."""
-    import soundfile as sf
+def load_model():
+    """Whisper 모델을 한 번 불러옴 (여러 영상에서 재사용함)"""
     from faster_whisper import WhisperModel
 
-    audio, sr = sf.read(RUN / "audio.wav", dtype="float32")
-    vad_data = analyze_vad(audio, sr)
-    t = time.perf_counter()
+    begin = time.perf_counter()
     model = WhisperModel(
         WHISPER_MODEL_SIZE,
         device=WHISPER_DEVICE,
@@ -38,36 +30,40 @@ def transcribe_whisper(keys=("A", "C")):
         num_workers=1,
         download_root=str(WORK / "models"),
     )
-    load = time.perf_counter() - t
+    return model, time.perf_counter() - begin
+
+
+def transcribe_whisper(model, audio_path, out_dir, keys=("A", "B")):
+    """같은 모델로 A(VAD 없음)와 B(Silero VAD)를 차례로 실행함"""
+    import soundfile as sf
+
+    audio, sr = sf.read(audio_path, dtype="float32")
+    vad_data = analyze_vad(audio, sr, out_dir) if "B" in keys else None
     for key in keys:
-        if key not in ("A", "C"):
-            raise ValueError("Whisper 방식은 A 또는 C여야 합니다.")
-        vad = key == "C"
-        print(f"\n{key}. {NAMES[key]} 전사 시작...", flush=True)
-        t = time.perf_counter()
+        if key not in NAMES:
+            raise ValueError("Whisper 방식은 A 또는 B여야 함")
+        vad = key == "B"
+        print(f"\n{key}. {NAMES[key]} 전사 시작", flush=True)
+        begin = time.perf_counter()
         if vad and not vad_data["sample_spans"]:
-            # 음성으로 감지된 구간이 없으면 생성 모델의 무음 환각을 피합니다.
+            # 음성으로 감지된 구간이 없으면 무음 환각을 피하려고 디코딩을 건너뜀
             iterator, info = iter(()), None
         else:
             iterator, info = model.transcribe(
-                audio,
-                **get_whisper_vad_options(vad),
-                **WHISPER_OPTIONS,
+                audio, **get_whisper_vad_options(vad), **WHISPER_OPTIONS
             )
         segments = []
-        for segment in iterator:  # 실제 전사는 generator를 끝까지 순회할 때 완료됩니다.
-            item = dataclasses.asdict(segment)
-            segments.append(item)
+        for segment in iterator:  # generator를 끝까지 순회해야 전사가 완료됨
+            segments.append(dataclasses.asdict(segment))
             print(
-                f"{key} [{format_timestamp(START + segment.start)} --> {format_timestamp(START + segment.end)}] {segment.text}",
+                f"{key} [{format_timestamp(segment.start)} --> {format_timestamp(segment.end)}] {segment.text}",
                 flush=True,
             )
-        elapsed = time.perf_counter() - t
+        elapsed = time.perf_counter() - begin
         result = dict(
             model=f"Systran/faster-whisper-{WHISPER_MODEL_SIZE}",
             device=WHISPER_DEVICE,
             compute_type=WHISPER_COMPUTE_TYPE,
-            load_download_seconds=load,
             transcribe_seconds=elapsed,
             duration=len(audio) / sr,
             duration_after_vad=info.duration_after_vad if info else 0.0,
@@ -79,10 +75,6 @@ def transcribe_whisper(keys=("A", "C")):
         if vad:
             result["vad_options"] = vad_data["parameters"]
             result["vad_spans"] = vad_data["sample_spans"]
-            result["vad_detection_seconds"] = vad_data["detection_seconds"]
-        save_json(OUT / f"{key}.json", result)
-        if vad:
-            export_transcript(result)
+        save_json(out_dir / f"{key}.json", result)
+        export_transcript(result, out_dir, key)
         print(f"{key}. 전사 완료: {elapsed:.3f}초", flush=True)
-    del model
-    gc.collect()

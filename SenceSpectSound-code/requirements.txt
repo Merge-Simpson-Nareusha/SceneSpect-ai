@@ -1,13 +1,6 @@
-# Python 3.11 / macOS Apple Silicon용 직접 의존성 고정
+# Python 3.11 / macOS Apple Silicon 기준 직접 의존성 고정
 faster-whisper==1.2.1
 ctranslate2==4.8.3
 onnxruntime==1.31.0
-torch==2.8.0
-torchaudio==2.8.0
-qwen-asr==0.0.6
-transformers==4.57.6
 numpy==2.2.6
 soundfile==0.14.0
-yt-dlp[default]==2026.10.21
-yt-dlp-ejs==0.8.0
-markdown-it-py==4.2.0

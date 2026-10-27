@@ -1,4 +1,4 @@
-
+# !!!!!!! 이코드는 코드 나누기전 원본
 import cv2
 import json
 import time

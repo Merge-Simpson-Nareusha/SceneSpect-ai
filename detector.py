@@ -1,3 +1,4 @@
+#Description: 비디오 프레임 추출, CLIP 임베딩 계산, 1차 변화 후보 탐지, 근접 후보 병합, 2차 정밀 탐색을 수행하는 핵심 로직 파일입니다.
 import cv2
 import torch
 import numpy as np

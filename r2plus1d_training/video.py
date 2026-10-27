@@ -3,7 +3,10 @@ from typing import Union
 
 import torch
 from torch.nn import functional as F
-from torchvision.io import read_video
+try:
+    from torchvision.io import read_video
+except ImportError:
+    read_video = None
 
 
 def preprocess_video(frames: torch.Tensor) -> torch.Tensor:
@@ -22,5 +25,14 @@ def preprocess_video(frames: torch.Tensor) -> torch.Tensor:
 
 
 def load_video_clip(path: Union[str, Path]) -> torch.Tensor:
-    frames, _, _ = read_video(str(path), pts_unit="sec")
+    if read_video is not None:
+        frames, _, _ = read_video(str(path), pts_unit="sec")
+    else:
+        import av
+
+        with av.open(str(path)) as container:
+            frames = torch.stack([
+                torch.from_numpy(frame.to_ndarray(format="rgb24"))
+                for frame in container.decode(video=0)
+            ])
     return preprocess_video(frames)

@@ -1,7 +1,7 @@
 # GPU 서버(JupyterHub shared) 업로드 계획
 
 작성일: 2026-10-27 · 상태: **계획만, 업로드 미실행** · 흐름: `../261027-03-multimodal-fusion-flow/261027-03-model-flow.mmd`
-목표: GPU 서버에서 `영상 1개 → 숏 분할 → R(2+1)D-18 → (YAMNet) → Whisper → 융합 → 이벤트 JSON` 전체가 돌아가는 상태
+목표: GPU 서버에서 `영상 1개 → 숏 분할 → (R(2+1)D-18 ∥ 샷별 Whisper) → 융합 → 이벤트 JSON` 전체가 돌아가는 상태
 
 ## 1. 현황 (2026-10-27 확인)
 - 외장 aside(Chrome 확장) 감지: 연결된 브라우저 1대(macOS, 로컬, 사용 중)
@@ -25,7 +25,7 @@ shared/multimodal-fusion/ 아래 `code/ models/ hf-cache/ samples/videos/ output
 
 ## 4. 서버 설정 원칙
 - VRAM: 워크로드당 약 12 GB 이하(GPU 공유). R(2+1)D-18 추론과 CLIP은 배치를 작게 시작(`BATCH_SIZE=16` → 필요 시 축소)
-- Whisper는 현재 CPU int8 설정 → 서버에서는 `WHISPER_DEVICE="cuda"`, `compute_type="float16"`, 모델 크기는 medium 유지 후 turbo 전환 여부 별도 결정
+- 한 사이클 병렬 실행은 Whisper `cpu` / `int8`, R(2+1)D-18 `cuda`로 시작한다. `WHISPER_DEVICE="cuda"`, `compute_type="float16"`이면 fusion 실행기가 영상 추론을 끝낸 뒤 Whisper를 실행해 VRAM 동시 점유를 피한다. medium 유지 후 turbo 전환 여부 별도 결정
 - 경로는 `shared-tree` 루트를 환경변수 `FUSION_ROOT`로 받아 하드코딩 제거, `HF_HOME=$FUSION_ROOT/hf-cache`
 - ffmpeg/ffprobe가 서버에 있는지 확인(음성 추출·PTS에 필수)
 
@@ -33,12 +33,13 @@ shared/multimodal-fusion/ 아래 `code/ models/ hf-cache/ samples/videos/ output
 1. `python -c "import torch; print(torch.cuda.is_available())"` 와 ffmpeg 버전
 2. R(2+1)D-18 체크포인트 로드 + 샘플 클립 1개 점수 출력
 3. 숏 분할 샘플 1개 → 후보 JSON
-4. Whisper 샘플 1개 → 전사 JSON
-5. `fusion/run.py` 샘플 1개 → 이벤트 JSON 생성 (YAMNet 미구현이면 `audio_not_run`)
+4. Whisper 샘플 1개 → 샷별 전사·원본 타임스탬프 JSON
+5. `fusion/run.py` 샘플 1개 → 영상과 샷별 Whisper 결과가 함께 있는 이벤트 JSON 생성 (YAMNet 미구현이면 `audio_not_run`)
 6. 실행 중 `nvidia-smi`로 VRAM 12 GB 이하 확인
 
 ## 6. 열린 항목
 - 사용자 로그인 후 허브 기존 폴더 구조 확인
 - 서버의 외부 인터넷 가능 여부 (hf-cache 업로드 필요 여부 결정)
-- 업로드 전 선행: 두 브랜치 코드 병합과 `fusion/` 구현 (status 문서 체크리스트)
+- 2026-10-28: main·fusion 코드 병합과 WAV 1회 추출 후 샷별 Whisper 전사 구현 완료. CPU Whisper와 GPU 영상 추론은 병렬, Whisper CUDA 설정은 순차 실행
+- 남은 선행: 허브 로그인·공유 폴더 확인, 통합 코드 업로드, GPU 샘플 실행 및 VRAM 12 GB 확인
 - 체크포인트 교체 시점 (grouped 재학습 후)

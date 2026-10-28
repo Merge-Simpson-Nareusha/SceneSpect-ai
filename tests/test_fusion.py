@@ -1,5 +1,5 @@
 from fusion.evidence import build_events, overlap_ms
-from fusion.timeline import shots_from_cuts, windows_in_shot
+from fusion.timeline import shots_from_cuts, shot_windows
 
 
 def test_shots_from_cuts():
@@ -7,9 +7,13 @@ def test_shots_from_cuts():
     assert [(s["start_ms"], s["end_ms"]) for s in shots] == [(0, 2000), (2000, 5000), (5000, 10000)]
 
 
-def test_windows_stay_inside_shot():
-    ws = windows_in_shot({"shot_id": "S1", "start_ms": 1000, "end_ms": 7000}, 5000)
-    assert [(w["start_ms"], w["end_ms"]) for w in ws] == [(1000, 6000), (6000, 7000)]
+def test_analysis_window_is_whole_shot():
+    shots = shots_from_cuts([2.0, 12.5], 20.0)  # 2s, 10.5s, 7.5s: 5초 초과 숏도 쪼개지 않는다
+    ws = shot_windows(shots)
+    assert [(w["shot_id"], w["start_ms"], w["end_ms"]) for w in ws] == \
+        [(s["shot_id"], s["start_ms"], s["end_ms"]) for s in shots]
+    assert [w["end_ms"] - w["start_ms"] for w in ws] == [2000, 10500, 7500]
+    assert all(w["start_ms"] >= 0 and w["end_ms"] <= 20000 for w in ws)
 
 
 def test_overlap():

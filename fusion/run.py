@@ -4,9 +4,8 @@ import json
 from pathlib import Path
 
 from .evidence import build_events
-from .timeline import shots_from_cuts, to_ms, windows_in_shot
+from .timeline import shot_windows, shots_from_cuts, to_ms
 
-WINDOW_MS = 5000  # RWF-2000 클립 길이와 맞춘 초기값 (미확정)
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
 
 
@@ -45,7 +44,7 @@ def main():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     cuts, duration = detect(a.video)
     shots = shots_from_cuts(cuts, duration)
-    windows = [w for s in shots for w in windows_in_shot(s, WINDOW_MS)]
+    windows = shot_windows(shots)  # 숏 1개 = 분석 1회, 길이 제한 없음
     scored = score_windows(load_model(a.ckpt, device), a.video, windows, device)
     failed = [w for w in scored if w["score"] is None]
     scored = [w for w in scored if w["score"] is not None]
@@ -58,9 +57,9 @@ def main():
     a.out.write_text(json.dumps({
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
-        "settings": {"window_ms": WINDOW_MS, "threshold": a.threshold, "yamnet": yamnet.AVAILABLE},
+        "settings": {"analysis_unit": "shot", "threshold": a.threshold, "yamnet": yamnet.AVAILABLE},
     }, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"숏 {len(shots)}개, 윈도우 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
+    print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
 
 
 if __name__ == "__main__":

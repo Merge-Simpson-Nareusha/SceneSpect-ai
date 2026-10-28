@@ -13,10 +13,6 @@ def shots_from_cuts(cuts_sec, duration_sec):
     ]
 
 
-def windows_in_shot(shot, window_ms):
-    """숏 안에서만 window_ms 단위로 분할 (컷 경계를 넘지 않음)."""
-    out = []
-    for start in range(shot["start_ms"], shot["end_ms"], window_ms):
-        out.append({"shot_id": shot["shot_id"], "start_ms": start,
-                    "end_ms": min(start + window_ms, shot["end_ms"])})
-    return out
+def shot_windows(shots):
+    """분석 단위 = 숏 전체. start_ms/end_ms를 그대로 쓰므로 컷 경계를 넘지 않는다."""
+    return [{"shot_id": s["shot_id"], "start_ms": s["start_ms"], "end_ms": s["end_ms"]} for s in shots]

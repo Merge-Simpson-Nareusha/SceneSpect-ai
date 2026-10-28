@@ -23,7 +23,7 @@ def build_events(shots, windows, patches, segments, threshold, audio_ran):
         if w["score"] < threshold:
             continue
         covered.add(w["shot_id"])
-        hit = [p for p in patches if overlap_ms(w, p) > 0]  # 윈도우⊂숏이므로 컷 너머 겹침은 세지 않음
+        hit = [p for p in patches if overlap_ms(w, p) > 0]  # 분석 구간=숏이므로 컷 너머 겹침은 세지 않음
         status = "audio_not_run" if not audio_ran else ("audio_supported" if hit else "visual_only")
         spans = [s for s in segments if overlap_ms(w, s) > 0]
         rows.append(_row(w["shot_id"], w["start_ms"], w["end_ms"],

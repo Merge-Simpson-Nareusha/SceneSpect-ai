@@ -1,0 +1,1101 @@
+{
+  "model": "yolo26m-pose.pt",
+  "model_sha256": "2fbf16367022256a226035695c5c389384c6706e8bb8ab8fcd0e7976f05443c4",
+  "manifest": "train-validation-manifest.jsonl",
+  "manifest_sha256": "6d496ad7d8454306543babc81196adae1d244873802ea12f404e0470905f6b5b",
+  "dataset_root": "261013-rwf-2000-data/extracted/RWF-2000",
+  "tune_split": "train",
+  "eval_split": "validation",
+  "tune_count": 1440,
+  "eval_count": 160,
+  "decode_failures": {
+    "train": [],
+    "validation": []
+  },
+  "selected_config": {
+    "kp_conf": 0.5,
+    "theta_d": 0.9,
+    "theta_v": 1.5,
+    "theta_r": 0.5,
+    "theta_p": 0.2,
+    "window_sec": 0.5,
+    "push_frames": 3,
+    "tau": 1.0,
+    "target_fps": 10.0
+  },
+  "tune_metrics": {
+    "n": 1440,
+    "threshold": 1.0,
+    "accuracy": 0.6076388888888888,
+    "precision": 0.6638477801268499,
+    "recall": 0.4361111111111111,
+    "f1": 0.5264040234702431,
+    "macro_f1": 0.5957449874316242,
+    "false_positive_rate": 0.22083333333333333,
+    "pr_auc": 0.6409063685570878,
+    "roc_auc": 0.6466020447530865,
+    "confusion_matrix": {
+      "tp": 314,
+      "fp": 159,
+      "fn": 406,
+      "tn": 561
+    }
+  },
+  "metrics": {
+    "n": 160,
+    "threshold": 1.0,
+    "accuracy": 0.58125,
+    "precision": 0.6,
+    "recall": 0.4875,
+    "f1": 0.5379310344827586,
+    "macro_f1": 0.5775369458128079,
+    "false_positive_rate": 0.325,
+    "pr_auc": 0.6309477195930686,
+    "roc_auc": 0.63609375,
+    "confusion_matrix": {
+      "tp": 39,
+      "fp": 26,
+      "fn": 41,
+      "tn": 54
+    }
+  },
+  "predictions": [
+    {
+      "path": "train/Train_Fight/0NWz-01A2yk_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/1DwRGRND_1.avi",
+      "label": 1,
+      "score": 5.50778736018962,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/1dsLuL5Lvbc_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/1r0Wz04q_0.avi",
+      "label": 1,
+      "score": 0.5513513489828396,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/24E0xYYUz44_6.avi",
+      "label": 1,
+      "score": 0.34827643981839934,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/3SS0E4SmTk8_1.avi",
+      "label": 1,
+      "score": 2.583861992270519,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/4RqDG4I4iAk_2.avi",
+      "label": 1,
+      "score": 2.652586897214254,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/4yTlGiDoxBo_3.avi",
+      "label": 1,
+      "score": 1.2083507676445326,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/4yzwSsis_0.avi",
+      "label": 1,
+      "score": 0.284940549975566,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/7R1m3V8C30g_0.avi",
+      "label": 1,
+      "score": 2.945644954840342,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/7R1m3V8C30g_1.avi",
+      "label": 1,
+      "score": 3.577049970626831,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/7R1m3V8C30g_2.avi",
+      "label": 1,
+      "score": 3.4203757842381797,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/88ndrvAZpE8_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/BCVBVC_263.avi",
+      "label": 1,
+      "score": 1.194979588115522,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/BpargJW29Wo_4.avi",
+      "label": 1,
+      "score": 0.3254924196959601,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/CBfRtxkO1bE_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/CBfRtxkO1bE_1.avi",
+      "label": 1,
+      "score": 1.4201033361977746,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/DTq6Gu30-uA_3.avi",
+      "label": 1,
+      "score": 2.6975145947572137,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/DTq6Gu30-uA_6.avi",
+      "label": 1,
+      "score": 1.306777095048023,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/E0Huf4Qi0JE_1.avi",
+      "label": 1,
+      "score": 0.40048382187453285,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/F7W6PQ3V3y8_1.avi",
+      "label": 1,
+      "score": 1.1116696607902528,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/F7W6PQ3V3y8_11.avi",
+      "label": 1,
+      "score": 0.46123144733654053,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/F7W6PQ3V3y8_5.avi",
+      "label": 1,
+      "score": 0.6808747161198474,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/FZDDNtcaBcw_0.avi",
+      "label": 1,
+      "score": 0.7316817060558817,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/GafFu4IZtIA_2.avi",
+      "label": 1,
+      "score": 4.356349358956019,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/Gr3ikl6A2bE_1.avi",
+      "label": 1,
+      "score": 0.6023988885488036,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/H1AzC-GyKto_0.avi",
+      "label": 1,
+      "score": 0.08241679009585558,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/HVSv9sgz2ZI_2.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/Ile3EVQA_0.avi",
+      "label": 1,
+      "score": 1.5161938845133685,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/K_7hT4N2QCE_2.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/N1Q9v-saJ_g_1.avi",
+      "label": 1,
+      "score": 3.176751292754903,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/N1Q9v-saJ_g_2.avi",
+      "label": 1,
+      "score": 6.848927487929662,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/PFw7SeFOD04_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/PTy2vx8Ejas_5.avi",
+      "label": 1,
+      "score": 1.096821204021677,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/PlHzsigAFas_2.avi",
+      "label": 1,
+      "score": 0.6054061128017609,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/PlHzsigAFas_3.avi",
+      "label": 1,
+      "score": 1.2849561373392742,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/SmBrtaGJ_0.avi",
+      "label": 1,
+      "score": 1.4142060279846191,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/ThiaJUQ8_3.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/VfDyc4ORBSI_0.avi",
+      "label": 1,
+      "score": 1.4781816800435383,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/X6V5o-uCYF4_4.avi",
+      "label": 1,
+      "score": 2.3466551303863525,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/YL-qwpTMjzk_0.avi",
+      "label": 1,
+      "score": 0.7279354134792313,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/YL-qwpTMjzk_4.avi",
+      "label": 1,
+      "score": 0.42591284076001645,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/_q5Nwh4Z6ao_0.avi",
+      "label": 1,
+      "score": 0.6671280342860506,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/_q5Nwh4Z6ao_5.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/_q5Nwh4Z6ao_8.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/cBNVcBk3rjg_4.avi",
+      "label": 1,
+      "score": 1.7891474564870198,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/dfsafsghg_325.avi",
+      "label": 1,
+      "score": 2.3411074243033383,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/dfsafsghg_327.avi",
+      "label": 1,
+      "score": 0.6080100068107455,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/eifiXLWYul8_0.avi",
+      "label": 1,
+      "score": 1.8308707882726496,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/f50PQz7mXds_0.avi",
+      "label": 1,
+      "score": 1.7143726003656845,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/iP6yS_OroMk_0.avi",
+      "label": 1,
+      "score": 2.0022502067790375,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/jmZqmYnH_0.avi",
+      "label": 1,
+      "score": 2.8837057814984983,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/kLHNW0uRutY_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/kLHNW0uRutY_2.avi",
+      "label": 1,
+      "score": 1.971637424628861,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/kOp57sQKMPY_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/mX4cQM1xMFc_2.avi",
+      "label": 1,
+      "score": 1.1300093382309029,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/mbW7VkAf6Yk_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/nNUeqFgG_3.avi",
+      "label": 1,
+      "score": 1.828525701788352,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/oIEZ45OCmAw_1.avi",
+      "label": 1,
+      "score": 0.2971889315735591,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/oIEZ45OCmAw_3.avi",
+      "label": 1,
+      "score": 0.3839845318731057,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/oM-goKOVjeU_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/oowA6LToeTE_0.avi",
+      "label": 1,
+      "score": 3.8083405829793633,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/p19HiyCX7EQ_2.avi",
+      "label": 1,
+      "score": 0.05470577596401326,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/qrWTk-2a13o_2.avi",
+      "label": 1,
+      "score": 0.2061211344850294,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/sadsa_961.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/tIvvuvuJFYc_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/trhfd_1018.avi",
+      "label": 1,
+      "score": 1.2807994356150678,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/trhfd_1019.avi",
+      "label": 1,
+      "score": 4.756260093610113,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/truutrdf_1082.avi",
+      "label": 1,
+      "score": 4.147660334904988,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/uGGFPY75IYQ_0.avi",
+      "label": 1,
+      "score": 1.809135927150007,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/umOs1WLBkuo_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/vBwKQfJYG1Q_6.avi",
+      "label": 1,
+      "score": 0.5240496302029285,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/videoplayback (2)_66.avi",
+      "label": 1,
+      "score": 3.4585322936375937,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/videoplayback_94.avi",
+      "label": 1,
+      "score": 0.043211012425682586,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/wetyh_1206.avi",
+      "label": 1,
+      "score": 1.7156416652189272,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/z1WyVUv8_0.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/zuCTuKvj_1.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/╤à╨á╨₧╤à╨₧╨╕╤ë╨ù╨£╤ë╨¡╨▓╤äΓòò╨É╤ê╨╕╨É╤äΓòò╨¥╤à╨á╨ÿ╤àΓûæΓûÆ╤àΓò¥╨É╤å╨Ö╨ú╤ÅΓò¥╨£╤å╨¢╨Ö╤å╨«Γòó╤à╨ƒ╨¿╤å╨Ö╨ú╤å╨«Γòó╤ÅΓò¥╨£╤ç╨₧Γûæ╤à╨¼Γòæ╤äΓòò╨É╤ç╨Ö╨ù╤åΓòûΓòû╤äΓòúΓûÆ╤ÅΓò¥╨£╤ç╨½╨í╤å╨₧╨╖╤å╨¢╨¥╤äΓòò╨¢╤à╨ò╨╕╤ç╨╕╨¢_urlgot_237.avi",
+      "label": 1,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_Fight/╤à╨╢╨Æ╤å╨«╨¼╤äΓòò╨¥╤å╨¿╨┐╤ç╨½╨í╤å╨₧╨╖,╤êΓûæ╨æ╤äΓò¥╨¬╤ç╨½Γòò╤äΓöÉ╨▒╤àΓûæ╨ƒ╤äΓò¥╨⌐╤äΓòòΓòæ╤äΓòæ╨û╤å╨Ö╨ú╤å╨«Γòó╤ç╨½Γöñ╤å╨₧╨╡╤äΓòù╨₧╤äΓòæ╨£╤å╨╡Γò¥╤êΓòûΓöé╤äΓòò╨¢╤à╨₧Γòù_urlgot_254.avi",
+      "label": 1,
+      "score": 14.059346516927084,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_Fight/╤ç╨½╨í╤å╨₧╨╖╤å╨¢╨¥╤äΓòò╨¢╤ë╨┤╨á╤à╨₧╨ò╤äΓòò╨É╤çΓò¢╨┤╤àΓûæ╨ƒ╤äΓò¥╨⌐╤å╨Ö╨ú╤å╨«Γòó╤å╨ª╨º╤å╨╛Γöñ ╤ê╨É╨æ╤å╨¡ΓöÉ╤ç╨«╨╝╤ë╨ºΓöñ╤à╨ƒ╨í╤ë╨│╨⌐╤äΓòæ╨û_urlgot_279.avi",
+      "label": 1,
+      "score": 1.1666103095182596,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/0QSeuqzpcOQ_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/0_DzLlklZa0_0.avi",
+      "label": 0,
+      "score": 1.284868709250854,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/18xQQOv5_0.avi",
+      "label": 0,
+      "score": 2.2187688858821035,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/1r91ACCe_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/3CQi0ZCCHvc_1.avi",
+      "label": 0,
+      "score": 0.17238680931425931,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/3kpviz7lAMY_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/4HH7yMU8y9A_3.avi",
+      "label": 0,
+      "score": 2.0686511198679605,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/4RqDG4I4iAk_2.avi",
+      "label": 0,
+      "score": 2.652586897214254,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/5CwYc67y_0.avi",
+      "label": 0,
+      "score": 1.96698659927419,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/5ieZt2nc_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/6n48sGUq_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/Am9mUxPTvK4_0.avi",
+      "label": 0,
+      "score": 1.156367406245824,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/C4SQF-UZzkA_1.avi",
+      "label": 0,
+      "score": 0.5546023324049494,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/C76VU1PQ_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/CKzrrb7E_0.avi",
+      "label": 0,
+      "score": 1.9331819255520797,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/CqJB8ZWLZ-o_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/DAMfrqpC_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/DTq6Gu30-uA_1.avi",
+      "label": 0,
+      "score": 7.186869539105093,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/E2gqgFNyPL8_0.avi",
+      "label": 0,
+      "score": 0.8002150058746338,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/E2gqgFNyPL8_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/F7W6PQ3V3y8_2.avi",
+      "label": 0,
+      "score": 0.8601765483183612,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/Fighting014_x264_1.avi",
+      "label": 0,
+      "score": 1.237115462621053,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/GZWxDB1c_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/GhZRf4GIw0w_0.avi",
+      "label": 0,
+      "score": 0.08841746320000518,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/H1AzC-GyKto_0.avi",
+      "label": 0,
+      "score": 0.08241679009585558,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/H1AzC-GyKto_3.avi",
+      "label": 0,
+      "score": 9.431150698787556e-05,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/JWFfsHEG_0.avi",
+      "label": 0,
+      "score": 0.40468600137619376,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/LLo_TXIz5-g_1.avi",
+      "label": 0,
+      "score": 4.33413287003835,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/LMNJJere_0.avi",
+      "label": 0,
+      "score": 0.3994040586101437,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/McDxnU7x_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/NmNKzttk_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/OCseFRss_0.avi",
+      "label": 0,
+      "score": 1.0109054507972495,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/OTVE3eLAuUM_1.avi",
+      "label": 0,
+      "score": 2.637785522153979,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/Q876qiBJYfA_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/Q876qiBJYfA_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/RR23nrP0_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/RVV3lolZ_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/RbpXgk5M1S0_1.avi",
+      "label": 0,
+      "score": 2.1328626376342794,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/Ri_poPbOu-k_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/SaIUKN4N_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/TX2ePcRo_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/TYsebroPeGY_1.avi",
+      "label": 0,
+      "score": 0.13203486424752509,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/TfDHgxDm_0.avi",
+      "label": 0,
+      "score": 0.5989120264928025,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/V89iCOJ1_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/XPG8GqrH_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/XpQkd2Ug_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/Xr0T6ylW_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/ZIj9BzT4_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/aQysMqg0K7M_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/aQysMqg0K7M_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/ajJRyYZUEtA_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/as4zD6d86q0_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/bd48s5BpoGY_0.avi",
+      "label": 0,
+      "score": 1.414351463317871,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/d3WwO8eM_0.avi",
+      "label": 0,
+      "score": 1.5057472007122523,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/dOM7frJMFbc_3.avi",
+      "label": 0,
+      "score": 1.3967681956887814,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/dOo2X5wR_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/d_93UNyiVM4_1.avi",
+      "label": 0,
+      "score": 0.9130122018794411,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/g9nMwbpZ_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/i2sLegg2JPA_1.avi",
+      "label": 0,
+      "score": 1.012604627020415,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/iquSbj5Wqj0_0.avi",
+      "label": 0,
+      "score": 2.4448097137647236,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/jILBnY3lB2Q_0.avi",
+      "label": 0,
+      "score": 0.4638580544367635,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/kExp3yhspR0_1.avi",
+      "label": 0,
+      "score": 1.008969464220611,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/l4gqDHx9_dI_1.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/lS7tAuv0_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/ljLg4lFbS0Y_0.avi",
+      "label": 0,
+      "score": 1.7183096001416571,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/mRqg-WXiR7Q_0.avi",
+      "label": 0,
+      "score": 2.1477779604003335,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/oAeudqZD_0.avi",
+      "label": 0,
+      "score": 0.1684777447952023,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/oLs9ckoV_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/oVMhWJIpHnc_2.avi",
+      "label": 0,
+      "score": 2.3310029059008226,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/tIvvuvuJFYc_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/tPpXT9VI_0.avi",
+      "label": 0,
+      "score": 0.8017770948933373,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/tXk2yvmq_0.avi",
+      "label": 0,
+      "score": 1.059996133341589,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/tmm7AxKl_0.avi",
+      "label": 0,
+      "score": 0.5689818396017385,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/tzdvtHL7Akk_1.avi",
+      "label": 0,
+      "score": 1.4627613441425007,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/uEzFjs3X_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/uu3SB2L1_0.avi",
+      "label": 0,
+      "score": 1.0067596774847394,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/wNTaSOXj_0.avi",
+      "label": 0,
+      "score": 3.6500115195910134,
+      "pred": 1
+    },
+    {
+      "path": "train/Train_NonFight/wk5WCCti_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/yQWmI4e8_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    },
+    {
+      "path": "train/Train_NonFight/ykI6keNQ_0.avi",
+      "label": 0,
+      "score": 0.0,
+      "pred": 0
+    }
+  ],
+  "top5_train_configs": [
+    {
+      "f1": 0.5264040234702431,
+      "recall": 0.4361111111111111,
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.9,
+        "theta_v": 1.5,
+        "theta_r": 0.5,
+        "theta_p": 0.2,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      }
+    },
+    {
+      "f1": 0.5264040234702431,
+      "recall": 0.4361111111111111,
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.9,
+        "theta_v": 1.5,
+        "theta_r": 0.5,
+        "theta_p": 0.3,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      }
+    },
+    {
+      "f1": 0.5256087321578504,
+      "recall": 0.43472222222222223,
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.9,
+        "theta_v": 1.5,
+        "theta_r": 0.5,
+        "theta_p": 0.5,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      }
+    },
+    {
+      "f1": 0.5240464344941956,
+      "recall": 0.4388888888888889,
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.9,
+        "theta_v": 1.0,
+        "theta_r": 0.5,
+        "theta_p": 0.2,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      }
+    },
+    {
+      "f1": 0.5240464344941956,
+      "recall": 0.4388888888888889,
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.9,
+        "theta_v": 1.0,
+        "theta_r": 0.5,
+        "theta_p": 0.3,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      }
+    }
+  ]
+}

@@ -9,3 +9,9 @@ __pycache__/
 /261019-02-violence-dataset/clips/**/*.mp4
 /261019-02-violence-dataset/review/
 261020-02-yolo26-pose-classification-test/pose_cache/
+
+# RWF-2000 local data and generated review artifacts
+/261020-01-r2plus1d-next-steps/sample-upload/
+/261027-01-rwf2000-review/media/
+/261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
+/261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip

@@ -1,0 +1,50 @@
+from fusion.evidence import build_events, overlap_ms
+from fusion.timeline import shots_from_cuts, windows_in_shot
+
+
+def test_shots_from_cuts():
+    shots = shots_from_cuts([2.0, 2.0, 0.0, 99.0, 5.0], 10.0)
+    assert [(s["start_ms"], s["end_ms"]) for s in shots] == [(0, 2000), (2000, 5000), (5000, 10000)]
+
+
+def test_windows_stay_inside_shot():
+    ws = windows_in_shot({"shot_id": "S1", "start_ms": 1000, "end_ms": 7000}, 5000)
+    assert [(w["start_ms"], w["end_ms"]) for w in ws] == [(1000, 6000), (6000, 7000)]
+
+
+def test_overlap():
+    assert overlap_ms({"start_ms": 0, "end_ms": 10}, {"start_ms": 10, "end_ms": 20}) == 0
+    assert overlap_ms({"start_ms": 0, "end_ms": 10}, {"start_ms": 5, "end_ms": 20}) == 5
+
+
+SHOTS = [{"shot_id": "S1", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S2", "start_ms": 1000, "end_ms": 2000}]
+WIN = [{"shot_id": "S1", "start_ms": 0, "end_ms": 1000, "score": 0.9},
+       {"shot_id": "S2", "start_ms": 1000, "end_ms": 2000, "score": 0.1}]
+
+
+def test_status_visual_only_audio_supported_not_run():
+    hit = [{"start_ms": 500, "end_ms": 1500, "label": "x", "score": 1}]
+    assert build_events(SHOTS, WIN, [], [], 0.5, True)[0]["evidence_status"] == "visual_only"
+    assert build_events(SHOTS, WIN, hit, [], 0.5, True)[0]["evidence_status"] == "audio_supported"
+    assert build_events(SHOTS, WIN, hit, [], 0.5, False)[0]["evidence_status"] == "audio_not_run"
+
+
+def test_audio_in_other_shot_is_not_promoted():
+    p = [{"start_ms": 1100, "end_ms": 1500, "label": "x", "score": 1}]  # S2: 영상 후보 없음
+    ev = build_events(SHOTS, WIN, p, [], 0.5, True)
+    assert [e["event_type"] for e in ev] == ["physical_violence_candidate", "unverified_impact"]
+    assert ev[0]["evidence_status"] == "visual_only" and ev[1]["evidence_status"] == "audio_only_unverified"
+
+
+def test_patch_crossing_cut_does_not_support_other_shot():
+    p = [{"start_ms": 900, "end_ms": 1100, "label": "x", "score": 1}]
+    win = [{"shot_id": "S2", "start_ms": 1000, "end_ms": 2000, "score": 0.9}]
+    ev = build_events(SHOTS, win, p, [], 0.5, True)  # 패치 900~1100이 컷(1000)에 걸침
+    assert (ev[0]["shot_id"], ev[0]["end_ms"], ev[0]["evidence_status"]) == ("S1", 1000, "audio_only_unverified")
+    assert (ev[1]["shot_id"], ev[1]["evidence_status"]) == ("S2", "audio_supported")
+
+
+def test_transcript_attached_not_event():
+    seg = [{"start_ms": 0, "end_ms": 300, "text": "야"}]
+    ev = build_events(SHOTS, WIN, [], seg, 0.5, True)
+    assert ev[0]["transcript_span"] == seg and len(ev) == 1

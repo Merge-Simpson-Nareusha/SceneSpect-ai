@@ -1,0 +1,12 @@
+# 융합 파이프라인(GPU 서버). torch/torchvision은 서버 CUDA에 맞춰 설치
+torch
+torchvision
+transformers
+opencv-python-headless
+numpy
+faster-whisper==1.2.1
+ctranslate2==4.8.3
+onnxruntime==1.31.0
+soundfile==0.14.0
+av
+pytest

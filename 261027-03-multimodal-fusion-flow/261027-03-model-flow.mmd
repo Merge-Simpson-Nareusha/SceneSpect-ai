@@ -1,0 +1,37 @@
+flowchart TD
+  IN["입력 영상 (원본 해상도·fps 보존)"]
+  IN --> PTS["ffprobe: 공통 PTS 타임라인"]
+  IN --> SHOT["숏 분할: CLIP + HSV + 2차 정밀 탐색<br/>(feat/pyscenedetect)"]
+  PTS --> AUD["오디오 모노 16kHz 변환"]
+
+  subgraph VIS["시각 경로 (숏 내부에서만)"]
+    SHOT --> R21["R(2+1)D-18<br/>숏 단위 violent / non_violent 점수"]
+    R21 --> VCAND["신체 폭력 후보 (visual_candidate)"]
+  end
+
+  subgraph AUDP["음향·언어 경로"]
+    AUD --> YAM["YAMNet<br/>0.96s 패치 / 0.48s 홉"]
+    AUD --> ASR["Whisper (faster-whisper) + Silero VAD<br/>한국어 전사 + 발화 구간<br/>(feat/py-voice-detect)"]
+    ASR --> VERB["R-VERBAL<br/>위협 표현 후보 (수정 중)"]
+    YAM --> RAUD["R-AUDIO<br/>unverified_impact"]
+  end
+
+  VCAND --> FUSE["Late Fusion<br/>겹침 o = max(0, min(v1,a1) - max(v0,a0))<br/>같은 숏 안에서만"]
+  YAM --> FUSE
+  FUSE --> EVD["evidence_status 기록<br/>visual_only / audio_supported / audio_not_run"]
+  EVD --> OUT["후보 이벤트 JSON (자동 판정 아님)"]
+  VERB --> OUT
+  RAUD --> OUT
+  OUT --> HUM["사람 검토 review_status<br/>pending → reviewed"]
+
+  POSE["YOLO26-pose + 규칙<br/>(보류: 현재 미사용)"]
+  POSE -.-> VCAND
+
+  classDef confirmed fill:#d9f2d9,stroke:#2e7d32,color:#000
+  classDef built fill:#fff3cd,stroke:#b8860b,color:#000
+  classDef todo fill:#f8d7da,stroke:#a71d2a,stroke-dasharray:5 3,color:#000
+  classDef hold fill:#e2e3e5,stroke:#6c757d,stroke-dasharray:2 4,color:#000
+  class IN,PTS,AUD,R21,HUM confirmed
+  class SHOT,ASR,FUSE,EVD,OUT,VCAND built
+  class YAM,RAUD,VERB todo
+  class POSE hold

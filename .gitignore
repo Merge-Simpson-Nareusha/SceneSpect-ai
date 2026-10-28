@@ -15,3 +15,5 @@ __pycache__/
 /261027-01-rwf2000-review/media/
 /261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
 /261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
+work/
+outputs/

@@ -1,390 +1,238 @@
-"""
-[File: detector.py]
-Description: 비디오 프레임 추출, CLIP 임베딩 계산, 1차 변화 후보 탐지, 근접 후보 병합, 2차 정밀 탐색을 수행하는 핵심 로직 파일입니다.
-"""
+from pathlib import Path
 
 import cv2
 import torch
-import numpy as np
 from PIL import Image
+from transformers import CLIPModel, CLIPProcessor
+from transformers.utils import logging as hf_logging
 
-from utils import get_histogram
 from config import (
-    INTERVAL,
+    BATCH_SIZE,
     CLIP_SIMILARITY_THRESHOLD,
     HISTOGRAM_DISTANCE_THRESHOLD,
     HISTOGRAM_MIN_DISTANCE,
+    INTERVAL,
     MERGE_WINDOW,
-    REFINE_WINDOW,
+    MODEL_NAME,
     REFINE_HISTOGRAM_WEIGHT,
     REFINE_PIXEL_WEIGHT,
-    BATCH_SIZE
+    REFINE_WINDOW,
 )
 
+hf_logging.set_verbosity_error()
+hf_logging.disable_progress_bar()
 
-def extract_frames(video_path):
+
+def get_device():
+    if torch.cuda.is_available():
+        return torch.device("cuda")
+    if hasattr(torch.backends, "mps") and torch.backends.mps.is_available():
+        return torch.device("mps")
+    return torch.device("cpu")
+
+
+def _histogram(frame):
+    hsv = cv2.cvtColor(frame, cv2.COLOR_BGR2HSV)
+    hist = cv2.calcHist([hsv], [0, 1], None, [32, 32], [0, 180, 0, 256])
+    cv2.normalize(hist, hist, alpha=1, norm_type=cv2.NORM_L1)
+    return hist
+
+
+def _open(video_path):
     cap = cv2.VideoCapture(str(video_path))
-
     if not cap.isOpened():
-        raise RuntimeError(f"영상을 열 수 없습니다: {video_path}")
+        raise RuntimeError(f"영상을 열 수 없음: {video_path}")
+    return cap
 
+
+def _sample_frames(video_path):
+    cap = _open(video_path)
     fps = cap.get(cv2.CAP_PROP_FPS)
-    frame_count = cap.get(cv2.CAP_PROP_FRAME_COUNT)
-
-    if fps <= 0 or frame_count <= 0:
+    if fps <= 0:
         cap.release()
-        raise RuntimeError("영상 FPS 또는 프레임 수를 확인할 수 없습니다.")
+        raise RuntimeError(f"FPS 확인 불가: {video_path}")
 
-    duration = frame_count / fps
-
-    frames = []
-    histograms = []
-    timestamps = []
-
-    next_sample_time = 0.0
-    frame_index = 0
-
-    print(f"영상 길이: {duration:.2f}초")
-    print(f"FPS: {fps:.2f}")
-    print(f"1차 분석 간격: {INTERVAL}초")
+    frames, hists, times = [], [], []
+    next_time = 0.0
+    index = 0
 
     try:
         while True:
-            success, frame = cap.read()
-
-            if not success:
+            ok, frame = cap.read()
+            if not ok:
                 break
 
-            timestamp = frame_index / fps
-            frame_index += 1
+            t = index / fps
+            index += 1
 
-            if timestamp + 1e-6 < next_sample_time:
+            if t + 1e-6 < next_time:
                 continue
 
-            histogram = get_histogram(frame)
-
-            resized = cv2.resize(
-                frame,
-                (224, 224),
-                interpolation=cv2.INTER_AREA
-            )
-
-            rgb = cv2.cvtColor(
-                resized,
-                cv2.COLOR_BGR2RGB
-            )
-
-            frames.append(Image.fromarray(rgb))
-            histograms.append(histogram)
-            timestamps.append(round(timestamp, 4))
-
-            next_sample_time += INTERVAL
-
-            if len(timestamps) % 250 == 0:
-                print(
-                    f"프레임 추출: {timestamp:.1f}"
-                    f" / {duration:.1f}초"
-                )
-
+            small = cv2.resize(frame, (224, 224), interpolation=cv2.INTER_AREA)
+            frames.append(Image.fromarray(cv2.cvtColor(small, cv2.COLOR_BGR2RGB)))
+            hists.append(_histogram(frame))
+            times.append(t)
+            next_time += INTERVAL
     finally:
         cap.release()
 
-    print(f"추출 프레임: {len(frames)}개")
-
-    return frames, histograms, timestamps, duration, fps
-
-
-def extract_embeddings(frames, model, processor, device):
-    embeddings = []
-
-    model.eval()
-
-    print("CLIP 임베딩 계산 시작...")
-
-    with torch.inference_mode():
-        for start in range(0, len(frames), BATCH_SIZE):
-            batch = frames[start:start + BATCH_SIZE]
-
-            inputs = processor(
-                images=batch,
-                return_tensors="pt"
-            )
-
-            pixel_values = inputs["pixel_values"].to(device)
-
-            features = model.get_image_features(
-                pixel_values=pixel_values
-            )
-
-            if hasattr(features, "image_embeds"):
-                features = features.image_embeds
-            elif hasattr(features, "pooler_output"):
-                features = features.pooler_output
-            elif isinstance(features, tuple):
-                features = features[0]
-
-            features = torch.nn.functional.normalize(
-                features.float(),
-                p=2,
-                dim=-1
-            )
-
-            embeddings.append(features.cpu())
-
-            completed = min(
-                start + BATCH_SIZE,
-                len(frames)
-            )
-
-            print(
-                f"\rCLIP 진행: {completed}/{len(frames)}",
-                end="",
-                flush=True
-            )
-
-    print()
-
-    if not embeddings:
-        raise RuntimeError("CLIP 임베딩을 계산하지 못했습니다.")
-
-    return torch.cat(embeddings, dim=0)
+    # 메타데이터 프레임 수가 부정확한 파일 대응으로 실제 읽은 프레임 기준 길이 사용함
+    duration = index / fps
+    return frames, hists, times, fps, duration
 
 
-def detect_changes(embeddings, histograms, timestamps):
+def _find_candidates(embeddings, hists, times):
     candidates = []
 
-    for i in range(1, len(timestamps)):
-        similarity = torch.sum(
-            embeddings[i - 1] * embeddings[i]
-        ).item()
-
-        histogram_distance = float(
-            cv2.compareHist(
-                histograms[i - 1],
-                histograms[i],
-                cv2.HISTCMP_BHATTACHARYYA
-            )
+    for i in range(1, len(times)):
+        sim = torch.sum(embeddings[i - 1] * embeddings[i]).item()
+        hist_dist = float(
+            cv2.compareHist(hists[i - 1], hists[i], cv2.HISTCMP_BHATTACHARYYA)
         )
 
-        clip_changed = (
-            similarity < CLIP_SIMILARITY_THRESHOLD
-        )
-
-        histogram_changed = (
-            histogram_distance > HISTOGRAM_DISTANCE_THRESHOLD
-        )
-
-        combined_change = (
-            clip_changed
-            and histogram_distance > HISTOGRAM_MIN_DISTANCE
-        )
-
-        if not (combined_change or histogram_changed):
+        clip_changed = sim < CLIP_SIMILARITY_THRESHOLD and hist_dist > HISTOGRAM_MIN_DISTANCE
+        hist_changed = hist_dist > HISTOGRAM_DISTANCE_THRESHOLD
+        if not (clip_changed or hist_changed):
             continue
 
-        clip_change = max(0.0, 1.0 - similarity)
-
-        score = (
-            0.6 * clip_change
-            + 0.4 * histogram_distance
-        )
-
-        candidates.append({
-            "timestamp": timestamps[i],
-            "previous_timestamp": timestamps[i - 1],
-            "cosine_similarity": round(similarity, 4),
-            "histogram_distance": round(
-                histogram_distance, 4
-            ),
-            "change_score": round(float(score), 4)
-        })
-
-    print(f"1차 검출 후보: {len(candidates)}개")
+        score = 0.6 * max(0.0, 1.0 - sim) + 0.4 * hist_dist
+        candidates.append({"timestamp": times[i], "score": score})
 
     return candidates
 
 
-def merge_nearby_candidates(candidates):
+def _merge(candidates):
     if not candidates:
         return []
 
-    candidates = sorted(
-        candidates,
-        key=lambda item: item["timestamp"]
-    )
+    candidates = sorted(candidates, key=lambda c: c["timestamp"])
+    merged, group = [], [candidates[0]]
 
-    merged = []
-    group = [candidates[0]]
-
-    for candidate in candidates[1:]:
-        gap = (
-            candidate["timestamp"]
-            - group[-1]["timestamp"]
-        )
-
-        if gap <= MERGE_WINDOW:
-            group.append(candidate)
+    for c in candidates[1:]:
+        if c["timestamp"] - group[-1]["timestamp"] <= MERGE_WINDOW:
+            group.append(c)
         else:
-            best = max(
-                group,
-                key=lambda item: item["change_score"]
-            )
+            merged.append(max(group, key=lambda x: x["score"]))
+            group = [c]
 
-            best = dict(best)
-            best["merged_candidate_count"] = len(group)
-            merged.append(best)
-
-            group = [candidate]
-
-    best = max(
-        group,
-        key=lambda item: item["change_score"]
-    )
-
-    best = dict(best)
-    best["merged_candidate_count"] = len(group)
-    merged.append(best)
-
-    print(f"병합 후 후보: {len(merged)}개")
-
+    merged.append(max(group, key=lambda x: x["score"]))
     return merged
 
 
-def refine_candidate(cap, candidate, fps, duration):
-    center = candidate["timestamp"]
-
-    start_time = max(
-        0.0,
-        center - REFINE_WINDOW
-    )
-
-    end_time = min(
-        duration,
-        center + REFINE_WINDOW
-    )
-
-    start_frame = max(
-        0,
-        int(round(start_time * fps))
-    )
-
-    end_frame = int(round(end_time * fps))
-
-    cap.set(
-        cv2.CAP_PROP_POS_FRAMES,
-        start_frame
-    )
-
-    previous_frame = None
-    previous_histogram = None
-
-    best_time = center
-    best_score = -1.0
-    checked_frames = 0
-
-    for frame_index in range(start_frame, end_frame + 1):
-        success, frame = cap.read()
-
-        if not success:
-            break
-
-        timestamp = frame_index / fps
-
-        if previous_frame is not None:
-            histogram = get_histogram(frame)
-
-            histogram_distance = float(
-                cv2.compareHist(
-                    previous_histogram,
-                    histogram,
-                    cv2.HISTCMP_BHATTACHARYYA
-                )
-            )
-
-            gray_current = cv2.cvtColor(
-                frame,
-                cv2.COLOR_BGR2GRAY
-            )
-
-            pixel_difference = float(
-                cv2.absdiff(
-                    previous_frame,
-                    gray_current
-                ).mean() / 255.0
-            )
-
-            score = (
-                REFINE_HISTOGRAM_WEIGHT * histogram_distance
-                + REFINE_PIXEL_WEIGHT * pixel_difference
-            )
-
-            if score > best_score:
-                best_score = score
-                best_time = timestamp
-
-            checked_frames += 1
-
-            previous_frame = gray_current
-            previous_histogram = histogram
-
-        else:
-            previous_frame = cv2.cvtColor(
-                frame,
-                cv2.COLOR_BGR2GRAY
-            )
-
-            previous_histogram = get_histogram(frame)
-
-    result = dict(candidate)
-
-    result["coarse_timestamp"] = round(center, 4)
-    result["timestamp"] = round(best_time, 4)
-    result["refinement_score"] = round(
-        max(best_score, 0.0), 4
-    )
-    result["refinement_frames_checked"] = checked_frames
-    result["review_required"] = True
-
-    return result
-
-
-def refine_candidates(candidates, video_path, fps, duration):
+def _refine(video_path, candidates, fps, duration):
     if not candidates:
         return []
 
-    cap = cv2.VideoCapture(str(video_path))
-
-    if not cap.isOpened():
-        raise RuntimeError("정밀 탐색용 영상을 열 수 없습니다.")
-
+    cap = _open(video_path)
     refined = []
 
     try:
-        print("2차 정밀 탐색 시작...")
+        for c in candidates:
+            start = max(0, int(round((c["timestamp"] - REFINE_WINDOW) * fps)))
+            end = int(round(min(duration, c["timestamp"] + REFINE_WINDOW) * fps))
+            cap.set(cv2.CAP_PROP_POS_FRAMES, start)
 
-        for index, candidate in enumerate(candidates, start=1):
-            result = refine_candidate(
-                cap,
-                candidate,
-                fps,
-                duration
-            )
+            prev_gray, prev_hist = None, None
+            best_time, best_score = c["timestamp"], -1.0
 
-            refined.append(result)
+            for frame_index in range(start, end + 1):
+                ok, frame = cap.read()
+                if not ok:
+                    break
 
-            print(
-                f"\r정밀 탐색: {index}/{len(candidates)}"
-                f" | {result['coarse_timestamp']:.3f}s"
-                f" -> {result['timestamp']:.3f}s",
-                end="",
-                flush=True
-            )
+                gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+                hist = _histogram(frame)
 
+                if prev_gray is not None:
+                    hist_dist = float(
+                        cv2.compareHist(prev_hist, hist, cv2.HISTCMP_BHATTACHARYYA)
+                    )
+                    pixel_diff = float(cv2.absdiff(prev_gray, gray).mean() / 255.0)
+                    score = (
+                        REFINE_HISTOGRAM_WEIGHT * hist_dist
+                        + REFINE_PIXEL_WEIGHT * pixel_diff
+                    )
+                    if score > best_score:
+                        best_score = score
+                        best_time = frame_index / fps
+
+                prev_gray, prev_hist = gray, hist
+
+            refined.append({"timestamp": best_time, "score": c["score"]})
     finally:
         cap.release()
 
-    print()
-
-    refined = merge_nearby_candidates(refined)
-
     return refined
+
+
+def to_segments(cuts, duration):
+    # 전환 시점 기준으로 [start, end) 구간 리스트 생성함
+    bounds = [0.0] + [t for t in cuts if 0.0 < t < duration] + [duration]
+    return [
+        {"start": round(s, 3), "end": round(e, 3)}
+        for s, e in zip(bounds[:-1], bounds[1:])
+        if e > s
+    ]
+
+
+class SceneDetector:
+    """CLIP 모델을 한 번만 로드해 여러 영상에 재사용함"""
+
+    def __init__(self, device=None, model=None, processor=None):
+        self.device = torch.device(device) if device else get_device()
+        self.processor = processor or CLIPProcessor.from_pretrained(MODEL_NAME)
+        self.model = (model or CLIPModel.from_pretrained(MODEL_NAME)).to(self.device)
+        self.model.eval()
+
+    @torch.inference_mode()
+    def _embed(self, frames):
+        out = []
+        for i in range(0, len(frames), BATCH_SIZE):
+            inputs = self.processor(images=frames[i:i + BATCH_SIZE], return_tensors="pt")
+            feats = self.model.get_image_features(
+                pixel_values=inputs["pixel_values"].to(self.device)
+            )
+
+            # transformers 버전별 반환 형태 대응
+            if hasattr(feats, "image_embeds"):
+                feats = feats.image_embeds
+            elif hasattr(feats, "pooler_output"):
+                feats = feats.pooler_output
+            elif isinstance(feats, tuple):
+                feats = feats[0]
+
+            out.append(torch.nn.functional.normalize(feats.float(), dim=-1).cpu())
+        return torch.cat(out, dim=0)
+
+    def detect(self, video_path):
+        video_path = Path(video_path).expanduser().resolve()
+        if not video_path.is_file():
+            raise FileNotFoundError(f"영상 파일 없음: {video_path}")
+
+        frames, hists, times, fps, duration = _sample_frames(video_path)
+
+        cuts = []
+        if len(frames) >= 2:
+            embeddings = self._embed(frames)
+            del frames
+            coarse = _merge(_find_candidates(embeddings, hists, times))
+            cuts = [round(c["timestamp"], 3) for c in _merge(_refine(video_path, coarse, fps, duration))]
+
+        return {
+            "video": str(video_path),
+            "duration": round(duration, 3),
+            "fps": round(fps, 3),
+            "cuts": cuts,
+            "segments": to_segments(cuts, duration),
+        }
+
+
+_default_detector = None
+
+
+def detect_scene_changes(video_path):
+    # 다른 모듈에서 바로 호출용, 모델은 첫 호출 시 한 번만 로드함
+    global _default_detector
+    if _default_detector is None:
+        _default_detector = SceneDetector()
+    return _default_detector.detect(video_path)

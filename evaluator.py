@@ -1,83 +1,42 @@
-"""
-[File: evaluator.py]
-Description: 정답 전환 시점(Ground Truth)과 검출된 예측 시점을 비교하여 Precision, Recall, F1-score 등 성능 지표를 평가하는 파일입니다.
-"""
-
 import numpy as np
 
 
-def evaluate_results(predicted, ground_truth, tolerance):
+def evaluate(predicted, ground_truth, tolerance):
     if not ground_truth:
-        return {
-            "evaluated": False,
-            "reason": "정답 전환 시점이 입력되지 않았습니다."
-        }
+        return {"evaluated": False}
 
-    predictions = sorted(float(x) for x in predicted)
+    preds = sorted(float(x) for x in predicted)
     truths = sorted(float(x) for x in ground_truth)
 
-    matched_prediction_indices = set()
-    matched_truth_indices = set()
-    errors = []
+    # 오차가 작은 쌍부터 1:1 매칭함
+    pairs = sorted(
+        (abs(p - t), pi, ti)
+        for pi, p in enumerate(preds)
+        for ti, t in enumerate(truths)
+        if abs(p - t) <= tolerance
+    )
 
-    pairs = []
-
-    for pi, prediction in enumerate(predictions):
-        for ti, truth in enumerate(truths):
-            error = abs(prediction - truth)
-
-            if error <= tolerance:
-                pairs.append((error, pi, ti))
-
-    pairs.sort()
-
-    for error, pi, ti in pairs:
-        if (
-            pi in matched_prediction_indices
-            or ti in matched_truth_indices
-        ):
+    used_p, used_t, errors = set(), set(), []
+    for err, pi, ti in pairs:
+        if pi in used_p or ti in used_t:
             continue
+        used_p.add(pi)
+        used_t.add(ti)
+        errors.append(err)
 
-        matched_prediction_indices.add(pi)
-        matched_truth_indices.add(ti)
-        errors.append(error)
-
-    true_positive = len(errors)
-    false_positive = len(predictions) - true_positive
-    false_negative = len(truths) - true_positive
-
-    precision = (
-        true_positive / len(predictions)
-        if predictions else 0.0
-    )
-
-    recall = (
-        true_positive / len(truths)
-        if truths else 0.0
-    )
-
-    f1 = (
-        2 * precision * recall / (precision + recall)
-        if precision + recall else 0.0
-    )
+    tp = len(errors)
+    precision = tp / len(preds) if preds else 0.0
+    recall = tp / len(truths)
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
 
     return {
         "evaluated": True,
-        "match_tolerance_seconds": tolerance,
-        "ground_truth_count": len(truths),
-        "prediction_count": len(predictions),
-        "true_positive": true_positive,
-        "false_positive": false_positive,
-        "false_negative": false_negative,
+        "tolerance": tolerance,
+        "true_positive": tp,
+        "false_positive": len(preds) - tp,
+        "false_negative": len(truths) - tp,
         "precision": round(precision, 4),
         "recall": round(recall, 4),
-        "f1_score": round(f1, 4),
-        "mean_absolute_error_seconds": (
-            round(float(np.mean(errors)), 4)
-            if errors else None
-        ),
-        "matched_errors_seconds": [
-            round(float(error), 4)
-            for error in errors
-        ]
+        "f1": round(f1, 4),
+        "mae": round(float(np.mean(errors)), 4) if errors else None,
     }

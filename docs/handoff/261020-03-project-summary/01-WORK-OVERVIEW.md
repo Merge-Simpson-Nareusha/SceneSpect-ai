@@ -4,7 +4,7 @@
 - YOLO26 pose로 자체 제작 데이터셋을 test하여 **분류 성능 지표**를 산출·제시
 
 ## 대상 데이터셋
-- 위치: `261019-02-violence-dataset/`
+- 위치: `data/violence-dataset/`
 - 구성: 유튜브 원본 3개 → 4초 클립 17개 (폭력 8 / 비폭력 9)
 - 라벨: 승인 상태 **미해결** (파일상 `ai_provisional` 14 / `uncertain` 3)
 - `uncertain` = 화질저하로 폭력 성능 측정 불가 판정

@@ -5,15 +5,20 @@ __pycache__/
 *.pt
 /261013-rwf-2000-data
 /261013-rwf-2000-results
-/261019-02-violence-dataset/sources/originals/*.mp4
-/261019-02-violence-dataset/clips/**/*.mp4
-/261019-02-violence-dataset/review/
-261020-02-yolo26-pose-classification-test/pose_cache/
+
+# 대용량 데이터셋과 재생성 가능한 미디어
+/data/rwf2000/
+/data/rwf2000-upload/
+/data/violence-dataset/sources/originals/*.mp4
+/data/violence-dataset/clips/**/*.mp4
+/data/violence-dataset/review/
+
+/docs/reports/261020-02-yolo26-pose-classification-test/pose_cache/
 
 # RWF-2000 local data and generated review artifacts
-/261020-01-r2plus1d-next-steps/sample-upload/
-/261027-01-rwf2000-review/media/
-/261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
-/261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
+/docs/handoff/261020-01-r2plus1d-next-steps/sample-upload/
+/docs/reports/261027-01-rwf2000-review/media/
+/docs/reports/261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
+/docs/reports/261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
 work/
 outputs/

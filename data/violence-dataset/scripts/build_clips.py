@@ -54,7 +54,7 @@ def resolve_source_path(value: str) -> Path:
     path = Path(value).expanduser()
     if path.is_absolute():
         return path
-    candidates = [Path.cwd() / path, Path(__file__).resolve().parents[2] / path]
+    candidates = [Path.cwd() / path, Path(__file__).resolve().parents[3] / path]
     for candidate in candidates:
         if candidate.is_file():
             return candidate.resolve()

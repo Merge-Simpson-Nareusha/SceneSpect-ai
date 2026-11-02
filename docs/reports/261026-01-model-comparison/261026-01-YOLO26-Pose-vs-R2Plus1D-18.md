@@ -23,9 +23,9 @@ YOLO26 pose는 폭력/비폭력 클래스를 직접 출력하지 않는다. `yol
 
 ### R(2+1)D-18: Kinetics 사전학습 가중치 + RWF-2000 fine-tuning
 
-설계에서는 torchvision `r2plus1d_18`의 Kinetics-400 사전학습 가중치로 시작해 RGB 16프레임을 `112×112`로 입력하고, 클립 단위 `violent`/`non_violent`를 분류한다. RWF-2000 공식 train에서 seed 42로 train 1,440 / validation 160을 나누고 공식 held-out 400개는 보존하는 계획이었다. head-only warm-up 후 전체 backbone fine-tuning을 하며, threshold는 validation에서 정하고 test로 재조정하지 않는 원칙을 세웠다. [모델 구조와 입력 계약](../261019-01-r2plus1d-training/MODEL-STRUCTURE.md)
+설계에서는 torchvision `r2plus1d_18`의 Kinetics-400 사전학습 가중치로 시작해 RGB 16프레임을 `112×112`로 입력하고, 클립 단위 `violent`/`non_violent`를 분류한다. RWF-2000 공식 train에서 seed 42로 train 1,440 / validation 160을 나누고 공식 held-out 400개는 보존하는 계획이었다. head-only warm-up 후 전체 backbone fine-tuning을 하며, threshold는 validation에서 정하고 test로 재조정하지 않는 원칙을 세웠다. [모델 구조와 입력 계약](../../research/261019-01-r2plus1d-training/MODEL-STRUCTURE.md)
 
-10월 20일에는 GPU·입력 smoke와 manifest 준비까지 확인했지만 실제 영상 학습은 진행되지 않았다. 당시 별도 third-party checkpoint baseline은 accuracy 71.75%, macro-F1 0.6957, 폭력 재현율 45.0%였으며 현재 학습 모델과 입력 조건이 달라 직접 비교하지 않도록 기록됐다. [학습 기록](../261019-01-r2plus1d-training/TRAINING-RECORD.md)
+10월 20일에는 GPU·입력 smoke와 manifest 준비까지 확인했지만 실제 영상 학습은 진행되지 않았다. 당시 별도 third-party checkpoint baseline은 accuracy 71.75%, macro-F1 0.6957, 폭력 재현율 45.0%였으며 현재 학습 모델과 입력 조건이 달라 직접 비교하지 않도록 기록됐다. [학습 기록](../../research/261019-01-r2plus1d-training/TRAINING-RECORD.md)
 
 10월 24일 CPU 파일럿은 무작위 초기화로 train 4개, validation 2개만 사용한 코드 확인용이었다. 기록 자체가 이 지표를 성능으로 해석하지 말라고 명시한다. 실질적인 학습 결과는 A100에서 Kinetics 사전학습 가중치를 사용해 warm-up 3 epoch 및 fine-tuning을 수행한 실행이다. [CPU 파일럿](../261024-02-rwf2000-cpu-pilot-report/RUN-REPORT.md) · [A100 학습 보고서](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md)
 
@@ -54,7 +54,7 @@ YOLO26 pose는 폭력/비폭력 클래스를 직접 출력하지 않는다. `yol
 4. **held-out 400개 최종 평가 결과가 아직 없다.** 현재 비교는 train에서 선택한 설정과 validation 결과다. 둘 다 공식 held-out test 성능으로 오해하면 안 된다.
 5. **이전 자체 데이터 결과와 RWF-2000 결과는 섞지 않았다.** 자체 데이터는 표본 수와 라벨 상태가 달라 별도의 예비 결과다.
 
-근거: [YOLO 실행·표본·split 기록](../261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md) · [R(2+1)D-18 디코딩 누락과 지표](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md) · [held-out 평가 원칙](../261019-04-r2plus1d-decision-handoff/DECISIONS-AND-NEXT-STEPS.md)
+근거: [YOLO 실행·표본·split 기록](../261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md) · [R(2+1)D-18 디코딩 누락과 지표](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md) · [held-out 평가 원칙](../../handoff/261019-04-r2plus1d-decision-handoff/DECISIONS-AND-NEXT-STEPS.md)
 
 ## 기록된 개선 제안
 
@@ -65,7 +65,7 @@ YOLO26 pose는 폭력/비폭력 클래스를 직접 출력하지 않는다. `yol
 - 원본 영상, 장소, 출연자가 train/validation/test에 섞이지 않도록 원본 단위 group split을 확인한다. 같은 원본의 여러 클립이 다른 split에 들어가면 일반화 성능을 과대평가할 수 있다.
 - 설정과 threshold를 validation에서 확정한 후 공식 held-out 400개를 한 번 평가한다. test 결과로 threshold나 가중치를 다시 고르지 않는다.
 
-근거: [R(2+1)D-18 개선 제안](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md) · [YOLO split 점검](../261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md) · [자체 데이터 원본 확장 제안](../261019-02-violence-dataset/records/TEST-DATA-ANALYSIS.md)
+근거: [R(2+1)D-18 개선 제안](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md) · [YOLO split 점검](../261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md) · [자체 데이터 원본 확장 제안](../../../data/violence-dataset/records/TEST-DATA-ANALYSIS.md)
 
 ### 우선순위 2: R(2+1)D-18 미탐 감소
 
@@ -91,7 +91,7 @@ YOLO26 pose는 폭력/비폭력 클래스를 직접 출력하지 않는다. `yol
 - 현재 자체 Test는 원본 하나에서 나온 7개 클립 중심이어서 원본 특성에 민감하다. 폭력·비폭력이 모두 포함된 독립 원본을 추가하고 Test 원본 수를 늘린다.
 - 자체 데이터의 폭력 영상은 격투·스포츠·시합 계열에 치우쳐 있고 포옹·춤·장난 같은 hard negative가 부족하다는 기록이 있다.
 
-근거: [YOLO 결정 기록의 라벨·표본 한계](../261020-02-yolo26-pose-classification-test/DECISIONS-AND-PLAN.md) · [데이터셋 현황](../261020-03-project-summary/04-DATASET-STATUS.md) · [Test 데이터 개선 기록](../261019-02-violence-dataset/records/TEST-DATA-ANALYSIS.md)
+근거: [YOLO 결정 기록의 라벨·표본 한계](../261020-02-yolo26-pose-classification-test/DECISIONS-AND-PLAN.md) · [데이터셋 현황](../../handoff/261020-03-project-summary/04-DATASET-STATUS.md) · [Test 데이터 개선 기록](../../../data/violence-dataset/records/TEST-DATA-ANALYSIS.md)
 
 ## 권장 다음 순서
 

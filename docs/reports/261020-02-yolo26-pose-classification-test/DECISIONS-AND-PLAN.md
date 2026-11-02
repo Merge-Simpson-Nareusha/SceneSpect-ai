@@ -10,8 +10,8 @@
 
 ## 삭제한 것
 
-- `261019-02-violence-dataset/scripts/pose_probe.py`
-- `261019-02-violence-dataset/models/yolo11n-pose.pt` (+ 빈 `models/` 폴더)
+- `data/violence-dataset/scripts/pose_probe.py`
+- `data/violence-dataset/models/yolo11n-pose.pt` (+ 빈 `models/` 폴더)
 - README의 yolo11n-pose 사용 문구 수정
 - 유지(과거 실행 사실 기록, 소급 삭제 안 함): `records/POSE-REVIEW.md`, `records/pose_probe-*.json`, `records/DEVELOPER-DECISIONS.md` 등. 이전 결정("Pose 정밀검토 현재 제외")은 이 문서로 대체된다.
 

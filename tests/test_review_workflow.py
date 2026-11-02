@@ -7,7 +7,7 @@ import fiftyone as fo
 
 MODULE_PATH = (
     Path(__file__).parents[1]
-    / "261019-02-violence-dataset"
+    / "data" / "violence-dataset"
     / "visualization"
     / "review_workflow.py"
 )

@@ -9,13 +9,13 @@ RWF-2000 공식 train 1,600개에서 같은 원본 영상의 여러 클립이 tr
 
 ## 선행 기록
 
-- [비교 개요와 권장 순서](../261026-01-model-comparison/261026-01-YOLO26-Pose-vs-R2Plus1D-18.md)
-- [R(2+1)D-18 결정 및 split·threshold·held-out 원칙](../261019-04-r2plus1d-decision-handoff/DECISIONS-AND-NEXT-STEPS.md)
-- [R(2+1)D-18 모델 구조와 입력 계약](../261019-01-r2plus1d-training/MODEL-STRUCTURE.md)
-- [학습 이력 및 후속 실행 설정](../261019-01-r2plus1d-training/TRAINING-RECORD.md), [실행 작업 현황](../261020-01-r2plus1d-next-steps/TASKS.md)
-- [A100 validation 결과와 개선 제안](../261024-03-rwf2000-a100-training-report/RUN-REPORT.md)
-- [YOLO26 pose RWF-2000 결과와 파일별 점수](../261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md)
-- [이번 준비 및 로컬 재검토 기록](261027-01-rwf2000-review/261027-01-PREPARATION-REPORT.md)
+- [비교 개요와 권장 순서](../reports/261026-01-model-comparison/261026-01-YOLO26-Pose-vs-R2Plus1D-18.md)
+- [R(2+1)D-18 결정 및 split·threshold·held-out 원칙](../handoff/261019-04-r2plus1d-decision-handoff/DECISIONS-AND-NEXT-STEPS.md)
+- [R(2+1)D-18 모델 구조와 입력 계약](../research/261019-01-r2plus1d-training/MODEL-STRUCTURE.md)
+- [학습 이력 및 후속 실행 설정](../research/261019-01-r2plus1d-training/TRAINING-RECORD.md), [실행 작업 현황](../handoff/261020-01-r2plus1d-next-steps/TASKS.md)
+- [A100 validation 결과와 개선 제안](../reports/261024-03-rwf2000-a100-training-report/RUN-REPORT.md)
+- [YOLO26 pose RWF-2000 결과와 파일별 점수](../reports/261024-04-yolo26-pose-rwf2000-validation/261024-02-LOCAL-RESULTS.md)
+- [이번 준비 및 로컬 재검토 기록](../reports/261027-01-rwf2000-review/261027-01-PREPARATION-REPORT.md)
 
 ## 학습 목적과 비교 대상
 
@@ -36,7 +36,7 @@ RWF-2000 공식 train 1,600개에서 같은 원본 영상의 여러 클립이 tr
 
 - 기존 manifest는 1,600개 파일 중 train 1,440 / validation 160이다. 경로 1,600개가 모두 실제 영상에 있고 기존 YOLO 예측 경로 160개와 기존 validation 경로도 일치한다.
 - 파일명에서 끝의 `_숫자.avi`를 제거한 stem을 원본 그룹의 대리 키로 사용했다. 기존 split에서는 765개 그룹 중 91개(해당 클립 454개)가 양쪽 split에 걸쳤다.
-- [새 후보 manifest](261027-01-rwf2000-review/grouped-train-validation-manifest.jsonl)는 seed 42 `StratifiedGroupKFold(n_splits=10, shuffle=True)`의 첫 fold다: train 1,441 / validation 159, validation violent 79 / non-violent 80, 그룹 교차 0.
+- [새 후보 manifest](../reports/261027-01-rwf2000-review/grouped-train-validation-manifest.jsonl)는 seed 42 `StratifiedGroupKFold(n_splits=10, shuffle=True)`의 첫 fold다: train 1,441 / validation 159, validation violent 79 / non-violent 80, 그룹 교차 0.
 - 그룹 키는 파일명 기반 추정이다. 원본 영상 내용으로 stem 동등성을 검증한 것은 아니므로, 보수적인 누수 방지용 분할 후보로 기록한다.
 - 기존 manifest와 과거 결과는 보존한다. 새 manifest로 학습/튜닝한 점수와 과거 random split 점수는 한 표에서 같은 조건인 것처럼 취급하지 않는다.
 

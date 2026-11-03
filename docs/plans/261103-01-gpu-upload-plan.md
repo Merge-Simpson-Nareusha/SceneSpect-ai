@@ -1,6 +1,6 @@
 # GPU 서버(JupyterHub shared) 업로드 계획
 
-작성일: 2026-11-03 · 상태: **번들 구성 완료, 서버 업로드 미실행**
+작성일: 2026-11-03 · 상태: **업로드 완료(2026-11-03, 크기 검증만 완료), 서버 스모크 실행 전**
 대체 대상: `261027-04-gpu-upload-plan`(2026-11-02 폐기, git `ec9dcd0^`에 남아 있음). 폴더 구조·순서는 그 계획에서 가져오고, 출력 형태는 최신 문서·코드 기준으로 갱신했다.
 흐름·출력 기준: `261027-03-multimodal-fusion-flow/261027-03-model-flow.md` §5 (코드 `fusion/evidence.py`, `fusion/run.py`가 기준)
 
@@ -46,3 +46,10 @@
 - 서버 외부 인터넷 가능 여부 → `hf-cache/` 업로드 필요 여부
 - 허브 업로드 크기 한도 (376 MB `.pt`는 터미널 `scp`/`git clone` 권장)
 - 그룹 split 재학습 후 체크포인트 교체, threshold 0.5 확정
+
+## 6. 업로드 실행 기록 (2026-11-03)
+- 대상: `http://10.80.160.148:8888/user/teammergedgsw/` (클래식 Jupyter Notebook, 로그인된 aside 브라우저), 경로 `shared/multimodal-fusion/`. 기존 `models/r2plus1d18/`(빈 폴더, 10/27 생성)만 있어 덮어쓴 파일 없음.
+- 방식: 로컬 `127.0.0.1` 읽기 전용 서버 → 페이지 JS → Contents API `PUT`. 파일 33개(.gitkeep 제외).
+- 크기 오류: 없음. 체크포인트(376,061,593 B)를 base64 JSON 501,415,506 B 단일 `PUT`으로 보내 `201` 성공. 그래서 2GB 분할은 하지 않았다.
+- 검증: 서버 쪽 파일 크기 33개가 MANIFEST와 일치. SHA-256은 서버 터미널에서 `shasum -a 256`으로 대조 필요(http 페이지에서는 브라우저 해시 불가).
+- 남은 일: 서버 터미널에서 해시 대조, `pip install -r code/requirements-gpu.txt`, §4 스모크.

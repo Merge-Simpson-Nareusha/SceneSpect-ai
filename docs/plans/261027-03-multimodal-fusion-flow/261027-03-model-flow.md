@@ -37,9 +37,23 @@
 - 음향·언어는 신체 행동 후보를 만들지도 취소하지도 않음
 - 점수 가중합·확률 평균 금지, 위협 발화와 신체 행동 자동 결합 금지
 
-## 5. 출력 (이벤트 1행)
-`shot_id`, `start_ms`, `end_ms`, `event_type`, `evidence_status`, `visual_score`, `audio_events`, `transcript_span`, `review_status=pending`
-(`rule_ids`는 pose 규칙 재도입 시 사용, 현재 비움)
+## 5. 출력
+### 5.1 이벤트 1행 (`events[]`)
+`shot_id`, `start_ms`, `end_ms`, `event_type`, `evidence_status`, `visual_score`, `audio_events`, `transcript_span`, `rule_ids`, `review_status=pending`
+- `event_type`은 현재 `physical_violence_candidate` 한 종류다. 코드(`fusion/evidence.py`)가 기준이며, `261015-01`의 pose 기반 enum(`punch_candidate` 등)은 폐기
+- `rule_ids`는 pose 규칙 재도입 시 사용, 현재 빈 배열
+- `evidence_status`: `visual_only` / `audio_supported` / `audio_not_run` (YAMNet 구현 전에는 `audio_not_run`만 나옴)
+
+### 5.2 파일 전체 구조 (`python -m fusion.run`이 쓰는 JSON, 2026-11-03 반영)
+| 키 | 내용 |
+|---|---|
+| `video` | 입력 영상 경로 |
+| `duration_ms` | 영상 길이 |
+| `shots` | 숏 구간 목록 (`shot_id`, `start_ms`, `end_ms`) |
+| `windows` | 숏별 R(2+1)D-18 점수 (`score`가 있는 구간) |
+| `decode_failed_windows` | 디코딩 실패로 `score=None`이 되어 이벤트에서 제외된 구간 |
+| `events` | 5.1의 이벤트 행 (threshold 이상인 구간만) |
+| `settings` | `analysis_unit="shot"`, `speech_unit="shot"`, `threshold`, `yamnet` |
 
 ## 6. 문서와 달라진 점 (결정 반영)
 - 영상 후보 생성: YOLO26m-pose+BoT-SORT+규칙 → **R(2+1)D-18 (확정)**. pose는 보류, 코드는 유지하되 흐름에서 호출하지 않음

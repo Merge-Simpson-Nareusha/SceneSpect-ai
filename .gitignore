@@ -22,3 +22,6 @@ __pycache__/
 /docs/reports/261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
 work/
 outputs/
+
+# GPU 업로드 번들 (로컬 전용)
+/gpu-bundle/

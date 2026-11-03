@@ -25,3 +25,4 @@ outputs/
 
 # GPU 업로드 번들 (로컬 전용)
 /gpu-bundle/
+/docs/reports/261103-02-fusion-output/media/

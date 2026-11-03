@@ -25,3 +25,32 @@ backup/
 .pytest_cache/
 .ruff_cache/
 *.log
+
+# 통합용 전사의 로컬 입력 파일
+local_video/videos/*
+!local_video/videos/.gitkeep
+
+# 어디에 놓아도 로컬 미디어와 가중치는 업로드하지 않음
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.flv
+*.wmv
+*.mpg
+*.mpeg
+*.ts
+*.mts
+*.3gp
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.pt
+*.pth
+*.bin
+*.safetensors

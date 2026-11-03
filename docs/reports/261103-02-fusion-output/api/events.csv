@@ -1,0 +1,5 @@
+event_id,shot_id,label,start_ms,end_ms,start_time,end_time,visual_score,evidence_status,review_status
+E0001,S0001,physical_violence_candidate,0,972,00:00:00.000,00:00:00.972,0.6287,audio_not_run,pending
+E0002,S0002,physical_violence_candidate,972,5428,00:00:00.972,00:00:05.428,1,audio_not_run,pending
+E0003,S0003,physical_violence_candidate,5428,6970,00:00:05.428,00:00:06.970,0.8136,audio_not_run,pending
+E0004,S0004,physical_violence_candidate,6970,16653,00:00:06.970,00:00:16.653,0.9706,audio_not_run,pending

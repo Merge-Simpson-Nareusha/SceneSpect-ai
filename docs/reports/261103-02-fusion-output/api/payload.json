@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "video": {
+    "file_name": "requirements-gpu.mp4",
+    "duration_ms": 16653,
+    "duration": "00:00:16.653"
+  },
+  "model": {
+    "visual": "R(2+1)D-18 (best_randomsplit.pt, random split 기준)",
+    "speech": "Whisper medium + Silero VAD (ko)",
+    "shot_split": "CLIP ViT-B/32 + HSV",
+    "audio_events": "미실행(YAMNet 미구현)"
+  },
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "yamnet": false
+  },
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972",
+      "video_clip": "media/video_shots/S0001.mp4",
+      "audio_clip": "media/audio_shots/S0001.wav"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428",
+      "video_clip": "media/video_shots/S0002.mp4",
+      "audio_clip": "media/audio_shots/S0002.wav"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970",
+      "video_clip": "media/video_shots/S0003.mp4",
+      "audio_clip": "media/audio_shots/S0003.wav"
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653",
+      "video_clip": "media/video_shots/S0004.mp4",
+      "audio_clip": "media/audio_shots/S0004.wav"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E0001",
+      "shot_id": "S0001",
+      "label": "physical_violence_candidate",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972",
+      "visual_score": 0.6287,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0002",
+      "shot_id": "S0002",
+      "label": "physical_violence_candidate",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428",
+      "visual_score": 1,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [
+        {
+          "start_ms": 1462,
+          "end_ms": 2742,
+          "start_time": "00:00:01.462",
+          "end_time": "00:00:02.742",
+          "text": "어 시럽"
+        },
+        {
+          "start_ms": 3042,
+          "end_ms": 4222,
+          "start_time": "00:00:03.042",
+          "end_time": "00:00:04.222",
+          "text": "어 시럽"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0003",
+      "shot_id": "S0003",
+      "label": "physical_violence_candidate",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970",
+      "visual_score": 0.8136,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0004",
+      "shot_id": "S0004",
+      "label": "physical_violence_candidate",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653",
+      "visual_score": 0.9706,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    }
+  ],
+  "decode_failed_shots": []
+}

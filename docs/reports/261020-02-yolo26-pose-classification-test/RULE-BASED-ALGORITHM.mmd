@@ -1,0 +1,22 @@
+flowchart TD
+    A[클립 입력 4초 mp4] --> B[10fps 다운샘플]
+    B --> C[YOLO26 pose + BoT-SORT]
+    C --> D{프레임에 2명 이상<br/>conf ≥ kp_conf 관절?}
+    D -- 아니오 --> D2[프레임 건너뜀]
+    D -- 예 --> E[S_B 어깨 폭 계산<br/>양 어깨 유효할 때만]
+    E --> F[모든 순서쌍 A,B에 대해<br/>d_wrist, d_ankle, v_d, r_B 계산]
+    F --> G1[R-PUNCH<br/>손목 접근 → 최소거리 → B 반응]
+    F --> G2[R-KICK<br/>발목 접근 → 최소거리 → B 반응]
+    F --> G3[R-PUSH<br/>손목 근접 3프레임 이상 + B 이격]
+    G1 --> H{순서·임계 충족?}
+    G2 --> H
+    G3 --> H
+    H -- 아니오 --> I[이벤트 없음]
+    H -- 예 --> J[이벤트 강도 strength 계산]
+    I --> K[score = 0]
+    J --> L[score = max strength]
+    D2 --> K
+    K --> M{score ≥ τ ?}
+    L --> M
+    M -- 예 --> N[violent]
+    M -- 아니오 --> O[non_violent]

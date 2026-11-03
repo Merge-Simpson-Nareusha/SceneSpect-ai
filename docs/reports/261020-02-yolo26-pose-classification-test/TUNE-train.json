@@ -1,0 +1,135 @@
+{
+  "tune_split": "train",
+  "n_clips": 14,
+  "default": {
+    "config": {
+      "kp_conf": 0.5,
+      "theta_d": 0.6,
+      "theta_v": 1.5,
+      "theta_r": 0.8,
+      "theta_p": 0.3,
+      "window_sec": 0.5,
+      "push_frames": 3,
+      "tau": 1.0,
+      "target_fps": 10.0
+    },
+    "metrics": {
+      "n": 14,
+      "accuracy": 0.7142857142857143,
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "roc_auc": 0.7375,
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 2,
+        "tn": 8
+      }
+    }
+  },
+  "best": {
+    "config": {
+      "kp_conf": 0.5,
+      "theta_d": 0.4,
+      "theta_v": 1.0,
+      "theta_r": 0.5,
+      "theta_p": 0.2,
+      "window_sec": 0.5,
+      "push_frames": 3,
+      "tau": 1.0,
+      "target_fps": 10.0
+    },
+    "metrics": {
+      "n": 14,
+      "accuracy": 0.7857142857142857,
+      "precision": 0.6666666666666666,
+      "recall": 0.5,
+      "f1": 0.5714285714285715,
+      "roc_auc": 0.7125,
+      "confusion_matrix": {
+        "tp": 2,
+        "fp": 1,
+        "fn": 2,
+        "tn": 9
+      }
+    }
+  },
+  "top5": [
+    {
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.4,
+        "theta_v": 1.0,
+        "theta_r": 0.5,
+        "theta_p": 0.2,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      },
+      "f1": 0.5714285714285715,
+      "recall": 0.5
+    },
+    {
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.4,
+        "theta_v": 1.0,
+        "theta_r": 0.5,
+        "theta_p": 0.3,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      },
+      "f1": 0.5714285714285715,
+      "recall": 0.5
+    },
+    {
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.4,
+        "theta_v": 1.0,
+        "theta_r": 0.5,
+        "theta_p": 0.5,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      },
+      "f1": 0.5714285714285715,
+      "recall": 0.5
+    },
+    {
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.4,
+        "theta_v": 1.0,
+        "theta_r": 0.8,
+        "theta_p": 0.2,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      },
+      "f1": 0.5714285714285715,
+      "recall": 0.5
+    },
+    {
+      "config": {
+        "kp_conf": 0.5,
+        "theta_d": 0.4,
+        "theta_v": 1.0,
+        "theta_r": 0.8,
+        "theta_p": 0.3,
+        "window_sec": 0.5,
+        "push_frames": 3,
+        "tau": 1.0,
+        "target_fps": 10.0
+      },
+      "f1": 0.5714285714285715,
+      "recall": 0.5
+    }
+  ]
+}

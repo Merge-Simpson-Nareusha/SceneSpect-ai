@@ -1,6 +1,6 @@
 # GPU 서버(JupyterHub shared) 업로드 계획
 
-작성일: 2026-11-03 · 상태: **업로드 완료(2026-11-03, 크기 검증만 완료), 서버 스모크 실행 전**
+작성일: 2026-11-03 · 상태: **업로드·환경 구성·스모크 통과(2026-11-03, GPU 0)**
 대체 대상: `261027-04-gpu-upload-plan`(2026-11-02 폐기, git `ec9dcd0^`에 남아 있음). 폴더 구조·순서는 그 계획에서 가져오고, 출력 형태는 최신 문서·코드 기준으로 갱신했다.
 흐름·출력 기준: `261027-03-multimodal-fusion-flow/261027-03-model-flow.md` §5 (코드 `fusion/evidence.py`, `fusion/run.py`가 기준)
 
@@ -52,4 +52,24 @@
 - 방식: 로컬 `127.0.0.1` 읽기 전용 서버 → 페이지 JS → Contents API `PUT`. 파일 33개(.gitkeep 제외).
 - 크기 오류: 없음. 체크포인트(376,061,593 B)를 base64 JSON 501,415,506 B 단일 `PUT`으로 보내 `201` 성공. 그래서 2GB 분할은 하지 않았다.
 - 검증: 서버 쪽 파일 크기 33개가 MANIFEST와 일치. SHA-256은 서버 터미널에서 `shasum -a 256`으로 대조 필요(http 페이지에서는 브라우저 해시 불가).
-- 남은 일: 서버 터미널에서 해시 대조, `pip install -r code/requirements-gpu.txt`, §4 스모크.
+- SHA-256: 서버에서 계산한 값이 MANIFEST와 일치(`6893832e…14fcdf`).
+
+## 7. 서버 환경 구성 기록 (2026-11-03, 터미널 없이 Jupyter 커널 API로 실행)
+서버 터미널이 열리지 않아 웹(Jupyter 커널 API)으로 실행했다. 서버 사실: RTX 3090 4장 공유(GPU 1·2는 22 GB 사용 중), 드라이버 535 / CUDA 12.2, root 없음, ffmpeg 없음, 기본 `python3`는 3.8이라 `python3.10`(`/usr/local/bin`) 사용.
+| 항목 | 내용 |
+|---|---|
+| venv | `shared/multimodal-fusion/venv` (python3.10, 약 9.4 GB). 기존 서버 환경은 건드리지 않음 |
+| torch | 기본 PyPI 빌드는 `cu130`이라 드라이버 535에서 CUDA 불가 → **`cu126` 빌드로 교체**해 `cuda True` 확인 |
+| onnxruntime | `requirements-gpu.txt`의 `==1.31.0`은 python3.10에서 설치 불가 → 버전 고정 없이 설치(`requirements-py310.txt`). 저장소의 requirements는 변경하지 않음 |
+| ffmpeg/ffprobe | pip `static-ffmpeg`가 받은 정적 바이너리를 venv 안에서만 사용. 실행 시 `PATH`에 `venv/lib/python3.10/site-packages/static_ffmpeg/bin/linux` 추가 |
+| lzma | 서버 python3.10에 `_lzma`가 없어 torchvision import 실패 → venv `sitecustomize.py`에 lzma 스텁으로 우회(torchvision은 데이터셋 압축 해제에만 사용) |
+| 실행 스크립트 | `shared/multimodal-fusion/smoke.sh` (`CUDA_VISIBLE_DEVICES=0`, `HF_HOME=…/hf-cache`) |
+
+## 8. 스모크 결과 (샘플 `requirements-gpu.mp4`, 16.65초)
+- `python -m fusion.run` 종료 코드 0, GPU 0 사용, **VRAM 최대 1,108 MiB**(한도 12 GB 이하).
+- 출력 `outputs/smoke.json` 최상위 키가 model-flow §5.2와 일치: `video, duration_ms, shots, windows, decode_failed_windows, events, settings`.
+- 숏 4개(S0001~S0004), 점수 0.629 / 1.0 / 0.814 / 0.971, 디코딩 실패 0. 이벤트 4개 모두 `physical_violence_candidate`, `evidence_status=audio_not_run`, `review_status=pending`.
+- Whisper(medium, CPU int8) 전사: S0002에 발화 구간 2개 존재. 다른 숏은 발화 없음.
+- CPU 실행(`smoke-cpu.json`)과 GPU 실행의 점수가 동일.
+- **해석 주의**: 이 영상은 폭력 라벨이 없는 임의 샘플이라 점수는 성능 근거가 아니다. 4개 숏이 모두 threshold 0.5를 넘은 점은 threshold 미검증·random split 체크포인트의 한계와 함께 후속 검증 대상이다.
+- 스모크 통과 기준 5개(JSON 생성, 키 일치, `audio_not_run`, `transcript_span` 존재, VRAM ≤ 12 GB) 모두 충족.

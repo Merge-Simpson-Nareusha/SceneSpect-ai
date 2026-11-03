@@ -14,3 +14,6 @@ __pycache__/
 /261027-01-rwf2000-review/media/
 /261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
 /261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
+
+# GPU 업로드 번들 (로컬 전용)
+/gpu-bundle/

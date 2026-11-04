@@ -18,8 +18,10 @@ def _row(shot_id, start, end, event_type, status, score, audio, spans):
 def build_events(shots, windows, patches, segments, threshold, audio_ran):
     """windows: [{shot_id,start_ms,end_ms,score}]. 겹침은 같은 숏 안에서만 계산한다.
     위협 발화(R-VERBAL)는 수정 중이라 행을 만들지 않고 전사 구간만 붙인다."""
+    # CONTRACT: evidence_status = visual_only | audio_supported | audio_only_unverified | audio_not_run
     rows, covered = [], set()
     for w in windows:
+        # ASSUMPTION: threshold 이상이면 후보. threshold(0.5) 자체는 validation으로 확정되지 않았다.
         if w["score"] < threshold:
             continue
         covered.add(w["shot_id"])

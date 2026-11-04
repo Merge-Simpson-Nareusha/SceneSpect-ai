@@ -11,6 +11,7 @@ from PIL import Image, UnidentifiedImageError
 from ultralytics import YOLO
 
 
+# ASSUMPTION: 객체 탐지 API용 모델이며 폭력 판정 흐름(R(2+1)D-18)과 별개다. 선정 근거 문서는 없다.
 MODEL_NAME = "yolo26s.pt"
 
 app = FastAPI()
@@ -62,6 +63,7 @@ def parse_detections(result) -> list[dict]:
     return detections
 
 
+# CONTRACT: 응답 {"detections": [{class_id, class_name, confidence, bbox{x1,y1,x2,y2}}]}
 @app.post("/detect")
 async def detect(file: UploadFile = File(...)):
     image = await load_image(file)

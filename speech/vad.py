@@ -30,6 +30,7 @@ def analyze_vad(audio, sample_rate, out_dir):
     import numpy as np
     from faster_whisper.vad import VadOptions, get_speech_timestamps
 
+    # CONSTRAINT: 내장 Silero VAD는 16kHz mono 입력만 받는다 (audio.py 변환 결과와 짝).
     if sample_rate != 16000:
         raise ValueError("VAD 입력은 16kHz mono 음성이어야 함")
     if audio.ndim != 1 or not np.isfinite(audio).all():

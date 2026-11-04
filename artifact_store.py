@@ -11,6 +11,7 @@ class ArtifactStore:
 
     def _destination(self, relative_path: str | Path) -> Path:
         relative = Path(relative_path)
+        # CONSTRAINT: 실행 산출물은 run root 밖에 쓰지 못한다(절대경로·.. 거부).
         if relative.is_absolute() or ".." in relative.parts:
             raise ValueError("Artifact paths must stay inside the run root")
 

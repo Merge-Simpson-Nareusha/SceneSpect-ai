@@ -36,6 +36,7 @@ def extract_audio(source, wav_path, out_dir):
         [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", str(source),
+            # CONTRACT: 모노 16kHz PCM WAV. 전체 오디오를 한 번 변환하고 샷 구간은 이후에 자른다.
             "-vn", "-ac", "1", "-ar", "16000", "-c:a", "pcm_s16le",
             str(wav_path),
         ],

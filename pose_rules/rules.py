@@ -19,6 +19,7 @@ def strike(d, v, r, dt, cfg: Config):
         r_peak = _max(r[i : i + w + 1])
         if v_peak <= 0 or r_peak <= 0:
             continue
+        # CONTRACT: 강도 = min(v_peak/θv, θd/d, r_peak/θr). 1 이상이면 모든 조건 충족.
         best = max(best, min(v_peak / cfg.theta_v, cfg.theta_d / max(d[i], 1e-6), r_peak / cfg.theta_r))
     return best
 
@@ -38,5 +39,6 @@ def push(d_wrist, hip_a, hip_b, s, cfg: Config):
         p = float(np.dot(hip_b[i + k - 1] - hip_b[i], direction / norm)) / s[i]
         if p <= 0:
             continue
+        # CONTRACT: 거리항은 구간 최대 거리(win.max)를 쓴다. RULE-BASED-ALGORITHM 문서는 평균 거리(d_mean)로 적었다.
         best = max(best, min(cfg.theta_d / max(win.max(), 1e-6), p / cfg.theta_p))
     return best

@@ -19,4 +19,5 @@ def score_clip(frames, dt, cfg: Config = Config()):
 
 
 def predict(score, cfg: Config = Config()):
+    # ASSUMPTION: tau=1.0은 탐색 격자에 없는 기본값이다 (강도 1 이상 = 모든 조건 충족).
     return int(score >= cfg.tau)  # 1=violent, 0=non_violent

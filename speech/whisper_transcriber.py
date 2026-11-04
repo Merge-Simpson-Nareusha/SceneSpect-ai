@@ -33,6 +33,7 @@ def load_model():
     return model, time.perf_counter() - begin
 
 
+# CONTRACT: A = VAD 없음, B = Silero VAD. fusion은 B만 사용한다.
 def transcribe_whisper(model, audio_path, out_dir, keys=("A", "B")):
     """같은 모델로 A(VAD 없음)와 B(Silero VAD)를 차례로 실행함"""
     import soundfile as sf

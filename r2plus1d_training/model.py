@@ -12,6 +12,7 @@ except ImportError:  # torchvision < 0.13
 
 
 ACTION_LABELS = ("non_violent", "violent")
+# CONSTRAINT: 이 모델은 행동(violent/non_violent)만 다룬다. 무기 라벨은 범위 밖이라 거부한다.
 _WEAPON_TERMS = ("weapon", "firearm", "knife", "gun", "shoot", "stab")
 
 

@@ -429,7 +429,9 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--size", default=112, type=int)
     parser.add_argument("--threshold", default=0.5, type=float)
     parser.add_argument("--calibration-root", type=Path)
+    # CONSTRAINT: 문서 원칙은 test로 threshold를 고르지 않는 것인데 기본값이 test다. 보정에는 validation을 명시해야 한다.
     parser.add_argument("--calibration-split", default="test")
+    # ASSUMPTION: 0.9는 이전 보고서의 예시 제안이며 확정 운영 기준이 아니다.
     parser.add_argument("--min-recall", default=0.9, type=float)
     parser.add_argument("--run-id")
     return parser.parse_args()

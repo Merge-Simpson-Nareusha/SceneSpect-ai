@@ -2,6 +2,7 @@
 import numpy as np
 
 NOSE, SH_L, SH_R, WR_L, WR_R, HIP_L, HIP_R, AN_L, AN_R = 0, 5, 6, 9, 10, 11, 12, 15, 16
+# CONTRACT: 거리·속도는 타깃 어깨 폭(S_B) 단위로 정규화한다. 무효 프레임은 nan.
 B_TARGETS = (NOSE, SH_L, SH_R, HIP_L, HIP_R)  # 타깃의 머리·어깨·골반
 WRISTS, ANKLES = (WR_L, WR_R), (AN_L, AN_R)
 

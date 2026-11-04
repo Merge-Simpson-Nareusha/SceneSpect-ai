@@ -11,6 +11,7 @@ from .classify import score_clip
 from .config import Config
 from .evaluate import metrics
 
+# CONTRACT: 4축 3단계 = 81개 조합이며 tau는 격자에 없다.
 GRID = {  # 초기값을 가운데에 둔 3단계. ponytail: 격자 상수, 데이터가 늘면 넓힌다
     "theta_d": (0.4, 0.6, 0.9),
     "theta_v": (1.0, 1.5, 2.5),

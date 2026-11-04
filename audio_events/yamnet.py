@@ -1,5 +1,6 @@
 """YAMNet 자리. 미구현이므로 fusion은 evidence_status를 audio_not_run으로 기록한다."""
 
+# ASSUMPTION: 미구현이라 False. 구현 전까지 fusion은 audio_not_run으로 기록한다.
 AVAILABLE = False
 
 

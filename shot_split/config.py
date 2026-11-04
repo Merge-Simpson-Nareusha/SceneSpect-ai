@@ -13,6 +13,7 @@ DEFAULT_OUTPUT_PATH = BASE_DIR / "output" / "scenes" / "embedding_change_candida
 INTERVAL = 0.2
 
 # CLIP 유사도 임계값
+# ASSUMPTION: 0.88/0.62는 658초 영상 1개 기준이며 정답 컷 라벨로 검증하지 않았다.
 CLIP_SIMILARITY_THRESHOLD = 0.88
 
 # 색상 히스토그램 변화 임계값
@@ -35,4 +36,5 @@ MODEL_NAME = "openai/clip-vit-base-patch32"
 BATCH_SIZE = 16
 
 GROUND_TRUTH_TIMESTAMPS = []
+# CONTRACT: 정답 컷 평가 허용오차 0.5초. GROUND_TRUTH_TIMESTAMPS가 비면 평가하지 않는다.
 MATCH_TOLERANCE = 0.5

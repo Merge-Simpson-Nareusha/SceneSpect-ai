@@ -22,6 +22,7 @@ def detect(video_path):
     if len(frames) < 2:
         raise RuntimeError("비교할 프레임이 부족합니다.")
     embeddings = extract_embeddings(frames, model, processor, device)
+    # CONSTRAINT: 프레임 원본은 영상 길이만큼 메모리를 쓰므로 임베딩 직후 해제한다.
     del frames
     coarse = merge_nearby_candidates(detect_changes(embeddings, histograms, timestamps))
     final = refine_candidates(coarse, video_path, fps, duration)

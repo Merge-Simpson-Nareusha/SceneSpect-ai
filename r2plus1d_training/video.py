@@ -15,8 +15,10 @@ def preprocess_video(frames: torch.Tensor) -> torch.Tensor:
     if frames.ndim != 4 or frames.shape[0] == 0 or frames.shape[-1] != 3 or frames.dtype != torch.uint8:
         raise ValueError("frames must be a nonempty THWC RGB uint8 tensor")
 
+    # CONTRACT: 입력 프레임 수와 무관하게 16장으로 맞춘다(체크포인트가 16장으로 학습됨). 5초 초과 숏은 fusion/visual.py가 서브클립으로 나눠 넘긴다.
     indices = torch.linspace(0, frames.shape[0] - 1, 16, device=frames.device).long()
     clip = frames.index_select(0, indices).permute(0, 3, 1, 2).float().div_(255.0)
+    # CONTRACT: resize 128x171 → center crop 112x112 → Kinetics mean/std 정규화.
     clip = F.interpolate(clip, size=(128, 171), mode="bilinear", align_corners=False)
     clip = clip[:, :, 8:120, 29:141]
     mean = clip.new_tensor((0.43216, 0.394666, 0.37645)).view(1, 3, 1, 1)

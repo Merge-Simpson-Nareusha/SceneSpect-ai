@@ -13,6 +13,7 @@ from pathlib import Path
 
 
 LABEL_NAMES = {0: "non_violent", 1: "violent"}
+# CONTRACT: 이 데이터셋의 split 이름은 val이며(RWF manifest의 validation과 다름) 같은 원본은 한 split에만 둔다.
 SPLITS = {"train", "val", "test", "limit_case"}
 
 

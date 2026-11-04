@@ -7,7 +7,9 @@ from pathlib import Path
 # Whisper 설정 (A/B 공통)
 # =========================
 
+# ASSUMPTION: medium 유지(large-v3-turbo 전환은 별도 결정). 한국어 정확도 검증은 아직 없다.
 WHISPER_MODEL_SIZE = "medium"
+# WHY: 기본 cpu/int8이면 GPU 영상 추론과 병렬 실행. cuda로 바꾸면 fusion이 VRAM 경쟁을 피하려고 순차 실행한다.
 WHISPER_DEVICE = os.environ.get("WHISPER_DEVICE", "cpu")
 WHISPER_COMPUTE_TYPE = os.environ.get("WHISPER_COMPUTE_TYPE", "int8")
 CPU_THREADS = 6
@@ -34,6 +36,7 @@ MEDIA_EXTENSIONS = {
 # 디코딩과 Silero VAD 옵션
 # =========================
 
+# CONSTRAINT: language="ko" 고정. 한국어 외 발화의 전사 품질은 보장하지 않는다.
 WHISPER_OPTIONS = dict(
     language="ko",
     task="transcribe",
@@ -47,6 +50,7 @@ WHISPER_OPTIONS = dict(
 
 # 낮은 음량의 발화를 보수적으로 남기고 문장 앞뒤에 여유를 둠
 # 1,500ms는 침묵 판정 대기 시간이며 고정 길이 분할이 아님
+# ASSUMPTION: VAD 파라미터(threshold 0.45 등)는 문서에 근거나 검증 기록이 없다.
 VAD_OPTIONS = dict(
     threshold=0.45,
     min_speech_duration_ms=0,

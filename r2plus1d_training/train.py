@@ -16,6 +16,7 @@ from .model import ACTION_LABELS, build_model
 from .video import load_video_clip
 
 
+# CONTRACT: non_violent=0, violent=1. fusion/visual.py가 softmax[:, 1]을 violent 점수로 쓰므로 순서를 바꾸면 안 된다.
 LABEL_TO_INDEX = {"non_violent": 0, "violent": 1}
 
 
@@ -258,7 +259,9 @@ def main() -> None:
     parser.add_argument("--epochs", type=int, default=20)
     parser.add_argument("--warmup-lr", type=float, default=1e-3)
     parser.add_argument("--learning-rate", type=float, default=1e-4)
+    # ASSUMPTION: 기본 patience 2. A100 실행 보고서는 당시 5로 돌렸다.
     parser.add_argument("--patience", type=int, default=2)
+    # ASSUMPTION: 0.5는 기본 고정값이며 validation으로 최적화한 값이 아니다.
     parser.add_argument("--threshold", type=float, default=0.5)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--no-pretrained", action="store_true")

@@ -69,8 +69,10 @@ def run(dataset, model, out, device="0", gpu_fraction=0.5, force=False):
         raise FileExistsError(f"{result_path} 이미 존재. 재평가는 --force (test 재사용 사실을 기록할 것)")
     manifest = check_dataset(dataset)
     out.mkdir(parents=True, exist_ok=True)
+    # CONSTRAINT: 공유 GPU라 프로세스 VRAM을 절반(기본 0.5)으로 제한한다.
     limit_gpu(device, gpu_fraction)
     cache = out / "pose_cache"
+    # CONTRACT: 임계값은 train에서만 고르고 test는 선택 후 1회만 평가한다.
     tuned = tune(manifest, model, cache, out / "TUNE-train.json", "train", Config(), device)
     cfg = Config(**tuned["best"]["config"])
     tested = evaluate(manifest, model, result_path, ("test",), cfg, cache, device)

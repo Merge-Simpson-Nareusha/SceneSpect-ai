@@ -18,6 +18,7 @@ def metrics(labels, scores, cfg: Config = Config()):
     prec = tp / (tp + fp) if tp + fp else 0.0
     rec = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * prec * rec / (prec + rec) if prec + rec else 0.0
+    # CONTRACT: ROC-AUC는 양성·음성 쌍 비교(동점 0.5)로 직접 계산하고 한쪽 클래스가 없으면 None.
     pos, neg = s[y == 1], s[y == 0]
     auc = (
         float(np.mean([(a > b) + 0.5 * (a == b) for a in pos for b in neg])) if len(pos) and len(neg) else None

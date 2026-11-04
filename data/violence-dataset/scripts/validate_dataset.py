@@ -139,6 +139,7 @@ def main() -> int:
             )
 
         for group, splits in source_splits.items():
+            # CONSTRAINT: source_group이 여러 split에 걸치면 누수이므로 실패 처리한다.
             if len(splits) > 1:
                 errors.append(f"source group {group} crosses splits: {sorted(splits)}")
         if not rows:

@@ -99,3 +99,19 @@ OpenAI를 선택하려면 `.env`에서 `LLM_PROVIDER=openai`, `OPENAI_API_KEY`, 
 소스, 설명 문서, `.env.example`, 빈 입력 폴더만 공유합니다. API 키, 입력 영상·음성, 전사·분류 결과, `.venv/`, `work/`, 모델 가중치, 캐시는 제외합니다.
 
 API 참고: [Gemini generateContent](https://ai.google.dev/api/generate-content), [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs?api-mode=responses).
+
+## 전사 진행 출력 및 VAD 예외 테스트
+
+전사 구간이 생성될 때마다 `[시작 시간 ~ 종료 시간] 전사 원문`을 즉시 출력합니다. 일반 실행은 기존처럼 VAD를 사용하며, VAD가 발화를 누락시키는 음성에 한해 `--no-vad`로 전체 음성을 전사할 수 있습니다.
+
+```bash
+python run.py --input "/로컬/음성.wav" --no-vad
+```
+
+`test_youtube.py`는 파일 상단의 `VIDEO_URL`에 지정된 단일 영상을 추출해 전사·분류합니다. 기본 테스트 영상은 VAD가 대부분의 음성을 제외한 사례이므로 **이 테스트 실행만 VAD를 끕니다**. 다른 영상에 사용할 때도 이 설정이 적용된다는 점을 확인하세요. 테스트 다운로드에는 선택 의존성 `yt-dlp`와 FFmpeg가 필요합니다. `yt-dlp`가 없다면 `python -m pip install yt-dlp`로 설치하세요.
+
+```bash
+python test_youtube.py
+```
+
+테스트 영상·음성·결과·키는 저장소에 포함하지 않습니다.

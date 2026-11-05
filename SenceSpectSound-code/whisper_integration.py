@@ -102,6 +102,7 @@ def transcribe_file(input_path, output_dir=None, *, use_vad=True):
             )
             for segment in iterator:
                 segments.append(dict(start=segment.start, end=segment.end, text=segment.text))
+                print(f"[{_timestamp(segment.start)} ~ {_timestamp(segment.end)}] {segment.text}", flush=True)
     txt_path, srt_path = _save(segments, output_dir) if output_dir is not None else (None, None)
     return {
         "text": "".join(segment["text"] for segment in segments),

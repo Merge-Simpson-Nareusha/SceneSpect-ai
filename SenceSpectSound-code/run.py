@@ -12,6 +12,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--input', type=Path, default=ROOT/'videos', help='로컬 영상 파일 또는 폴더')
     parser.add_argument('--transcript', type=Path, help='기존 JSON/TXT를 분류 (재전사 없음)')
+    parser.add_argument('--no-vad', action='store_true', help='VAD 없이 전체 음성 전사 (기본은 VAD 사용)')
     args = parser.parse_args()
     client = create_client()  # 키 미설정은 모델 로딩 전에 확인
     if args.transcript:
@@ -36,7 +37,7 @@ def main():
             number += 1
         dest.mkdir(parents=True, exist_ok=True)
         print(f'전사 시작: {item}', flush=True)
-        transcript = transcribe_file(item, dest, use_vad=True)
+        transcript = transcribe_file(item, dest, use_vad=not args.no_vad)
         data = dest/'transcript.json'
         save_result(data, {'text': transcript['text'], 'segments': transcript['segments']})
         analyze_file(data, dest/'violence.json', client)

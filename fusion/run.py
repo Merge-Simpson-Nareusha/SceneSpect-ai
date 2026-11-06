@@ -10,17 +10,25 @@ from .timeline import shot_windows, shots_from_cuts, to_ms
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
 
 
-def transcribe(video, shots, work):
-    """Whisper+VAD(B)를 샷별로 실행하고 원본 영상 시각으로 반환한다."""
+def prepare_audio(video, work):
+    """영상에서 16 kHz 모노 wav를 뽑는다. 오디오 트랙이 없으면 None. Whisper·YAMNet이 공유한다."""
     from speech.audio import extract_audio, probe_media
-    from speech.whisper_transcriber import load_model, transcribe_whisper
-    import soundfile as sf
 
     if not probe_media(video)[1]:
-        return [], None
+        return None
     work.mkdir(parents=True, exist_ok=True)
     wav = work / "audio.wav"
     extract_audio(video, wav, work)
+    return wav
+
+
+def transcribe(wav, shots, work):
+    """Whisper+VAD(B)를 샷별로 실행하고 원본 영상 시각으로 반환한다."""
+    from speech.whisper_transcriber import load_model, transcribe_whisper
+    import soundfile as sf
+
+    if wav is None:
+        return []
     audio, sample_rate = sf.read(wav, dtype="float32")
     model, _ = load_model()
     segments = []
@@ -42,7 +50,7 @@ def transcribe(video, shots, work):
             if end > start:
                 segments.append({"shot_id": shot["shot_id"], "start_ms": start,
                                  "end_ms": end, "text": segment["text"].strip()})
-    return segments, wav
+    return segments
 
 
 def run_modalities(visual, speech, whisper_device):
@@ -83,27 +91,30 @@ def main():
             torch.cuda.empty_cache()
         return result
 
+    wav = prepare_audio(a.video, a.work)  # WHY: 음향·언어가 같은 wav를 쓰되 --skip-speech가 음향을 끄지 않게 분리
     if a.skip_speech:
         scored = score_video()
-        segments, wav = [], None
+        segments = []
     else:
         from speech.config import WHISPER_DEVICE
 
-        scored, (segments, wav) = run_modalities(
-            score_video, lambda: transcribe(a.video, shots, a.work), WHISPER_DEVICE
+        scored, segments = run_modalities(
+            score_video, lambda: transcribe(wav, shots, a.work), WHISPER_DEVICE
         )
     failed = [w for w in scored if w["score"] is None]
     scored = [w for w in scored if w["score"] is not None]
 
-    patches = yamnet.run(wav) if wav else []
-    events = build_events(shots, scored, patches, segments, a.threshold, yamnet.AVAILABLE and wav is not None)
+    audio_ran = yamnet.AVAILABLE and wav is not None
+    # WHY: 두 torch 모델이 끝난 뒤 순차 실행. TF는 CPU 고정이라 VRAM과 겹치지 않는다.
+    patches = yamnet.run(wav) if audio_ran else []
+    events = build_events(shots, scored, patches, segments, a.threshold, audio_ran)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
-                     "yamnet": yamnet.AVAILABLE},
+                     "yamnet": yamnet.AVAILABLE, "audio_track": wav is not None},
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
 

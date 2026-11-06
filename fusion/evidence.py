@@ -32,10 +32,16 @@ def build_events(shots, windows, patches, segments, threshold, audio_ran):
         for shot in shots:
             if shot["shot_id"] in covered:
                 continue
-            for p in patches:
-                if overlap_ms(shot, p) > 0:
-                    rows.append(_row(shot["shot_id"], max(p["start_ms"], shot["start_ms"]),
-                                     min(p["end_ms"], shot["end_ms"]), "unverified_impact",
-                                     "audio_only_unverified", None, [p],
-                                     [s for s in segments if overlap_ms(shot, s) > 0]))
+            groups = []  # [start, end, patches]
+            for p in sorted((p for p in patches if overlap_ms(shot, p) > 0), key=lambda p: p["start_ms"]):
+                start, end = max(p["start_ms"], shot["start_ms"]), min(p["end_ms"], shot["end_ms"])
+                if groups and start <= groups[-1][1]:  # 홉 0.48s로 겹친 패치는 한 이벤트로 병합
+                    groups[-1][1] = max(groups[-1][1], end)
+                    groups[-1][2].append(p)
+                else:
+                    groups.append([start, end, [p]])
+            spans = [s for s in segments if overlap_ms(shot, s) > 0]
+            for start, end, ps in groups:
+                rows.append(_row(shot["shot_id"], start, end, "unverified_impact",
+                                 "audio_only_unverified", None, ps, spans))
     return sorted(rows, key=lambda r: (r["start_ms"], r["end_ms"]))

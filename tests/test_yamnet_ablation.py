@@ -159,3 +159,37 @@ def test_ablation_audio_threshold_changes_support():
     low = ablate(RESULT, LABELS, audio_threshold=0.1)["with_yamnet"]["review_rows"]
     high = ablate(RESULT, LABELS, audio_threshold=0.9)["with_yamnet"]["review_rows"]
     assert (low, high) == (4, 2)  # 0.8 패치가 임계값 0.9에서 모두 탈락
+
+
+def test_skip_audio_option_disables_yamnet(monkeypatch, tmp_path):
+    result, calls = _run_main(monkeypatch, tmp_path, ["--skip-audio"])
+    assert calls == {"shot": 0, "whole": 0}
+    assert {e["evidence_status"] for e in result["events"]} == {"audio_not_run"} and result["audio_patches"] == []
+
+
+def _clip(shot_end, score, patch_ms):
+    return {"shots": [{"shot_id": "S0001", "start_ms": 0, "end_ms": shot_end}],
+            "windows": [win("S0001", 0, shot_end, score)],
+            "audio_patches": [patch(*patch_ms)] if patch_ms else [], "settings": {"threshold": 0.5}}
+
+
+def test_pool_shifts_clips_so_patches_never_cross_clips():
+    from fusion.ablation import pool
+    results = {"K001": _clip(2000, 0.9, (0, 960)), "K002": _clip(2000, 0.9, None)}
+    labels = {"K001": {"S0001": True}, "K002": {"S0001": True}}
+    merged, merged_labels = pool(results, labels)
+    assert [s["shot_id"] for s in merged["shots"]] == ["K001/S0001", "K002/S0001"]
+    assert merged["shots"][1]["start_ms"] >= merged["shots"][0]["end_ms"]
+    assert merged_labels == {"K001/S0001": True, "K002/S0001": True}
+    w = ablate(merged, merged_labels)["with_yamnet"]
+    assert w["supported_rate_violent"] == 0.5  # K001만 소리가 뒷받침한다
+
+
+def test_evaluate_dirs_pools_matching_files(tmp_path):
+    from fusion.ablation import evaluate_dirs
+    (tmp_path / "res").mkdir()
+    (tmp_path / "lab").mkdir()
+    for cid, patch_ms in (("K001", (0, 960)), ("K002", None)):
+        (tmp_path / "res" / f"{cid}.json").write_text(json.dumps(_clip(2000, 0.9, patch_ms)), encoding="utf-8")
+        (tmp_path / "lab" / f"{cid}.json").write_text(json.dumps({"S0001": True}), encoding="utf-8")
+    assert evaluate_dirs(tmp_path / "res", tmp_path / "lab")["with_yamnet"]["supported_rate_violent"] == 0.5

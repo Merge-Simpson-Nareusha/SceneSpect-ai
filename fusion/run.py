@@ -71,6 +71,7 @@ def main():
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
+    p.add_argument("--skip-audio", action="store_true", help="YAMNet 없는 버전으로 실행(비교용)")
     p.add_argument("--audio-threshold", type=float, default=AUDIO_THRESHOLD)
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
@@ -107,7 +108,7 @@ def main():
     failed = [w for w in scored if w["score"] is None]
     scored = [w for w in scored if w["score"] is not None]
 
-    audio_ran = yamnet.AVAILABLE and wav is not None
+    audio_ran = yamnet.AVAILABLE and wav is not None and not a.skip_audio
     # WHY: 두 torch 모델이 끝난 뒤 순차 실행. TF는 CPU 고정이라 VRAM과 겹치지 않는다.
     short_shots = []
     if not audio_ran:

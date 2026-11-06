@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국어 평가셋 라벨 수정</title><link rel="stylesheet" href="common.css">
+<style>.wrap{display:grid;grid-template-columns:260px 1fr;height:calc(100vh - 54px)}.list{overflow:auto;border-right:1px solid var(--line);background:var(--card)}
+.item{padding:7px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px}.item.on{background:var(--accent);color:#fff}.item small{display:block;opacity:.75}
+.main{overflow:auto;padding:16px 20px}video{width:100%;max-width:760px;background:#000;border-radius:8px}.shots{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.shot{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:6px 10px;cursor:pointer;min-width:110px}.shot.on{outline:2px solid var(--accent)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;max-width:760px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.big{padding:10px 22px;font-size:15px;font-weight:700}.big.v.sel{background:var(--red);color:#fff;border-color:var(--red)}.big.n.sel{background:var(--green);color:#fff;border-color:var(--green)}
+#msg{min-height:20px}@media(max-width:700px){.wrap{grid-template-columns:1fr;height:auto}.list{max-height:200px}}</style></head>
+<body><header><h1>한국어 평가셋 · 라벨 수정</h1><nav><a href="index.html">전체 보기</a><a href="edit.html">라벨 수정</a></nav>
+<span class="muted">단축키: V 폭력 · N 아님 · ←/→ 숏 이동 · P 구간 재생 · U 다음 미확정</span></header>
+<div class="wrap"><div class="list" id="list"></div><div class="main" id="main"></div></div>
+<script>
+const KINDS={fight_real:"실제 싸움",action_staged:"연출 액션",combat_sport:"격투 스포츠",slapstick:"몸개그",none:"해당 없음"};
+let D,cur=null,sh=0,stopper=null;const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("/api/data").then(r=>r.json()).then(d=>{D=d;cur=new URLSearchParams(location.search).get("clip")||D.manifest[0].clip_id;list();show()}).catch(()=>{$("main").textContent="서버가 필요합니다: python tools/label_server.py"});
+const L=c=>D.labels[c]||{};const done=c=>(D.shots[c]||[]).filter(s=>(L(c)[s.shot_id]||{}).source==="human").length;
+function list(){$("list").innerHTML=D.manifest.map(m=>{const n=(D.shots[m.clip_id]||[]).length,d=done(m.clip_id);return `<div class="item ${m.clip_id===cur?"on":""}" onclick="pick('${m.clip_id}')">${m.clip_id} ${d===n&&n?"✔":""}<small>${esc(m.category)} · ${d}/${n} 확정 · ${esc(m.title).slice(0,28)}</small></div>`}).join("")}
+function pick(c){cur=c;sh=0;history.replaceState(null,"","?clip="+c);list();show()}
+function show(){const m=D.manifest.find(x=>x.clip_id===cur),S=D.shots[cur]||[],l=L(cur)[S[sh]?.shot_id]||{};
+$("main").innerHTML=`<h3>${cur} · ${esc(m.title)}</h3><div class="muted">${esc(m.category)} · ${esc(m.channel)} · <a href="${esc(m.source_url)}" target="_blank" rel="noopener">원본</a></div>
+<video id="vid" src="/data/${esc(m.file)}" controls preload="auto"></video>
+<div class="shots">${S.map((s,i)=>{const x=L(cur)[s.shot_id]||{};return `<div class="shot ${i===sh?"on":""}" onclick="sh=${i};show();play()"><b>${s.shot_id}</b> <span class="badge ${x.violent?"b-v":"b-n"}">${x.violent?"폭력":"아님"}</span> <span class="badge ${x.source==="human"?"b-h":"b-ai"}">${x.source==="human"?"사람":"AI"}</span><div class="muted">${(s.start_ms/1000).toFixed(1)}–${(s.end_ms/1000).toFixed(1)}s</div></div>`}).join("")}</div>
+<div class="panel"><b>${S[sh]?.shot_id||""}</b> 라벨<div class="row"><button class="big v ${l.violent===true?"sel":""}" onclick="save(true)">폭력 (V)</button><button class="big n ${l.violent===false?"sel":""}" onclick="save(false)">아님 (N)</button><button onclick="play()">구간 재생 (P)</button><button onclick="nextTodo()">다음 미확정 (U)</button></div>
+<div class="row"><label>종류 <select id="kind">${Object.entries(KINDS).map(([k,v])=>`<option value="${k}" ${l.kind===k?"selected":""}>${v}</option>`).join("")}</select></label><label>메모 <input id="note" value="${esc(l.note)}" size="30" placeholder="근거 메모"></label></div>
+<div class="muted">폭력 = 실제·연출 불문 사람이 사람에게 가하는 신체 폭력(주먹·발차기·밀치기·뺨 등). 격투 스포츠·몸개그는 종류로 구분하고 포함 여부는 나중에 정한다.</div><div id="msg"></div></div>`;
+$("vid").addEventListener("loadedmetadata",()=>{play(true)})}
+function play(quiet){const v=$("vid"),s=D.shots[cur][sh];if(!v||!s)return;v.currentTime=s.start_ms/1000;if(!quiet)v.play();if(stopper)v.removeEventListener("timeupdate",stopper);stopper=()=>{if(v.currentTime>=s.end_ms/1000){v.pause();v.removeEventListener("timeupdate",stopper)}};v.addEventListener("timeupdate",stopper)}
+async function save(violent){const s=D.shots[cur][sh];const r=await fetch("/api/label",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({clip_id:cur,shot_id:s.shot_id,violent,kind:$("kind").value,note:$("note").value})});
+if(!r.ok){$("msg").textContent="저장 실패: "+(await r.json()).error;return}D.labels[cur][s.shot_id]=await r.json();list();const keep=sh;show();sh=keep;$("msg").textContent="저장됨 (사람 확정)"}
+function nextTodo(){for(const m of D.manifest){const S=D.shots[m.clip_id]||[];for(let i=0;i<S.length;i++){if((L(m.clip_id)[S[i].shot_id]||{}).source!=="human"){cur=m.clip_id;sh=i;list();show();return}}}$("msg").textContent="모두 확정했습니다"}
+document.addEventListener("keydown",e=>{if(["INPUT","SELECT"].includes(e.target.tagName))return;const n=(D.shots[cur]||[]).length;
+if(e.key==="v"||e.key==="V")save(true);else if(e.key==="n"||e.key==="N")save(false);else if(e.key==="p"||e.key==="P")play();else if(e.key==="u"||e.key==="U")nextTodo();
+else if(e.key==="ArrowRight"&&sh<n-1){sh++;show();play()}else if(e.key==="ArrowLeft"&&sh>0){sh--;show();play()}});
+</script></body></html>

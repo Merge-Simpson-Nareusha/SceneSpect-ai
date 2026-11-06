@@ -10,3 +10,7 @@ onnxruntime==1.31.0
 soundfile==0.14.0
 av
 pytest
+# YAMNet 음향 경로. TF는 CPU로 고정해 쓴다(audio_events/yamnet.py). 로컬 검증: tensorflow 2.21.0, tensorflow-hub 0.16.1
+tensorflow>=2.16
+tensorflow-hub==0.16.1
+setuptools<81  # tensorflow-hub가 pkg_resources를 import한다

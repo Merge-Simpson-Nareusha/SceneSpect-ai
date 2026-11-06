@@ -1,0 +1,9 @@
+:root{--bg:#f6f7f9;--card:#fff;--text:#1d2330;--sub:#5d6677;--line:#dfe3ea;--accent:#2f6fed;--red:#d6372f;--redbg:#fde8e6;--green:#1f8a4c;--greenbg:#e3f5ea;--amber:#9a6a00;--amberbg:#fff3d6}
+@media (prefers-color-scheme:dark){:root{--bg:#14171d;--card:#1d222b;--text:#e8ebf1;--sub:#9aa3b2;--line:#2c3340;--accent:#6b9bff;--red:#ff7b72;--redbg:#3a1f1d;--green:#58d38a;--greenbg:#173324;--amber:#f0c25a;--amberbg:#3a2f12}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+a{color:var(--accent);text-decoration:none}header{padding:14px 20px;border-bottom:1px solid var(--line);background:var(--card);display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0}nav a{margin-right:12px}button,select,input{font:inherit;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px}
+button{cursor:pointer}button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600}
+.b-v{background:var(--redbg);color:var(--red)}.b-n{background:var(--greenbg);color:var(--green)}.b-ai{background:var(--amberbg);color:var(--amber)}.b-h{background:var(--greenbg);color:var(--green)}
+.muted{color:var(--sub)}.stats{display:flex;gap:10px;flex-wrap:wrap;padding:12px 20px}.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px}.stat b{display:block;font-size:20px}

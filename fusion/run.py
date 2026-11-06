@@ -77,11 +77,12 @@ def main():
     import torch
     from audio_events import yamnet
     from shot_split.api import detect
-    from .visual import load_model, score_windows
+    from .visual import CLIP_LEN, TRAIN_STRIDE_SEC, load_model, probe_video, score_windows, stride_for
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     cuts, duration = detect(a.video)
     shots = shots_from_cuts(cuts, duration)
+    meta = probe_video(a.video)
     windows = shot_windows(shots)  # 숏 1개 = 분석 1회, 길이 제한 없음
 
     def score_video():
@@ -122,7 +123,9 @@ def main():
         "windows": scored, "decode_failed_windows": failed, "events": events,
         "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
-                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_track": wav is not None},
+                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_track": wav is not None, "video_meta": meta,
+                     "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
+                                  "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
 

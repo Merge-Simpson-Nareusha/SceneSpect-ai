@@ -28,8 +28,9 @@ def build_labels(shots, ai):
         for s in clip_shots:
             n = int(s["shot_id"][1:])
             kind = a.get("kind", "action_staged") if n in true else ("combat_sport" if n in sport else "none")
+            # WHY: 사용자 결정으로 격투 스포츠(sport)도 폭력으로 센다. kind는 combat_sport로 남겨 나중에 걸러낼 수 있게 한다.
             mark = "[불확실] " if n in unsure and not a.get("note", "").startswith("[불확실]") else ""
-            out[cid][s["shot_id"]] = {"violent": n in true, "kind": kind, "source": "ai", "note": mark + a.get("note", "")}
+            out[cid][s["shot_id"]] = {"violent": n in true or n in sport, "kind": kind, "source": "ai", "note": mark + a.get("note", "")}
     return out
 
 

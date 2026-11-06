@@ -454,175 +454,175 @@
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0002": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0004": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0005": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0006": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0007": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0008": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0009": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0011": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0012": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0014": {
    "violent": true,
    "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0015": {
    "violent": false,
    "kind": "none",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0016": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0017": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0018": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0019": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0020": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0021": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0022": {
    "violent": false,
    "kind": "none",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0023": {
    "violent": false,
    "kind": "none",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0024": {
    "violent": false,
    "kind": "none",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0025": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0026": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0027": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0028": {
-   "violent": false,
-   "kind": "none",
+   "violent": true,
+   "kind": "action_staged",
    "source": "ai",
-   "note": "영화 속 격투. 총격만 있는 숏은 false"
+   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0029": {
    "violent": false,
    "kind": "none",
    "source": "ai",
-   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   }
  },
  "K012": {
@@ -855,37 +855,37 @@
  },
  "K016": {
   "S0001": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "유도·주짓수 시연. 격투 스포츠"
   },
   "S0002": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "유도·주짓수 시연. 격투 스포츠"
   },
   "S0003": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0004": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0005": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "유도·주짓수 시연. 격투 스포츠"
   },
   "S0006": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "유도·주짓수 시연. 격투 스포츠"
@@ -993,7 +993,7 @@
  },
  "K023": {
   "S0001": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "복싱 스파링. 격투 스포츠"
@@ -1001,13 +1001,13 @@
  },
  "K024": {
   "S0001": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "복싱 스파링. 격투 스포츠"
   },
   "S0002": {
-   "violent": false,
+   "violent": true,
    "kind": "combat_sport",
    "source": "ai",
    "note": "복싱 스파링. 격투 스포츠"

@@ -108,7 +108,7 @@ def test_build_labels_defaults_false_and_marks_ai_source():
     assert out["S0001"] == {"violent": False, "kind": "none", "source": "ai", "note": "영화"}
     assert out["S0002"] == {"violent": True, "kind": "action_staged", "source": "ai", "note": "[불확실] 영화"}
     assert out["S0003"]["note"].startswith("[불확실]") and out["S0003"]["violent"] is False
-    assert out["S0004"]["kind"] == "combat_sport" and out["S0004"]["violent"] is False
+    assert out["S0004"]["kind"] == "combat_sport" and out["S0004"]["violent"] is True  # 사용자 결정: 격투 스포츠도 폭력
 
 
 def test_build_labels_refuses_clip_nobody_looked_at():

@@ -39,6 +39,8 @@
 - TF가 GPU를 잡으면 12 GB 예산을 깬다. CPU 고정이 적용됐는지 `nvidia-smi`로 확인.
 
 ## 8. 서버 설치와 실행 지침 (YAMNet 있는 버전 / 없는 버전)
+**진행 상태(2026-11-06)**: 사용자가 브라우저 접속을 허용했으나 `10.80.160.148:8888`이 응답하지 않았다(`curl` 8초 시간 초과, 이 Mac은 교내망 밖 `192.168.0.x`). 교내망에서 다시 시도해야 한다. 업로드 묶음은 준비됨: `gpu-bundle/yamnet-eval-261106.zip`(187 MB)을 9 MB 조각 21개(`gpu-bundle/parts/`)로 나눴다(브라우저 업로드 도구가 한 번에 10 MB 미만만 받는다). 서버에서 조각을 합치고 `tools/server_eval_setup.sh`로 설치·확인한다.
+
 요구사항은 `requirements-gpu.txt`에 반영했다. 접속은 사용자가 브라우저를 열어 달라고 요청한 뒤에만 한다.
 
 1. **업로드**: `audio_events/ fusion/ shot_split/ speech/ r2plus1d_training/ tools/ requirements-gpu.txt`, 체크포인트 `models/r2plus1d18/best_randomsplit.pt`, `data/korean-eval/`(영상·manifest·shots·labels). 허브에 같은 이름이 있으면 날짜 접미사로 분리한다.

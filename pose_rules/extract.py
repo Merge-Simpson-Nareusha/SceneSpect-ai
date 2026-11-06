@@ -4,11 +4,13 @@ import cv2
 
 def extract_frames(video_path, model_path, target_fps=10.0, device=None):
     """반환: (frames, dt). frames = [{track_id: (17,3) ndarray}]"""
+    cap = cv2.VideoCapture(str(video_path))
+    fps = cap.get(cv2.CAP_PROP_FPS)
+    cap.release()
+    if not fps or fps <= 0:  # 가정하지 않고 중단한다 (fusion/visual.py probe_video와 같은 규칙)
+        raise ValueError(f"메타데이터 없음: fps={fps}, video={video_path}")
     from ultralytics import YOLO
 
-    cap = cv2.VideoCapture(str(video_path))
-    fps = cap.get(cv2.CAP_PROP_FPS) or target_fps
-    cap.release()
     stride = max(1, round(fps / target_fps))
     model = YOLO(str(model_path))
     frames = []

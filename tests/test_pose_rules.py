@@ -110,3 +110,12 @@ def test_check_dataset_reports_missing_class(tmp_path):
     (tmp_path / "manifests" / "manifest.jsonl").write_text(json.dumps({"split": "train", "label": 0, "file_path": "x.mp4"}))
     with pytest.raises(ValueError, match="폭력/비폭력"):
         check_dataset(tmp_path)
+
+
+def test_extract_frames_stops_when_fps_metadata_missing(tmp_path):
+    import pytest
+
+    from pose_rules.extract import extract_frames
+
+    with pytest.raises(ValueError, match="fps"):
+        extract_frames(tmp_path / "no-such.mp4", "m.pt")

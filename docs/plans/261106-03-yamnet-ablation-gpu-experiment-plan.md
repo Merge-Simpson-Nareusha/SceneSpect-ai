@@ -16,11 +16,12 @@
 - 영상 점수는 한 번만 구하면 되지만 현재 CLI가 매번 다시 계산한다. 점수 동일성은 JSON의 `windows`로 확인한다.
 - 비교: `python -m fusion.ablation B.json labels.json`, `C.json`도 동일.
 
-## 3. 데이터 (제안)
-- 폭력 숏이 포함된 영상과 폭력 없는 영상(예능 포함)을 섞어 최소 영상 10개, 숏 100개 이상.
-- 라벨: 숏 단위 `{"S0001": true, ...}` JSON. **숏 분할 결과가 실행마다 같아야 하므로** 라벨링은 `A` 실행 JSON의 숏 목록을 기준으로 한다.
-- RWF-2000 클립은 학습 데이터와 겹칠 수 있고 숏 라벨이 없어 제외한다. 사람이 4프레임 이상 확인해 라벨링하고 라벨러를 기록한다.
-- 영상에 실제 인물이 나오므로 git에 넣지 않는다(`data/` 로컬 전용).
+## 3. 데이터 (확정: 한국어 평가셋 60개)
+- 위치: `data/korean-eval/` (영상은 로컬 전용 `.gitignore`, `manifest.json`·`shots.json`·`labels.json`·`labels/`는 커밋). 수집·라벨 과정은 `docs/reports/261106-02-korean-eval-dataset-report.md`.
+- 구성: 한국어 제목·음성의 YouTube **CC BY** 영상에서 약 30초 구간 60개. 카테고리 `fight`(싸움·격투), `combat_sport`(격투 스포츠), `slapstick`(몸개그), `calm`(일상), `loud_negative`(함성·박수·비명 등 소리만 큰 비폭력). 소리가 큰 비폭력 영상을 넣은 이유는 YAMNet의 Shout·Yell·Screaming·Slap·Slam이 오탐을 내는지 보기 위해서다.
+- 라벨: 숏 단위 `{"S0001": true}`. AI가 영상 프레임만 보고 만든 **임시 라벨**을 사용자가 뷰어(`tools/label_server.py`)에서 직접 확정·수정한다. 사람이 확정하지 않은 숏이 남아 있으면 실험을 시작하지 않는다(뷰어 상단 "사람 확정 n / 전체").
+- 숏 ID는 `tools/make_shots.py`가 로컬에서 만든 것이다. 서버 `fusion.run`의 `shots`와 ID·구간이 같은지 §8 5단계에서 확인한다. 다르면 라벨을 시간 겹침으로 옮기는 별도 작업이 필요하다.
+- 라이선스·출처는 `manifest.json`의 `license`, `source_url`에 있다. 영상은 git에 넣지 않고 서버에도 실험 목적으로만 올린다.
 
 ## 4. 측정
 `261106-02` §4 지표 전부, 조건별(B, C) 비교표. 추가로 `audio_short_shots` 수, 모델 호출 시간(조건당 wall-clock), `nvidia-smi` VRAM 최대.
@@ -36,6 +37,19 @@
 - 패치 top-1만 저장하므로 충격음이 2순위면 놓친다.
 - threshold 0.5는 미검증이다. 조건 비교는 같은 threshold로 하고, threshold 스윕은 별도 실험.
 - TF가 GPU를 잡으면 12 GB 예산을 깬다. CPU 고정이 적용됐는지 `nvidia-smi`로 확인.
+
+## 8. 서버 설치와 실행 지침 (YAMNet 있는 버전 / 없는 버전)
+요구사항은 `requirements-gpu.txt`에 반영했다. 접속은 사용자가 브라우저를 열어 달라고 요청한 뒤에만 한다.
+
+1. **업로드**: `audio_events/ fusion/ shot_split/ speech/ r2plus1d_training/ tools/ requirements-gpu.txt`, 체크포인트 `models/r2plus1d18/best_randomsplit.pt`, `data/korean-eval/`(영상·manifest·shots·labels). 허브에 같은 이름이 있으면 날짜 접미사로 분리한다.
+2. **설치**: `pip install -r requirements-gpu.txt`. 새로 필요한 것은 `tensorflow>=2.16`, `tensorflow-hub==0.16.1`, `setuptools<81`(tensorflow-hub가 `pkg_resources`를 import)이다. `soundfile`은 기존 목록에 있다. ffmpeg·ffprobe가 서버에 있어야 한다.
+3. **모델 파일**: YAMNet은 최초 실행 때 `https://tfhub.dev/google/yamnet/1`에서 약 17 MB를 받는다. 서버가 외부에 접속하지 못하면 로컬에서 받아 `TFHUB_CACHE_DIR`에 올린다.
+4. **GPU 규칙**: R(2+1)D-18만 CUDA를 쓴다. TF는 코드가 CPU로 고정한다. 실행 중 `nvidia-smi`로 VRAM이 12 GB 이하인지 확인한다. 환경 확인: `python -c "import torch,tensorflow_hub;print(torch.cuda.is_available())"`.
+5. **숏 일치 확인**: 클립 1개를 `python -m fusion.run clip.mp4 --ckpt ... --out t.json --skip-speech` 로 실행해 `t.json`의 `shots`가 `data/korean-eval/shots.json`의 같은 클립과 같은지 비교한다. 다르면 중단하고 보고한다.
+6. **전체 실행**: `python tools/run_eval_batch.py --data data/korean-eval --ckpt models/r2plus1d18/best_randomsplit.pt --out outputs/eval`. 같은 코드·체크포인트로 `yamnet`(YAMNet 적용)과 `no-yamnet`(`--skip-audio`) 두 폴더를 만든다. 이미 있는 결과는 건너뛴다. 클립별 실행 시간은 `outputs/eval/timing.json`.
+7. **평가**: `python -m fusion.ablation outputs/eval/yamnet data/korean-eval/labels`. 출력의 `visual_only`(YAMNet 없는 버전)와 `with_yamnet`을 비교하고, `candidates_unchanged`가 `true`인지 먼저 본다. `no-yamnet` 폴더의 `events`와 `yamnet` 폴더의 후보 숏이 같은지도 확인한다.
+8. **임계값**: 기본 `--audio-threshold 0.3`. 하한 스윕은 `fusion.ablation`이 JSON만 읽으므로 모델을 다시 돌릴 필요 없이 `evaluate_dirs(..., audio_threshold=값)`로 0.05·0.1·0.2·0.3·0.5를 비교한다.
+9. **보고**: 결과를 `docs/reports/`에 `MMNN-` 이름으로 저장하고 합격 기준(§5)과 대조한다.
 
 ## 7. 순서
 1. 사용자 브라우저 요청 → 접속 2. 코드 `audio_events/ fusion/` 업로드, TF 설치 3. 스모크 영상으로 B, C 실행해 JSON 키 확인 4. 라벨링 5. 전체 실행 6. `fusion.ablation` 표 7. 보고서를 `docs/reports/`에 `MMNN-` 이름으로 작성

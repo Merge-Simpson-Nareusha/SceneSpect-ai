@@ -1,0 +1,3012 @@
+{
+ "K002": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  }
+ },
+ "K003": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  }
+ },
+ "K004": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "미식축구 태클·충돌. 접촉 스포츠"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "미식축구 태클·충돌. 접촉 스포츠"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "미식축구 태클·충돌. 접촉 스포츠"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "미식축구 태클·충돌. 접촉 스포츠"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "미식축구 태클·충돌. 접촉 스포츠"
+  }
+ },
+ "K005": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술 시연 추정"
+  }
+ },
+ "K006": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 흑백 무술·소와 대결 기록 영상"
+  }
+ },
+ "K007": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  }
+ },
+ "K008": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "반응 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "반응 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "반응 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "반응 영상"
+  }
+ },
+ "K009": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0011": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 검술·격투 모음"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0013": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0014": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0015": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 검술·격투 모음"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0017": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0018": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  },
+  "S0019": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 검술·격투 모음"
+  }
+ },
+ "K010": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0002": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0003": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 맨몸 격투"
+  },
+  "S0005": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0006": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0007": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0008": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0009": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 맨몸 격투"
+  },
+  "S0011": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0012": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0013": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0014": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0015": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0016": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0017": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0018": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0019": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 맨몸 격투"
+  },
+  "S0020": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 맨몸 격투"
+  },
+  "S0021": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  },
+  "S0022": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 맨몸 격투"
+  }
+ },
+ "K011": {
+  "S0001": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0002": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0003": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0004": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0005": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0006": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0007": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0008": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0009": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0011": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0012": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0013": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0014": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0015": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0017": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0018": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0019": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0020": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0021": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0022": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0023": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0024": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0025": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0026": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0027": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0028": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투. 총격만 있는 숏은 false"
+  },
+  "S0029": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투. 총격만 있는 숏은 false"
+  }
+ },
+ "K012": {
+  "S0001": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0002": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0003": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0004": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0005": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0006": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0007": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0008": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0009": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0011": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0012": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0013": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 권투 장면"
+  },
+  "S0014": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 권투 장면"
+  },
+  "S0015": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 권투 장면"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 권투 장면"
+  },
+  "S0017": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0018": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 권투 장면"
+  },
+  "S0019": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 권투 장면"
+  }
+ },
+ "K013": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  }
+ },
+ "K014": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "인터뷰"
+  }
+ },
+ "K016": {
+  "S0001": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "유도·주짓수 시연. 격투 스포츠"
+  }
+ },
+ "K017": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 반칙 판정 영상. 접촉 스포츠"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 축구 반칙 판정 영상. 접촉 스포츠"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 반칙 판정 영상. 접촉 스포츠"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 반칙 판정 영상. 접촉 스포츠"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 반칙 판정 영상. 접촉 스포츠"
+  }
+ },
+ "K020": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 격투 대회 비하인드"
+  }
+ },
+ "K023": {
+  "S0001": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "복싱 스파링. 격투 스포츠"
+  }
+ },
+ "K024": {
+  "S0001": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "복싱 스파링. 격투 스포츠"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "combat_sport",
+   "source": "ai",
+   "note": "복싱 스파링. 격투 스포츠"
+  }
+ },
+ "K025": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0006": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 전투(창·검)"
+  },
+  "S0007": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0008": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 전투(창·검)"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 전투(창·검)"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  },
+  "S0013": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 전투(창·검)"
+  }
+ },
+ "K026": {
+  "S0001": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0003": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 격투·차량 장면"
+  },
+  "S0004": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 격투·차량 장면"
+  }
+ },
+ "K027": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 장면. 격투 없음 추정"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 장면. 격투 없음 추정"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 없음 추정"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 장면. 격투 없음 추정"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 장면. 격투 없음 추정"
+  }
+ },
+ "K028": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0013": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0014": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0015": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0017": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0018": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0019": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0020": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0021": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0022": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0023": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0024": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0025": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0026": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0027": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  },
+  "S0028": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 주차장 격투(앞부분은 추격)"
+  }
+ },
+ "K029": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "스턴트 카체이스. 신체 폭력 없음"
+  }
+ },
+ "K030": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 장면. 격투 흔적 장면 포함"
+  }
+ },
+ "K031": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "감방 장면. 격투 없음"
+  }
+ },
+ "K032": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "코믹 술집 장면"
+  }
+ },
+ "K033": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0003": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 거리 난투"
+  },
+  "S0004": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 거리 난투"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0006": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0007": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0008": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0010": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 영화 속 거리 난투"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 영화 속 거리 난투"
+  },
+  "S0012": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0013": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0014": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  },
+  "S0015": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 속 거리 난투"
+  }
+ },
+ "K034": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0013": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0014": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0015": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0017": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0018": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0019": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0020": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0021": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0022": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0023": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0024": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0025": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0026": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0027": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "[불확실] 드라마 속 난투"
+  },
+  "S0028": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0029": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0030": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0031": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  },
+  "S0032": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai",
+   "note": "드라마 속 난투"
+  }
+ },
+ "K036": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "축구 경기"
+  }
+ },
+ "K037": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "게임 화면(마인크래프트)"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "게임 화면(마인크래프트)"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "게임 화면(마인크래프트)"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "게임 화면(마인크래프트)"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "게임 화면(마인크래프트)"
+  }
+ },
+ "K038": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그형 연출 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그형 연출 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그형 연출 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그형 연출 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그형 연출 영상"
+  }
+ },
+ "K039": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0013": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0014": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0015": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0016": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0017": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  },
+  "S0018": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "애니메이션 영화 장면"
+  }
+ },
+ "K040": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0012": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  },
+  "S0013": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "[불확실] 길거리 아이스크림 몰래카메라"
+  },
+  "S0014": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "길거리 아이스크림 몰래카메라"
+  }
+ },
+ "K041": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "카페 브이로그"
+  }
+ },
+ "K042": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그"
+  }
+ },
+ "K043": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "브이로그"
+  }
+ },
+ "K044": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "뉴스 인터뷰"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "뉴스 인터뷰"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "뉴스 인터뷰"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "뉴스 인터뷰"
+  }
+ },
+ "K045": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "라디오 방송"
+  }
+ },
+ "K046": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "정치 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "정치 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "정치 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "정치 영상"
+  }
+ },
+ "K047": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  }
+ },
+ "K048": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리"
+  }
+ },
+ "K049": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "요리(칼 사용)"
+  }
+ },
+ "K050": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  },
+  "S0011": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "토크쇼"
+  }
+ },
+ "K051": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  }
+ },
+ "K052": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "방송 토크·재연 영상"
+  }
+ },
+ "K053": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "대화 영상"
+  }
+ },
+ "K054": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "여행 브이로그"
+  }
+ },
+ "K055": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "야구장 응원 함성"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "야구장 응원 함성"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "야구장 응원 함성"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "야구장 응원 함성"
+  }
+ },
+ "K056": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0008": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "월드컵 응원 뉴스"
+  }
+ },
+ "K057": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 홍보 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 홍보 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 홍보 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "영화 홍보 영상"
+  }
+ },
+ "K058": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "콘서트 직캠"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "콘서트 직캠"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "콘서트 직캠"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "콘서트 직캠"
+  }
+ },
+ "K059": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 롤러코스터 소리 영상"
+  }
+ },
+ "K060": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "롤러코스터 탑승 영상"
+  }
+ },
+ "K061": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "놀이공원 먹방 브이로그"
+  }
+ },
+ "K062": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "박수·환호 효과음 영상"
+  }
+ },
+ "K063": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "군중 소리 효과음 영상"
+  }
+ },
+ "K064": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공연장 댄스 영상"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공연장 댄스 영상"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공연장 댄스 영상"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공연장 댄스 영상"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공연장 댄스 영상"
+  }
+ },
+ "K065": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 영상"
+  }
+ },
+ "K066": {
+  "S0001": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 뉴스"
+  },
+  "S0002": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 뉴스"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 뉴스"
+  },
+  "S0004": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 뉴스"
+  },
+  "S0005": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai",
+   "note": "공사장 소음 뉴스"
+  }
+ }
+}

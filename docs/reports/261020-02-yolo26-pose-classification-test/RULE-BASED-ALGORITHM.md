@@ -22,7 +22,7 @@
    - **R-PUNCH**: `d_wrist` 기준. 0.5s 안에서 `v_d > θ_v` → `d ≤ θ_d` → 이후 0.5s 안에 `r_B > θ_r` 순서 충족
    - **R-KICK**: `d_ankle` 기준. R-PUNCH와 동일 순서
    - **R-PUSH**: `d_wrist ≤ θ_d`가 3프레임 이상 연속 + 그 구간에서 B의 골반 중심이 A→B 방향으로 `θ_p` 이상 이동
-6. **이벤트 강도**: 충족한 이벤트마다 `strength = min(v_peak/θ_v, θ_d/d_min, r_peak/θ_r)` (PUSH는 `min(θ_d/d_mean, p/θ_p)`)
+6. **이벤트 강도**: 충족한 이벤트마다 `strength = min(v_peak/θ_v, θ_d/d_min, r_peak/θ_r)` (PUSH는 `min(θ_d/d_max, p/θ_p)`, `d_max`는 근접 유지 구간 안 손목 거리의 최댓값. 코드 `pose_rules/rules.py`의 `push()` 기준. 이 문서는 이전에 `d_mean`이라고 적었고, 이전 pose 평가 지표는 구현대로 max 기준이다. 이슈 #17)
 7. **클립 점수**: `score = max(strength)` (이벤트 없으면 0). `score ≥ τ(=1.0)` → violent.
 
 ## 3. 초기 임계값 (AI 가정, 미확정)

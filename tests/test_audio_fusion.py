@@ -77,6 +77,7 @@ def _run_main(monkeypatch, tmp_path, argv_extra, media_has_audio):
     calls = []
     monkeypatch.setattr(yamnet, "AVAILABLE", True)
     monkeypatch.setattr(yamnet, "run", lambda wav: calls.append(wav) or [patch(0, 960)])
+    monkeypatch.setattr(yamnet, "run_shots", lambda wav, shots: (calls.append(wav) or [patch(0, 960)], []))
     fake = {
         "torch": types.SimpleNamespace(cuda=types.SimpleNamespace(is_available=lambda: False),
                                        device=lambda s: types.SimpleNamespace(type=s)),

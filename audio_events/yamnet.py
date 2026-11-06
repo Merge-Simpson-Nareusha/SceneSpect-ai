@@ -35,15 +35,49 @@ def patches_from_scores(scores, class_names, duration_ms):
     return [p for p in patches if p["end_ms"] > p["start_ms"]]
 
 
-def run(wav_path):
-    """wav 한 개를 YAMNet에 넣어 패치 목록을 반환한다. 필터링은 하지 않는다."""
+def _scores(samples):
+    """모델 추론 한 번. (패치별 521 클래스 확률, 클래스 이름)을 반환한다."""
+    model = _load()
+    scores, _, _ = model(samples)
+    with open(model.class_map_path().numpy()) as f:
+        names = [line.split(",")[2].strip().strip('"') for line in list(f)[1:]]
+    return scores.numpy().tolist(), names
+
+
+def _read(wav_path):
     import soundfile as sf
 
     audio, rate = sf.read(wav_path, dtype="float32")
     if rate != SAMPLE_RATE or audio.ndim != 1:
         raise ValueError(f"16 kHz 모노 wav만 받는다: rate={rate}, shape={audio.shape}")
-    model = _load()
-    scores, _, _ = model(audio)
-    with open(model.class_map_path().numpy()) as f:
-        names = [line.split(",")[2].strip().strip('"') for line in list(f)[1:]]
-    return patches_from_scores(scores.numpy().tolist(), names, round(len(audio) * 1000 / rate))
+    return audio, rate
+
+
+def run(wav_path):
+    """wav 전체를 한 번에 넣어 패치 목록을 반환한다. 컷과 무관한 격자라 패치가 컷에 걸칠 수 있다."""
+    audio, rate = _read(wav_path)
+    scores, names = _scores(audio)
+    return patches_from_scores(scores, names, round(len(audio) * 1000 / rate))
+
+
+def patches_by_shot(audio, rate, shots):
+    """숏 구간으로 자른 오디오를 숏마다 추론한다. 패치는 숏 밖으로 나가지 않는다. (패치, 건너뛴 숏 id) 반환."""
+    patches, short = [], []
+    for shot in shots:
+        samples = audio[round(shot["start_ms"] * rate / 1000):round(shot["end_ms"] * rate / 1000)]
+        # WHY: 0.96 s 미만 숏은 패딩 점수를 만들지 않고 건너뛴다. 결정 대기(A 패딩 / B 건너뜀)의 B안 기본값.
+        if len(samples) * 1000 / rate < PATCH_MS:
+            short.append(shot["shot_id"])
+            continue
+        scores, names = _scores(samples)
+        for p in patches_from_scores(scores, names, shot["end_ms"] - shot["start_ms"]):
+            if p["end_ms"] - p["start_ms"] == PATCH_MS:  # 자투리 패딩 패치 제외
+                patches.append({**p, "start_ms": p["start_ms"] + shot["start_ms"],
+                                "end_ms": p["end_ms"] + shot["start_ms"]})
+    return patches, short
+
+
+def run_shots(wav_path, shots):
+    """wav를 읽어 숏 단위로 패치를 만든다."""
+    audio, rate = _read(wav_path)
+    return patches_by_shot(audio, rate, shots)

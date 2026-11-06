@@ -71,6 +71,7 @@ def main():
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
+    p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
 
     import torch
@@ -106,15 +107,22 @@ def main():
 
     audio_ran = yamnet.AVAILABLE and wav is not None
     # WHY: 두 torch 모델이 끝난 뒤 순차 실행. TF는 CPU 고정이라 VRAM과 겹치지 않는다.
-    patches = yamnet.run(wav) if audio_ran else []
+    short_shots = []
+    if not audio_ran:
+        patches = []
+    elif a.audio_unit == "shot":
+        patches, short_shots = yamnet.run_shots(wav, shots)
+    else:
+        patches = yamnet.run(wav)
     events = build_events(shots, scored, patches, segments, a.threshold, audio_ran)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
+        "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
-                     "yamnet": yamnet.AVAILABLE, "audio_track": wav is not None},
+                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_track": wav is not None},
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
 

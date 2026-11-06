@@ -1,0 +1,135 @@
+"""YAMNet 적용/미적용 비교(ablation)와 숏 단위 패치 검증. TDD: 구현 전에 먼저 작성한 테스트."""
+import json
+import sys
+import types
+
+import pytest
+
+from fusion.ablation import ablate, evaluate_files
+
+
+def win(shot, start, end, score):
+    return {"shot_id": shot, "start_ms": start, "end_ms": end, "score": score}
+
+
+def patch(start, end, label="Thump, thud", score=0.8):
+    return {"start_ms": start, "end_ms": end, "label": label, "score": score}
+
+
+SHOTS = [{"shot_id": f"S{i}", "start_ms": (i - 1) * 1000, "end_ms": i * 1000} for i in (1, 2, 3, 4)]
+# S1 폭력+영상 적중+소리, S2 비폭력 오탐(소리 없음), S3 폭력인데 영상 놓침+소리, S4 비폭력+소리만
+RESULT = {
+    "shots": SHOTS,
+    "windows": [win("S1", 0, 1000, 0.9), win("S2", 1000, 2000, 0.8), win("S3", 2000, 3000, 0.1), win("S4", 3000, 4000, 0.1)],
+    "audio_patches": [patch(0, 960), patch(2000, 2960), patch(3000, 3960)],
+    "settings": {"threshold": 0.5},
+}
+LABELS = {"S1": True, "S2": False, "S3": True, "S4": False}
+
+
+def test_candidates_never_change_with_yamnet():
+    r = ablate(RESULT, LABELS)
+    assert r["candidates_unchanged"] is True
+    assert r["visual_only"]["candidate_precision"] == r["with_yamnet"]["candidate_precision"] == 0.5
+    assert r["visual_only"]["candidate_recall"] == r["with_yamnet"]["candidate_recall"] == 0.5
+
+
+def test_yamnet_adds_review_rows_and_rescue_candidates():
+    r = ablate(RESULT, LABELS)
+    assert (r["visual_only"]["review_rows"], r["with_yamnet"]["review_rows"]) == (2, 4)
+    assert r["with_yamnet"]["unverified_violent"] == 1 and r["with_yamnet"]["unverified_nonviolent"] == 1
+    assert r["visual_only"]["unverified_violent"] == 0
+
+
+def test_audio_support_separates_violent_from_nonviolent():
+    w = ablate(RESULT, LABELS)["with_yamnet"]
+    assert (w["supported_rate_violent"], w["supported_rate_nonviolent"], w["separation"]) == (1.0, 0.0, 1.0)
+    assert ablate(RESULT, LABELS)["visual_only"]["separation"] is None
+
+
+def test_undefined_metrics_are_none_not_zero():
+    r = ablate(RESULT, {k: False for k in LABELS})
+    assert r["with_yamnet"]["candidate_recall"] is None and r["with_yamnet"]["supported_rate_violent"] is None
+
+
+def test_missing_label_is_an_error():
+    with pytest.raises(ValueError):
+        ablate(RESULT, {"S1": True})
+
+
+def test_evaluate_files_roundtrip(tmp_path):
+    (tmp_path / "r.json").write_text(json.dumps(RESULT), encoding="utf-8")
+    (tmp_path / "l.json").write_text(json.dumps(LABELS), encoding="utf-8")
+    assert evaluate_files(tmp_path / "r.json", tmp_path / "l.json")["candidates_unchanged"] is True
+
+
+def _frames(samples_len, rate=16000):
+    """YAMNet 규칙: 길이 T → floor((T-0.96)/0.48)+1 프레임. 마지막 프레임 이후 자투리는 없다."""
+    ms = samples_len * 1000 / rate
+    n = int((ms - 960) // 480) + 1 if ms >= 960 else 1  # 짧은 입력도 모델은 1프레임(패딩)을 낸다고 가정
+    return [[0.9, 0.1]] * n, ["Thump, thud", "Speech"]
+
+
+def test_shot_unit_patches_never_cross_cut_and_use_absolute_ms(monkeypatch):
+    from audio_events import yamnet
+    monkeypatch.setattr(yamnet, "_scores", lambda samples: _frames(len(samples)))
+    shots = [{"shot_id": "S1", "start_ms": 0, "end_ms": 1500}, {"shot_id": "S2", "start_ms": 1500, "end_ms": 3000}]
+    patches, short = yamnet.patches_by_shot([0.0] * 48000, 16000, shots)
+    assert short == []
+    assert all(p["end_ms"] <= 1500 for p in patches if p["start_ms"] < 1500)
+    assert [(p["start_ms"], p["end_ms"]) for p in patches] == [(0, 960), (480, 1440), (1500, 2460), (1980, 2940)]
+
+
+def test_whole_wav_grid_crosses_cut_but_shot_unit_does_not(monkeypatch):
+    from audio_events import yamnet
+    whole = yamnet.patches_from_scores([[0.9, 0.1]] * 3, ["a", "b"], 2000)  # 0~960, 480~1440, 960~1920
+    assert any(p["start_ms"] < 1000 < p["end_ms"] for p in whole)
+    monkeypatch.setattr(yamnet, "_scores", lambda samples: _frames(len(samples)))
+    shots = [{"shot_id": "S1", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S2", "start_ms": 1000, "end_ms": 2000}]
+    by_shot, _ = yamnet.patches_by_shot([0.0] * 32000, 16000, shots)
+    assert not any(p["start_ms"] < 1000 < p["end_ms"] for p in by_shot)
+
+
+def test_shot_shorter_than_one_patch_is_skipped_and_reported(monkeypatch):
+    from audio_events import yamnet
+    monkeypatch.setattr(yamnet, "_scores", lambda samples: _frames(len(samples)))
+    shots = [{"shot_id": "S1", "start_ms": 0, "end_ms": 900}, {"shot_id": "S2", "start_ms": 900, "end_ms": 2000}]
+    patches, short = yamnet.patches_by_shot([0.0] * 32000, 16000, shots)
+    assert short == ["S1"] and all(p["start_ms"] >= 900 for p in patches)
+
+
+def _run_main(monkeypatch, tmp_path, extra):
+    from audio_events import yamnet
+    calls = {"shot": 0, "whole": 0}
+    monkeypatch.setattr(yamnet, "AVAILABLE", True)
+    monkeypatch.setattr(yamnet, "run", lambda wav: calls.__setitem__("whole", calls["whole"] + 1) or [patch(0, 960)])
+    monkeypatch.setattr(yamnet, "run_shots", lambda wav, shots: calls.__setitem__("shot", calls["shot"] + 1) or ([patch(0, 960)], ["S0009"]))
+    fake = {
+        "torch": types.SimpleNamespace(cuda=types.SimpleNamespace(is_available=lambda: False), device=lambda s: types.SimpleNamespace(type=s)),
+        "shot_split.api": types.SimpleNamespace(detect=lambda v: ([], 2.0)),
+        "fusion.visual": types.SimpleNamespace(
+            CLIP_LEN=16, TRAIN_STRIDE_SEC=0.5, load_model=lambda c, d: object(), probe_video=lambda v: {"fps": 30.0},
+            score_windows=lambda m, v, w, d: [dict(x, score=0.9) for x in w], stride_for=lambda fps: 15),
+        "speech.config": types.SimpleNamespace(WHISPER_DEVICE="cpu"),
+    }
+    for name, mod in fake.items():
+        monkeypatch.setitem(sys.modules, name, mod)
+    import fusion.run as run
+    monkeypatch.setattr(run, "prepare_audio", lambda v, w: tmp_path / "a.wav")
+    monkeypatch.setattr(run, "transcribe", lambda w, s, work: [])
+    out = tmp_path / "out.json"
+    monkeypatch.setattr(sys, "argv", ["run", "v.mp4", "--ckpt", "c.pt", "--out", str(out), *extra])
+    run.main()
+    return json.loads(out.read_text(encoding="utf-8")), calls
+
+
+def test_main_defaults_to_shot_unit_and_saves_patches(monkeypatch, tmp_path):
+    result, calls = _run_main(monkeypatch, tmp_path, [])
+    assert calls == {"shot": 1, "whole": 0}
+    assert result["audio_patches"] and result["audio_short_shots"] == ["S0009"]
+    assert result["settings"]["audio_unit"] == "shot"
+
+
+def test_main_whole_unit_option(monkeypatch, tmp_path):
+    result, calls = _run_main(monkeypatch, tmp_path, ["--audio-unit", "whole"])
+    assert calls == {"shot": 0, "whole": 1} and result["settings"]["audio_unit"] == "whole"

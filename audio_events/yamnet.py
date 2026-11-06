@@ -35,12 +35,20 @@ def patches_from_scores(scores, class_names, duration_ms):
     return [p for p in patches if p["end_ms"] > p["start_ms"]]
 
 
+def class_names(text):
+    """class_map.csv 본문 → 클래스 이름. 이름에 쉼표가 있어(\"Thump, thud\") csv로 읽는다."""
+    import csv
+    import io
+
+    return [row[2] for row in list(csv.reader(io.StringIO(text)))[1:]]
+
+
 def _scores(samples):
     """모델 추론 한 번. (패치별 521 클래스 확률, 클래스 이름)을 반환한다."""
     model = _load()
     scores, _, _ = model(samples)
     with open(model.class_map_path().numpy()) as f:
-        names = [line.split(",")[2].strip().strip('"') for line in list(f)[1:]]
+        names = class_names(f.read())
     return scores.numpy().tolist(), names
 
 

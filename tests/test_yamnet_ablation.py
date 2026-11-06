@@ -133,3 +133,9 @@ def test_main_defaults_to_shot_unit_and_saves_patches(monkeypatch, tmp_path):
 def test_main_whole_unit_option(monkeypatch, tmp_path):
     result, calls = _run_main(monkeypatch, tmp_path, ["--audio-unit", "whole"])
     assert calls == {"shot": 0, "whole": 1} and result["settings"]["audio_unit"] == "whole"
+
+
+def test_class_map_keeps_names_that_contain_commas():
+    from audio_events.yamnet import class_names
+    text = 'index,mid,display_name\n0,/m/09x0r,Speech\n1,/m/x,"Thump, thud"\n2,/m/y,"Inside, small room"\n'
+    assert class_names(text) == ["Speech", "Thump, thud", "Inside, small room"]

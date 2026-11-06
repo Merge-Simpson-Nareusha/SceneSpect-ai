@@ -1,4 +1,4 @@
-"""YAMNet 적용/미적용 비교. python -m fusion.ablation RESULT.json LABELS.json  또는  RESULTS_DIR LABELS_DIR (LABELS: {"S0001": true, ...})"""
+"""YAMNet 적용/미적용 비교. python -m fusion.ablation RESULT.json LABELS.json  또는  RESULTS_DIR LABELS_DIR [--shots shots.json] [--sweep 0.1,0.3]"""
 import json
 import sys
 from pathlib import Path
@@ -59,15 +59,40 @@ def pool(results, labels, gap_ms=1000):
     return merged, merged_labels
 
 
-def evaluate_dirs(results_dir, labels_dir, threshold=None, audio_threshold=None):
-    """같은 이름(K001.json)의 결과·라벨 파일을 짝지어 합산 지표를 낸다."""
+def evaluate_dirs(results_dir, labels_dir, threshold=None, audio_threshold=None, reference_shots=None, tol_ms=100):
+    """같은 이름(K001.json)의 결과·라벨 파일을 짝지어 합산 지표를 낸다.
+    숏이 라벨과 맞지 않는 클립은 건너뛰고 skipped_clips에 이유를 남긴다. reference_shots({클립: 숏 목록})가 있으면 구간도 tol_ms 안에서 비교한다."""
     load = lambda p: json.loads(Path(p).read_text(encoding="utf-8"))
-    names = sorted(p.name for p in Path(results_dir).glob("*.json") if (Path(labels_dir) / p.name).exists())
-    if not names:
-        raise ValueError("짝이 맞는 결과·라벨 파일이 없다")
-    merged, labels = pool({n[:-5]: load(Path(results_dir) / n) for n in names},
-                          {n[:-5]: load(Path(labels_dir) / n) for n in names})
-    return {"clips": len(names), **ablate(merged, labels, threshold, audio_threshold)}
+    results, labels, skipped = {}, {}, []
+    for path in sorted(Path(results_dir).glob("*.json")):
+        cid, lab = path.stem, Path(labels_dir) / path.name
+        if not lab.exists():
+            skipped.append({"clip": cid, "reason": "라벨 없음"})
+            continue
+        r, l = load(path), load(lab)
+        if {s["shot_id"] for s in r["shots"]} != set(l):
+            skipped.append({"clip": cid, "reason": "숏 ID 불일치"})
+            continue
+        if reference_shots is not None and not _same_shots(r["shots"], reference_shots.get(cid), tol_ms):
+            skipped.append({"clip": cid, "reason": "숏 구간 불일치"})
+            continue
+        results[cid], labels[cid] = r, l
+    if not results:
+        raise ValueError(f"평가할 클립이 없다: {skipped}")
+    merged, merged_labels = pool(results, labels)
+    return {"clips": len(results), "skipped_clips": skipped, **ablate(merged, merged_labels, threshold, audio_threshold)}
+
+
+def _same_shots(shots, reference, tol_ms):
+    if reference is None or len(shots) != len(reference):
+        return False
+    return all(a["shot_id"] == b["shot_id"] and abs(a["start_ms"] - b["start_ms"]) <= tol_ms and abs(a["end_ms"] - b["end_ms"]) <= tol_ms
+               for a, b in zip(shots, reference))
+
+
+def sweep_dirs(results_dir, labels_dir, audio_thresholds, **kwargs):
+    """audio_threshold마다 evaluate_dirs를 돌린다. 모델을 다시 돌리지 않고 JSON만 읽는다."""
+    return [evaluate_dirs(results_dir, labels_dir, audio_threshold=t, **kwargs) for t in audio_thresholds]
 
 
 def evaluate_files(result_path, labels_path, threshold=None):
@@ -76,6 +101,19 @@ def evaluate_files(result_path, labels_path, threshold=None):
 
 
 if __name__ == "__main__":
-    first = Path(sys.argv[1])
-    out = evaluate_dirs(*sys.argv[1:3]) if first.is_dir() else evaluate_files(*sys.argv[1:3])
+    import argparse
+
+    p = argparse.ArgumentParser()
+    p.add_argument("results")
+    p.add_argument("labels")
+    p.add_argument("--shots", type=Path, help="라벨링 때의 shots.json. 주면 숏 구간도 비교한다")
+    p.add_argument("--sweep", help="쉼표로 구분한 audio_threshold 목록 예: 0.05,0.1,0.3")
+    a = p.parse_args()
+    ref = json.loads(a.shots.read_text(encoding="utf-8")) if a.shots else None
+    if Path(a.results).is_dir() and a.sweep:
+        out = sweep_dirs(a.results, a.labels, [float(x) for x in a.sweep.split(",")], reference_shots=ref)
+    elif Path(a.results).is_dir():
+        out = evaluate_dirs(a.results, a.labels, reference_shots=ref)
+    else:
+        out = evaluate_files(a.results, a.labels)
     print(json.dumps(out, ensure_ascii=False, indent=2))

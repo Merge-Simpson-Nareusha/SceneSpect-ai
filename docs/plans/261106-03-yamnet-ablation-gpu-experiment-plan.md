@@ -39,7 +39,7 @@
 - TF가 GPU를 잡으면 12 GB 예산을 깬다. CPU 고정이 적용됐는지 `nvidia-smi`로 확인.
 
 ## 8. 서버 설치와 실행 지침 (YAMNet 있는 버전 / 없는 버전)
-**진행 상태(2026-11-06)**: 사용자가 브라우저 접속을 허용했으나 `10.80.160.148:8888`이 응답하지 않았다(`curl` 8초 시간 초과, 이 Mac은 교내망 밖 `192.168.0.x`). 교내망에서 다시 시도해야 한다. 업로드 묶음은 준비됨: `gpu-bundle/yamnet-eval-261106.zip`(187 MB)을 9 MB 조각 20개(`gpu-bundle/parts/`)로 나눴다(브라우저 업로드 도구가 한 번에 10 MB 미만만 받는다). 서버에서 조각을 합치고 `tools/server_eval_setup.sh`로 설치·확인한다.
+**진행 상태(2026-11-06)**: 사용자가 브라우저 접속을 허용했으나 `10.80.160.148:8888`이 응답하지 않았다(`curl` 8초 시간 초과, 이 Mac은 교내망 밖 `192.168.0.x`). 교내망에서 다시 시도해야 한다. 업로드 묶음은 준비됨: `gpu-bundle/yamnet-eval-261106.zip`(187 MB)을 9 MB 조각 20개(`gpu-bundle/parts/`)로 나눴다(브라우저 업로드 도구가 한 번에 10 MB 미만만 받는다). 서버 에이전트에게는 번들 루트의 `RUN-GUIDE.md`(원본 `261106-05-yamnet-eval-run-guide.md`)를 따르라고 지시한다. 조각 합치기·설치(승인 후 `.venv-eval`)·숏 일치 확인은 `tools/server_eval_setup.sh`, 무결성은 `yamnet-eval-261106.sha256`로 확인한다.
 
 요구사항은 `requirements-gpu.txt`에 반영했다. 접속은 사용자가 브라우저를 열어 달라고 요청한 뒤에만 한다.
 
@@ -49,8 +49,8 @@
 4. **GPU 규칙**: R(2+1)D-18만 CUDA를 쓴다. TF는 코드가 CPU로 고정한다. 실행 중 `nvidia-smi`로 VRAM이 12 GB 이하인지 확인한다. 환경 확인: `python -c "import torch,tensorflow_hub;print(torch.cuda.is_available())"`.
 5. **숏 일치 확인**: 클립 1개를 `python -m fusion.run clip.mp4 --ckpt ... --out t.json --skip-speech` 로 실행해 `t.json`의 `shots`가 `data/korean-eval/shots.json`의 같은 클립과 같은지 비교한다. 다르면 중단하고 보고한다.
 6. **전체 실행**: `python tools/run_eval_batch.py --data data/korean-eval --ckpt models/r2plus1d18/best_randomsplit.pt --out outputs/eval`. 같은 코드·체크포인트로 `yamnet`(YAMNet 적용)과 `no-yamnet`(`--skip-audio`) 두 폴더를 만든다. 이미 있는 결과는 건너뛴다. 클립별 실행 시간은 `outputs/eval/timing.json`.
-7. **평가**: `python -m fusion.ablation outputs/eval/yamnet data/korean-eval/labels`. 출력의 `visual_only`(YAMNet 없는 버전)와 `with_yamnet`을 비교하고, `candidates_unchanged`가 `true`인지 먼저 본다. `no-yamnet` 폴더의 `events`와 `yamnet` 폴더의 후보 숏이 같은지도 확인한다.
-8. **임계값**: 기본 `--audio-threshold 0.3`. 하한 스윕은 `fusion.ablation`이 JSON만 읽으므로 모델을 다시 돌릴 필요 없이 `evaluate_dirs(..., audio_threshold=값)`로 0.05·0.1·0.2·0.3·0.5를 비교한다.
+7. **평가**: `python -m fusion.ablation outputs/eval/yamnet data/korean-eval/labels --shots data/korean-eval/shots.json`(숏이 라벨과 다른 클립은 건너뛰고 `skipped_clips`에 기록). 출력의 `visual_only`(YAMNet 없는 버전)와 `with_yamnet`을 비교하고, `candidates_unchanged`가 `true`인지 먼저 본다. `no-yamnet` 폴더의 `events`와 `yamnet` 폴더의 후보 숏이 같은지도 확인한다.
+8. **임계값**: 기본 `--audio-threshold 0.3`. 하한 스윕은 `fusion.ablation`이 JSON만 읽으므로 모델을 다시 돌릴 필요 없이 `--sweep 0.05,0.1,0.2,0.3,0.5`로 비교한다.
 9. **보고**: 결과를 `docs/reports/`에 `MMNN-` 이름으로 저장하고 합격 기준(§5)과 대조한다.
 
 ## 9. 결과가 예상보다 낮을 때의 전환 계획 (사용자 결정: 실제 싸움 자료로)

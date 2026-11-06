@@ -2,6 +2,7 @@
 import json
 import sys
 import types
+from pathlib import Path
 
 import pytest
 
@@ -193,3 +194,61 @@ def test_evaluate_dirs_pools_matching_files(tmp_path):
         (tmp_path / "res" / f"{cid}.json").write_text(json.dumps(_clip(2000, 0.9, patch_ms)), encoding="utf-8")
         (tmp_path / "lab" / f"{cid}.json").write_text(json.dumps({"S0001": True}), encoding="utf-8")
     assert evaluate_dirs(tmp_path / "res", tmp_path / "lab")["with_yamnet"]["supported_rate_violent"] == 0.5
+
+
+def _write_clip(tmp_path, cid, shot_ids, labels_ids=None, shot_end=2000):
+    (tmp_path / "res").mkdir(exist_ok=True)
+    (tmp_path / "lab").mkdir(exist_ok=True)
+    result = {"shots": [{"shot_id": i, "start_ms": n * shot_end, "end_ms": (n + 1) * shot_end} for n, i in enumerate(shot_ids)],
+              "windows": [win(i, n * shot_end, (n + 1) * shot_end, 0.9) for n, i in enumerate(shot_ids)],
+              "audio_patches": [], "settings": {"threshold": 0.5}}
+    (tmp_path / "res" / f"{cid}.json").write_text(json.dumps(result), encoding="utf-8")
+    (tmp_path / "lab" / f"{cid}.json").write_text(json.dumps({i: True for i in (labels_ids or shot_ids)}), encoding="utf-8")
+
+
+def test_evaluate_dirs_skips_clip_whose_shots_do_not_match_labels(tmp_path):
+    from fusion.ablation import evaluate_dirs
+    _write_clip(tmp_path, "K001", ["S0001"])
+    _write_clip(tmp_path, "K002", ["S0001", "S0002"], labels_ids=["S0001"])  # 서버가 숏을 하나 더 나눈 경우
+    out = evaluate_dirs(tmp_path / "res", tmp_path / "lab")
+    assert out["clips"] == 1 and out["skipped_clips"] == [{"clip": "K002", "reason": "숏 ID 불일치"}]
+
+
+def test_evaluate_dirs_skips_clip_when_shot_times_differ_from_reference(tmp_path):
+    from fusion.ablation import evaluate_dirs
+    _write_clip(tmp_path, "K001", ["S0001"])
+    _write_clip(tmp_path, "K002", ["S0001"])
+    ref = {"K001": [{"shot_id": "S0001", "start_ms": 0, "end_ms": 2000}],
+           "K002": [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1500}]}  # 라벨링 때와 구간이 다르다
+    out = evaluate_dirs(tmp_path / "res", tmp_path / "lab", reference_shots=ref)
+    assert out["clips"] == 1 and out["skipped_clips"][0]["clip"] == "K002" and "구간" in out["skipped_clips"][0]["reason"]
+
+
+def test_evaluate_dirs_fails_when_every_clip_is_skipped(tmp_path):
+    from fusion.ablation import evaluate_dirs
+    _write_clip(tmp_path, "K001", ["S0001", "S0002"], labels_ids=["S0001"])
+    with pytest.raises(ValueError):
+        evaluate_dirs(tmp_path / "res", tmp_path / "lab")
+
+
+def test_sweep_dirs_returns_one_entry_per_audio_threshold(tmp_path):
+    from fusion.ablation import sweep_dirs
+    _write_clip(tmp_path, "K001", ["S0001"])
+    out = sweep_dirs(tmp_path / "res", tmp_path / "lab", [0.1, 0.5])
+    assert [o["audio_threshold"] for o in out] == [0.1, 0.5] and all(o["candidates_unchanged"] for o in out)
+
+
+def test_batch_stops_at_first_failure_unless_keep_going(monkeypatch, tmp_path):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import run_eval_batch
+    (tmp_path / "manifest.json").write_text(json.dumps([{"clip_id": "K001", "file": "videos/K001.mp4"}, {"clip_id": "K002", "file": "videos/K002.mp4"}]), encoding="utf-8")
+    calls = []
+    monkeypatch.setattr(run_eval_batch.subprocess, "run", lambda cmd: calls.append(cmd) or types.SimpleNamespace(returncode=1))
+    monkeypatch.setattr(sys, "argv", ["b", "--data", str(tmp_path), "--ckpt", "c.pt", "--out", str(tmp_path / "o")])
+    with pytest.raises(SystemExit) as e:
+        run_eval_batch.main()
+    assert "K001" in str(e.value.code) and len(calls) == 1  # 문자열 종료 메시지는 종료 코드 1로 나간다
+    calls.clear()
+    monkeypatch.setattr(sys, "argv", ["b", "--data", str(tmp_path), "--ckpt", "c.pt", "--out", str(tmp_path / "o2"), "--keep-going"])
+    run_eval_batch.main()
+    assert len(calls) == 4  # 클립 2개 × 버전 2개

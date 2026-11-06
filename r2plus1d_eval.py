@@ -429,10 +429,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--size", default=112, type=int)
     parser.add_argument("--threshold", default=0.5, type=float)
     parser.add_argument("--calibration-root", type=Path)
-    parser.add_argument("--calibration-split", default="test")
+    parser.add_argument("--calibration-split")  # 필수(--calibration-root와 함께): test로 threshold를 고르면 평가 누수
     parser.add_argument("--min-recall", default=0.9, type=float)
     parser.add_argument("--run-id")
-    return parser.parse_args()
+    args = parser.parse_args()
+    if args.calibration_root and not args.calibration_split:
+        parser.error("--calibration-root에는 --calibration-split이 필요합니다 (보통 validation, test는 threshold 선택에 쓰지 않는다)")
+    return args
 
 
 if __name__ == "__main__":

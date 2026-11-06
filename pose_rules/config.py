@@ -13,3 +13,8 @@ class Config:
     push_frames: int = 3  # 밀침 근접 유지 최소 프레임
     tau: float = 1.0  # 클립 판정 점수 임계
     target_fps: float = 10.0  # 분석 fps
+
+
+# RWF-2000 train 탐색에서 고른 값 (이슈 #13, docs/reports/261024-04-yolo26-pose-rwf2000-validation 기록).
+# 기본값은 바꾸지 않는다: pose는 보류 상태이고 Config()를 탐색 시작점(tune/pipeline)이 쓴다.
+TUNED_RWF2000 = Config(theta_d=0.9, theta_v=1.5, theta_r=0.5, theta_p=0.2, tau=1.0)

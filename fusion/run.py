@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from .evidence import build_events
+from .evidence import AUDIO_THRESHOLD, build_events
 from .timeline import shot_windows, shots_from_cuts, to_ms
 
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
@@ -71,6 +71,7 @@ def main():
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
+    p.add_argument("--audio-threshold", type=float, default=AUDIO_THRESHOLD)
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
 
@@ -115,7 +116,7 @@ def main():
         patches, short_shots = yamnet.run_shots(wav, shots)
     else:
         patches = yamnet.run(wav)
-    events = build_events(shots, scored, patches, segments, a.threshold, audio_ran)
+    events = build_events(shots, scored, patches, segments, a.threshold, audio_ran, a.audio_threshold)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
@@ -123,7 +124,7 @@ def main():
         "windows": scored, "decode_failed_windows": failed, "events": events,
         "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
-                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_track": wav is not None, "video_meta": meta,
+                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
                      "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
                                   "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},
     }, ensure_ascii=False, indent=2), encoding="utf-8")

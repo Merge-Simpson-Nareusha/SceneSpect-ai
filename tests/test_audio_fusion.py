@@ -26,13 +26,6 @@ def test_patch_touching_boundary_does_not_support():
     assert ev[0]["evidence_status"] == "visual_only"
 
 
-@pytest.mark.xfail(strict=True, reason="패치 label/score 필터 없음")
-def test_non_impact_patch_does_not_support_violence():
-    ev = build_events(SHOTS, HIT_S1, [patch(0, 960, "Speech", 0.9)], [], 0.5, True)
-    assert ev[0]["evidence_status"] == "visual_only"
-
-
-@pytest.mark.xfail(strict=True, reason="패치 label/score 필터 없음")
 def test_low_score_patch_in_quiet_shot_makes_no_event():
     ev = build_events(SHOTS, NONE_S1, [patch(0, 960, "Silence", 0.05)], [], 0.5, True)
     assert ev == []
@@ -51,9 +44,9 @@ def test_separate_patches_stay_separate_events():
 
 def test_patches_from_scores_grid_and_clip():
     from audio_events.yamnet import patches_from_scores
-    names = ["a", "b"]
+    names = ["Slam", "Shout"]
     ps = patches_from_scores([[0.9, 0.1], [0.2, 0.8], [0.6, 0.4]], names, 1700)
-    assert [(p["start_ms"], p["end_ms"], p["label"]) for p in ps] == [(0, 960, "a"), (480, 1440, "b"), (960, 1700, "a")]
+    assert [(p["start_ms"], p["end_ms"], p["label"]) for p in ps] == [(0, 960, "Slam"), (480, 1440, "Shout"), (960, 1700, "Slam")]
 
 
 def test_run_rejects_non_16k_mono(tmp_path):
@@ -65,9 +58,15 @@ def test_run_rejects_non_16k_mono(tmp_path):
         yamnet.run(wav)
 
 
-@pytest.mark.xfail(strict=True, reason="겹침 허용 오차 없음(1ms도 지지로 계산)")
-def test_one_ms_overlap_is_not_support():
-    ev = build_events(SHOTS, HIT_S1, [patch(999, 1959)], [], 0.5, True)
+def test_patch_at_audio_threshold_supports_and_below_does_not():
+    from fusion.evidence import AUDIO_THRESHOLD
+    at = build_events(SHOTS, HIT_S1, [patch(0, 960, "Slam", AUDIO_THRESHOLD)], [], 0.5, True)
+    below = build_events(SHOTS, HIT_S1, [patch(0, 960, "Slam", AUDIO_THRESHOLD - 0.01)], [], 0.5, True)
+    assert (at[0]["evidence_status"], below[0]["evidence_status"]) == ("audio_supported", "visual_only")
+
+
+def test_audio_threshold_argument_overrides_default():
+    ev = build_events(SHOTS, HIT_S1, [patch(0, 960, "Slam", 0.6)], [], 0.5, True, audio_threshold=0.7)
     assert ev[0]["evidence_status"] == "visual_only"
 
 

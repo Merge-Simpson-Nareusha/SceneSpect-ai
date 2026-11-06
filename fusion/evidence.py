@@ -1,6 +1,10 @@
 """Late Fusion: 261015-04 §4 표. 점수 가중합 없이 구간 겹침만 본다."""
 
 
+# ASSUMPTION: 0.3은 임시값. YAMNet 확률은 sigmoid이며 validation(261106-03)으로 정하지 않았다.
+AUDIO_THRESHOLD = 0.3
+
+
 def overlap_ms(a, b):
     return max(0, min(a["end_ms"], b["end_ms"]) - max(a["start_ms"], b["start_ms"]))
 
@@ -15,10 +19,11 @@ def _row(shot_id, start, end, event_type, status, score, audio, spans):
     }
 
 
-def build_events(shots, windows, patches, segments, threshold, audio_ran):
+def build_events(shots, windows, patches, segments, threshold, audio_ran, audio_threshold=AUDIO_THRESHOLD):
     """windows: [{shot_id,start_ms,end_ms,score}]. 겹침은 같은 숏 안에서만 계산한다.
     위협 발화(R-VERBAL)는 수정 중이라 행을 만들지 않고 전사 구간만 붙인다."""
     rows, covered = [], set()
+    patches = [p for p in patches if p["score"] >= audio_threshold]  # 충격 클래스 점수가 낮은 패치는 근거가 아니다
     for w in windows:
         if w["score"] < threshold:
             continue

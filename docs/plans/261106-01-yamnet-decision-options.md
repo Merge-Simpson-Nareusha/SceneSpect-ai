@@ -1,5 +1,7 @@
 # YAMNet 음향 경로 미결 항목 결정안 (2026-11-06)
 
+> 갱신: E4 클래스는 5개(Shout, Yell, Screaming, Slap, Slam)로 사용자 확정, D6은 E4와 합쳐 "숏 안 패치 1개 이상"으로 재정의. 상세는 `docs/handoff/261106-02-yamnet-ablation-decisions.md`. 아래 표는 결정 당시 선택지 기록이다.
+
 원칙 문서(`261015-04-multimodal-fusion.md` §8)에서 미결인 항목과 권장안이다. 사용자 확정 전에는 코드에 반영하지 않는다.
 
 ## 이미 원칙이 있어 구현한 것

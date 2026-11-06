@@ -3,7 +3,7 @@ import json
 import sys
 from pathlib import Path
 
-from .evidence import build_events
+from .evidence import AUDIO_THRESHOLD, build_events
 
 
 def _rate(num, den):
@@ -30,17 +30,18 @@ def _metrics(events, shots, labels, audio_ran):
     }
 
 
-def ablate(result, labels, threshold=None):
+def ablate(result, labels, threshold=None, audio_threshold=None):
     """같은 영상 점수로 YAMNet 없이/있이 build_events를 돌려 지표를 비교한다."""
     ids = [s["shot_id"] for s in result["shots"]]
     if any(i not in labels for i in ids):
         raise ValueError(f"라벨 없는 숏: {[i for i in ids if i not in labels]}")
     thr = result["settings"]["threshold"] if threshold is None else threshold
+    at = result["settings"].get("audio_threshold", AUDIO_THRESHOLD) if audio_threshold is None else audio_threshold
     off = build_events(result["shots"], result["windows"], [], [], thr, False)
-    on = build_events(result["shots"], result["windows"], result["audio_patches"], [], thr, True)
+    on = build_events(result["shots"], result["windows"], result["audio_patches"], [], thr, True, at)
     a, b = _metrics(off, ids, labels, False), _metrics(on, ids, labels, True)
     same = a.pop("_candidates") == b.pop("_candidates")
-    return {"threshold": thr, "candidates_unchanged": same, "visual_only": a, "with_yamnet": b}
+    return {"threshold": thr, "audio_threshold": at, "candidates_unchanged": same, "visual_only": a, "with_yamnet": b}
 
 
 def evaluate_files(result_path, labels_path, threshold=None):

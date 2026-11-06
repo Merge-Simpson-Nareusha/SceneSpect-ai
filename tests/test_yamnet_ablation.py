@@ -67,7 +67,7 @@ def _frames(samples_len, rate=16000):
     """YAMNet 규칙: 길이 T → floor((T-0.96)/0.48)+1 프레임. 마지막 프레임 이후 자투리는 없다."""
     ms = samples_len * 1000 / rate
     n = int((ms - 960) // 480) + 1 if ms >= 960 else 1  # 짧은 입력도 모델은 1프레임(패딩)을 낸다고 가정
-    return [[0.9, 0.1]] * n, ["Thump, thud", "Speech"]
+    return [[0.9, 0.1]] * n, ["Slam", "Speech"]
 
 
 def test_shot_unit_patches_never_cross_cut_and_use_absolute_ms(monkeypatch):
@@ -82,7 +82,7 @@ def test_shot_unit_patches_never_cross_cut_and_use_absolute_ms(monkeypatch):
 
 def test_whole_wav_grid_crosses_cut_but_shot_unit_does_not(monkeypatch):
     from audio_events import yamnet
-    whole = yamnet.patches_from_scores([[0.9, 0.1]] * 3, ["a", "b"], 2000)  # 0~960, 480~1440, 960~1920
+    whole = yamnet.patches_from_scores([[0.9, 0.1]] * 3, ["Slam", "Speech"], 2000)  # 0~960, 480~1440, 960~1920
     assert any(p["start_ms"] < 1000 < p["end_ms"] for p in whole)
     monkeypatch.setattr(yamnet, "_scores", lambda samples: _frames(len(samples)))
     shots = [{"shot_id": "S1", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S2", "start_ms": 1000, "end_ms": 2000}]
@@ -127,7 +127,7 @@ def test_main_defaults_to_shot_unit_and_saves_patches(monkeypatch, tmp_path):
     result, calls = _run_main(monkeypatch, tmp_path, [])
     assert calls == {"shot": 1, "whole": 0}
     assert result["audio_patches"] and result["audio_short_shots"] == ["S0009"]
-    assert result["settings"]["audio_unit"] == "shot"
+    assert result["settings"]["audio_unit"] == "shot" and result["settings"]["audio_threshold"] == 0.3
 
 
 def test_main_whole_unit_option(monkeypatch, tmp_path):
@@ -139,3 +139,23 @@ def test_class_map_keeps_names_that_contain_commas():
     from audio_events.yamnet import class_names
     text = 'index,mid,display_name\n0,/m/09x0r,Speech\n1,/m/x,"Thump, thud"\n2,/m/y,"Inside, small room"\n'
     assert class_names(text) == ["Speech", "Thump, thud", "Inside, small room"]
+
+
+def test_patch_label_is_best_target_class_even_when_speech_dominates():
+    from audio_events.yamnet import TARGET_CLASSES, patches_from_scores
+    assert TARGET_CLASSES == ("Shout", "Yell", "Screaming", "Slap, smack", "Slam")
+    names = ["Speech", "Shout", "Slap, smack", "Music"]
+    ps = patches_from_scores([[0.95, 0.05, 0.2, 0.9]], names, 960)
+    assert (ps[0]["label"], ps[0]["score"]) == ("Slap, smack", 0.2)  # Speech·Music은 후보가 아니다
+
+
+def test_patches_need_at_least_one_target_class():
+    from audio_events.yamnet import patches_from_scores
+    with pytest.raises(ValueError):
+        patches_from_scores([[0.9, 0.1]], ["Speech", "Music"], 960)
+
+
+def test_ablation_audio_threshold_changes_support():
+    low = ablate(RESULT, LABELS, audio_threshold=0.1)["with_yamnet"]["review_rows"]
+    high = ablate(RESULT, LABELS, audio_threshold=0.9)["with_yamnet"]["review_rows"]
+    assert (low, high) == (4, 2)  # 0.8 패치가 임계값 0.9에서 모두 탈락

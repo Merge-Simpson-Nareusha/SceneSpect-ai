@@ -5,6 +5,8 @@ SAMPLE_RATE = 16000  # CONTRACT: 입력은 16 kHz 모노. extract_audio 산출�
 PATCH_MS = 960
 HOP_MS = 480
 MODEL_URL = "https://tfhub.dev/google/yamnet/1"
+# CONTRACT: 음향 근거로 쓰는 AudioSet 클래스 5개. 사용자 확정. AudioSet에는 Punch가 없고 Slap은 "Slap, smack"이다.
+TARGET_CLASSES = ("Shout", "Yell", "Screaming", "Slap, smack", "Slam")
 
 # WHY: 의존성이 없으면 False. fusion이 audio_not_run으로 기록하게 하려는 것이다.
 AVAILABLE = find_spec("tensorflow") is not None and find_spec("tensorflow_hub") is not None
@@ -25,10 +27,13 @@ def _load():
 
 
 def patches_from_scores(scores, class_names, duration_ms):
-    """scores[N][521] → 패치 목록. 마지막 패치는 오디오 길이로 자른다."""
+    """scores[N][521] → 패치 목록. label·score는 TARGET_CLASSES 중 최고 클래스이며 Speech 등은 보지 않는다."""
+    targets = [i for i, n in enumerate(class_names) if n in TARGET_CLASSES]
+    if not targets:
+        raise ValueError("TARGET_CLASSES가 클래스 목록에 없다")
     patches = []
     for i, row in enumerate(scores):
-        top = max(range(len(row)), key=row.__getitem__)
+        top = max(targets, key=row.__getitem__)
         start = i * HOP_MS  # CONTRACT: 시각 단위는 ms 정수. wav 0초 = 영상 0초.
         patches.append({"start_ms": start, "end_ms": min(start + PATCH_MS, duration_ms),
                         "label": class_names[top], "score": float(row[top])})

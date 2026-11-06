@@ -110,3 +110,11 @@ def test_check_dataset_reports_missing_class(tmp_path):
     (tmp_path / "manifests" / "manifest.jsonl").write_text(json.dumps({"split": "train", "label": 0, "file_path": "x.mp4"}))
     with pytest.raises(ValueError, match="폭력/비폭력"):
         check_dataset(tmp_path)
+
+
+def test_tuned_rwf2000_preset_keeps_defaults_unchanged():
+    from pose_rules.config import TUNED_RWF2000, Config
+
+    assert (Config().theta_d, Config().theta_r, Config().theta_p) == (0.6, 0.8, 0.3)
+    t = TUNED_RWF2000
+    assert (t.theta_d, t.theta_v, t.theta_r, t.theta_p, t.tau) == (0.9, 1.5, 0.5, 0.2, 1.0)

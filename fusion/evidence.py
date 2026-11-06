@@ -1,6 +1,10 @@
 """Late Fusion: 261015-04 §4 표. 점수 가중합 없이 구간 겹침만 본다."""
 
 
+# ASSUMPTION: 0.3은 임시값. YAMNet 확률은 sigmoid이며 validation(261106-03)으로 정하지 않았다.
+AUDIO_THRESHOLD = 0.3
+
+
 def overlap_ms(a, b):
     return max(0, min(a["end_ms"], b["end_ms"]) - max(a["start_ms"], b["start_ms"]))
 
@@ -15,10 +19,11 @@ def _row(shot_id, start, end, event_type, status, score, audio, spans):
     }
 
 
-def build_events(shots, windows, patches, segments, threshold, audio_ran):
+def build_events(shots, windows, patches, segments, threshold, audio_ran, audio_threshold=AUDIO_THRESHOLD):
     """windows: [{shot_id,start_ms,end_ms,score}]. 겹침은 같은 숏 안에서만 계산한다.
     위협 발화(R-VERBAL)는 수정 중이라 행을 만들지 않고 전사 구간만 붙인다."""
     rows, covered = [], set()
+    patches = [p for p in patches if p["score"] >= audio_threshold]  # 충격 클래스 점수가 낮은 패치는 근거가 아니다
     for w in windows:
         if w["score"] < threshold:
             continue
@@ -32,10 +37,16 @@ def build_events(shots, windows, patches, segments, threshold, audio_ran):
         for shot in shots:
             if shot["shot_id"] in covered:
                 continue
-            for p in patches:
-                if overlap_ms(shot, p) > 0:
-                    rows.append(_row(shot["shot_id"], max(p["start_ms"], shot["start_ms"]),
-                                     min(p["end_ms"], shot["end_ms"]), "unverified_impact",
-                                     "audio_only_unverified", None, [p],
-                                     [s for s in segments if overlap_ms(shot, s) > 0]))
+            groups = []  # [start, end, patches]
+            for p in sorted((p for p in patches if overlap_ms(shot, p) > 0), key=lambda p: p["start_ms"]):
+                start, end = max(p["start_ms"], shot["start_ms"]), min(p["end_ms"], shot["end_ms"])
+                if groups and start <= groups[-1][1]:  # 홉 0.48s로 겹친 패치는 한 이벤트로 병합
+                    groups[-1][1] = max(groups[-1][1], end)
+                    groups[-1][2].append(p)
+                else:
+                    groups.append([start, end, [p]])
+            spans = [s for s in segments if overlap_ms(shot, s) > 0]
+            for start, end, ps in groups:
+                rows.append(_row(shot["shot_id"], start, end, "unverified_impact",
+                                 "audio_only_unverified", None, ps, spans))
     return sorted(rows, key=lambda r: (r["start_ms"], r["end_ms"]))

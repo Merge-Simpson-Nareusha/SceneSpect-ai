@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한국어 평가셋 라벨 뷰어</title><link rel="stylesheet" href="common.css">
+<style>.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;padding:0 20px 30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}.card video{width:100%;background:#000;display:block}
+.card .body{padding:10px 12px}.card h3{margin:0 0 2px;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}td,th{padding:3px 4px;border-top:1px solid var(--line);text-align:left}
+.bar{padding:0 20px 10px;display:flex;gap:10px;flex-wrap:wrap}</style></head>
+<body><header><h1>한국어 평가셋 · 라벨 뷰어</h1><nav><a href="index.html">전체 보기</a><a href="edit.html">라벨 수정</a></nav><span class="muted">AI 임시 라벨은 노란 배지, 사람이 고친 라벨은 초록 배지</span></header>
+<div class="stats" id="stats"></div>
+<div class="bar"><select id="fc"><option value="">카테고리 전체</option></select><select id="fs"><option value="">출처 전체</option><option value="ai">AI 임시만</option><option value="human">사람 확정만</option></select><select id="fv"><option value="">폭력 여부 전체</option><option value="1">폭력 숏 포함</option><option value="0">폭력 숏 없음</option></select></div>
+<div class="grid" id="grid"></div>
+<script>
+const KIND={fight_real:"실제 싸움",action_staged:"연출 액션",combat_sport:"격투 스포츠",slapstick:"몸개그",none:"해당 없음"};
+let D;fetch("/api/data").then(r=>r.json()).then(d=>{D=d;init();render()}).catch(()=>{document.body.insertAdjacentHTML("beforeend","<p style='padding:20px'>서버가 필요합니다: python tools/label_server.py</p>")});
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function init(){const cats=[...new Set(D.manifest.map(m=>m.category))];document.getElementById("fc").insertAdjacentHTML("beforeend",cats.map(c=>`<option>${c}</option>`).join(""));["fc","fs","fv"].forEach(i=>document.getElementById(i).onchange=render)}
+function rows(){return Object.entries(D.labels).flatMap(([c,s])=>Object.values(s))}
+function render(){const all=rows(),v=all.filter(x=>x.violent).length,h=all.filter(x=>x.source==="human").length;
+document.getElementById("stats").innerHTML=[["클립",D.manifest.length],["숏",all.length],["폭력 숏",v],["사람 확정",h+" / "+all.length]].map(([a,b])=>`<div class="stat">${a}<b>${b}</b></div>`).join("");
+const fc=fc_.value,fs=fs_.value,fv=fv_.value;
+document.getElementById("grid").innerHTML=D.manifest.filter(m=>{const L=Object.values(D.labels[m.clip_id]||{});return(!fc||m.category===fc)&&(!fs||L.some(x=>x.source===fs))&&(!fv||(fv==="1")===L.some(x=>x.violent))}).map(card).join("")}
+const fc_=document.getElementById("fc"),fs_=document.getElementById("fs"),fv_=document.getElementById("fv");
+function card(m){const sh=D.shots[m.clip_id]||[],L=D.labels[m.clip_id]||{};
+return `<div class="card"><video id="v-${m.clip_id}" src="/data/${esc(m.file)}" controls preload="metadata"></video><div class="body">
+<h3>${m.clip_id} · ${esc(m.title)}</h3><div class="muted">${esc(m.category)} · ${esc(m.channel)} · ${esc(m.license||"")}</div>
+<table><tr><th>숏</th><th>구간</th><th>라벨</th><th>종류</th><th>출처</th></tr>${sh.map(s=>{const l=L[s.shot_id]||{};
+return `<tr><td><a href="#" onclick="play('${m.clip_id}',${s.start_ms},${s.end_ms});return false">${s.shot_id}</a></td><td>${(s.start_ms/1000).toFixed(1)}–${(s.end_ms/1000).toFixed(1)}s</td>
+<td><span class="badge ${l.violent?"b-v":"b-n"}">${l.violent?"폭력":"아님"}</span></td><td>${KIND[l.kind]||""}${l.note?` <span class="muted">${esc(l.note)}</span>`:""}</td>
+<td><span class="badge ${l.source==="human"?"b-h":"b-ai"}">${l.source==="human"?"사람":"AI"}</span></td></tr>`}).join("")}</table>
+<div style="margin-top:8px"><a href="edit.html?clip=${m.clip_id}">이 클립 라벨 수정 →</a> · <a href="${esc(m.source_url)}" target="_blank" rel="noopener">원본</a></div></div></div>`}
+function play(c,s,e){const v=document.getElementById("v-"+c);v.currentTime=s/1000;v.play();const h=()=>{if(v.currentTime>=e/1000){v.pause();v.removeEventListener("timeupdate",h)}};v.addEventListener("timeupdate",h)}
+</script></body></html>

@@ -13,7 +13,7 @@
 ## 2. 처리 순서
 1. 입력 영상 → ffprobe로 PTS 복원
 2. 숏 분할 → `shot_id`, `start_ms`, `end_ms`
-3. 시각 경로: 숏마다 프레임 16개 균등 추출 → R(2+1)D-18 점수 → 신체 폭력 후보
+3. 시각 경로: 숏마다 프레임 16개 균등 추출 → R(2+1)D-18 점수 → 신체 폭력 후보 (변경 예정: 메타데이터 fps 기준 샘플 간격, `docs/plans/261104-01-frame-sampling-by-metadata-plan.md`)
 4. 언어 경로: 전체 오디오를 모노 16 kHz WAV로 한 번 변환하고 샷 구간별로 잘라 Whisper+Silero VAD 전사
 5. 샷별 Whisper와 시각 추론을 병렬 실행 (기본 CPU int8 Whisper + GPU 영상 모델)
 6. 전사 구간은 샷 시작 시각을 더해 공통 영상 타임라인으로 복원

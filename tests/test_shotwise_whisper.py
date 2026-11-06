@@ -42,7 +42,8 @@ def test_transcribe_slices_audio_per_shot_and_restores_absolute_times(tmp_path, 
         {"shot_id": "S0002", "start_ms": 1000, "end_ms": 2000},
     ]
 
-    segments, wav = fusion_run.transcribe(tmp_path / "clip.mp4", shots, tmp_path / "work")
+    wav = fusion_run.prepare_audio(tmp_path / "clip.mp4", tmp_path / "work")
+    segments = fusion_run.transcribe(wav, shots, tmp_path / "work")
 
     assert len(loads) == 1
     assert calls == [("S0001", ("B",)), ("S0002", ("B",))]

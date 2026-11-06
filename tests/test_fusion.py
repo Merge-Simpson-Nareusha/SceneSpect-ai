@@ -52,3 +52,28 @@ def test_transcript_attached_not_event():
     seg = [{"start_ms": 0, "end_ms": 300, "text": "야"}]
     ev = build_events(SHOTS, WIN, [], seg, 0.5, True)
     assert ev[0]["transcript_span"] == seg and len(ev) == 1
+
+
+from fusion.visual import sample_windows, shot_frame_range, stride_for
+
+
+def test_stride_follows_fps():
+    assert [stride_for(f) for f in (24, 30, 60)] == [8, 10, 20]
+    assert all(abs(stride_for(f) / f - 0.331) < 0.03 for f in (24, 30, 60))
+
+
+def test_short_shot_is_uniform_single_clip():
+    (c,) = sample_windows(0, 44, stride_for(30))  # 1.5초
+    assert len(c) == 16 and c[0] == 0 and c[-1] == 44
+
+
+def test_long_shot_splits_into_stride_clips():
+    cl = sample_windows(0, 359, 10)  # 12초 @30fps
+    assert len(cl) >= 2 and all(len(c) == 16 for c in cl)
+    assert all(b - a == 10 for c in cl for a, b in zip(c, c[1:]))
+    assert cl[-1][-1] == 359 and cl[1][0] == 160  # 앞 서브클립은 겹치지 않고 이어짐
+
+
+def test_range_clamped_to_frame_count():
+    assert shot_frame_range(0, 20000, 30, 150) == (0, 149)
+    assert shot_frame_range(9000, 10000, 30, 150) == (149, 149)

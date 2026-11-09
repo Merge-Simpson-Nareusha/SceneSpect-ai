@@ -26,7 +26,7 @@ DATA_ROOT = ROOT / "data/rwf2000/extracted/RWF-2000"
 SOURCE_MANIFEST = ROOT / "runs/r2plus1d/261020-01-r2plus1d-next-steps/train-validation-manifest.jsonl"
 YOLO_RESULTS = ROOT / "runs/yolo26-pose/261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/RESULT-validation.json"
 CHECKPOINT = ROOT / "runs/r2plus1d/261024-03-rwf2000-a100-training-report/best.pt"
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "docs/reports/261109-02-rwf2000-error-review"
 THRESHOLD = 0.5
 SEED = 42
 

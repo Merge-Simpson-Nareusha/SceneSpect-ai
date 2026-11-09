@@ -27,6 +27,7 @@ outputs/
 /gpu-bundle/
 /docs/reports/261103-02-fusion-output/media/
 /docs/reports/261103-03-fusion-results-site/media/
+/docs/reports/261109-02-rwf2000-error-review/media/
 /data/korean-eval/videos/
 
 # Local-only state, datasets, checkpoints, and generated media

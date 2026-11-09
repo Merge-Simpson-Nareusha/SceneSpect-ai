@@ -1,0 +1,747 @@
+<title>폭력 후보 탐지 결과</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 레이아웃: 심의 콘솔 같은 단일 컬럼 리포트. 큰 숫자 한 곳(검출률)만 강조하고 나머지는 조용하게. */
+:root{
+  --bg:#f3f5f7; --surface:#ffffff; --ink:#15202b; --ink-2:#4a5866; --line:#d9dfe5;
+  --hit:#1f5fd1; --hit-soft:#dbe6fb;
+  --miss:#d9822b; --miss-soft:#fbe9d3;
+  --alarm:#b3322f; --alarm-soft:#f6dcdb;
+  --ok:#c4ccd4; --ok-ink:#6b7885;
+  --warn-bg:#fff6e0; --warn-line:#e3c168;
+  --font-body:"Noto Sans KR",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f161d; --surface:#17212b; --ink:#e8eef4; --ink-2:#9fb0c0; --line:#2a3744;
+    --hit:#6ea2ff; --hit-soft:#1d3358;
+    --miss:#f0a25a; --miss-soft:#47311a;
+    --alarm:#f07f7b; --alarm-soft:#4a2423;
+    --ok:#3a4856; --ok-ink:#8fa1b2;
+    --warn-bg:#2f2813; --warn-line:#7a6428;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f161d; --surface:#17212b; --ink:#e8eef4; --ink-2:#9fb0c0; --line:#2a3744;
+  --hit:#6ea2ff; --hit-soft:#1d3358;
+  --miss:#f0a25a; --miss-soft:#47311a;
+  --alarm:#f07f7b; --alarm-soft:#4a2423;
+  --ok:#3a4856; --ok-ink:#8fa1b2;
+  --warn-bg:#2f2813; --warn-line:#7a6428;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:15px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+.wrap{max-width:920px;margin:0 auto}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.3}
+h1{font-size:clamp(26px,5vw,38px);font-weight:900;letter-spacing:-.02em}
+h2{font-size:21px;font-weight:700;letter-spacing:-.01em}
+h3{font-size:15px;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+header.top{padding:44px 0 26px;border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--font-mono);font-size:12px;letter-spacing:.08em;color:var(--ink-2);text-transform:uppercase}
+.lede{margin-top:14px;color:var(--ink-2);max-width:62ch}
+.tag{display:inline-block;font-size:12px;font-weight:500;padding:2px 9px;border:1px solid var(--line);border-radius:99px;color:var(--ink-2);background:var(--surface)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+nav.toc{display:flex;flex-wrap:wrap;gap:6px 18px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+nav.toc a{color:var(--ink-2);text-decoration:none}
+nav.toc a:hover{color:var(--hit);text-decoration:underline}
+section{padding:40px 0 8px}
+section>h2{margin-bottom:6px}
+.sub{color:var(--ink-2);margin-bottom:18px;max-width:64ch}
+ul.k{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+ul.k li{padding-left:16px;position:relative}
+ul.k li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;background:var(--ink-2);border-radius:1px}
+ul.k li b{font-weight:700}
+.src{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-2);margin-top:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.hero-num{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.big{font-size:clamp(54px,12vw,92px);font-weight:900;letter-spacing:-.04em;line-height:1;color:var(--hit)}
+.big small{font-size:.4em;font-weight:700;letter-spacing:0}
+.hero-cap{max-width:34ch;color:var(--ink-2)}
+.callout{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:8px;padding:16px 18px}
+.callout h3{margin-bottom:6px}
+.callout ul{margin:0;padding-left:18px;display:grid;gap:4px}
+/* waffle */
+.waffle{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;max-width:300px}
+.waffle i{aspect-ratio:1;border-radius:2px;background:var(--ok)}
+.waffle i.hit{background:var(--hit)}
+.waffle i.miss{background:repeating-linear-gradient(135deg,var(--miss) 0 3px,var(--miss-soft) 3px 6px);outline:1px solid var(--miss)}
+.waffle i.alarm{background:var(--alarm)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:13px;color:var(--ink-2)}
+.leg span::before{content:"";display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--ok)}
+.leg .l-hit::before{background:var(--hit)} .leg .l-miss::before{background:var(--miss)} .leg .l-alarm::before{background:var(--alarm)}
+.cap-title{font-weight:700;margin-bottom:2px}
+.cap-n{font-family:var(--font-mono);font-size:13px;color:var(--ink-2);margin-bottom:12px}
+/* tables */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;font-weight:500;color:var(--ink-2);letter-spacing:.03em;background:color-mix(in srgb,var(--line) 35%,var(--surface))}
+tr:last-child td{border-bottom:0}
+td.n,th.n{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;white-space:nowrap}
+.p-hit{background:var(--hit-soft);color:var(--hit)} .p-gray{background:color-mix(in srgb,var(--ok) 40%,var(--surface));color:var(--ink-2)}
+.p-warn{background:var(--miss-soft);color:var(--miss)}
+/* timeline */
+.track-label{font-size:12px;color:var(--ink-2);margin:14px 0 4px;font-family:var(--font-mono)}
+.track{position:relative;height:34px;background:color-mix(in srgb,var(--line) 40%,var(--surface));border-radius:5px;overflow:hidden}
+.seg{position:absolute;top:0;bottom:0;border-right:2px solid var(--surface);display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:#fff;background:var(--hit);overflow:hidden}
+.seg.sp{background:var(--miss);color:#1b1206;top:6px;bottom:6px;border-radius:3px;border:0}
+.axis{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:11px;color:var(--ink-2);margin-top:6px}
+.scorebar{position:relative;height:14px;background:color-mix(in srgb,var(--line) 50%,var(--surface));border-radius:3px;min-width:110px}
+.scorebar b{position:absolute;left:0;top:0;bottom:0;background:var(--hit);border-radius:3px}
+.scorebar u{position:absolute;top:-3px;bottom:-3px;left:50%;border-left:2px dashed var(--ink);}
+/* steps */
+ol.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+ol.flow li{display:grid;grid-template-columns:auto 1fr;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+ol.flow .st{font-family:var(--font-mono);font-size:12px;color:var(--ink-2);padding-top:3px;min-width:54px}
+ol.flow b{display:block}
+ol.flow span.d{color:var(--ink-2);font-size:14px}
+pre{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;overflow-x:auto;font-family:var(--font-mono);font-size:12.5px;line-height:1.6}
+dl.f{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:6px 18px;margin:18px 0 0;font-size:14px}
+dl.f dt{font-family:var(--font-mono);color:var(--hit);font-size:13px}
+dl.f dd{margin:0;color:var(--ink-2)}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink-2);font-size:13px}
+:focus-visible{outline:2px solid var(--hit);outline-offset:2px}
+@media (max-width:520px){dl.f{grid-template-columns:1fr}dl.f dd{margin-bottom:6px}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* 실제 내용 보기 */
+.privacy{background:var(--alarm-soft);border:1px solid var(--alarm);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:14px}
+.player{background:#000;border-radius:8px;overflow:hidden}
+.player video{display:block;width:100%;max-height:520px;background:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{font-family:var(--font-mono);font-size:12.5px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--hit)} .chip.on{background:var(--hit);color:#fff;border-color:var(--hit)}
+.now{font-family:var(--font-mono);font-size:12.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 18px}
+.live{min-height:3.2em;padding:12px 14px;border:1px dashed var(--line);border-radius:8px;margin-top:10px;font-size:15px}
+.live .none{color:var(--ink-2)}
+.shotcard{margin-top:16px}
+.shotcard header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}
+.shotcard video{width:100%;max-height:340px;background:#000;border-radius:6px;display:block}
+.shotcard audio{width:100%;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.cols>div{min-width:0}
+.btn{font-family:var(--font-body);font-size:13px;padding:7px 14px;border:1px solid var(--hit);border-radius:6px;background:var(--surface);color:var(--hit);cursor:pointer;font-weight:500}
+.btn:hover{background:var(--hit-soft)} .btn:disabled{opacity:.6;cursor:default}
+.mini{font-size:13px;color:var(--ink-2)}
+.wbar{display:inline-block;vertical-align:middle;width:70px;height:8px;background:color-mix(in srgb,var(--line) 60%,var(--surface));border-radius:2px;margin-right:8px;position:relative}
+.wbar b{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--hit)}
+.wbar b.low{background:var(--miss)}
+details.raw{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+details.raw summary{cursor:pointer;padding:12px 16px;font-weight:500}
+details.raw pre{border:0;border-top:1px solid var(--line);border-radius:0 0 8px 8px;max-height:420px;overflow:auto}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">멀티모달 퓨전 모델 · 임시 결과 페이지 · 2026-11-03</div>
+  <h1 style="margin-top:10px">폭력 후보 탐지 결과</h1>
+  <p class="lede">영상 모델(R(2+1)D-18), 음성 전사(Whisper), 숏 분할(CLIP+HSV)을 결합한 퓨전 파이프라인을 GPU 서버에서 처음 end-to-end로 실행했다. 이 페이지는 그 결과와 검출률을 처음 보는 사람도 읽을 수 있게 정리한 것이다.</p>
+  <div class="tags">
+    <span class="tag">단계: 스모크 테스트 통과</span>
+    <span class="tag">성능 판정: 미완료</span>
+    <span class="tag">최종 판정: 사람(검토 대기)</span><span class="tag">영상·전사 원본 조회 가능</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="목차">
+  <a href="#summary">핵심 요약</a><a href="#rate">검출률</a><a href="#sample">샘플 영상 결과</a><a href="#content">영상·전사 조회</a><a href="#flow">처리 흐름</a><a href="#api">전송 데이터</a><a href="#limits">한계·다음 단계</a>
+</nav>
+
+<section id="summary">
+  <h2>핵심 요약</h2>
+  <p class="sub">숫자 두 종류는 출처가 다르므로 섞어서 읽으면 안 된다.</p>
+  <div class="grid2">
+    <div class="card">
+      <h3>① 검증 데이터 성능 (RWF-2000)</h3>
+      <ul class="k" style="margin-top:10px">
+        <li>폭력 영상 <b>77개 중 60개 검출</b> (검출률 77.9%)</li>
+        <li>비폭력 영상 <b>80개 중 2개 오탐</b> (오탐률 2.5%)</li>
+        <li>검출 판정 중 <b>96.8%가 실제 폭력</b> (정밀도)</li>
+      </ul>
+      <p class="src">출처: 261024-03 A100 학습 보고서 · threshold 0.5</p>
+    </div>
+    <div class="card">
+      <h3>② 샘플 영상 1개 실행 (16.65초)</h3>
+      <ul class="k" style="margin-top:10px">
+        <li>숏 <b>4개로 분할</b>, 4개 모두 폭력 후보로 검출</li>
+        <li>화면은 밤거리 몸싸움으로 확인됨 (사람이 확인)</li>
+        <li>정답 구간 라벨이 없어 <b>검출률 계산 불가</b></li>
+      </ul>
+      <p class="src">출처: GPU 서버 스모크 실행 · outputs/smoke.json</p>
+    </div>
+  </div>
+  <div class="callout" style="margin-top:16px">
+    <h3>읽을 때 주의</h3>
+    <ul>
+      <li>①은 <b>학습 때 쓴 분할 방식(random split) 기준</b>이라 같은 장면이 학습·검증에 섞였을 가능성이 있다. 실제 성능은 이보다 낮을 수 있다.</li>
+      <li>임계값(threshold) 0.5는 검증으로 정한 값이 아니라 기본값이다.</li>
+      <li>②는 영상 1개의 관찰이다. 성능 근거가 아니다.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="rate">
+  <h2>검출률은 어땠나</h2>
+  <p class="sub">검증 영상 157개(폭력 77, 비폭력 80)를 모델이 판정한 결과. 네모 하나가 영상 하나다.</p>
+
+  <div class="card">
+    <div class="hero-num">
+      <div class="big mono">77.9<small>%</small></div>
+      <p class="hero-cap"><b>검출률(재현율)</b><br>실제 폭력 영상 10개 중 약 7.8개를 찾아냈다. 놓친 영상은 17개(22.1%)다.</p>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <div class="cap-title">실제로 폭력인 영상</div>
+      <div class="cap-n">77개 → 검출 60 · 놓침 17</div>
+      <div class="waffle" id="w-violent" role="img" aria-label="폭력 영상 77개 중 60개 검출, 17개 놓침"></div>
+      <div class="leg"><span class="l-hit">검출 (TP) 60</span><span class="l-miss">놓침 (FN) 17</span></div>
+    </div>
+    <div class="card">
+      <div class="cap-title">실제로 폭력이 아닌 영상</div>
+      <div class="cap-n">80개 → 정상 판정 78 · 오탐 2</div>
+      <div class="waffle" id="w-non" role="img" aria-label="비폭력 영상 80개 중 78개 정상 판정, 2개 오탐"></div>
+      <div class="leg"><span>정상 판정 (TN) 78</span><span class="l-alarm">오탐 (FP) 2</span></div>
+    </div>
+  </div>
+
+  <h3 style="margin:26px 0 10px">지표 해설</h3>
+  <div class="tw"><table>
+    <thead><tr><th>지표</th><th class="n">값</th><th>쉬운 뜻</th></tr></thead>
+    <tbody>
+      <tr><td>검출률 (Recall)</td><td class="n">0.7792</td><td>실제 폭력 중 모델이 찾은 비율. 낮으면 놓치는 폭력이 많다.</td></tr>
+      <tr><td>정밀도 (Precision)</td><td class="n">0.9677</td><td>"폭력"이라고 판정한 것 중 진짜 폭력인 비율. 높을수록 헛경보가 적다.</td></tr>
+      <tr><td>오탐률 (FPR)</td><td class="n">0.0250</td><td>폭력이 아닌 영상을 폭력으로 잘못 판정한 비율.</td></tr>
+      <tr><td>정확도 (Accuracy)</td><td class="n">0.8790</td><td>전체 157개 중 맞게 판정한 비율.</td></tr>
+      <tr><td>F1 (폭력)</td><td class="n">0.8633</td><td>검출률과 정밀도의 조화평균.</td></tr>
+      <tr><td>ROC AUC</td><td class="n">0.9510</td><td>임계값과 무관하게 폭력/비폭력을 점수로 얼마나 잘 가르는지. 1에 가까울수록 좋다.</td></tr>
+      <tr><td>PR AUC</td><td class="n">미산출</td><td>당시 점수 기록이 없어 재평가가 필요하다.</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">출처: 261024-03 RUN-REPORT · fine-tune epoch 4 · 혼동행렬 TP60/FP2/TN78/FN17은 기록된 지표로 복원 · 검증 loss 0.3904</p>
+
+  <ul class="k" style="margin-top:18px">
+    <li><b>해석</b>: 헛경보는 적지만(정밀도 96.8%) 놓치는 폭력이 22%다. 임계값을 낮추면 검출률은 오르고 오탐은 늘어난다. 이 조정은 아직 하지 않았다.</li>
+    <li><b>데이터 누락</b>: 경로 길이 문제로 폭력 영상 27개(학습 24, 검증 3)가 학습·평가에서 빠졌다. 검증의 폭력 영상 약 3.8%가 제외된 수치다.</li>
+    <li><b>미실시</b>: 따로 떼어둔 시험 데이터(held-out 400개) 1회 평가는 아직 하지 않았다.</li>
+  </ul>
+</section>
+
+<section id="sample">
+  <h2>샘플 영상 결과</h2>
+  <p class="sub">GPU 서버에서 영상 1개(16.65초)를 파이프라인에 넣은 결과. 아래 시간은 모두 원본 영상 기준이다.</p>
+
+  <div class="card">
+    <div class="track-label">영상 숏 분할 (CLIP+HSV)</div>
+    <div class="track" id="t-shots"></div>
+    <div class="track-label">음성 전사 구간 (Whisper medium + VAD)</div>
+    <div class="track" id="t-speech"></div>
+    <div class="axis mono"><span>0.0s</span><span>4.2s</span><span>8.3s</span><span>12.5s</span><span>16.65s</span></div>
+  </div>
+
+  <h3 style="margin:24px 0 10px">숏별 검출 결과</h3>
+  <div class="tw"><table>
+    <thead><tr><th>숏</th><th>구간</th><th class="n">길이</th><th>폭력 점수 (점선 = 임계값 0.5)</th><th>판정</th><th>전사</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">S0001</td><td class="mono">0.000–0.972</td><td class="n">0.97s</td><td><div class="scorebar"><b style="width:62.87%"></b><u></u></div><span class="mono">0.629</span></td><td><span class="pill p-hit">후보</span></td><td>없음</td></tr>
+      <tr><td class="mono">S0002</td><td class="mono">0.972–5.428</td><td class="n">4.46s</td><td><div class="scorebar"><b style="width:100%"></b><u></u></div><span class="mono">1.000</span></td><td><span class="pill p-hit">후보</span></td><td>1.46–2.74 "어 시럽"<br>3.04–4.22 "어 시럽"</td></tr>
+      <tr><td class="mono">S0003</td><td class="mono">5.428–6.970</td><td class="n">1.54s</td><td><div class="scorebar"><b style="width:81.36%"></b><u></u></div><span class="mono">0.814</span></td><td><span class="pill p-hit">후보</span></td><td>없음</td></tr>
+      <tr><td class="mono">S0004</td><td class="mono">6.970–16.653</td><td class="n">9.68s</td><td><div class="scorebar"><b style="width:97.06%"></b><u></u></div><span class="mono">0.971</span></td><td><span class="pill p-hit">후보</span></td><td>없음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">출처: raw/smoke.json · 단위 초 · 판정은 점수 ≥ 0.5 · 음향 분석 미실행(audio_not_run)</p>
+
+  <ul class="k" style="margin-top:18px">
+    <li><b>사람 확인</b>: 샘플은 밤거리에서 두 사람이 몸싸움하고 주변에 사람이 모이는 영상이다. 4개 숏 모두 후보로 올린 것은 방향이 맞다.</li>
+    <li><b>S0003 주의</b>: 프레임상 직접 타격이 보이지 않는데 0.814로 후보가 됐다. 낮은 임계값이거나 숏 경계의 영향일 수 있다.</li>
+    <li><b>이벤트 범위</b>: 점수는 숏당 1개다. 숏 안의 정확한 폭력 순간은 아직 제공되지 않고, 이벤트 구간은 숏 전체다.</li>
+    <li><b>CPU·GPU 일치</b>: 같은 영상을 CPU와 GPU로 돌려 점수가 모두 같았다.</li>
+  </ul>
+</section>
+
+
+<section id="content">
+  <h2>영상·음성·전사 조회</h2>
+  <p class="sub">서버에서 처리한 입력 영상과 숏별 분할 결과, Whisper 전사 원본을 그대로 볼 수 있다. 숏 버튼을 누르면 해당 구간을 재생하고, 재생 중인 시점의 숏·점수·전사를 바로 아래에 보여준다.</p>
+  <div class="privacy"><b>실제 인물이 나오는 영상</b>이다. 이 페이지를 공유할 때는 열람 범위를 먼저 확인한다.</div>
+
+  <div class="card">
+    <div class="player"><video id="fullv" controls playsinline preload="metadata"></video></div>
+    <div class="chips" id="chips"></div>
+    <div class="now" id="now"><span id="now-t">0.000s</span><span id="now-s">숏 –</span><span id="now-sc">점수 –</span></div>
+    <div class="live" id="live"><span class="none">재생하면 이 시점의 전사가 여기에 표시된다.</span></div>
+    <p class="src" id="fullv-st">원본 영상 requirements-gpu.mp4 · 16.65초 · 956x720 · 불러오는 중</p>
+  </div>
+
+  <h3 style="margin:26px 0 6px">숏별 분할 결과 (영상 · 음성 · 전사)</h3>
+  <p class="mini">각 카드의 버튼을 누르면 그 숏의 영상(.mp4)과 음성(.wav)을 불러온다. 한꺼번에 받지 않도록 눌렀을 때만 받는다.</p>
+  <div id="cards"></div>
+
+  <h3 style="margin:26px 0 6px">Whisper 전사 상세</h3>
+  <div class="tw"><table>
+    <thead><tr><th>숏</th><th>음성 활동(VAD)</th><th>전사 텍스트</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">S0001</td><td>없음 (0.0s)</td><td>없음</td><td>음성 구간이 감지되지 않음</td></tr>
+      <tr><td class="mono">S0002</td><td class="mono">0.49–4.46s (3.96s)</td><td>"어 시럽" · "어 시럽"</td><td>단어 신뢰도 낮음 (아래)</td></tr>
+      <tr><td class="mono">S0003</td><td class="mono">0.49–1.54s (1.05s)</td><td>없음</td><td>음성 활동은 감지됐지만 텍스트로 변환되지 않음</td></tr>
+      <tr><td class="mono">S0004</td><td class="mono">0.00–1.97s (1.97s)</td><td>없음</td><td>음성 활동은 감지됐지만 텍스트로 변환되지 않음</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">출처: 서버 outputs/work/S000x/B.json, vad.json · Whisper medium(int8, CPU) · VAD threshold 0.45 · 숏 기준 시각</p>
+
+  <h3 style="margin:22px 0 6px">단어별 신뢰도 (S0002)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>구간(원본 시각)</th><th>단어</th><th>단어 시각</th><th>신뢰도</th></tr></thead>
+    <tbody id="wtab"></tbody>
+  </table></div>
+  <ul class="k" style="margin-top:14px">
+    <li>구간 평균 로그확률 <span class="mono">-0.82</span>, 무음 확률(no_speech_prob) <span class="mono">0.31</span>. 값이 이렇게 낮으면 전사가 틀렸을 가능성이 크다.</li>
+    <li>"어 시럽"은 신뢰도 0.13, 0.26, 0.24, 0.99로 단어마다 편차가 크다. <b>실제 발화인지 영상 속 소리와 대조해 확인이 필요하다.</b></li>
+    <li>이 전사는 폭력 판정에 사용되지 않고 이벤트에 참고용으로 붙는다. 위협 발화 판정(R-VERBAL)은 아직 연결되지 않았다.</li>
+  </ul>
+
+  <h3 style="margin:26px 0 6px">원본 JSON</h3>
+  <details class="raw"><summary>payload.json — API 전송 본문 (전체)</summary><pre id="j-payload"></pre></details>
+  <details class="raw"><summary>smoke.json — fusion.run 원본 출력 (전체)</summary><pre id="j-smoke"></pre></details>
+</section>
+
+<section id="flow">
+  <h2>처리 흐름과 상태</h2>
+  <p class="sub">영상 1개가 들어와서 후보 이벤트 JSON이 나오기까지. 각 부품의 검증 수준을 함께 적었다.</p>
+  <ol class="flow">
+    <li><span class="st mono">1 · 입력</span><div><b>영상 → 시간축 복원(ffprobe)</b><span class="d">모든 결합은 ms 구간으로, 원본 영상 시각 기준.</span></div></li>
+    <li><span class="st mono">2 · 분할</span><div><b>숏 분할 (CLIP ViT-B/32 + HSV) <span class="pill p-warn">구현·미검증</span></b><span class="d">정답 컷 라벨이 없어 정확도 평가 전. 오분할은 그대로 결과에 전파된다.</span></div></li>
+    <li><span class="st mono">3a · 영상</span><div><b>R(2+1)D-18 폭력 점수 <span class="pill p-hit">채택</span></b><span class="d">숏마다 프레임 16개를 균등 추출해 점수 1개. 신체 폭력 후보를 만드는 유일한 경로.</span></div></li>
+    <li><span class="st mono">3b · 음성</span><div><b>Whisper medium + Silero VAD <span class="pill p-warn">구현·미검증</span></b><span class="d">숏별로 잘라 한국어 전사. 영상 추론과 병렬 실행. 전사 정확도는 미검증.</span></div></li>
+    <li><span class="st mono">4 · 음향</span><div><b>YAMNet <span class="pill p-gray">미구현</span></b><span class="d">구현 전이라 이벤트마다 "audio_not_run"으로 기록한다. "소리를 확인했지만 근거 없음"과 구분하기 위한 값이다.</span></div></li>
+    <li><span class="st mono">5 · 결합</span><div><b>규칙 기반 결합(Late Fusion) <span class="pill p-warn">구현·미검증</span></b><span class="d">점수를 합산하지 않는다. 영상 후보가 있고 음향이 겹치면 "audio_supported", 겹침이 없으면 "visual_only".</span></div></li>
+    <li><span class="st mono">6 · 판정</span><div><b>사람 검토 (review_status = pending)</b><span class="d">이 시스템의 출력은 후보이며 폭력 확정이 아니다.</span></div></li>
+  </ol>
+
+  <h3 style="margin:24px 0 10px">실행 환경</h3>
+  <ul class="k">
+    <li>GPU 서버: RTX 3090, 이번 실행은 비어 있던 1장만 사용</li>
+    <li><b>VRAM 최대 1,108 MiB</b> (사용 한도 12 GB 이하)</li>
+    <li>영상 모델은 CUDA, Whisper는 CPU(int8)로 병렬 실행</li>
+    <li>모델 가중치: R(2+1)D-18 체크포인트 376 MB (random split 기준, 그룹 분할 재학습 후 교체 예정)</li>
+  </ul>
+</section>
+
+<section id="api">
+  <h2>API로 전송하는 데이터</h2>
+  <p class="sub">외부로 보낼 본문은 <span class="mono">payload.json</span> 한 파일이다. 시각은 ms와 사람이 읽는 형식을 함께 담는다.</p>
+<pre>{
+  "schema_version": "1.0",
+  "video":  { "file_name": "requirements-gpu.mp4", "duration_ms": 16653 },
+  "shots":  [ { "shot_id": "S0002", "start_ms": 972, "end_ms": 5428, ... } ],
+  "events": [
+    {
+      "event_id": "E0002",
+      "shot_id": "S0002",
+      "label": "physical_violence_candidate",
+      "start_ms": 972, "end_ms": 5428,
+      "start_time": "00:00:00.972", "end_time": "00:00:05.428",
+      "visual_score": 1.0, "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [ { "start_ms": 1462, "end_ms": 2742, "text": "어 시럽" } ],
+      "review_status": "pending"
+    }
+  ]
+}</pre>
+  <dl class="f">
+    <dt>label</dt><dd>검출 라벨. 현재 <span class="mono">physical_violence_candidate</span> 한 종류.</dd>
+    <dt>start_ms / end_ms</dt><dd>이벤트 구간. 지금은 숏 전체.</dd>
+    <dt>visual_score</dt><dd>영상 모델 점수(0~1). 임계값 0.5 이상만 이벤트가 된다.</dd>
+    <dt>evidence_status</dt><dd>음향 근거 상태. 현재는 항상 <span class="mono">audio_not_run</span>.</dd>
+    <dt>transcript</dt><dd>같은 숏 안의 전사 구간. 위협 발화 판정은 하지 않는다.</dd>
+    <dt>review_status</dt><dd>사람 검토 전에는 <span class="mono">pending</span>.</dd>
+  </dl>
+  <ul class="k" style="margin-top:18px">
+    <li>숏별 영상(.mp4)·음성(.wav) 클립은 "영상·전사 조회" 섹션에서 재생할 수 있다. 실제 인물이 나오므로 이 페이지의 공유 범위에 유의한다.</li>
+    <li>수신 측은 <span class="mono">audio_not_run</span>과 <span class="mono">visual_only</span>를 구분해야 한다.</li>
+  </ul>
+</section>
+
+<section id="limits">
+  <h2>한계와 다음 단계</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>지금 말할 수 없는 것</h3>
+      <ul class="k" style="margin-top:10px">
+        <li>새 영상에서의 실제 검출률 (정답 라벨 없음)</li>
+        <li>숏 분할의 정확도</li>
+        <li>한국어 전사의 정확도</li>
+        <li>음향 단서가 판정에 주는 효과 (YAMNet 미구현)</li>
+        <li>긴 숏(9.7초)에서 짧은 폭력 장면이 묻히는 정도</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>다음 단계</h3>
+      <ul class="k" style="margin-top:10px">
+        <li>파일명 그룹 기준으로 다시 나눠 재학습, 검증으로 임계값 선택</li>
+        <li>따로 떼어둔 400개를 1회만 평가</li>
+        <li>정답 구간이 있는 영상으로 숏 분할·점수 비교</li>
+        <li>YAMNet 구현 후 <span class="mono">audio_supported</span> 확인</li>
+        <li>숏 안의 폭력 순간 구간화 방식 결정</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>임시 결과 페이지 · 기준일 2026-11-03 · 수치 출처: 261024-03 RWF-2000 A100 학습 보고서, 261103-01 GPU 스모크 테스트 결과, 261103-02 퓨전 결과 패키지</footer>
+</div>
+
+<script>
+(function(){
+  function waffle(id, parts){
+    var el=document.getElementById(id); if(!el) return;
+    parts.forEach(function(p){ for(var i=0;i<p[0];i++){ var c=document.createElement('i'); if(p[1]) c.className=p[1]; el.appendChild(c); } });
+  }
+  waffle('w-violent',[[60,'hit'],[17,'miss']]);
+  waffle('w-non',[[78,''],[2,'alarm']]);
+
+  var D=16.653;
+  function seg(parent,s,e,label,cls){
+    var d=document.createElement('div'); d.className='seg'+(cls?' '+cls:'');
+    d.style.left=(s/D*100)+'%'; d.style.width=((e-s)/D*100)+'%'; d.textContent=label; d.title=label+' '+s.toFixed(3)+'–'+e.toFixed(3)+'s';
+    document.getElementById(parent).appendChild(d);
+  }
+  seg('t-shots',0,0.972,'1'); seg('t-shots',0.972,5.428,'S0002'); seg('t-shots',5.428,6.970,'S0003'); seg('t-shots',6.970,16.653,'S0004 · 9.7s');
+  seg('t-speech',1.462,2.742,'어 시럽','sp'); seg('t-speech',3.042,4.222,'어 시럽','sp');
+})();
+</script>
+<script type="application/json" id="d-payload">{
+  "schema_version": "1.0",
+  "video": {
+    "file_name": "requirements-gpu.mp4",
+    "duration_ms": 16653,
+    "duration": "00:00:16.653"
+  },
+  "model": {
+    "visual": "R(2+1)D-18 (best_randomsplit.pt, random split 기준)",
+    "speech": "Whisper medium + Silero VAD (ko)",
+    "shot_split": "CLIP ViT-B/32 + HSV",
+    "audio_events": "미실행(YAMNet 미구현)"
+  },
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "yamnet": false
+  },
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972",
+      "video_clip": "media/video_shots/S0001.mp4",
+      "audio_clip": "media/audio_shots/S0001.wav"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428",
+      "video_clip": "media/video_shots/S0002.mp4",
+      "audio_clip": "media/audio_shots/S0002.wav"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970",
+      "video_clip": "media/video_shots/S0003.mp4",
+      "audio_clip": "media/audio_shots/S0003.wav"
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653",
+      "video_clip": "media/video_shots/S0004.mp4",
+      "audio_clip": "media/audio_shots/S0004.wav"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E0001",
+      "shot_id": "S0001",
+      "label": "physical_violence_candidate",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972",
+      "visual_score": 0.6287,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0002",
+      "shot_id": "S0002",
+      "label": "physical_violence_candidate",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428",
+      "visual_score": 1,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [
+        {
+          "start_ms": 1462,
+          "end_ms": 2742,
+          "start_time": "00:00:01.462",
+          "end_time": "00:00:02.742",
+          "text": "어 시럽"
+        },
+        {
+          "start_ms": 3042,
+          "end_ms": 4222,
+          "start_time": "00:00:03.042",
+          "end_time": "00:00:04.222",
+          "text": "어 시럽"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0003",
+      "shot_id": "S0003",
+      "label": "physical_violence_candidate",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970",
+      "visual_score": 0.8136,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0004",
+      "shot_id": "S0004",
+      "label": "physical_violence_candidate",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653",
+      "visual_score": 0.9706,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    }
+  ],
+  "decode_failed_shots": []
+}</script>
+<script type="application/json" id="d-smoke">{
+  "video": "/shared/multimodal-fusion/samples/videos/requirements-gpu.mp4",
+  "duration_ms": 16653,
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653
+    }
+  ],
+  "windows": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "score": 0.6287
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "score": 1
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "score": 0.8136
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "score": 0.9706
+    }
+  ],
+  "decode_failed_windows": [],
+  "events": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "audio_not_run",
+      "visual_score": 0.6287,
+      "audio_events": [],
+      "transcript_span": [],
+      "review_status": "pending"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "audio_not_run",
+      "visual_score": 1,
+      "audio_events": [],
+      "transcript_span": [
+        {
+          "shot_id": "S0002",
+          "start_ms": 1462,
+          "end_ms": 2742,
+          "text": "어 시럽"
+        },
+        {
+          "shot_id": "S0002",
+          "start_ms": 3042,
+          "end_ms": 4222,
+          "text": "어 시럽"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "audio_not_run",
+      "visual_score": 0.8136,
+      "audio_events": [],
+      "transcript_span": [],
+      "review_status": "pending"
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "audio_not_run",
+      "visual_score": 0.9706,
+      "audio_events": [],
+      "transcript_span": [],
+      "review_status": "pending"
+    }
+  ],
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "yamnet": false
+  }
+}</script>
+<script>
+(function(){
+  var P=JSON.parse(document.getElementById('d-payload').textContent);
+  var SM=JSON.parse(document.getElementById('d-smoke').textContent);
+  document.getElementById('j-payload').textContent=JSON.stringify(P,null,2);
+  document.getElementById('j-smoke').textContent=JSON.stringify(SM,null,2);
+  var score={}; SM.windows.forEach(function(w){score[w.shot_id]=w.score;});
+  var shots=P.shots, segs=[]; P.events.forEach(function(e){e.transcript.forEach(function(t){segs.push(t);});});
+  var W=[{seg:'1.462–2.742s',w:'어',s:'0.49–1.03',p:0.1323},{seg:'1.462–2.742s',w:'시럽',s:'1.03–1.77',p:0.2577},{seg:'3.042–4.222s',w:'어',s:'2.07–2.71',p:0.2363},{seg:'3.042–4.222s',w:'시럽',s:'2.71–3.25',p:0.9928}];
+  var tb=document.getElementById('wtab');
+  W.forEach(function(r){var tr=document.createElement('tr');
+    tr.innerHTML='<td class="mono">'+r.seg+'</td><td>'+r.w+'</td><td class="mono">+'+r.s+'s (숏 기준)</td><td><span class="wbar"><b class="'+(r.p<0.5?'low':'')+'" style="width:'+(r.p*100)+'%"></b></span><span class="mono">'+r.p.toFixed(3)+'</span></td>';
+    tb.appendChild(tr);});
+  function f(ms){return (ms/1000).toFixed(3)+'s';}
+  function blobLoad(el,url){
+    return fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.blob();})
+      .then(function(b){el.src=URL.createObjectURL(b);})
+      .catch(function(){el.src=url;});
+  }
+  /* 전체 영상 */
+  var v=document.getElementById('fullv'), st=document.getElementById('fullv-st');
+  blobLoad(v,'media/full.mp4').then(function(){st.textContent='원본 영상 requirements-gpu.mp4 · 16.65초 · 956x720 · 준비됨';});
+  var chips=document.getElementById('chips'), stopAt=null, own=false;
+  function play(){var pr=v.play(); if(pr&&pr.catch)pr.catch(function(){});}
+  shots.forEach(function(s){
+    var b=document.createElement('button'); b.className='chip'; b.type='button'; b.id='chip-'+s.shot_id;
+    b.textContent=s.shot_id+' · '+(s.start_ms/1000).toFixed(2)+'–'+(s.end_ms/1000).toFixed(2)+'s';
+    b.onclick=function(){own=true; v.currentTime=s.start_ms/1000; stopAt=s.end_ms/1000; play();};
+    chips.appendChild(b);
+  });
+  var all=document.createElement('button'); all.className='chip'; all.type='button'; all.textContent='처음부터 전체 재생';
+  all.onclick=function(){own=true; stopAt=null; v.currentTime=0; play();}; chips.appendChild(all);
+  v.addEventListener('seeked',function(){ if(own){own=false;} else {stopAt=null;} });
+  function tick(){
+    var t=v.currentTime, ms=t*1000;
+    if(stopAt!=null && t>=stopAt){v.pause(); stopAt=null;}
+    var cur=null; shots.forEach(function(s){ if(ms>=s.start_ms && ms<s.end_ms) cur=s; });
+    document.getElementById('now-t').textContent=t.toFixed(3)+'s';
+    document.getElementById('now-s').textContent='숏 '+(cur?cur.shot_id:'–');
+    document.getElementById('now-sc').textContent='점수 '+(cur?score[cur.shot_id].toFixed(3)+(score[cur.shot_id]>=0.5?' (후보)':''):'–');
+    shots.forEach(function(s){document.getElementById('chip-'+s.shot_id).classList.toggle('on',!!cur&&cur.shot_id===s.shot_id);});
+    var tx=segs.filter(function(g){return ms>=g.start_ms && ms<g.end_ms;});
+    var live=document.getElementById('live');
+    if(tx.length) live.innerHTML='<b>전사</b> · '+f(tx[0].start_ms)+'–'+f(tx[0].end_ms)+'<br>'+tx[0].text.replace(/</g,'&lt;');
+    else live.innerHTML='<span class="none">이 시점에 전사된 발화 없음'+(cur&&(cur.shot_id==='S0003'||cur.shot_id==='S0004')?' (음성 활동은 감지됐으나 텍스트 없음)':'')+'</span>';
+  }
+  v.addEventListener('timeupdate',tick); v.addEventListener('seeked',tick); v.addEventListener('play',tick);
+
+  /* 숏별 카드 */
+  var cards=document.getElementById('cards');
+  shots.forEach(function(s){
+    var ev=P.events.filter(function(e){return e.shot_id===s.shot_id;})[0];
+    var tr=ev.transcript.length?ev.transcript.map(function(t){return '<div class="mono" style="font-size:13px">'+f(t.start_ms)+'–'+f(t.end_ms)+'</div><div>'+t.text.replace(/</g,'&lt;')+'</div>';}).join(''):'<span class="mini">전사된 텍스트 없음</span>';
+    var c=document.createElement('div'); c.className='card shotcard';
+    c.innerHTML='<header><h3>'+s.shot_id+' <span class="mono mini">'+s.start_time+' – '+s.end_time+'</span></h3><span class="pill p-hit">후보 · 점수 '+ev.visual_score.toFixed(3)+'</span></header>'+
+      '<div class="cols"><div><video controls playsinline preload="none" id="v-'+s.shot_id+'"></video><audio controls preload="none" id="a-'+s.shot_id+'"></audio>'+
+      '<p style="margin-top:10px"><button class="btn" type="button" id="b-'+s.shot_id+'">이 숏의 영상·음성 불러오기</button> <span class="mini" id="m-'+s.shot_id+'"></span></p></div>'+
+      '<div><div class="cap-title">전사 (원본 시각)</div>'+tr+'<div class="cap-title" style="margin-top:14px">라벨</div><div class="mono" style="font-size:13px">'+ev.label+'<br>'+ev.evidence_status+' · '+ev.review_status+'</div></div></div>';
+    cards.appendChild(c);
+    document.getElementById('b-'+s.shot_id).onclick=function(){
+      this.disabled=true; var m=document.getElementById('m-'+s.shot_id); m.textContent='불러오는 중…';
+      Promise.all([blobLoad(document.getElementById('v-'+s.shot_id),s.video_clip),blobLoad(document.getElementById('a-'+s.shot_id),s.audio_clip)]).then(function(){m.textContent='준비됨';});
+    };
+  });
+})();
+</script>

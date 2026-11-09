@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R(2+1)D-18 오류 영상 검토</title>
+  <style>
+    :root { color-scheme: dark; font: 16px/1.5 system-ui, sans-serif; background: #101522; color: #edf1fb; }
+    body { margin: 0; }
+    main { max-width: 1100px; margin: auto; padding: 24px; }
+    h1 { margin: 0 0 4px; font-size: clamp(1.5rem, 3vw, 2.2rem); }
+    .muted { color: #aab5ca; }
+    .warning { margin: 18px 0; padding: 12px 16px; border: 1px solid #866d37; background: #332d1d; border-radius: 10px; }
+    .bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 20px 0 12px; }
+    select, button { font: inherit; color: inherit; background: #232c3e; border: 1px solid #45536c; border-radius: 8px; padding: 9px 12px; }
+    button { cursor: pointer; }
+    button:focus-visible, select:focus-visible { outline: 3px solid #9bbcff; outline-offset: 2px; }
+    video { display: block; width: 100%; max-height: 68vh; background: #000; border-radius: 12px; }
+    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 14px 0; }
+    .detail { padding: 12px; border: 1px solid #303b50; background: #192132; border-radius: 9px; overflow-wrap: anywhere; }
+    code { color: #c6d6ff; }
+    .empty { padding: 30px; border: 1px dashed #56647b; border-radius: 10px; text-align: center; }
+    @media (max-width: 560px) { main { padding: 16px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>R(2+1)D-18 오탐·미탐 검토</h1>
+    <div id="summary" class="muted">결과 파일을 읽는 중…</div>
+    <div class="warning">threshold 0.5는 기존 학습 코드의 기본 고정값이며 최적화된 값이 아닙니다. 이 화면은 원본 그룹 중복이 있던 기존 split의 오류 진단용입니다.</div>
+    <div class="bar">
+      <label for="filter">오류 유형</label>
+      <select id="filter"><option value="all">오탐 + 미탐</option><option value="FN">미탐 (FN)</option><option value="FP">오탐 (FP)</option></select>
+      <button id="previous" type="button">이전 영상</button>
+      <button id="next" type="button">다음 영상</button>
+      <span id="position" class="muted" aria-live="polite"></span>
+    </div>
+    <section id="viewer" aria-live="polite"></section>
+  </main>
+  <script src="./review-data.js"></script>
+  <script>
+    const viewer = document.querySelector('#viewer');
+    const filter = document.querySelector('#filter');
+    const position = document.querySelector('#position');
+    let records = [];
+    let shown = [];
+    let index = 0;
+    const addDetail = (box, label, value) => {
+      const item = document.createElement('div'); item.className = 'detail';
+      const title = document.createElement('strong'); title.textContent = label;
+      const body = document.createElement('div'); body.textContent = value;
+      item.append(title, body); box.append(item);
+    };
+    function render() {
+      shown = records.filter(row => filter.value === 'all' || row.category === filter.value);
+      index = Math.min(index, Math.max(0, shown.length - 1));
+      viewer.replaceChildren();
+      if (!shown.length) {
+        const empty = document.createElement('p'); empty.className = 'empty';
+        empty.textContent = '이 유형의 오류 영상이 없습니다.'; viewer.append(empty);
+        position.textContent = '0 / 0'; return;
+      }
+      const row = shown[index];
+      const video = document.createElement('video');
+      video.controls = true; video.playsInline = true; video.preload = 'metadata';
+      video.src = row.media;
+      const details = document.createElement('div'); details.className = 'details';
+      addDetail(details, '오류 유형', row.category === 'FN' ? '미탐 · 폭력 → 비폭력' : '오탐 · 비폭력 → 폭력');
+      addDetail(details, '정답', row.label_name);
+      addDetail(details, 'R(2+1)D 폭력 점수', Number(row.score).toFixed(4));
+      addDetail(details, 'YOLO 폭력 점수', Number(row.yolo_score).toFixed(4));
+      addDetail(details, '파일 경로', row.path);
+      viewer.append(video, details);
+      position.textContent = `${index + 1} / ${shown.length}`;
+    }
+    document.querySelector('#previous').addEventListener('click', () => { index = (index - 1 + shown.length) % shown.length; render(); });
+    document.querySelector('#next').addEventListener('click', () => { index = (index + 1) % shown.length; render(); });
+    filter.addEventListener('change', () => { index = 0; render(); });
+    try {
+      const data = window.REVIEW_DATA;
+      if (!data) throw new Error('review-data.js가 없습니다.');
+      records = data.records;
+      const counts = records.reduce((n, row) => (n[row.category]++, n), { FN: 0, FP: 0 });
+      document.querySelector('#summary').textContent = `${data.evaluated}/${data.validation_total}개 validation 영상 평가 · threshold ${data.threshold} · 미탐 ${counts.FN}개 · 오탐 ${counts.FP}개 · 디코딩 실패 ${data.decode_failures.length}개`;
+      if (data.decode_failures.length) {
+        const warning = document.createElement('div'); warning.className = 'warning';
+        warning.textContent = '디코딩 실패 영상이 있어 오류 목록이 불완전합니다. review-data.json의 decode_failures를 확인하세요.';
+        document.querySelector('main').insertBefore(warning, document.querySelector('.bar'));
+      }
+      render();
+    } catch (error) { viewer.textContent = `검토 데이터를 읽지 못했습니다: ${error.message}`; }
+  </script>
+</body>
+</html>

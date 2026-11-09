@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R(2+1)D-18 학습 준비 현황</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+  <style>
+    :root { color-scheme: light dark; --bg:#f5f7fb; --card:#fff; --ink:#18212f; --muted:#607086; --line:#dce3ed; --accent:#2764d7; --ok:#1d8a59; --warn:#b66e00; --bad:#c73c3c; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#111827; --card:#182233; --ink:#edf3fb; --muted:#aab8cb; --line:#334155; --accent:#8ab4ff; --ok:#6dd7a0; --warn:#ffbb5b; --bad:#ff8f8f; } }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { max-width:1080px; margin:auto; padding:36px 20px 56px; }
+    h1 { margin:0; font-size:clamp(1.65rem,4vw,2.4rem); }
+    h2 { margin:0 0 12px; font-size:1.1rem; }
+    .sub { color:var(--muted); margin:8px 0 28px; }
+    .grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:22px; }
+    .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-bottom:18px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; }
+    .label { color:var(--muted); font-size:.83rem; }
+    .value { margin-top:4px; font-size:1.75rem; font-weight:700; }
+    .status { display:inline-block; padding:4px 10px; border-radius:999px; font-weight:700; font-size:.88rem; }
+    .blocked { background:color-mix(in srgb,var(--bad) 15%,transparent); color:var(--bad); }
+    .ready { background:color-mix(in srgb,var(--ok) 15%,transparent); color:var(--ok); }
+    .warning { border-left:4px solid var(--warn); }
+    .steps { list-style:none; padding:0; margin:0; }
+    .steps li { display:flex; gap:10px; padding:10px 0; border-bottom:1px solid var(--line); }
+    .steps li:last-child { border:0; }
+    .dot { width:24px; height:24px; flex:0 0 24px; display:grid; place-items:center; border-radius:50%; background:var(--line); color:var(--ink); font-size:.8rem; font-weight:700; }
+    .done .dot { background:var(--ok); color:white; }
+    .hold .dot { background:var(--warn); color:white; }
+    .blocked-step .dot { background:var(--bad); color:white; }
+    .chart { height:280px; position:relative; }
+    table { width:100%; border-collapse:collapse; font-size:.93rem; }
+    th,td { padding:10px 8px; text-align:left; border-bottom:1px solid var(--line); }
+    th { color:var(--muted); font-weight:600; }
+    code { background:color-mix(in srgb,var(--line) 45%,transparent); border-radius:4px; padding:1px 4px; }
+    .foot { color:var(--muted); font-size:.86rem; margin-top:18px; }
+    @media (max-width:760px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .two { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>R(2+1)D-18 학습 준비 현황</h1>
+    <p class="sub">2026-10-19 기준 · RWF-2000 binary baseline · 원격 Jupyter/MLflow 실행은 아직 시작되지 않음</p>
+
+    <section class="grid" aria-label="핵심 현황">
+      <div class="card"><div class="label">현재 상태</div><div class="value"><span class="status blocked">GPU smoke 대기</span></div></div>
+      <div class="card"><div class="label">RWF-2000 clip</div><div class="value">2,000</div></div>
+      <div class="card"><div class="label">Held-out test</div><div class="value">400</div></div>
+      <div class="card"><div class="label">MLflow run</div><div class="value">0</div></div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>RWF-2000 split 계획</h2>
+        <div class="chart"><canvas id="datasetChart" aria-label="RWF-2000 클래스와 split별 clip 수" role="img"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>학습 전 게이트</h2>
+        <ol class="steps">
+          <li class="done"><span class="dot">1</span><span><strong>RWF-2000 archive 검사</strong><br>train 1,600 / held-out test 400 확보</span></li>
+          <li class="hold"><span class="dot">2</span><span><strong>stratified validation split 생성</strong><br>train 1,440 / validation 160, seed 42</span></li>
+          <li class="hold"><span class="dot">3</span><span><strong>Kinetics native transform 확인</strong><br>16 frames, resize 128×171, center crop 112×112</span></li>
+          <li class="blocked-step"><span class="dot">4</span><span><strong>원격 GPU smoke run</strong><br>batch·VRAM·MLflow 연결 확인</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="two">
+      <div class="card">
+        <h2>첫 smoke run 수치</h2>
+        <table>
+          <thead><tr><th>항목</th><th>값</th><th>상태</th></tr></thead>
+          <tbody>
+            <tr><td>입력</td><td>16 frames × 112×112 RGB</td><td>Kinetics native</td></tr>
+            <tr><td>warm-up LR</td><td>0.001 (head-only, 3 epochs)</td><td>AI 가정</td></tr>
+            <tr><td>fine-tuning LR</td><td>head 0.0001 / backbone 0.00001</td><td>AI 가정</td></tr>
+            <tr><td>weight decay</td><td>0.0001</td><td>AI 가정</td></tr>
+            <tr><td>batch</td><td>GPU smoke 후 결정</td><td>사용자 확정</td></tr>
+            <tr><td>epoch</td><td>warm-up 3 / full 최대 20</td><td>AI 가정</td></tr>
+            <tr><td>seed</td><td>42</td><td>AI 가정</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card warning">
+        <h2>평가 원칙</h2>
+        <p><strong>ROC-AUC는 validation 모델 선택</strong>에 사용하고, threshold는 validation ROC에서 recall 우선으로 별도 결정합니다.</p>
+        <p>Held-out test 400개는 threshold·가중치 선택에 사용하지 않습니다. 디코딩·평가 실패는 대체하지 않고 누락 건수로 보고합니다.</p>
+      </div>
+    </section>
+
+    <section class="card warning">
+      <h2>현재 학습 계약</h2>
+      <p><strong>RWF-2000만 사용</strong>하며, 첫 학습에서는 <code>uncertain</code>·<code>excluded</code>를 새 라벨로 적용하지 않습니다. 공식 이진 라벨과 held-out test 분할을 보존합니다. 기존 third-party RWF checkpoint는 별도 비교용입니다.</p>
+    </section>
+    <p class="foot">근거: RWF-2000 archive·기존 실행 기록·Kinetics-400 R(2+1)D-18 공식 transform. Chart.js를 사용해 렌더링합니다.</p>
+  </main>
+  <script>
+    const style = getComputedStyle(document.documentElement);
+    new Chart(document.getElementById('datasetChart'), {
+      type: 'bar',
+      data: {
+        labels: ['train', 'validation', 'test'],
+        datasets: [
+          { label: 'non_violent', data: [720, 80, 200], backgroundColor: style.getPropertyValue('--accent').trim() },
+          { label: 'violent', data: [720, 80, 200], backgroundColor: style.getPropertyValue('--warn').trim() }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { x: { stacked: true, ticks: { color: style.getPropertyValue('--ink').trim() }, grid: { color: style.getPropertyValue('--line').trim() } }, y: { stacked: true, beginAtZero: true, ticks: { precision: 0, color: style.getPropertyValue('--ink').trim() }, grid: { color: style.getPropertyValue('--line').trim() } } },
+        plugins: { legend: { labels: { color: style.getPropertyValue('--ink').trim() } }, tooltip: { callbacks: { footer: items => `합계: ${items.reduce((sum, item) => sum + item.raw, 0)} clips` } } }
+      }
+    });
+  </script>
+</body>
+</html>

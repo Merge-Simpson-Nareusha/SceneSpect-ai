@@ -34,7 +34,7 @@
 - 영상 후보 있음, `o > 0` → `audio_supported` (후보 유지 + 부가 근거)
 - 음향만 있음 → `audio_only_unverified`, 후보 승격 금지
 - 음향 미실행 → `audio_not_run` (YAMNet 구현 전 기본값, `visual_only`와 구분)
-- 음향·언어는 신체 행동 후보를 만들지도 취소하지도 않음
+- 음향·언어는 신체 행동 후보를 만들지 않음. 단 2026-11-10부터 인터페이스(`events`)에는 `audio_supported`만 제시하고 나머지는 `suppressed_events`로 보류 (`docs/handoff/261110-04-audio-visual-gate-decision.md`, `--no-gate`로 해제)
 - 점수 가중합·확률 평균 금지, 위협 발화와 신체 행동 자동 결합 금지
 
 ## 5. 출력

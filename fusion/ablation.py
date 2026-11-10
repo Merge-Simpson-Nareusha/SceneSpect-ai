@@ -19,7 +19,11 @@ def _metrics(events, shots, labels, audio_ran):
     sup = lambda ids: sum(status[i] == "audio_supported" for i in ids)
     rv = _rate(sup(pos_c), len(pos_c)) if audio_ran else None
     rn = _rate(sup(neg_c), len(neg_c)) if audio_ran else None
+    gated = {i for i in cand if status[i] == "audio_supported"} if audio_ran else None  # 인터페이스에 제시되는 숏
     return {
+        "gated_rows": None if gated is None else len(gated),
+        "gated_precision": None if gated is None else _rate(len(gated & pos), len(gated)),
+        "gated_recall": None if gated is None else _rate(len(gated & pos), len(pos)),
         "candidate_precision": _rate(len(cand & pos), len(cand)),
         "candidate_recall": _rate(len(cand & pos), len(pos)),
         "review_rows": len(events),

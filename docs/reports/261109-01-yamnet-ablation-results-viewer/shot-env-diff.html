@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>숏 분할 환경 비교</title>
+<style>
+:root{--bg:#f6f7f9;--panel:#fff;--ink:#14171f;--mute:#5d6578;--line:#dde1e9;--local:#1d4ed8;--local-2:#3b6ff0;--server:#0891b2;--server-2:#22a9c9;--warn:#c2410c;--ok:#15803d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1218;--panel:#171b23;--ink:#e8ebf2;--mute:#9aa3b6;--line:#2a303c;--local:#60a5fa;--local-2:#3f86e6;--server:#22d3ee;--server-2:#0fb4d0;--warn:#fb923c;--ok:#4ade80}}
+:root[data-theme=dark]{--bg:#0f1218;--panel:#171b23;--ink:#e8ebf2;--mute:#9aa3b6;--line:#2a303c;--local:#60a5fa;--local-2:#3f86e6;--server:#22d3ee;--server-2:#0fb4d0;--warn:#fb923c;--ok:#4ade80}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+header{padding:16px;border-bottom:1px solid var(--line);background:var(--panel)}
+h1{margin:0 0 4px;font-size:18px}header p{margin:0;color:var(--mute);max-width:90ch}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.sw{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:16px;padding:16px;max-width:1400px;margin:0 auto}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:calc(100vh - 140px)}
+.list button{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;padding:9px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;cursor:pointer}
+.list button[aria-current=true]{background:color-mix(in srgb,var(--local) 14%,transparent)}
+.list button:focus-visible,.cut:focus-visible,.seg:focus-visible,.row button:focus-visible{outline:2px solid var(--local);outline-offset:-2px}
+.cnt{font-variant-numeric:tabular-nums;white-space:nowrap}.cnt b{color:var(--local)}.cnt i{color:var(--server);font-style:normal;font-weight:600}
+.main{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+video{width:100%;max-height:340px;background:#000;border-radius:8px}
+.meta{color:var(--mute);margin:8px 0 12px}
+.tl{margin:10px 0 4px}.lab{display:flex;justify-content:space-between;font-size:12px;margin:8px 0 3px;font-weight:600}
+.bar{position:relative;height:34px;border-radius:6px;overflow:hidden;background:var(--line)}
+.seg{position:absolute;top:0;bottom:0;border:0;padding:0;cursor:pointer;color:#fff;font-size:11px;font-weight:600;border-right:2px solid var(--panel)}
+.bar.L .seg:nth-child(odd){background:var(--local)}.bar.L .seg:nth-child(even){background:var(--local-2)}
+.bar.S .seg:nth-child(odd){background:var(--server)}.bar.S .seg:nth-child(even){background:var(--server-2)}
+.link{position:relative;height:26px}
+.link svg{position:absolute;inset:0;width:100%;height:100%}
+.ph{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none;opacity:.85}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:3px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{color:var(--mute);font-weight:600}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.t-both{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.t-L{background:color-mix(in srgb,var(--local) 18%,transparent);color:var(--local)}
+.t-S{background:color-mix(in srgb,var(--server) 18%,transparent);color:var(--server)}
+tr.go{cursor:pointer}tr.go:hover{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.note{margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--mute);font-size:13px}
+</style></head><body>
+<header>
+<h1>숏 분할 환경 비교 (평가 제외 24개)</h1>
+<p>같은 영상을 서로 다른 환경에서 자른 결과입니다. 컷이 서로 다른 위치에 생기거나 한쪽에만 있는 곳을 영상으로 직접 확인해 어느 환경이 더 알맞게 자르는지 판단할 수 있습니다.</p>
+<div class="legend">
+<span><span class="sw" style="background:var(--local)"></span>로컬 (Mac, CPU, torch 2.14.0 · transformers 5.22.1 · opencv 4.14.0) — 기준 shots.json과 일치</span>
+<span><span class="sw" style="background:var(--server)"></span>서버 (RTX 3090 GPU 실행, torch 2.14.1+cu126 · transformers 5.20.2 · opencv 5.0.0)</span>
+</div></header>
+<div class="layout">
+<nav class="list" id="list" aria-label="클립 목록"></nav>
+<section class="main" id="main"></section>
+</div>
+<script type="application/json" id="data">{"K004":{"cat":"contact_sport","L":[16049,17351,19353,25359],"Ld":30030,"S":[16049,17384,18385,19353,25359],"Sd":30030},"K009":{"cat":"fight","L":[1667,3500,5167,6800,7633,9233,11900,13400,15967,16800,18900,19633,20600,21100,24533,25767,26867,28633],"Ld":30000,"S":[1667,3500,5167,6800,7633,9233,11900,13400,15967,16800,18900,19633,20600,24533,25767,26867,28633],"Sd":30000},"K010":{"cat":"fight","L":[567,2367,4033,4633,7833,8333,9000,9567,12267,13200,14867,15767,18200,19400,20233,21167,24133,25467,27467,28300,29500],"Ld":30000,"S":[567,2367,4033,4633,7833,8333,9000,9567,12267,13200,13833,14867,15767,18200,19400,20233,21167,24133,25467,27467,28300,29500],"Sd":30000},"K011":{"cat":"fight","L":[1467,2767,3900,4800,5233,6267,6900,7333,7767,8733,9600,11400,12333,13033,13667,15500,16500,18000,19533,21533,23267,24133,24733,25100,25767,26200,28033,29267],"Ld":30000,"S":[1467,2767,3900,4800,5233,5700,6267,6900,7333,9600,11400,12033,13033,13667,15500,16000,16500,18000,19533,21533,23267,24133,25767,26200,28033,29267],"Sd":30000},"K012":{"cat":"fight","L":[200,1600,2900,4367,4933,6367,7900,10700,11767,12533,13400,14067,15767,16367,17467,18067,24400,27833],"Ld":30000,"S":[33,1600,2900,4367,4933,6367,7900,10700,11267,11767,12533,13400,14067,15767,16367,17467,18067,24400,27833],"Sd":30000},"K016":{"cat":"combat_sport","L":[1902,5739,6106,7574,11445,22422,27094,27628],"Ld":30030,"S":[33,1902,5239,5739,7574,11445,22422,27094,27628],"Sd":30030},"K026":{"cat":"fight","L":[1200,1600,2600,3167,3833,24967,27900,29767],"Ld":30000,"S":[1200,1600,2767,3433,3833,24967,27900,29767],"Sd":30000},"K027":{"cat":"fight","L":[1200,6433,15333,17033],"Ld":30000,"S":[1200,6433,15333,17033,20533,26433],"Sd":30000},"K028":{"cat":"fight","L":[733,1100,1800,2667,3900,4900,6267,6833,7633,8500,12967,13333,14333,15033,16167,16967,18767,20433,21133,22200,23133,25033,26400,26767,27767,28633,29433],"Ld":30000,"S":[733,1100,1800,2667,3900,4900,6267,6833,7633,8500,12967,13333,14333,15033,16167,16967,18767,20433,21133,22200,23133,25033,26400,26767,27767,28633,29567],"Sd":30000},"K029":{"cat":"fight","L":[8167,11900,14300,18767,20767,21433,24900],"Ld":30000,"S":[8167,11900,14300,18767,20767,21433,23000,24900],"Sd":30000},"K031":{"cat":"fight","L":[267,2069,5072,7341,7741,23390],"Ld":30030,"S":[267,2069,7341,7741,23390],"Sd":30030},"K033":{"cat":"fight","L":[542,958,2167,3208,4250,5083,5500,5917,16750,17542,21667,22667,23667,26583],"Ld":30000,"S":[542,958,2167,3208,4250,5083,5500,5917,16750,17542,20667,21667,22625,26583],"Sd":30000},"K034":{"cat":"fight","L":[600,1833,2500,3333,4500,5133,5900,7167,10600,12967,14067,15667,17567,18000,18633,19133,19600,20200,21067,21900,22400,22800,23200,23800,24233,25833,26667,27200,27833,28667,29700],"Ld":30000,"S":[600,1833,2500,3333,4500,5133,5900,7167,10600,12967,14067,15667,17567,18000,18633,19133,19600,20200,21067,21900,22400,22800,23200,23800,24233,25833,26667,27200,27833,28667,29067,29700],"Sd":30000},"K037":{"cat":"slapstick","L":[3600,15767,22300,28100],"Ld":30000,"S":[3600,15767,28100],"Sd":30000},"K039":{"cat":"slapstick","L":[2833,3400,4533,5667,6800,8033,8767,9233,12767,15233,16767,17367,19233,20700,21067,21767,29667],"Ld":30000,"S":[2833,3400,4533,5667,6800,8033,9233,12767,15233,16767,17367,19233,20700,21067,21767,29667],"Sd":30000},"K041":{"cat":"calm","L":[834,3904,7941,9076,13180,13714,15415,17884,21121,25225],"Ld":30030,"S":[834,3904,7941,9076,11078,13180,15415,17884,21121,25225],"Sd":30030},"K043":{"cat":"calm","L":[5339],"Ld":30030,"S":[5339,18952],"Sd":30030},"K046":{"cat":"calm","L":[400,4538,37938],"Ld":43744,"S":[4538,37938],"Sd":43744},"K047":{"cat":"calm","L":[10144,14014,20354],"Ld":30030,"S":[10144,14014,20187],"Sd":30030},"K049":{"cat":"calm","L":[134,868,2035,10944,13046,16183,22222,23357,26360],"Ld":30030,"S":[134,868,2035,10077,10944,13046,16183,22222,23557],"Sd":30030},"K054":{"cat":"calm","L":[2736,10811,12980,14148,14982,17217,21088],"Ld":30030,"S":[2736,10811,12980,14982,17217,21088,25626],"Sd":30030},"K056":{"cat":"loud_negative","L":[1735,5005,9843,10711,13714,16016,19052,28795],"Ld":30030,"S":[1735,5005,9843,13714,16016,19052,28795],"Sd":30030},"K058":{"cat":"loud_negative","L":[3370,28829,29463],"Ld":30030,"S":[28829,29463],"Sd":30030},"K066":{"cat":"loud_negative","L":[9943,12379,19019,24858],"Ld":30030,"S":[9943,12379,16150,19019,24858],"Sd":30030}}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent),TOL=100;
+const ids=Object.keys(D),$=s=>document.querySelector(s);
+const fmt=ms=>(ms/1000).toFixed(2)+'s';
+function match(L,S){const used=new Set(),rows=[];
+ L.forEach(l=>{let b=-1,bd=1e9;S.forEach((s,i)=>{const dd=Math.abs(s-l);if(!used.has(i)&&dd<=TOL&&dd<bd){b=i;bd=dd}});
+  if(b>=0){used.add(b);rows.push({t:l,l:l,s:S[b],k:'both'})}else rows.push({t:l,l:l,s:null,k:'L'})});
+ S.forEach((s,i)=>{if(!used.has(i))rows.push({t:s,l:null,s:s,k:'S'})});
+ return rows.sort((a,b)=>a.t-b.t)}
+const stat={};ids.forEach(k=>{const m=match(D[k].L,D[k].S);stat[k]={m,only:m.filter(r=>r.k!='both').length}});
+$('#list').innerHTML=ids.map(k=>`<button data-k="${k}"><span>${k} <small style="color:var(--mute)">${D[k].cat}</small></span><span class="cnt"><b>${D[k].L.length+1}</b> / <i>${D[k].S.length+1}</i></span></button>`).join('');
+let cur=null,stopAt=null,vid;
+function segs(cuts,dur,who,k){const e=[0,...cuts,dur];return e.slice(0,-1).map((a,i)=>{const b=e[i+1];
+ return `<button class="seg" style="left:${a/T*100}%;width:${(b-a)/T*100}%" data-t="${a}" data-e="${b}" title="${who} 숏 ${i+1}: ${fmt(a)} ~ ${fmt(b)}">${(b-a)/T>.05?i+1:''}</button>`}).join('')}
+let T=1;
+function show(k){cur=k;const c=D[k],m=stat[k].m;T=Math.max(c.Ld,c.Sd);
+ document.querySelectorAll('#list button').forEach(b=>b.setAttribute('aria-current',b.dataset.k==k));
+ const links=m.map(r=>{const x1=(r.l??r.s)/T*100,x2=(r.s??r.l)/T*100,col=r.k=='both'?'var(--mute)':r.k=='L'?'var(--local)':'var(--server)';
+  return `<line x1="${r.l!=null?r.l/T*100:r.s/T*100}%" y1="${r.l!=null?0:100}%" x2="${r.s!=null?r.s/T*100:r.l/T*100}%" y2="${r.s!=null?100:0}%" stroke="${col}" stroke-width="${r.k=='both'?1:2.5}" ${r.k=='both'?'stroke-dasharray="3 3"':''}/>`}).join('');
+ $('#main').innerHTML=`<video id="v" controls preload="metadata" src="../../../data/korean-eval/videos/${k}.mp4"></video>
+ <div class="meta"><b>${k}</b> · ${c.cat} · 로컬 ${c.L.length+1}개 숏 / 서버 ${c.S.length+1}개 숏 · 길이 로컬 ${fmt(c.Ld)}, 서버 ${fmt(c.Sd)} · 한쪽에만 있는 컷 ${stat[k].only}개</div>
+ <div class="tl"><div class="lab" style="color:var(--local)"><span>로컬 (${c.L.length+1}개 숏)</span></div>
+ <div class="bar L">${segs(c.L,c.Ld,'로컬')}</div>
+ <div class="link"><svg preserveAspectRatio="none">${links}</svg></div>
+ <div class="bar S">${segs(c.S,c.Sd,'서버')}</div>
+ <div class="lab" style="color:var(--server)"><span>서버 (${c.S.length+1}개 숏)</span></div></div>
+ <div class="axis"><span>0s</span><span>${fmt(T/2)}</span><span>${fmt(T)}</span></div>
+ <table><thead><tr><th>컷 시각</th><th>로컬</th><th>서버</th><th>판정 (±${TOL}ms)</th></tr></thead><tbody>${m.map(r=>`<tr class="go" tabindex="0" data-t="${r.t}"><td>${fmt(r.t)}</td><td>${r.l!=null?fmt(r.l):'—'}</td><td>${r.s!=null?fmt(r.s):'—'}</td><td>${r.k=='both'?'<span class="tag t-both">양쪽 있음'+(r.l!==r.s?' ('+(r.s-r.l)+'ms)':'')+'</span>':r.k=='L'?'<span class="tag t-L">로컬에만</span>':'<span class="tag t-S">서버에만</span>'}</td></tr>`).join('')}</tbody></table>
+ <div class="note">막대의 숏을 누르면 그 구간을, 표의 행을 누르면 컷 전후 1초를 소리와 함께 재생합니다. 점선은 양쪽에 같은 컷, 굵은 선은 한쪽에만 있는 컷입니다. 서버 값은 원래 평가를 돌렸던 GPU 실행 결과이고, 서버 CPU로 다시 돌려도 숏 개수는 22/24개가 같았습니다.</div>`;
+ vid=$('#v');const ph=document.createElement('div');ph.className='ph';
+ vid.addEventListener('timeupdate',()=>{if(stopAt!=null&&vid.currentTime*1000>=stopAt){vid.pause();stopAt=null}
+  document.querySelectorAll('.bar').forEach(b=>{let p=b.querySelector('.ph');if(!p){p=ph.cloneNode();b.appendChild(p)}p.style.left=(vid.currentTime*1000/T*100)+'%'})});
+ document.querySelectorAll('.seg').forEach(s=>s.onclick=()=>play(+s.dataset.t,+s.dataset.e));
+ document.querySelectorAll('tr.go').forEach(r=>{const f=()=>play(Math.max(0,+r.dataset.t-1000),+r.dataset.t+1000);r.onclick=f;r.onkeydown=e=>{if(e.key=='Enter')f()}})}
+function play(a,b){vid.currentTime=a/1000;stopAt=b;vid.play().catch(()=>{})}
+$('#list').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)};
+show(ids[0]);
+</script></body></html>

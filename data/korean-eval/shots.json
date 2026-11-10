@@ -27,20 +27,25 @@
   {
    "shot_id": "S0002",
    "start_ms": 16049,
-   "end_ms": 17351
+   "end_ms": 17384
   },
   {
    "shot_id": "S0003",
-   "start_ms": 17351,
-   "end_ms": 19353
+   "start_ms": 17384,
+   "end_ms": 18385
   },
   {
    "shot_id": "S0004",
+   "start_ms": 18385,
+   "end_ms": 19353
+  },
+  {
+   "shot_id": "S0005",
    "start_ms": 19353,
    "end_ms": 25359
   },
   {
-   "shot_id": "S0005",
+   "shot_id": "S0006",
    "start_ms": 25359,
    "end_ms": 30030
   }
@@ -237,30 +242,25 @@
   {
    "shot_id": "S0014",
    "start_ms": 20600,
-   "end_ms": 21100
-  },
-  {
-   "shot_id": "S0015",
-   "start_ms": 21100,
    "end_ms": 24533
   },
   {
-   "shot_id": "S0016",
+   "shot_id": "S0015",
    "start_ms": 24533,
    "end_ms": 25767
   },
   {
-   "shot_id": "S0017",
+   "shot_id": "S0016",
    "start_ms": 25767,
    "end_ms": 26867
   },
   {
-   "shot_id": "S0018",
+   "shot_id": "S0017",
    "start_ms": 26867,
    "end_ms": 28633
   },
   {
-   "shot_id": "S0019",
+   "shot_id": "S0018",
    "start_ms": 28633,
    "end_ms": 30000
   }
@@ -319,60 +319,65 @@
   {
    "shot_id": "S0011",
    "start_ms": 13200,
-   "end_ms": 14867
+   "end_ms": 13833
   },
   {
    "shot_id": "S0012",
+   "start_ms": 13833,
+   "end_ms": 14867
+  },
+  {
+   "shot_id": "S0013",
    "start_ms": 14867,
    "end_ms": 15767
   },
   {
-   "shot_id": "S0013",
+   "shot_id": "S0014",
    "start_ms": 15767,
    "end_ms": 18200
   },
   {
-   "shot_id": "S0014",
+   "shot_id": "S0015",
    "start_ms": 18200,
    "end_ms": 19400
   },
   {
-   "shot_id": "S0015",
+   "shot_id": "S0016",
    "start_ms": 19400,
    "end_ms": 20233
   },
   {
-   "shot_id": "S0016",
+   "shot_id": "S0017",
    "start_ms": 20233,
    "end_ms": 21167
   },
   {
-   "shot_id": "S0017",
+   "shot_id": "S0018",
    "start_ms": 21167,
    "end_ms": 24133
   },
   {
-   "shot_id": "S0018",
+   "shot_id": "S0019",
    "start_ms": 24133,
    "end_ms": 25467
   },
   {
-   "shot_id": "S0019",
+   "shot_id": "S0020",
    "start_ms": 25467,
    "end_ms": 27467
   },
   {
-   "shot_id": "S0020",
+   "shot_id": "S0021",
    "start_ms": 27467,
    "end_ms": 28300
   },
   {
-   "shot_id": "S0021",
+   "shot_id": "S0022",
    "start_ms": 28300,
    "end_ms": 29500
   },
   {
-   "shot_id": "S0022",
+   "shot_id": "S0023",
    "start_ms": 29500,
    "end_ms": 30000
   }
@@ -406,61 +411,61 @@
   {
    "shot_id": "S0006",
    "start_ms": 5233,
-   "end_ms": 6267
+   "end_ms": 5700
   },
   {
    "shot_id": "S0007",
+   "start_ms": 5700,
+   "end_ms": 6267
+  },
+  {
+   "shot_id": "S0008",
    "start_ms": 6267,
    "end_ms": 6900
   },
   {
-   "shot_id": "S0008",
+   "shot_id": "S0009",
    "start_ms": 6900,
    "end_ms": 7333
   },
   {
-   "shot_id": "S0009",
-   "start_ms": 7333,
-   "end_ms": 7767
-  },
-  {
    "shot_id": "S0010",
-   "start_ms": 7767,
-   "end_ms": 8733
-  },
-  {
-   "shot_id": "S0011",
-   "start_ms": 8733,
+   "start_ms": 7333,
    "end_ms": 9600
   },
   {
-   "shot_id": "S0012",
+   "shot_id": "S0011",
    "start_ms": 9600,
    "end_ms": 11400
   },
   {
-   "shot_id": "S0013",
+   "shot_id": "S0012",
    "start_ms": 11400,
-   "end_ms": 12333
+   "end_ms": 12033
   },
   {
-   "shot_id": "S0014",
-   "start_ms": 12333,
+   "shot_id": "S0013",
+   "start_ms": 12033,
    "end_ms": 13033
   },
   {
-   "shot_id": "S0015",
+   "shot_id": "S0014",
    "start_ms": 13033,
    "end_ms": 13667
   },
   {
-   "shot_id": "S0016",
+   "shot_id": "S0015",
    "start_ms": 13667,
    "end_ms": 15500
   },
   {
-   "shot_id": "S0017",
+   "shot_id": "S0016",
    "start_ms": 15500,
+   "end_ms": 16000
+  },
+  {
+   "shot_id": "S0017",
+   "start_ms": 16000,
    "end_ms": 16500
   },
   {
@@ -491,35 +496,25 @@
   {
    "shot_id": "S0023",
    "start_ms": 24133,
-   "end_ms": 24733
-  },
-  {
-   "shot_id": "S0024",
-   "start_ms": 24733,
-   "end_ms": 25100
-  },
-  {
-   "shot_id": "S0025",
-   "start_ms": 25100,
    "end_ms": 25767
   },
   {
-   "shot_id": "S0026",
+   "shot_id": "S0024",
    "start_ms": 25767,
    "end_ms": 26200
   },
   {
-   "shot_id": "S0027",
+   "shot_id": "S0025",
    "start_ms": 26200,
    "end_ms": 28033
   },
   {
-   "shot_id": "S0028",
+   "shot_id": "S0026",
    "start_ms": 28033,
    "end_ms": 29267
   },
   {
-   "shot_id": "S0029",
+   "shot_id": "S0027",
    "start_ms": 29267,
    "end_ms": 30000
   }
@@ -528,11 +523,11 @@
   {
    "shot_id": "S0001",
    "start_ms": 0,
-   "end_ms": 200
+   "end_ms": 33
   },
   {
    "shot_id": "S0002",
-   "start_ms": 200,
+   "start_ms": 33,
    "end_ms": 1600
   },
   {
@@ -568,55 +563,60 @@
   {
    "shot_id": "S0009",
    "start_ms": 10700,
-   "end_ms": 11767
+   "end_ms": 11267
   },
   {
    "shot_id": "S0010",
+   "start_ms": 11267,
+   "end_ms": 11767
+  },
+  {
+   "shot_id": "S0011",
    "start_ms": 11767,
    "end_ms": 12533
   },
   {
-   "shot_id": "S0011",
+   "shot_id": "S0012",
    "start_ms": 12533,
    "end_ms": 13400
   },
   {
-   "shot_id": "S0012",
+   "shot_id": "S0013",
    "start_ms": 13400,
    "end_ms": 14067
   },
   {
-   "shot_id": "S0013",
+   "shot_id": "S0014",
    "start_ms": 14067,
    "end_ms": 15767
   },
   {
-   "shot_id": "S0014",
+   "shot_id": "S0015",
    "start_ms": 15767,
    "end_ms": 16367
   },
   {
-   "shot_id": "S0015",
+   "shot_id": "S0016",
    "start_ms": 16367,
    "end_ms": 17467
   },
   {
-   "shot_id": "S0016",
+   "shot_id": "S0017",
    "start_ms": 17467,
    "end_ms": 18067
   },
   {
-   "shot_id": "S0017",
+   "shot_id": "S0018",
    "start_ms": 18067,
    "end_ms": 24400
   },
   {
-   "shot_id": "S0018",
+   "shot_id": "S0019",
    "start_ms": 24400,
    "end_ms": 27833
   },
   {
-   "shot_id": "S0019",
+   "shot_id": "S0020",
    "start_ms": 27833,
    "end_ms": 30000
   }
@@ -719,45 +719,50 @@
   {
    "shot_id": "S0001",
    "start_ms": 0,
-   "end_ms": 1902
+   "end_ms": 33
   },
   {
    "shot_id": "S0002",
-   "start_ms": 1902,
-   "end_ms": 5739
+   "start_ms": 33,
+   "end_ms": 1902
   },
   {
    "shot_id": "S0003",
-   "start_ms": 5739,
-   "end_ms": 6106
+   "start_ms": 1902,
+   "end_ms": 5239
   },
   {
    "shot_id": "S0004",
-   "start_ms": 6106,
-   "end_ms": 7574
+   "start_ms": 5239,
+   "end_ms": 5739
   },
   {
    "shot_id": "S0005",
+   "start_ms": 5739,
+   "end_ms": 7574
+  },
+  {
+   "shot_id": "S0006",
    "start_ms": 7574,
    "end_ms": 11445
   },
   {
-   "shot_id": "S0006",
+   "shot_id": "S0007",
    "start_ms": 11445,
    "end_ms": 22422
   },
   {
-   "shot_id": "S0007",
+   "shot_id": "S0008",
    "start_ms": 22422,
    "end_ms": 27094
   },
   {
-   "shot_id": "S0008",
+   "shot_id": "S0009",
    "start_ms": 27094,
    "end_ms": 27628
   },
   {
-   "shot_id": "S0009",
+   "shot_id": "S0010",
    "start_ms": 27628,
    "end_ms": 30030
   }
@@ -931,16 +936,16 @@
   {
    "shot_id": "S0003",
    "start_ms": 1600,
-   "end_ms": 2600
+   "end_ms": 2767
   },
   {
    "shot_id": "S0004",
-   "start_ms": 2600,
-   "end_ms": 3167
+   "start_ms": 2767,
+   "end_ms": 3433
   },
   {
    "shot_id": "S0005",
-   "start_ms": 3167,
+   "start_ms": 3433,
    "end_ms": 3833
   },
   {
@@ -988,6 +993,16 @@
   {
    "shot_id": "S0005",
    "start_ms": 17033,
+   "end_ms": 20533
+  },
+  {
+   "shot_id": "S0006",
+   "start_ms": 20533,
+   "end_ms": 26433
+  },
+  {
+   "shot_id": "S0007",
+   "start_ms": 26433,
    "end_ms": 30000
   }
  ],
@@ -1125,11 +1140,11 @@
   {
    "shot_id": "S0027",
    "start_ms": 28633,
-   "end_ms": 29433
+   "end_ms": 29567
   },
   {
    "shot_id": "S0028",
-   "start_ms": 29433,
+   "start_ms": 29567,
    "end_ms": 30000
   }
  ],
@@ -1167,10 +1182,15 @@
   {
    "shot_id": "S0007",
    "start_ms": 21433,
-   "end_ms": 24900
+   "end_ms": 23000
   },
   {
    "shot_id": "S0008",
+   "start_ms": 23000,
+   "end_ms": 24900
+  },
+  {
+   "shot_id": "S0009",
    "start_ms": 24900,
    "end_ms": 30000
   }
@@ -1246,25 +1266,20 @@
   {
    "shot_id": "S0003",
    "start_ms": 2069,
-   "end_ms": 5072
-  },
-  {
-   "shot_id": "S0004",
-   "start_ms": 5072,
    "end_ms": 7341
   },
   {
-   "shot_id": "S0005",
+   "shot_id": "S0004",
    "start_ms": 7341,
    "end_ms": 7741
   },
   {
-   "shot_id": "S0006",
+   "shot_id": "S0005",
    "start_ms": 7741,
    "end_ms": 23390
   },
   {
-   "shot_id": "S0007",
+   "shot_id": "S0006",
    "start_ms": 23390,
    "end_ms": 30030
   }
@@ -1385,21 +1400,21 @@
   {
    "shot_id": "S0011",
    "start_ms": 17542,
-   "end_ms": 21667
+   "end_ms": 20667
   },
   {
    "shot_id": "S0012",
-   "start_ms": 21667,
-   "end_ms": 22667
+   "start_ms": 20667,
+   "end_ms": 21667
   },
   {
    "shot_id": "S0013",
-   "start_ms": 22667,
-   "end_ms": 23667
+   "start_ms": 21667,
+   "end_ms": 22625
   },
   {
    "shot_id": "S0014",
-   "start_ms": 23667,
+   "start_ms": 22625,
    "end_ms": 26583
   },
   {
@@ -1562,10 +1577,15 @@
   {
    "shot_id": "S0031",
    "start_ms": 28667,
-   "end_ms": 29700
+   "end_ms": 29067
   },
   {
    "shot_id": "S0032",
+   "start_ms": 29067,
+   "end_ms": 29700
+  },
+  {
+   "shot_id": "S0033",
    "start_ms": 29700,
    "end_ms": 30000
   }
@@ -1601,15 +1621,10 @@
   {
    "shot_id": "S0003",
    "start_ms": 15767,
-   "end_ms": 22300
-  },
-  {
-   "shot_id": "S0004",
-   "start_ms": 22300,
    "end_ms": 28100
   },
   {
-   "shot_id": "S0005",
+   "shot_id": "S0004",
    "start_ms": 28100,
    "end_ms": 30000
   }
@@ -1675,60 +1690,55 @@
   {
    "shot_id": "S0007",
    "start_ms": 8033,
-   "end_ms": 8767
-  },
-  {
-   "shot_id": "S0008",
-   "start_ms": 8767,
    "end_ms": 9233
   },
   {
-   "shot_id": "S0009",
+   "shot_id": "S0008",
    "start_ms": 9233,
    "end_ms": 12767
   },
   {
-   "shot_id": "S0010",
+   "shot_id": "S0009",
    "start_ms": 12767,
    "end_ms": 15233
   },
   {
-   "shot_id": "S0011",
+   "shot_id": "S0010",
    "start_ms": 15233,
    "end_ms": 16767
   },
   {
-   "shot_id": "S0012",
+   "shot_id": "S0011",
    "start_ms": 16767,
    "end_ms": 17367
   },
   {
-   "shot_id": "S0013",
+   "shot_id": "S0012",
    "start_ms": 17367,
    "end_ms": 19233
   },
   {
-   "shot_id": "S0014",
+   "shot_id": "S0013",
    "start_ms": 19233,
    "end_ms": 20700
   },
   {
-   "shot_id": "S0015",
+   "shot_id": "S0014",
    "start_ms": 20700,
    "end_ms": 21067
   },
   {
-   "shot_id": "S0016",
+   "shot_id": "S0015",
    "start_ms": 21067,
    "end_ms": 21767
   },
   {
-   "shot_id": "S0017",
+   "shot_id": "S0016",
    "start_ms": 21767,
    "end_ms": 29667
   },
   {
-   "shot_id": "S0018",
+   "shot_id": "S0017",
    "start_ms": 29667,
    "end_ms": 30000
   }
@@ -1829,16 +1839,16 @@
   {
    "shot_id": "S0005",
    "start_ms": 9076,
-   "end_ms": 13180
+   "end_ms": 11078
   },
   {
    "shot_id": "S0006",
-   "start_ms": 13180,
-   "end_ms": 13714
+   "start_ms": 11078,
+   "end_ms": 13180
   },
   {
    "shot_id": "S0007",
-   "start_ms": 13714,
+   "start_ms": 13180,
    "end_ms": 15415
   },
   {
@@ -1878,6 +1888,11 @@
   {
    "shot_id": "S0002",
    "start_ms": 5339,
+   "end_ms": 18952
+  },
+  {
+   "shot_id": "S0003",
+   "start_ms": 18952,
    "end_ms": 30030
   }
  ],
@@ -1954,20 +1969,15 @@
   {
    "shot_id": "S0001",
    "start_ms": 0,
-   "end_ms": 400
-  },
-  {
-   "shot_id": "S0002",
-   "start_ms": 400,
    "end_ms": 4538
   },
   {
-   "shot_id": "S0003",
+   "shot_id": "S0002",
    "start_ms": 4538,
    "end_ms": 37938
   },
   {
-   "shot_id": "S0004",
+   "shot_id": "S0003",
    "start_ms": 37938,
    "end_ms": 43744
   }
@@ -1986,11 +1996,11 @@
   {
    "shot_id": "S0003",
    "start_ms": 14014,
-   "end_ms": 20354
+   "end_ms": 20187
   },
   {
    "shot_id": "S0004",
-   "start_ms": 20354,
+   "start_ms": 20187,
    "end_ms": 30030
   }
  ],
@@ -2030,36 +2040,36 @@
   {
    "shot_id": "S0004",
    "start_ms": 2035,
-   "end_ms": 10944
+   "end_ms": 10077
   },
   {
    "shot_id": "S0005",
+   "start_ms": 10077,
+   "end_ms": 10944
+  },
+  {
+   "shot_id": "S0006",
    "start_ms": 10944,
    "end_ms": 13046
   },
   {
-   "shot_id": "S0006",
+   "shot_id": "S0007",
    "start_ms": 13046,
    "end_ms": 16183
   },
   {
-   "shot_id": "S0007",
+   "shot_id": "S0008",
    "start_ms": 16183,
    "end_ms": 22222
   },
   {
-   "shot_id": "S0008",
-   "start_ms": 22222,
-   "end_ms": 23357
-  },
-  {
    "shot_id": "S0009",
-   "start_ms": 23357,
-   "end_ms": 26360
+   "start_ms": 22222,
+   "end_ms": 23557
   },
   {
    "shot_id": "S0010",
-   "start_ms": 26360,
+   "start_ms": 23557,
    "end_ms": 30030
   }
  ],
@@ -2270,26 +2280,26 @@
   {
    "shot_id": "S0004",
    "start_ms": 12980,
-   "end_ms": 14148
-  },
-  {
-   "shot_id": "S0005",
-   "start_ms": 14148,
    "end_ms": 14982
   },
   {
-   "shot_id": "S0006",
+   "shot_id": "S0005",
    "start_ms": 14982,
    "end_ms": 17217
   },
   {
-   "shot_id": "S0007",
+   "shot_id": "S0006",
    "start_ms": 17217,
    "end_ms": 21088
   },
   {
-   "shot_id": "S0008",
+   "shot_id": "S0007",
    "start_ms": 21088,
+   "end_ms": 25626
+  },
+  {
+   "shot_id": "S0008",
+   "start_ms": 25626,
    "end_ms": 30030
   }
  ],
@@ -2334,30 +2344,25 @@
   {
    "shot_id": "S0004",
    "start_ms": 9843,
-   "end_ms": 10711
-  },
-  {
-   "shot_id": "S0005",
-   "start_ms": 10711,
    "end_ms": 13714
   },
   {
-   "shot_id": "S0006",
+   "shot_id": "S0005",
    "start_ms": 13714,
    "end_ms": 16016
   },
   {
-   "shot_id": "S0007",
+   "shot_id": "S0006",
    "start_ms": 16016,
    "end_ms": 19052
   },
   {
-   "shot_id": "S0008",
+   "shot_id": "S0007",
    "start_ms": 19052,
    "end_ms": 28795
   },
   {
-   "shot_id": "S0009",
+   "shot_id": "S0008",
    "start_ms": 28795,
    "end_ms": 30030
   }
@@ -2388,20 +2393,15 @@
   {
    "shot_id": "S0001",
    "start_ms": 0,
-   "end_ms": 3370
-  },
-  {
-   "shot_id": "S0002",
-   "start_ms": 3370,
    "end_ms": 28829
   },
   {
-   "shot_id": "S0003",
+   "shot_id": "S0002",
    "start_ms": 28829,
    "end_ms": 29463
   },
   {
-   "shot_id": "S0004",
+   "shot_id": "S0003",
    "start_ms": 29463,
    "end_ms": 30030
   }
@@ -2514,15 +2514,20 @@
   {
    "shot_id": "S0003",
    "start_ms": 12379,
-   "end_ms": 19019
+   "end_ms": 16150
   },
   {
    "shot_id": "S0004",
+   "start_ms": 16150,
+   "end_ms": 19019
+  },
+  {
+   "shot_id": "S0005",
    "start_ms": 19019,
    "end_ms": 24858
   },
   {
-   "shot_id": "S0005",
+   "shot_id": "S0006",
    "start_ms": 24858,
    "end_ms": 30030
   }

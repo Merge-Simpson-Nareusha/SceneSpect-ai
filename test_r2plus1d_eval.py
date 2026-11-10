@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import cv2
 import numpy as np
@@ -13,6 +14,7 @@ from r2plus1d_eval import (
     choose_threshold_for_recall,
     discover_rwf_samples,
     evaluate,
+    parse_args,
 )
 
 
@@ -93,6 +95,15 @@ class R2Plus1DEvalTests(unittest.TestCase):
             self.assertEqual(predictions[0]["prediction_name"], "violent")
             self.assertEqual(metrics["count"], 1)
             self.assertEqual(runtime["sample_count"], 1)
+
+    def test_calibration_root_requires_explicit_split(self):
+        base = ["--dataset-root", "d", "--checkpoint", "c.pt"]
+        with mock.patch("sys.argv", ["x", *base, "--calibration-root", "cal"]), self.assertRaises(SystemExit):
+            parse_args()
+        with mock.patch("sys.argv", ["x", *base, "--calibration-root", "cal", "--calibration-split", "val"]):
+            self.assertEqual(parse_args().calibration_split, "val")
+        with mock.patch("sys.argv", ["x", *base]):
+            self.assertIsNone(parse_args().calibration_split)
 
 
 if __name__ == "__main__":

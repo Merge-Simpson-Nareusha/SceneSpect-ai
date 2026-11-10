@@ -123,3 +123,41 @@ def test_export_all_writes_one_ablation_file_per_clip(tmp_path):
     (tmp_path / "labels.json").write_text(json.dumps(labels), encoding="utf-8")
     assert export_all(tmp_path) == ["K001"]
     assert json.loads((tmp_path / "labels" / "K001.json").read_text(encoding="utf-8")) == {"S0001": False, "S0002": True}
+
+
+def _lab(v, src="ai", kind="action_staged"):
+    return {"violent": v, "kind": kind if v else "none", "source": src, "note": "원본"}
+
+
+def test_remap_splits_shot_and_keeps_label():
+    from remap_labels import remap_clip
+    old = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S0002", "start_ms": 1000, "end_ms": 3000}]
+    new = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S0002", "start_ms": 1000, "end_ms": 2000}, {"shot_id": "S0003", "start_ms": 2000, "end_ms": 3000}]
+    out = remap_clip(old, new, {"S0001": _lab(False), "S0002": _lab(True)})
+    assert [out[k]["violent"] for k in ("S0001", "S0002", "S0003")] == [False, True, True]
+    assert out["S0002"]["source"] == "ai-remap" and out["S0002"]["note"].startswith("[재대응]")
+
+
+def test_remap_mixed_overlap_follows_longer_side_and_asks_for_check():
+    from remap_labels import remap_clip
+    old = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S0002", "start_ms": 1000, "end_ms": 4000}]
+    new = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 4000}]
+    out = remap_clip(old, new, {"S0001": _lab(False), "S0002": _lab(True)})["S0001"]
+    assert out["violent"] is True and out["note"].startswith("[재대응·확인필요]")
+
+
+def test_remap_marks_human_label_for_recheck():
+    from remap_labels import remap_clip
+    old = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}]
+    new = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1050}]
+    assert remap_clip(old, new, {"S0001": _lab(True, src="human")})["S0001"]["source"] == "human-remap"
+
+
+def test_remap_all_leaves_unchanged_clips_alone():
+    from remap_labels import remap_all
+    same = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}]
+    moved_old = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 2000}]
+    moved_new = [{"shot_id": "S0001", "start_ms": 0, "end_ms": 1000}, {"shot_id": "S0002", "start_ms": 1000, "end_ms": 2000}]
+    labels = {"A": {"S0001": _lab(True)}, "B": {"S0001": _lab(False)}}
+    out, changed = remap_all({"A": same, "B": moved_old}, {"A": [{**same[0], "end_ms": 1050}], "B": moved_new}, labels)
+    assert changed == ["B"] and out["A"] == labels["A"] and set(out["B"]) == {"S0001", "S0002"}

@@ -21,9 +21,5 @@ ffmpeg -version | head -1
 nvidia-smi --query-gpu=name,memory.used,memory.total --format=csv
 mkdir -p outputs/check
 CUDA_VISIBLE_DEVICES=0 $PY -m fusion.run data/korean-eval/videos/K002.mp4 --ckpt "$CKPT" --out outputs/check/K002.json --skip-speech --work outputs/check/work
-$PY - <<'PY'
-import json
-a = json.load(open("outputs/check/K002.json"))["shots"]
-b = json.load(open("data/korean-eval/shots.json"))["K002"]
-print("숏 일치:", len(a) == len(b) and all(x["shot_id"] == y["shot_id"] and abs(x["start_ms"] - y["start_ms"]) <= 100 and abs(x["end_ms"] - y["end_ms"]) <= 100 for x, y in zip(a, b)))
-PY
+# 숏 일치는 한 클립이 아니라 전체 클립으로 확인한다. K002만 보면 원래 일치하는 클립이라 환경 차이를 못 잡는다.
+CUDA_VISIBLE_DEVICES=0 $PY tools/check_shots.py --data data/korean-eval

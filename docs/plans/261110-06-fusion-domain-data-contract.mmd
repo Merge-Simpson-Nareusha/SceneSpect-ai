@@ -1,0 +1,30 @@
+flowchart LR
+  Result["AnalysisResult<br/>schema_version"]
+  Shots["장면 분할 목록<br/>shots[]"]
+  Events["탐지 이벤트 목록<br/>events[]"]
+  Provenance["분석 이력<br/>model / settings<br/>(선택 메타데이터)"]
+
+  Result --> Shots
+  Result --> Events
+  Result -. "재현·해석용" .-> Provenance
+
+  Shots --> ShotFields["shot_id<br/>start_ms / end_ms<br/>start_time / end_time"]
+  Shots -. "이벤트 구간의 부모" .-> Events
+
+  Events --> Identity["이벤트 식별·분류<br/>event_id · shot_id · label"]
+  Events --> Interval["발생 구간<br/>start_ms / end_ms<br/>start_time / end_time"]
+  Events --> Decision["탐지 결과<br/>visual_score · threshold<br/>evidence_status"]
+  Events --> Evidence["근거 자료"]
+  Events --> Review["검토 상태<br/>review_status"]
+
+  Evidence --> Audio["audio_events[]<br/>label · start_ms · end_ms · score"]
+  Evidence --> Transcript["transcript[]<br/>start_ms · end_ms · text"]
+
+  classDef envelope fill:#e9efff,stroke:#4b6fae,color:#17243a
+  classDef domain fill:#eaf6ed,stroke:#4c8a5a,color:#19311e
+  classDef detail fill:#ffffff,stroke:#6a7c8f,color:#1e2a37
+  classDef metadata fill:#fff3db,stroke:#bd8a29,color:#4d3812
+  class Result envelope
+  class Shots,Events,Evidence,Review domain
+  class ShotFields,Identity,Interval,Decision,Audio,Transcript detail
+  class Provenance metadata

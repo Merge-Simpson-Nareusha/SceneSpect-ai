@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from .evidence import AUDIO_THRESHOLD, build_events, split_presented
+from .contract import to_service_contract
 from .timeline import shot_windows, shots_from_cuts, to_ms
 
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
@@ -68,6 +69,7 @@ def main():
     p.add_argument("video", type=Path)
     p.add_argument("--ckpt", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--contract-out", type=Path, help="서비스 도메인 계약 JSON을 별도 저장")
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
@@ -76,6 +78,8 @@ def main():
     p.add_argument("--audio-threshold", type=float, default=AUDIO_THRESHOLD)
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
+    if a.contract_out and a.contract_out.resolve() == a.out.resolve():
+        p.error("--contract-out은 --out과 다른 경로여야 합니다")
 
     import torch
     from audio_events import yamnet
@@ -124,7 +128,7 @@ def main():
         events, suppressed = split_presented(events)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
-    a.out.write_text(json.dumps({
+    result = {
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
         "suppressed_events": suppressed,
@@ -133,8 +137,15 @@ def main():
                      "gate": "none" if a.no_gate else "visual_and_audio", "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
                      "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
                                   "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},
-    }, ensure_ascii=False, indent=2), encoding="utf-8")
+    }
+    a.out.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+    if a.contract_out:
+        a.contract_out.parent.mkdir(parents=True, exist_ok=True)
+        contract = to_service_contract(result)
+        a.contract_out.write_text(json.dumps(contract, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
+    if a.contract_out:
+        print(f"서비스 계약 이벤트 {len(contract['events'])}개 → {a.contract_out}")
 
 
 if __name__ == "__main__":

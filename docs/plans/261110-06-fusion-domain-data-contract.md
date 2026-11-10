@@ -18,6 +18,10 @@ Mermaid 원본: [261110-06-fusion-domain-data-contract.mmd](261110-06-fusion-dom
 
 아래는 필드와 시간 형식을 보여주는 예시입니다. 실제 이벤트 값과 개수는 Fusion 분석 결과에 따라 달라집니다.
 
+실제 저장 결과에서 변환한 payload는 [실제 GPU smoke payload](../reports/261110-09-fusion-service-payload-actual.json)를 참조하세요. 아래 예시 값과 실제 산출값은 구분합니다.
+
+실제 payload 파일은 저장된 2026-11-03 GPU smoke 원시 결과를 현재 serializer로 변환한 스냅샷입니다. 원시 결과에 없던 값은 보충하지 않았으므로 당시 설정에 없던 `audio_unit`, `audio_threshold`는 생략되어 있습니다. 이벤트 ID와 표시용 시각은 현재 serializer가 실제 원시 결과에서 생성했습니다.
+
 ```json
 {
   "schema_version": "1.0",

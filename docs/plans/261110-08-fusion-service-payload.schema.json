@@ -223,9 +223,7 @@
         "analysis_unit",
         "speech_unit",
         "threshold",
-        "yamnet_available",
-        "audio_unit",
-        "audio_threshold"
+        "yamnet_available"
       ],
       "properties": {
         "analysis_unit": {

@@ -25,32 +25,38 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "미식축구 태클·충돌. 접촉 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "미식축구 태클·충돌. 접촉 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "미식축구 태클·충돌. 접촉 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "미식축구 태클·충돌. 접촉 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "미식축구 태클·충돌. 접촉 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 미식축구 태클·충돌. 접촉 스포츠"
   }
  },
  "K005": {
@@ -203,542 +209,536 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0011": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 검술·격투 모음"
   },
   "S0012": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0014": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 검술·격투 모음"
   },
   "S0015": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 검술·격투 모음"
-  },
-  "S0016": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
+  },
+  "S0016": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0017": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   },
   "S0018": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
-  },
-  "S0019": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 검술·격투 모음"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 검술·격투 모음"
   }
  },
  "K010": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0002": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 맨몸 격투"
   },
   "S0005": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0006": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0007": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0008": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0009": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 맨몸 격투"
   },
   "S0011": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0012": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0014": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0015": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0016": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0017": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0018": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0019": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   },
   "S0020": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 맨몸 격투"
   },
   "S0021": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 맨몸 격투"
   },
   "S0022": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 맨몸 격투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
+  },
+  "S0023": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 맨몸 격투"
   }
  },
  "K011": {
   "S0001": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0002": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0004": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0005": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0006": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0007": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0008": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0009": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0011": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0012": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0014": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
-  },
-  "S0015": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+  },
+  "S0015": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0016": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0017": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0018": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0019": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0020": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0021": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0022": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0023": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응·확인필요] [불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0024": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0025": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0026": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   },
   "S0027": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
-  },
-  "S0028": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
-  },
-  "S0029": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 격투와 총격(사용자 결정: 총격 숏도 폭력)"
   }
  },
  "K012": {
   "S0001": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0002": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0004": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0005": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0006": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0007": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0008": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0009": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0011": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0012": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0014": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 권투 장면"
   },
   "S0015": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 권투 장면"
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 권투 장면"
   },
   "S0016": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 권투 장면"
   },
   "S0017": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 권투 장면"
   },
   "S0018": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
   },
   "S0019": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 권투 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 권투 장면"
+  },
+  "S0020": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 권투 장면"
   }
  },
  "K013": {
@@ -857,56 +857,62 @@
   "S0001": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0002": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0003": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0004": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "[불확실] 유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0005": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0006": {
    "violent": true,
    "kind": "combat_sport",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0007": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "violent": true,
+   "kind": "combat_sport",
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "유도·주짓수 시연. 격투 스포츠"
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
+  },
+  "S0010": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 유도·주짓수 시연. 격투 스포츠"
   }
  },
  "K017": {
@@ -1097,308 +1103,326 @@
   "S0001": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 격투·차량 장면"
   },
   "S0004": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응·확인필요] 영화 속 격투·차량 장면"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 격투·차량 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 격투·차량 장면"
   }
  },
  "K027": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 장면. 격투 없음 추정"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 장면. 격투 없음 추정"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 장면. 격투 없음 추정"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 장면. 격투 없음 추정"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 장면. 격투 없음 추정"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 장면. 격투 없음 추정"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
+  },
+  "S0007": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 영화 장면. 격투 없음 추정"
   }
  },
  "K028": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0010": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0011": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0012": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0013": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0014": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0015": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0016": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0017": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0018": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0019": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0020": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0021": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0022": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0023": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0024": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0025": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0026": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0027": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   },
   "S0028": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 주차장 격투(앞부분은 추격)"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 주차장 격투(앞부분은 추격)"
   }
  },
  "K029": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "스턴트 카체이스. 신체 폭력 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
+  },
+  "S0009": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 스턴트 카체이스. 신체 폭력 없음"
   }
  },
  "K030": {
@@ -1473,44 +1497,38 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
-  },
-  "S0007": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "감방 장면. 격투 없음"
+   "source": "ai-remap",
+   "note": "[재대응] 감방 장면. 격투 없음"
   }
  },
  "K032": {
@@ -1591,286 +1609,292 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0003": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 거리 난투"
   },
   "S0004": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 거리 난투"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0006": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0007": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0008": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0010": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 거리 난투"
   },
   "S0011": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 거리 난투"
   },
   "S0012": {
-   "violent": true,
-   "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 영화 속 거리 난투"
   },
   "S0013": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0014": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   },
   "S0015": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "영화 속 거리 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 영화 속 거리 난투"
   }
  },
  "K034": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0010": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0011": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0012": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0013": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0014": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0015": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0016": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0017": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0018": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0019": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0020": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0021": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0022": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0023": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0024": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0025": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0026": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0027": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "[불확실] 드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] [불확실] 드라마 속 난투"
   },
   "S0028": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0029": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0030": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0031": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   },
   "S0032": {
    "violent": true,
    "kind": "action_staged",
-   "source": "ai",
-   "note": "드라마 속 난투"
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
+  },
+  "S0033": {
+   "violent": true,
+   "kind": "action_staged",
+   "source": "ai-remap",
+   "note": "[재대응] 드라마 속 난투"
   }
  },
  "K036": {
@@ -1897,32 +1921,26 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "게임 화면(마인크래프트)"
+   "source": "ai-remap",
+   "note": "[재대응] 게임 화면(마인크래프트)"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "게임 화면(마인크래프트)"
+   "source": "ai-remap",
+   "note": "[재대응] 게임 화면(마인크래프트)"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "게임 화면(마인크래프트)"
+   "source": "ai-remap",
+   "note": "[재대응] 게임 화면(마인크래프트)"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "게임 화면(마인크래프트)"
-  },
-  "S0005": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "게임 화면(마인크래프트)"
+   "source": "ai-remap",
+   "note": "[재대응] 게임 화면(마인크래프트)"
   }
  },
  "K038": {
@@ -1961,110 +1979,104 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0010": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0011": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0012": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0013": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0014": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0015": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0016": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   },
   "S0017": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
-  },
-  "S0018": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "애니메이션 영화 장면"
+   "source": "ai-remap",
+   "note": "[재대응] 애니메이션 영화 장면"
   }
  },
  "K040": {
@@ -2157,68 +2169,68 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0010": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   },
   "S0011": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "카페 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 카페 브이로그"
   }
  },
  "K042": {
@@ -2233,14 +2245,20 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 브이로그"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 브이로그"
+  },
+  "S0003": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 브이로그"
   }
  },
  "K044": {
@@ -2329,52 +2347,46 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "정치 영상"
+   "source": "ai-remap",
+   "note": "[재대응] 정치 영상"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "정치 영상"
+   "source": "ai-remap",
+   "note": "[재대응] 정치 영상"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "정치 영상"
-  },
-  "S0004": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "정치 영상"
+   "source": "ai-remap",
+   "note": "[재대응] 정치 영상"
   }
  },
  "K047": {
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리"
+   "source": "ai-remap",
+   "note": "[재대응] 요리"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리"
+   "source": "ai-remap",
+   "note": "[재대응] 요리"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리"
+   "source": "ai-remap",
+   "note": "[재대응] 요리"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리"
+   "source": "ai-remap",
+   "note": "[재대응] 요리"
   }
  },
  "K048": {
@@ -2401,62 +2413,62 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0009": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   },
   "S0010": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "요리(칼 사용)"
+   "source": "ai-remap",
+   "note": "[재대응] 요리(칼 사용)"
   }
  },
  "K050": {
@@ -2687,50 +2699,50 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "여행 브이로그"
+   "source": "ai-remap",
+   "note": "[재대응] 여행 브이로그"
   }
  },
  "K055": {
@@ -2763,56 +2775,50 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0006": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0007": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   },
   "S0008": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
-  },
-  "S0009": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "월드컵 응원 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 월드컵 응원 뉴스"
   }
  },
  "K057": {
@@ -2845,26 +2851,20 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "콘서트 직캠"
+   "source": "ai-remap",
+   "note": "[재대응] 콘서트 직캠"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "콘서트 직캠"
+   "source": "ai-remap",
+   "note": "[재대응] 콘서트 직캠"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "콘서트 직캠"
-  },
-  "S0004": {
-   "violent": false,
-   "kind": "none",
-   "source": "ai",
-   "note": "콘서트 직캠"
+   "source": "ai-remap",
+   "note": "[재대응] 콘서트 직캠"
   }
  },
  "K059": {
@@ -2981,32 +2981,38 @@
   "S0001": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "공사장 소음 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
   },
   "S0002": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "공사장 소음 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
   },
   "S0003": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "공사장 소음 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
   },
   "S0004": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "공사장 소음 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
   },
   "S0005": {
    "violent": false,
    "kind": "none",
-   "source": "ai",
-   "note": "공사장 소음 뉴스"
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
+  },
+  "S0006": {
+   "violent": false,
+   "kind": "none",
+   "source": "ai-remap",
+   "note": "[재대응] 공사장 소음 뉴스"
   }
  }
 }

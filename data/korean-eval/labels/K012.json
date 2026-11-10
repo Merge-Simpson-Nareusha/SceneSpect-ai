@@ -13,9 +13,10 @@
   "S0012": true,
   "S0013": true,
   "S0014": true,
-  "S0015": false,
+  "S0015": true,
   "S0016": false,
   "S0017": false,
   "S0018": false,
-  "S0019": false
+  "S0019": false,
+  "S0020": false
 }

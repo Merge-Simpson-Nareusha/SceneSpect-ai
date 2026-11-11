@@ -1,0 +1,146 @@
+openapi: 3.1.0
+info:
+  title: Fusion Result Storage API
+  version: 1.0.0
+  description: |
+    BE가 Fusion 분석 결과를 분석 건에 연결해 저장하기 위한 제안 API 명세.
+    이 API는 BE가 구현하며, ML은 `fusion.run --contract-out` 결과를 요청 본문으로 보낸다.
+    요청 본문은 Fusion 서비스 payload 계약 v1.0을 따른다.
+  x-implementation-owner: backend
+  x-implementation-status: proposed
+servers:
+  - url: https://{host}
+    description: BE 서버 주소를 정한 뒤 설정
+    variables:
+      host:
+        default: api.example.com
+        description: BE API 호스트
+paths:
+  /api/v1/analyses/{analysis_id}/fusion-result:
+    put:
+      operationId: storeFusionResult
+      summary: Fusion 분석 결과 저장
+      description: |
+        지정한 분석 건의 Fusion 결과를 저장한다. 같은 `analysis_id`에 다시 요청하면
+        기존 Fusion 결과를 새 payload로 교체한다. 성공 응답은 저장 트랜잭션이 완료된 뒤 반환한다.
+        `analysis_id`는 BE가 먼저 생성한 분석 ID여야 한다.
+      parameters:
+        - name: analysis_id
+          in: path
+          required: true
+          description: BE가 발급한 분석 ID
+          schema:
+            type: string
+          example: ana_01J9Z8Y6V4
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FusionServicePayload'
+            example:
+              schema_version: '1.0'
+              shots:
+                - shot_id: S0001
+                  start_ms: 0
+                  end_ms: 1200
+                  start_time: '00:00:00.000'
+                  end_time: '00:00:01.200'
+              events: []
+              settings:
+                analysis_unit: shot
+                speech_unit: shot
+                threshold: 0.5
+                yamnet_available: false
+      responses:
+        '201':
+          description: 해당 분석 건에 Fusion 결과를 처음 저장함
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredFusionResult'
+              example:
+                analysis_id: ana_01J9Z8Y6V4
+                status: stored
+                schema_version: '1.0'
+                event_count: 3
+                stored_at: '2026-11-11T09:30:00Z'
+        '200':
+          description: 기존 Fusion 결과를 새 payload로 교체함
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StoredFusionResult'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/AnalysisNotFound'
+        '422':
+          $ref: '#/components/responses/InvalidPayload'
+        '500':
+          $ref: '#/components/responses/ServerError'
+components:
+  schemas:
+    FusionServicePayload:
+      $ref: './261110-08-fusion-service-payload.schema.json'
+    StoredFusionResult:
+      type: object
+      additionalProperties: false
+      required: [analysis_id, status, schema_version, event_count, stored_at]
+      properties:
+        analysis_id:
+          type: string
+          description: 저장한 BE 분석 ID
+        status:
+          type: string
+          const: stored
+        schema_version:
+          type: string
+          const: '1.0'
+        event_count:
+          type: integer
+          minimum: 0
+          description: 저장한 Fusion payload의 전체 이벤트 수
+        stored_at:
+          type: string
+          format: date-time
+          description: 저장 완료 시각(UTC)
+    ApiError:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: string
+  responses:
+    Unauthorized:
+      description: 인증 정보가 없거나 유효하지 않음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Forbidden:
+      description: 해당 분석 결과를 저장할 권한이 없음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    AnalysisNotFound:
+      description: analysis_id에 해당하는 분석 건이 없음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    InvalidPayload:
+      description: 요청 본문이 Fusion 서비스 payload v1.0 계약과 맞지 않음
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    ServerError:
+      description: 결과 저장 중 BE 내부 오류
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'

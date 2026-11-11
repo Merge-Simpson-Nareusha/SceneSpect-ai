@@ -26,4 +26,13 @@ outputs/
 # GPU 업로드 번들 (로컬 전용)
 /gpu-bundle/
 /docs/reports/261103-02-fusion-output/media/
+/docs/reports/261103-03-fusion-results-site/media/
 /data/korean-eval/videos/
+
+# Local-only state, datasets, checkpoints, and generated media
+/.workflow/
+/runs/
+/secret-docs/
+/test-image/
+/data/1103test-folder/
+/tools/261027-01-rwf2000-review/media/

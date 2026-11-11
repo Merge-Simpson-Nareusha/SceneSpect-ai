@@ -50,3 +50,10 @@ def build_events(shots, windows, patches, segments, threshold, audio_ran, audio_
                 rows.append(_row(shot["shot_id"], start, end, "unverified_impact",
                                  "audio_only_unverified", None, ps, spans))
     return sorted(rows, key=lambda r: (r["start_ms"], r["end_ms"]))
+
+
+def split_presented(events):
+    """게이트: 영상·음향이 모두 폭력을 가리키는 audio_supported만 인터페이스에 제시한다. (제시, 보류)를 반환한다.
+    WHY: 보류 행도 버리지 않아야 ablation·사후 검토에서 영상 단독 후보를 되찾을 수 있다."""
+    return ([e for e in events if e["evidence_status"] == "audio_supported"],
+            [e for e in events if e["evidence_status"] != "audio_supported"])

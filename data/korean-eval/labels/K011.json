@@ -12,8 +12,8 @@
   "S0011": true,
   "S0012": true,
   "S0013": true,
-  "S0014": true,
-  "S0015": false,
+  "S0014": false,
+  "S0015": true,
   "S0016": true,
   "S0017": true,
   "S0018": true,
@@ -22,10 +22,8 @@
   "S0021": true,
   "S0022": false,
   "S0023": false,
-  "S0024": false,
+  "S0024": true,
   "S0025": true,
   "S0026": true,
-  "S0027": true,
-  "S0028": true,
-  "S0029": false
+  "S0027": false
 }

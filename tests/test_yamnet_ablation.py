@@ -165,7 +165,8 @@ def test_ablation_audio_threshold_changes_support():
 def test_skip_audio_option_disables_yamnet(monkeypatch, tmp_path):
     result, calls = _run_main(monkeypatch, tmp_path, ["--skip-audio"])
     assert calls == {"shot": 0, "whole": 0}
-    assert {e["evidence_status"] for e in result["events"]} == {"audio_not_run"} and result["audio_patches"] == []
+    assert result["events"] == [] and result["audio_patches"] == []  # 게이트: 음향 미실행은 제시하지 않음
+    assert {e["evidence_status"] for e in result["suppressed_events"]} == {"audio_not_run"}
 
 
 def _clip(shot_end, score, patch_ms):
@@ -252,3 +253,10 @@ def test_batch_stops_at_first_failure_unless_keep_going(monkeypatch, tmp_path):
     monkeypatch.setattr(sys, "argv", ["b", "--data", str(tmp_path), "--ckpt", "c.pt", "--out", str(tmp_path / "o2"), "--keep-going"])
     run_eval_batch.main()
     assert len(calls) == 4  # 클립 2개 × 버전 2개
+
+
+def test_gated_metrics_count_only_audio_supported():
+    r = ablate(RESULT, LABELS)  # S1(폭력)만 영상+음향 모두 적중, S2는 오탐이지만 소리가 없어 걸러진다
+    g = r["with_yamnet"]
+    assert (g["gated_rows"], g["gated_precision"], g["gated_recall"]) == (1, 1.0, 0.5)
+    assert r["visual_only"]["gated_rows"] is None  # 음향 미실행이면 게이트 지표는 미정의

@@ -114,3 +114,22 @@ def test_skip_speech_does_not_disable_audio(monkeypatch, tmp_path):
 def test_no_audio_track_is_distinct_from_not_run(monkeypatch, tmp_path):
     result, _ = _run_main(monkeypatch, tmp_path, [], False)
     assert result["events"][0]["evidence_status"] != "audio_not_run"
+
+
+def test_split_presented_keeps_only_audio_supported():
+    from fusion.evidence import split_presented
+    strong = [patch(0, 960, "Slam", 0.9)]
+    shown, hidden = split_presented(build_events(SHOTS, HIT_S1, strong, [], 0.5, True))
+    assert [e["evidence_status"] for e in shown] == ["audio_supported"] and hidden == []
+    shown, hidden = split_presented(build_events(SHOTS, HIT_S1, [], [], 0.5, True))  # 영상만
+    assert shown == [] and [e["evidence_status"] for e in hidden] == ["visual_only"]
+    shown, hidden = split_presented(build_events(SHOTS, HIT_S1, strong, [], 0.5, False))  # 음향 미실행
+    assert shown == [] and [e["evidence_status"] for e in hidden] == ["audio_not_run"]
+
+
+def test_gate_hides_audio_only_and_no_gate_restores(monkeypatch, tmp_path):
+    result, _ = _run_main(monkeypatch, tmp_path, [], False)  # 오디오 트랙 없음
+    assert result["events"] == [] and result["suppressed_events"][0]["evidence_status"] == "audio_not_run"
+    assert result["settings"]["gate"] == "visual_and_audio"
+    result, _ = _run_main(monkeypatch, tmp_path, ["--no-gate"], False)
+    assert result["events"][0]["evidence_status"] == "audio_not_run" and result["suppressed_events"] == []

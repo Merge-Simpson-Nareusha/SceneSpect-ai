@@ -1,12 +1,16 @@
-# 융합 파이프라인(GPU 서버). torch/torchvision은 서버 CUDA에 맞춰 설치
-torch
-torchvision
-transformers
-opencv-python-headless
-numpy
+# 융합 파이프라인(GPU 서버). torch/torchvision은 서버 CUDA에 맞춰 설치(서버: cu126 빌드)
+# 숏 분할(shot_split)은 아래 버전에서 기준 shots.json을 만든다. 버전이 달라지면 컷 위치가 바뀌었다
+# (docs/troubleshooting/261109-02-shot-split-gpu-cpu-mismatch.md). 올릴 때는 tools/check_shots.py로 전체 클립 일치를 먼저 확인한다.
+torch==2.14.1
+torchvision==0.29.1
+transformers==5.20.2
+tokenizers==0.23.3
+opencv-python-headless==5.0.0.93
+numpy==2.2.6
+pillow==12.3.0
 faster-whisper==1.2.1
 ctranslate2==4.8.3
-onnxruntime==1.31.0
+# onnxruntime은 faster-whisper가 의존성으로 가져온다. 1.31.0은 PyPI에 없어 고정하지 않는다.
 soundfile==0.14.0
 av
 pytest

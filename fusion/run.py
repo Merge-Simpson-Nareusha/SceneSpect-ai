@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
 
-from .evidence import AUDIO_THRESHOLD, build_events
+from .evidence import AUDIO_THRESHOLD, build_events, split_presented
 from .timeline import shot_windows, shots_from_cuts, to_ms
 
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
@@ -72,6 +72,7 @@ def main():
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
     p.add_argument("--skip-audio", action="store_true", help="YAMNet 없는 버전으로 실행(비교용)")
+    p.add_argument("--no-gate", action="store_true", help="영상 단독 후보도 events에 제시(게이트 해제, 비교용)")
     p.add_argument("--audio-threshold", type=float, default=AUDIO_THRESHOLD)
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
@@ -118,14 +119,18 @@ def main():
     else:
         patches = yamnet.run(wav)
     events = build_events(shots, scored, patches, segments, a.threshold, audio_ran, a.audio_threshold)
+    suppressed = []
+    if not a.no_gate:  # 영상·음향 모두 폭력일 때만 제시. 음향 미실행도 보류(엄격)
+        events, suppressed = split_presented(events)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
+        "suppressed_events": suppressed,
         "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
-                     "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
+                     "gate": "none" if a.no_gate else "visual_and_audio", "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
                      "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
                                   "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},
     }, ensure_ascii=False, indent=2), encoding="utf-8")

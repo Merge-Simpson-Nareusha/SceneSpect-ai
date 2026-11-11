@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0",
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970"
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "E0001",
+      "shot_id": "S0001",
+      "label": "physical_violence_candidate",
+      "start_ms": 0,
+      "end_ms": 972,
+      "start_time": "00:00:00.000",
+      "end_time": "00:00:00.972",
+      "visual_score": 0.6287,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0002",
+      "shot_id": "S0002",
+      "label": "physical_violence_candidate",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "start_time": "00:00:00.972",
+      "end_time": "00:00:05.428",
+      "visual_score": 1,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [
+        {
+          "start_ms": 1462,
+          "end_ms": 2742,
+          "text": "어 시럽"
+        },
+        {
+          "start_ms": 3042,
+          "end_ms": 4222,
+          "text": "어 시럽"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0003",
+      "shot_id": "S0003",
+      "label": "physical_violence_candidate",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "start_time": "00:00:05.428",
+      "end_time": "00:00:06.970",
+      "visual_score": 0.8136,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    },
+    {
+      "event_id": "E0004",
+      "shot_id": "S0004",
+      "label": "physical_violence_candidate",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "start_time": "00:00:06.970",
+      "end_time": "00:00:16.653",
+      "visual_score": 0.9706,
+      "threshold": 0.5,
+      "evidence_status": "audio_not_run",
+      "audio_events": [],
+      "transcript": [],
+      "review_status": "pending"
+    }
+  ],
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "yamnet_available": false
+  }
+}

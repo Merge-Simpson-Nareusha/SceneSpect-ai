@@ -9,11 +9,13 @@ from fastapi import FastAPI, File, HTTPException, Response, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from PIL import Image, UnidentifiedImageError
 from ultralytics import YOLO
+from fusion.api import router as fusion_router
 
 
 MODEL_NAME = "yolo26s.pt"
 
 app = FastAPI()
+app.include_router(fusion_router)
 
 
 @lru_cache(maxsize=1)

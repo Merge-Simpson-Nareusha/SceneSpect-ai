@@ -1,0 +1,68 @@
+openapi: 3.1.0
+info:
+  title: Fusion Payload API
+  version: 1.0.0
+  description: |
+    Fusion CLI가 `--contract-out`으로 생성하는 서비스 payload v1.0을 검증하는 API.
+    검증만 수행하며 결과를 저장하거나 영상 분석을 실행하지 않는다.
+servers:
+  - url: http://localhost:8000
+    description: FastAPI 로컬 개발 서버
+paths:
+  /fusion/results/validate:
+    post:
+      operationId: validateFusionResult
+      summary: Fusion payload 검증
+      description: shot/event 구간과 참조 관계를 포함해 payload를 검증한다.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FusionServicePayload'
+      responses:
+        '200':
+          description: payload가 유효함
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ValidationResponse'
+              example:
+                valid: true
+                event_count: 3
+        '422':
+          description: payload 계약 위반
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestValidationError'
+components:
+  schemas:
+    FusionServicePayload:
+      $ref: './261110-08-fusion-service-payload.schema.json'
+    ValidationResponse:
+      type: object
+      required: [valid, event_count]
+      properties:
+        valid:
+          type: boolean
+          const: true
+        event_count:
+          type: integer
+          minimum: 0
+    RequestValidationError:
+      type: object
+      required: [detail]
+      properties:
+        detail:
+          type: array
+          items:
+            type: object
+            properties:
+              loc:
+                type: array
+                items: {}
+              msg:
+                type: string
+              type:
+                type: string

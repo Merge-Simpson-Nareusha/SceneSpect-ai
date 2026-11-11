@@ -1,0 +1,38 @@
+flowchart LR
+  subgraph INPUT["입력"]
+    Video["영상 파일"]
+    Ckpt["R(2+1)D-18 체크포인트"]
+  end
+
+  subgraph FUSION["R&D fusion 파이프라인 · python -m fusion.run"]
+    Split["shot_split.api.detect<br/>CLIP + HSV"]
+    Timeline["fusion.timeline<br/>shots / windows"]
+    Visual["fusion.visual.score_windows<br/>R(2+1)D-18"]
+    Scores["숏별 visual score"]
+    Audio["speech.audio<br/>ffprobe / ffmpeg"]
+    Wav["16 kHz mono WAV"]
+    Whisper["Whisper + Silero VAD<br/>샷별 transcript_span"]
+    YAMNet["YAMNet<br/>선택적 audio_events"]
+    Events["fusion.evidence.build_events"]
+    Gate["기본 게이트<br/>audio_supported만 events"]
+    Raw["--out 원본 JSON<br/>video 경로, duration_ms, shots,<br/>windows, events, suppressed_events, settings"]
+  end
+
+  Contract["요청한 schema_version 1.0<br/>file_name, event_id, label,<br/>start_time / end_time, transcript"]
+  Video --> Split --> Timeline
+  Video --> Visual
+  Ckpt --> Visual --> Scores --> Events
+  Timeline --> Visual
+  Video --> Audio --> Wav
+  Wav --> Whisper --> Events
+  Timeline --> Whisper
+  Wav --> YAMNet --> Events
+  Events --> Gate --> Raw
+  Raw -. "필드 변환·추가 생성 필요" .-> Contract
+
+  classDef input fill:#edf3ff,stroke:#3973ac,color:#14283f
+  classDef pipeline fill:#eef8ee,stroke:#47834a,color:#18321a
+  classDef contract fill:#fff4dc,stroke:#bf8a24,color:#4c3510
+  class Video,Ckpt input
+  class Split,Timeline,Visual,Scores,Audio,Wav,Whisper,YAMNet,Events,Gate,Raw pipeline
+  class Contract contract

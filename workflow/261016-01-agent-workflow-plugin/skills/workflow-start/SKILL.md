@@ -24,10 +24,11 @@ metadata:
 
 ## 문서 선택
 
-- 작업을 처음 받고 범위와 문서 구조를 파악할 때 `WORKFLOW.md`를 읽는다.
-- 계획을 나누거나 구현·테스트할 때 `DEVELOPMENT.md`를 읽는다.
-- Phase 또는 전체 작업을 끝내고 통합 검증과 결과 반환을 할 때 `COMPLETION.md`를 읽는다.
-- branch, worktree, commit, merge를 다룰 때 `GIT-MANAGEMENT.md`를 읽는다.
+- 계획을 나누거나 구현·테스트할 때 `development-execution` 스킬을 호출한다.
+- Phase 또는 전체 작업을 끝내고 통합 검증과 결과 반환을 할 때 `completion-handoff` 스킬을 호출한다.
+- branch, commit, merge를 다룰 때 `git-management` 스킬을 호출한다.
+- 코드·설정 변경 후 최종 응답을 만들 때 `output-summary` 스킬을 호출한다.
+- 스킬이 설치되어 있지 않으면 `workflow/261016-01-agent-workflow-plugin/skills/<스킬명>/SKILL.md`를 직접 읽는다. 예전 `agent-workflow-bundle/` 문서(`DEVELOPMENT.md` 등)는 저장소에 없다.
 - 현재 판단에 필요하지 않은 다른 Domain의 `TASK.md`, `TEST.md`, `HANDOFF.md`, `FAIL.md`, 관련 없는 `docs-*`는 읽지 않는다.
 
 ## 문서 책임

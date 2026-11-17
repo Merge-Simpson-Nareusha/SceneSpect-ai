@@ -19,6 +19,7 @@ CHECKPOINT_SHA256 = os.environ.get(
 )
 TIMEOUT = int(os.environ.get("FUSION_JOB_TIMEOUT_SECONDS", "21600"))
 IDLE_SECONDS = float(os.environ.get("FUSION_WORKER_IDLE_SECONDS", "2"))
+CLEANUP_INTERVAL_SECONDS = 3600
 
 
 def run_job(job: dict) -> None:
@@ -85,7 +86,14 @@ def main() -> None:
             jobs.mark_worker_heartbeat()
 
     threading.Thread(target=heartbeat, daemon=True).start()
+    last_cleanup = 0.0
     while True:
+        current = time.monotonic()
+        if current - last_cleanup >= CLEANUP_INTERVAL_SECONDS:
+            removed = jobs.cleanup_expired()
+            if removed:
+                print(f"Removed {removed} expired analyses", flush=True)
+            last_cleanup = current
         job = jobs.claim_next()
         if job is None:
             time.sleep(IDLE_SECONDS)

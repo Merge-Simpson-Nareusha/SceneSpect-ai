@@ -4,8 +4,7 @@ from transformers import CLIPModel, CLIPProcessor
 
 from .config import MODEL_NAME
 from .detector import (
-    detect_changes,
-    extract_video_features,
+    detect_video_changes,
     merge_nearby_candidates,
     refine_candidates,
 )
@@ -17,11 +16,9 @@ def detect(video_path):
     device = get_device()
     processor = CLIPProcessor.from_pretrained(MODEL_NAME)
     model = CLIPModel.from_pretrained(MODEL_NAME).to(device)
-    embeddings, histograms, timestamps, duration, fps = extract_video_features(
+    candidates, duration, fps = detect_video_changes(
         video_path, model, processor, device
     )
-    if len(timestamps) < 2:
-        raise RuntimeError("비교할 프레임이 부족합니다.")
-    coarse = merge_nearby_candidates(detect_changes(embeddings, histograms, timestamps))
+    coarse = merge_nearby_candidates(candidates)
     final = refine_candidates(coarse, video_path, fps, duration)
     return [c["timestamp"] for c in final], duration

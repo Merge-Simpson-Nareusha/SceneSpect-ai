@@ -1,33 +1,54 @@
-# 멀티모달 영상 분석 시스템
+# 기술 스택 아키텍처
 
-## 프로젝트 결과
+## 시스템 구성
 
-영상 속 폭력 장면 후보를 찾아 시간 정보와 함께 정리하는 분석 시스템이다. 영상의 장면 변화와 시각 정보, 오디오 이벤트, 음성 내용을 함께 분석해 검토할 구간을 제시한다. 분석 결과는 사람이 확인할 수 있는 이벤트 목록으로 제공된다.
+```mermaid
+flowchart LR
+    Client[사용자 / 호출 시스템]
+    Nginx[Nginx]
 
-**입력 영상 → 장면별 분석 → 시간 정보가 포함된 후보 이벤트 → 사람 검토**
+    subgraph Compose[Docker Compose]
+        API[Fusion API<br/>FastAPI · Uvicorn]
+        Queue[(SQLite 작업 DB)]
+        Volume[(공유 데이터 볼륨<br/>입력 영상 · 분석 결과)]
 
-## 사용 언어
+        subgraph Worker[Fusion Worker · Python]
+            Split[장면 분할<br/>Transformers CLIP · OpenCV]
+            Vision[영상 분석<br/>PyTorch · R(2+1)D-18]
+            Speech[음성 전사<br/>faster-whisper · Silero VAD]
+            Audio[오디오 분석<br/>TensorFlow Hub · YAMNet]
+        end
+    end
 
-| 언어 | 사용 영역 |
+    Client --> Nginx --> API
+    API <--> Queue
+    API <--> Volume
+    Worker <--> Queue
+    Worker <--> Volume
+    Worker --- Split
+    Worker --- Vision
+    Worker --- Speech
+    Worker --- Audio
+```
+
+## 프레임워크·서비스
+
+| 구분 | 기술 |
 |---|---|
-| **Python** | 영상·오디오 분석, AI 모델 실행, API 및 데이터 처리 |
-| **HTML · CSS · JavaScript** | 데이터 라벨링 및 검토 화면 |
-| **Shell** | 실행 환경과 분석 작업 준비 |
+| API 서비스 | FastAPI · Uvicorn |
+| 영상 모델 | PyTorch · TorchVision · R(2+1)D-18 |
+| 장면 분석 | Hugging Face Transformers · CLIP · OpenCV |
+| 음성 분석 | faster-whisper · CTranslate2 · Silero VAD |
+| 오디오 분석 | TensorFlow · TensorFlow Hub · YAMNet |
+| 미디어 처리 | FFmpeg · ffprobe · OpenCV · soundfile |
+| 작업 저장소 | SQLite · Docker named volume |
+| 배포·런타임 | Docker Compose · NVIDIA CUDA/cuDNN · Nginx |
 
-설정과 분석 데이터에는 YAML, JSON/JSONL을 사용한다.
+## 언어·설정 형식
 
-## 프레임워크와 기술
-
-| 역할 | 사용 기술 | 결과물에서의 역할 |
-|---|---|---|
-| 영상 분석 | PyTorch, R(2+1)D-18 | 숏별 영상을 분석해 폭력 장면 점수 산출 |
-| 장면 구분 | Transformers, CLIP, OpenCV | 영상의 장면 전환을 찾아 분석 구간 구성 |
-| 음성 분석 | faster-whisper, Silero VAD | 음성을 텍스트와 시간 구간으로 변환 |
-| 오디오 분석 | TensorFlow, YAMNet | 비명·고함·충격음 등 오디오 단서 추출 |
-| 영상·음성 처리 | FFmpeg, ffprobe, soundfile | 영상 정보 확인 및 오디오 추출·처리 |
-| 서비스 제공 | FastAPI, Uvicorn | 영상 분석 요청과 결과 조회 기능 제공 |
-| 실행·배포 | Docker Compose, NVIDIA CUDA, Nginx | 분석 서비스 실행과 GPU 기반 배포 지원 |
-
-## 결과물 형태
-
-분석 결과는 장면별 시작·종료 시각, 영상 점수, 오디오 단서와 전사 내용을 포함한 이벤트 데이터로 정리된다. 이를 통해 사용자는 영상 전체를 다시 살펴보지 않고도 확인이 필요한 구간으로 이동할 수 있다.
+| 구분 | 기술 |
+|---|---|
+| 주 구현 언어 | Python |
+| 검토 도구 화면 | HTML · CSS · JavaScript |
+| 실행 스크립트 | Shell |
+| 구성·데이터 형식 | YAML · JSON · JSONL |

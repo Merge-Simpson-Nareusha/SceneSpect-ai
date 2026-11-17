@@ -1,0 +1,131 @@
+"""Persistent single-worker job queue used by the Fusion HTTP service."""
+
+import os
+import sqlite3
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+DATA_DIR = Path(os.environ.get("FUSION_DATA_DIR", "/data"))
+JOBS_DIR = DATA_DIR / "jobs"
+DB_PATH = DATA_DIR / "jobs.sqlite3"
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+@contextmanager
+def connect():
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    db = sqlite3.connect(DB_PATH, timeout=30)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA busy_timeout = 30000")
+    try:
+        yield db
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
+    finally:
+        db.close()
+
+
+def initialize() -> None:
+    JOBS_DIR.mkdir(parents=True, exist_ok=True)
+    with connect() as db:
+        db.execute("PRAGMA journal_mode = WAL")
+        db.execute("""
+            CREATE TABLE IF NOT EXISTS analyses (
+                id TEXT PRIMARY KEY,
+                status TEXT NOT NULL,
+                filename TEXT NOT NULL,
+                input_path TEXT NOT NULL,
+                result_path TEXT NOT NULL,
+                error_code TEXT,
+                created_at TEXT NOT NULL,
+                updated_at TEXT NOT NULL
+            )
+        """)
+        db.execute("CREATE TABLE IF NOT EXISTS service_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+
+
+def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
+            max_pending: int) -> None:
+    stamp = now()
+    with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        count = db.execute(
+            "SELECT COUNT(*) FROM analyses WHERE status IN ('queued', 'running')"
+        ).fetchone()[0]
+        if count >= max_pending:
+            raise OverflowError("Analysis queue is full")
+        db.execute(
+            "INSERT INTO analyses VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?)",
+            (job_id, filename, str(input_path), str(result_path), stamp, stamp),
+        )
+
+
+def pending_count() -> int:
+    with connect() as db:
+        return db.execute(
+            "SELECT COUNT(*) FROM analyses WHERE status IN ('queued', 'running')"
+        ).fetchone()[0]
+
+
+def get_job(job_id: str) -> dict | None:
+    with connect() as db:
+        row = db.execute("SELECT * FROM analyses WHERE id = ?", (job_id,)).fetchone()
+        return dict(row) if row else None
+
+
+def requeue_interrupted() -> None:
+    """The deployment intentionally runs one worker, so interrupted work is safe to retry."""
+    with connect() as db:
+        db.execute(
+            "UPDATE analyses SET status = 'queued', updated_at = ? WHERE status = 'running'",
+            (now(),),
+        )
+
+
+def mark_worker_heartbeat() -> None:
+    with connect() as db:
+        db.execute(
+            "INSERT INTO service_state VALUES ('worker_heartbeat', ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+            (now(),),
+        )
+
+
+def worker_is_alive(max_age_seconds: int = 45) -> bool:
+    with connect() as db:
+        row = db.execute(
+            "SELECT value FROM service_state WHERE key = 'worker_heartbeat'"
+        ).fetchone()
+    if not row:
+        return False
+    return (datetime.now(timezone.utc) - datetime.fromisoformat(row[0])).total_seconds() < max_age_seconds
+
+
+def claim_next() -> dict | None:
+    with connect() as db:
+        db.execute("BEGIN IMMEDIATE")
+        row = db.execute(
+            "SELECT * FROM analyses WHERE status = 'queued' ORDER BY created_at LIMIT 1"
+        ).fetchone()
+        if row:
+            db.execute(
+                "UPDATE analyses SET status = 'running', updated_at = ? WHERE id = ?",
+                (now(), row["id"]),
+            )
+        db.commit()
+        return dict(row) if row else None
+
+
+def finish(job_id: str, status: str, error_code: str | None = None) -> None:
+    with connect() as db:
+        db.execute(
+            "UPDATE analyses SET status = ?, error_code = ?, updated_at = ? WHERE id = ?",
+            (status, error_code, now(), job_id),
+        )

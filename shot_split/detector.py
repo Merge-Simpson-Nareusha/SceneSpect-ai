@@ -5,7 +5,6 @@ Description: 비디오 프레임 추출, CLIP 임베딩 계산, 1차 변화 후�
 
 import cv2
 import torch
-import numpy as np
 from PIL import Image
 
 from .utils import get_histogram
@@ -22,7 +21,7 @@ from .config import (
 )
 
 
-def extract_frames(video_path):
+def extract_video_features(video_path, model, processor, device):
     cap = cv2.VideoCapture(str(video_path))
 
     if not cap.isOpened():
@@ -37,9 +36,11 @@ def extract_frames(video_path):
 
     duration = frame_count / fps
 
-    frames = []
     histograms = []
     timestamps = []
+    embeddings = []
+    batch = []
+    model.eval()
 
     next_sample_time = 0.0
     frame_index = 0
@@ -61,7 +62,7 @@ def extract_frames(video_path):
             if timestamp + 1e-6 < next_sample_time:
                 continue
 
-            histogram = get_histogram(frame)
+            histograms.append(get_histogram(frame))
 
             resized = cv2.resize(
                 frame,
@@ -74,80 +75,48 @@ def extract_frames(video_path):
                 cv2.COLOR_BGR2RGB
             )
 
-            frames.append(Image.fromarray(rgb))
-            histograms.append(histogram)
+            batch.append(Image.fromarray(rgb))
             timestamps.append(round(timestamp, 4))
+
+            if len(batch) == BATCH_SIZE:
+                embeddings.append(_embed_batch(batch, model, processor, device))
+                batch.clear()
 
             next_sample_time += INTERVAL
 
             if len(timestamps) % 250 == 0:
                 print(
-                    f"프레임 추출: {timestamp:.1f}"
-                    f" / {duration:.1f}초"
+                    f"\r프레임 추출 및 CLIP 처리: {timestamp:.1f}"
+                    f" / {duration:.1f}초",
+                    end="",
+                    flush=True,
                 )
 
     finally:
         cap.release()
 
-    print(f"추출 프레임: {len(frames)}개")
+    if batch:
+        embeddings.append(_embed_batch(batch, model, processor, device))
 
-    return frames, histograms, timestamps, duration, fps
-
-
-def extract_embeddings(frames, model, processor, device):
-    embeddings = []
-
-    model.eval()
-
-    print("CLIP 임베딩 계산 시작...")
-
-    with torch.inference_mode():
-        for start in range(0, len(frames), BATCH_SIZE):
-            batch = frames[start:start + BATCH_SIZE]
-
-            inputs = processor(
-                images=batch,
-                return_tensors="pt"
-            )
-
-            pixel_values = inputs["pixel_values"].to(device)
-
-            features = model.get_image_features(
-                pixel_values=pixel_values
-            )
-
-            if hasattr(features, "image_embeds"):
-                features = features.image_embeds
-            elif hasattr(features, "pooler_output"):
-                features = features.pooler_output
-            elif isinstance(features, tuple):
-                features = features[0]
-
-            features = torch.nn.functional.normalize(
-                features.float(),
-                p=2,
-                dim=-1
-            )
-
-            embeddings.append(features.cpu())
-
-            completed = min(
-                start + BATCH_SIZE,
-                len(frames)
-            )
-
-            print(
-                f"\rCLIP 진행: {completed}/{len(frames)}",
-                end="",
-                flush=True
-            )
-
-    print()
-
+    print(f"추출 프레임: {len(timestamps)}개")
     if not embeddings:
         raise RuntimeError("CLIP 임베딩을 계산하지 못했습니다.")
+    return torch.cat(embeddings, dim=0), histograms, timestamps, duration, fps
 
-    return torch.cat(embeddings, dim=0)
+
+def _embed_batch(images, model, processor, device):
+    inputs = processor(images=images, return_tensors="pt")
+    with torch.inference_mode():
+        features = model.get_image_features(
+            pixel_values=inputs["pixel_values"].to(device)
+        )
+        if hasattr(features, "image_embeds"):
+            features = features.image_embeds
+        elif hasattr(features, "pooler_output"):
+            features = features.pooler_output
+        elif isinstance(features, tuple):
+            features = features[0]
+        return torch.nn.functional.normalize(features.float(), p=2, dim=-1).cpu()
 
 
 def detect_changes(embeddings, histograms, timestamps):

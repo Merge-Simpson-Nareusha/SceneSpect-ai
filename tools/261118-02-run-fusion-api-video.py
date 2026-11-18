@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Submit one local video to the running Fusion API and save result/timing JSON."""
 
+import argparse
 import json
+import mimetypes
 import os
 from pathlib import Path
+import subprocess
+import threading
 import time
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
@@ -37,17 +41,41 @@ def request_json(url: str, token: str, data: bytes | None = None, content_type: 
         raise SystemExit(f"Fusion API returned HTTP {exc.code}: {exc.read().decode(errors='replace')}") from exc
 
 
+def sample_cpu(container, started, samples, stop):
+    """docker stats를 반복 호출해 컨테이너 CPU%·메모리를 (제출 기준 경과초)로 기록한다."""
+    while not stop.is_set():
+        out = subprocess.run(
+            ["docker", "stats", "--no-stream", "--format", "{{.CPUPerc}}|{{.MemUsage}}", container],
+            capture_output=True, text=True,
+        ).stdout.strip()
+        if "|" in out:
+            cpu, mem = out.split("|", 1)
+            samples.append({"t": round(time.monotonic() - started, 2), "cpu_percent": float(cpu.rstrip("%")),
+                            "mem": mem.split("/")[0].strip()})
+
+
 def main() -> None:
+    global VIDEO, OUTPUT
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--video", type=Path, default=VIDEO)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT)
+    parser.add_argument("--container", default="merge-simpson-worker-1")
+    parser.add_argument("--cpu-limit", type=int, default=4)
+    args = parser.parse_args()
+    VIDEO, OUTPUT = (ROOT / args.video).resolve(), (ROOT / args.output_dir).resolve()
     if not VIDEO.is_file():
         raise SystemExit(f"Video not found: {VIDEO}")
     token = api_key()
     boundary = f"----fusion-{uuid.uuid4().hex}"
     body = (
         f"--{boundary}\r\nContent-Disposition: form-data; name=\"video\"; filename=\"{VIDEO.name}\"\r\n"
-        "Content-Type: video/webm\r\n\r\n"
+        f"Content-Type: {mimetypes.guess_type(VIDEO.name)[0] or 'video/mp4'}\r\n\r\n"
     ).encode() + VIDEO.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
 
     submit_started = time.monotonic()
+    samples, stop = [], threading.Event()
+    sampler = threading.Thread(target=sample_cpu, args=(args.container, submit_started, samples, stop), daemon=True)
+    sampler.start()
     accepted = request_json(f"{API}/v1/analyses", token, body, f"multipart/form-data; boundary={boundary}")
     accepted_at = time.monotonic()
     job_id = accepted["analysis_id"]
@@ -66,6 +94,8 @@ def main() -> None:
         time.sleep(0.75)
 
     finished_at = time.monotonic()
+    stop.set()
+    sampler.join()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     summary = {
         "video": str(VIDEO.relative_to(ROOT)),
@@ -78,6 +108,11 @@ def main() -> None:
         "queue_wait_observed_seconds": round((running_at or accepted_at) - accepted_at, 3),
         "worker_duration_observed_seconds": round(finished_at - (running_at or accepted_at), 3),
         "end_to_end_observed_seconds": round(finished_at - submit_started, 3),
+        "cpu_limit": args.cpu_limit,
+        "host_cpu_cores": os.cpu_count(),
+        "queue_started_at_seconds": round(accepted_at - submit_started, 3),
+        "running_observed_at_seconds": round((running_at or accepted_at) - submit_started, 3),
+        "cpu_samples": samples,
         "timing_note": "Queue and worker boundaries are observed by 0.75-second status polling; stage timings are emitted by fusion.run.",
     }
     if status["status"] == "succeeded":

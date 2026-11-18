@@ -1,0 +1,20 @@
+{
+  "fight": {
+    "title": "무비쀼 EP.089 무술영화 최강의 6인 (600–630초 발췌)",
+    "source_page": "https://www.youtube.com/watch?v=Iq_BHssRygk",
+    "channel": "무비쀼",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "file": "fight.mp4",
+    "sha256": "21485a54515f21e03d38904a07b0c674f1a181568a28d29b9f01577a09f9c8c3",
+    "description": "30초 한국어 음성 실험 입력, 2026-11-18 yt-dlp로 구간 발췌"
+  },
+  "daily": {
+    "title": "조잘조잘 수다떨며 화장하기 (200–230초 발췌)",
+    "source_page": "https://www.youtube.com/watch?v=xrnLRMLSeVw",
+    "channel": "가령킴 Garyung in DE",
+    "license": "Creative Commons Attribution license (reuse allowed)",
+    "file": "daily.mp4",
+    "sha256": "257a45d2316e580300881c8f9afce947be364e7ed0337f52d703ebd02e537206",
+    "description": "30초 한국어 음성 실험 입력, 2026-11-18 yt-dlp로 구간 발췌"
+  }
+}

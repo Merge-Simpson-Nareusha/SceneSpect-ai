@@ -29,6 +29,7 @@ services:
     platform: linux/amd64
     build: .
     image: fusion-api:local
+    cpus: ${FUSION_WORKER_CPUS:-4}
     command: ["python", "-m", "fusion.worker"]
     environment:
       FUSION_DATA_DIR: /data
@@ -42,6 +43,11 @@ services:
       TFHUB_CACHE_DIR: /cache/tfhub
       WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
       WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      OMP_NUM_THREADS: ${FUSION_WORKER_CPUS:-4}
+      MKL_NUM_THREADS: ${FUSION_WORKER_CPUS:-4}
+      OPENBLAS_NUM_THREADS: ${FUSION_WORKER_CPUS:-4}
+      TF_NUM_INTRAOP_THREADS: ${FUSION_WORKER_CPUS:-4}
+      TF_NUM_INTEROP_THREADS: "1"
     volumes:
       - job-data:/data
       - ${FUSION_MODEL_DIR:-./models}:/models:ro

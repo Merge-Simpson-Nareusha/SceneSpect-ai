@@ -1,0 +1,317 @@
+{
+  "video": "/bench/gpu-bundle/multimodal-fusion/samples/videos/requirements-gpu.mp4",
+  "duration_ms": 16653,
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653
+    }
+  ],
+  "windows": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "score": 0.6286,
+      "subclip_scores": [
+        0.6286
+      ]
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "score": 1.0,
+      "subclip_scores": [
+        1.0
+      ]
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "score": 0.8143,
+      "subclip_scores": [
+        0.8143
+      ]
+    }
+  ],
+  "decode_failed_windows": [
+    {
+      "shot_id": "S0004",
+      "start_ms": 6970,
+      "end_ms": 16653,
+      "score": null
+    }
+  ],
+  "events": [],
+  "suppressed_events": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 972,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "visual_only",
+      "visual_score": 0.6286,
+      "audio_events": [],
+      "transcript_span": [],
+      "review_status": "pending"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 972,
+      "end_ms": 5428,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "visual_only",
+      "visual_score": 1.0,
+      "audio_events": [],
+      "transcript_span": [
+        {
+          "shot_id": "S0002",
+          "start_ms": 1462,
+          "end_ms": 2742,
+          "text": "어우 시럽"
+        },
+        {
+          "shot_id": "S0002",
+          "start_ms": 3162,
+          "end_ms": 4262,
+          "text": "어우 시럽"
+        }
+      ],
+      "review_status": "pending"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 5428,
+      "end_ms": 6970,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "visual_only",
+      "visual_score": 0.8143,
+      "audio_events": [],
+      "transcript_span": [],
+      "review_status": "pending"
+    }
+  ],
+  "audio_patches": [
+    {
+      "start_ms": 0,
+      "end_ms": 960,
+      "label": "Shout",
+      "score": 0.0033878744579851627
+    },
+    {
+      "start_ms": 972,
+      "end_ms": 1932,
+      "label": "Shout",
+      "score": 0.0009417161345481873
+    },
+    {
+      "start_ms": 1452,
+      "end_ms": 2412,
+      "label": "Shout",
+      "score": 0.0008612164529040456
+    },
+    {
+      "start_ms": 1932,
+      "end_ms": 2892,
+      "label": "Slam",
+      "score": 2.1731833840021864e-05
+    },
+    {
+      "start_ms": 2412,
+      "end_ms": 3372,
+      "label": "Shout",
+      "score": 8.147703192662448e-05
+    },
+    {
+      "start_ms": 2892,
+      "end_ms": 3852,
+      "label": "Shout",
+      "score": 0.0007739569991827011
+    },
+    {
+      "start_ms": 3372,
+      "end_ms": 4332,
+      "label": "Shout",
+      "score": 0.0003363442956469953
+    },
+    {
+      "start_ms": 3852,
+      "end_ms": 4812,
+      "label": "Shout",
+      "score": 0.00015224744856823236
+    },
+    {
+      "start_ms": 4332,
+      "end_ms": 5292,
+      "label": "Shout",
+      "score": 0.0003570716653484851
+    },
+    {
+      "start_ms": 5428,
+      "end_ms": 6388,
+      "label": "Shout",
+      "score": 0.0003565876395441592
+    },
+    {
+      "start_ms": 5908,
+      "end_ms": 6868,
+      "label": "Shout",
+      "score": 0.007558582816272974
+    },
+    {
+      "start_ms": 6970,
+      "end_ms": 7930,
+      "label": "Shout",
+      "score": 2.7636770028038882e-05
+    },
+    {
+      "start_ms": 7450,
+      "end_ms": 8410,
+      "label": "Shout",
+      "score": 0.0037963849026709795
+    },
+    {
+      "start_ms": 7930,
+      "end_ms": 8890,
+      "label": "Shout",
+      "score": 0.07931975275278091
+    },
+    {
+      "start_ms": 8410,
+      "end_ms": 9370,
+      "label": "Screaming",
+      "score": 0.002396358409896493
+    },
+    {
+      "start_ms": 8890,
+      "end_ms": 9850,
+      "label": "Screaming",
+      "score": 0.003290405496954918
+    },
+    {
+      "start_ms": 9370,
+      "end_ms": 10330,
+      "label": "Screaming",
+      "score": 0.003270940389484167
+    },
+    {
+      "start_ms": 9850,
+      "end_ms": 10810,
+      "label": "Shout",
+      "score": 0.00023295120627153665
+    },
+    {
+      "start_ms": 10330,
+      "end_ms": 11290,
+      "label": "Shout",
+      "score": 1.561335193400737e-05
+    },
+    {
+      "start_ms": 10810,
+      "end_ms": 11770,
+      "label": "Shout",
+      "score": 0.001238882658071816
+    },
+    {
+      "start_ms": 11290,
+      "end_ms": 12250,
+      "label": "Shout",
+      "score": 5.5611930292798206e-05
+    },
+    {
+      "start_ms": 11770,
+      "end_ms": 12730,
+      "label": "Shout",
+      "score": 0.0003699650405906141
+    },
+    {
+      "start_ms": 12250,
+      "end_ms": 13210,
+      "label": "Shout",
+      "score": 0.0002348035923205316
+    },
+    {
+      "start_ms": 12730,
+      "end_ms": 13690,
+      "label": "Shout",
+      "score": 0.0002415967028355226
+    },
+    {
+      "start_ms": 13210,
+      "end_ms": 14170,
+      "label": "Shout",
+      "score": 0.0001486671535531059
+    },
+    {
+      "start_ms": 13690,
+      "end_ms": 14650,
+      "label": "Shout",
+      "score": 0.00012450297072064131
+    },
+    {
+      "start_ms": 14170,
+      "end_ms": 15130,
+      "label": "Shout",
+      "score": 0.000244549271883443
+    },
+    {
+      "start_ms": 14650,
+      "end_ms": 15610,
+      "label": "Shout",
+      "score": 0.00023009323922451586
+    },
+    {
+      "start_ms": 15130,
+      "end_ms": 16090,
+      "label": "Shout",
+      "score": 0.00012872746447101235
+    },
+    {
+      "start_ms": 15610,
+      "end_ms": 16570,
+      "label": "Shout",
+      "score": 0.0004982003010809422
+    }
+  ],
+  "audio_short_shots": [],
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "gate": "visual_and_audio",
+    "yamnet": true,
+    "audio_unit": "shot",
+    "audio_threshold": 0.3,
+    "audio_track": true,
+    "video_meta": {
+      "fps": 29.843875100080066,
+      "frame_count": 497
+    },
+    "sampling": {
+      "train_stride_sec": 0.3311,
+      "stride_frames": 10,
+      "clip_len": 16
+    }
+  }
+}

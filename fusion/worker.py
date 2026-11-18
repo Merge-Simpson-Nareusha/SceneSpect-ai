@@ -32,6 +32,7 @@ def run_job(job: dict) -> None:
     env.setdefault("TFHUB_CACHE_DIR", "/cache/tfhub")
 
     try:
+        worker_started = time.perf_counter()
         with log_path.open("a", encoding="utf-8") as log:
             subprocess.run(
                 [sys.executable, "-m", "fusion.run", job["input_path"],
@@ -44,9 +45,18 @@ def run_job(job: dict) -> None:
                 check=True,
                 timeout=TIMEOUT,
             )
+        subprocess_finished = time.perf_counter()
+        validation_started = time.perf_counter()
         result = json.loads(output_path.read_text(encoding="utf-8"))
         if not isinstance(result, dict) or not {"shots", "events", "settings"}.issubset(result):
             raise ValueError("Fusion output is missing required keys")
+        validation_finished = time.perf_counter()
+        result["worker_timing"] = {
+            "subprocess_ms": round((subprocess_finished - worker_started) * 1000),
+            "result_validation_ms": round((validation_finished - validation_started) * 1000),
+            "runtime_before_status_update_ms": round((validation_finished - worker_started) * 1000),
+        }
+        output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
     except subprocess.TimeoutExpired:
         jobs.finish(job["id"], "failed", "analysis_timeout")
     except (subprocess.CalledProcessError, OSError, ValueError, json.JSONDecodeError):

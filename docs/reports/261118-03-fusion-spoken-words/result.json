@@ -1,0 +1,393 @@
+{
+  "video": "Spoken_Words.webm",
+  "duration_ms": 20188,
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 234
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 234,
+      "end_ms": 4546
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 4546,
+      "end_ms": 8724
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 8724,
+      "end_ms": 16812
+    },
+    {
+      "shot_id": "S0005",
+      "start_ms": 16812,
+      "end_ms": 20188
+    }
+  ],
+  "windows": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 234,
+      "score": 0.1397,
+      "subclip_scores": [
+        0.1397
+      ]
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 234,
+      "end_ms": 4546,
+      "score": 0.1622,
+      "subclip_scores": [
+        0.1622
+      ]
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 4546,
+      "end_ms": 8724,
+      "score": 0.0753,
+      "subclip_scores": [
+        0.0753
+      ]
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 8724,
+      "end_ms": 16812,
+      "score": 0.223,
+      "subclip_scores": [
+        0.2225,
+        0.223
+      ]
+    }
+  ],
+  "decode_failed_windows": [
+    {
+      "shot_id": "S0005",
+      "start_ms": 16812,
+      "end_ms": 20188,
+      "score": null
+    }
+  ],
+  "events": [],
+  "suppressed_events": [],
+  "speech_segments": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 20,
+      "text": "이 ㅆ"
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 234,
+      "end_ms": 2554,
+      "text": "H.I.V.는 항상 저희들이었다고 말했죠."
+    },
+    {
+      "shot_id": "S0002",
+      "start_ms": 2554,
+      "end_ms": 3694,
+      "text": "항상 저희들이었다고 말했죠"
+    },
+    {
+      "shot_id": "S0003",
+      "start_ms": 4546,
+      "end_ms": 7586,
+      "text": "But never did I foresee the face of HIV being me."
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 8834,
+      "end_ms": 11454,
+      "text": "H.I.V. 스태티를 알게 되세요."
+    },
+    {
+      "shot_id": "S0004",
+      "start_ms": 11594,
+      "end_ms": 12074,
+      "text": "테스트해 보세요."
+    }
+  ],
+  "audio_patches": [
+    {
+      "start_ms": 234,
+      "end_ms": 1194,
+      "label": "Shout",
+      "score": 8.012038597371429e-05
+    },
+    {
+      "start_ms": 714,
+      "end_ms": 1674,
+      "label": "Shout",
+      "score": 1.036787944030948e-05
+    },
+    {
+      "start_ms": 1194,
+      "end_ms": 2154,
+      "label": "Shout",
+      "score": 1.192212130263215e-05
+    },
+    {
+      "start_ms": 1674,
+      "end_ms": 2634,
+      "label": "Shout",
+      "score": 0.0011824026005342603
+    },
+    {
+      "start_ms": 2154,
+      "end_ms": 3114,
+      "label": "Shout",
+      "score": 0.0005441856337711215
+    },
+    {
+      "start_ms": 2634,
+      "end_ms": 3594,
+      "label": "Shout",
+      "score": 2.2592792447539978e-05
+    },
+    {
+      "start_ms": 3114,
+      "end_ms": 4074,
+      "label": "Shout",
+      "score": 1.863655019559594e-15
+    },
+    {
+      "start_ms": 4546,
+      "end_ms": 5506,
+      "label": "Shout",
+      "score": 1.6084433127616649e-06
+    },
+    {
+      "start_ms": 5026,
+      "end_ms": 5986,
+      "label": "Shout",
+      "score": 7.832230039639398e-06
+    },
+    {
+      "start_ms": 5506,
+      "end_ms": 6466,
+      "label": "Shout",
+      "score": 7.750928716632188e-07
+    },
+    {
+      "start_ms": 5986,
+      "end_ms": 6946,
+      "label": "Shout",
+      "score": 1.6521162251592614e-05
+    },
+    {
+      "start_ms": 6466,
+      "end_ms": 7426,
+      "label": "Shout",
+      "score": 7.149765224312432e-07
+    },
+    {
+      "start_ms": 6946,
+      "end_ms": 7906,
+      "label": "Shout",
+      "score": 2.4121722162817605e-05
+    },
+    {
+      "start_ms": 7426,
+      "end_ms": 8386,
+      "label": "Shout",
+      "score": 0.00013378605945035815
+    },
+    {
+      "start_ms": 8724,
+      "end_ms": 9684,
+      "label": "Shout",
+      "score": 4.845185230806237e-06
+    },
+    {
+      "start_ms": 9204,
+      "end_ms": 10164,
+      "label": "Shout",
+      "score": 6.082441359467339e-07
+    },
+    {
+      "start_ms": 9684,
+      "end_ms": 10644,
+      "label": "Shout",
+      "score": 1.0639196190709299e-08
+    },
+    {
+      "start_ms": 10164,
+      "end_ms": 11124,
+      "label": "Shout",
+      "score": 1.390614215779351e-06
+    },
+    {
+      "start_ms": 10644,
+      "end_ms": 11604,
+      "label": "Shout",
+      "score": 1.0054822041638545e-06
+    },
+    {
+      "start_ms": 11124,
+      "end_ms": 12084,
+      "label": "Shout",
+      "score": 3.8411863556575554e-07
+    },
+    {
+      "start_ms": 11604,
+      "end_ms": 12564,
+      "label": "Shout",
+      "score": 4.2664183297347336e-08
+    },
+    {
+      "start_ms": 12084,
+      "end_ms": 13044,
+      "label": "Shout",
+      "score": 2.467355102453439e-07
+    },
+    {
+      "start_ms": 12564,
+      "end_ms": 13524,
+      "label": "Shout",
+      "score": 5.662143394147279e-07
+    },
+    {
+      "start_ms": 13044,
+      "end_ms": 14004,
+      "label": "Slam",
+      "score": 3.0045503081055358e-05
+    },
+    {
+      "start_ms": 13524,
+      "end_ms": 14484,
+      "label": "Screaming",
+      "score": 9.41515390877612e-05
+    },
+    {
+      "start_ms": 14004,
+      "end_ms": 14964,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 14484,
+      "end_ms": 15444,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 14964,
+      "end_ms": 15924,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 15444,
+      "end_ms": 16404,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 16812,
+      "end_ms": 17772,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 17292,
+      "end_ms": 18252,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 17772,
+      "end_ms": 18732,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 18252,
+      "end_ms": 19212,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 18732,
+      "end_ms": 19692,
+      "label": "Shout",
+      "score": 0.0
+    },
+    {
+      "start_ms": 19212,
+      "end_ms": 20172,
+      "label": "Shout",
+      "score": 0.0
+    }
+  ],
+  "audio_short_shots": [
+    "S0001"
+  ],
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "gate": "visual_and_audio",
+    "yamnet": true,
+    "audio_unit": "shot",
+    "audio_threshold": 0.3,
+    "audio_track": true,
+    "video_meta": {
+      "fps": 29.919,
+      "frame_count": 604
+    },
+    "sampling": {
+      "train_stride_sec": 0.3311,
+      "stride_frames": 10,
+      "clip_len": 16
+    }
+  },
+  "performance": {
+    "scope": "fusion.run; excludes queue wait, subprocess startup, and JSON serialization",
+    "elapsed_ms": 213470,
+    "stages": {
+      "scene_split": {
+        "start_ms": 9091,
+        "end_ms": 20498,
+        "elapsed_ms": 11407
+      },
+      "audio_extract": {
+        "start_ms": 20498,
+        "end_ms": 21392,
+        "elapsed_ms": 895
+      },
+      "video_score": {
+        "start_ms": 21395,
+        "end_ms": 35016,
+        "elapsed_ms": 13621
+      },
+      "speech_transcription": {
+        "start_ms": 21395,
+        "end_ms": 202141,
+        "elapsed_ms": 180746
+      },
+      "audio_events": {
+        "start_ms": 202145,
+        "end_ms": 213470,
+        "elapsed_ms": 11325
+      },
+      "event_assembly": {
+        "start_ms": 213470,
+        "end_ms": 213470,
+        "elapsed_ms": 0
+      }
+    }
+  },
+  "worker_timing": {
+    "subprocess_ms": 216313,
+    "result_validation_ms": 18,
+    "runtime_before_status_update_ms": 216331
+  }
+}

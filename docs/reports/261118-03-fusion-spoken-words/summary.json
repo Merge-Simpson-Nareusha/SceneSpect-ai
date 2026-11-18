@@ -1,0 +1,54 @@
+{
+  "video": "data/261118-01-spoken-words/Spoken_Words.webm",
+  "video_bytes": 1374960,
+  "analysis_id": "9c6504cc7b4142af8137ef03da2c5162",
+  "status": "succeeded",
+  "error_code": null,
+  "poll_interval_seconds": 0.75,
+  "upload_and_queue_accept_seconds": 0.599,
+  "queue_wait_observed_seconds": 1.528,
+  "worker_duration_observed_seconds": 216.642,
+  "end_to_end_observed_seconds": 218.77,
+  "timing_note": "Queue and worker boundaries are observed by 0.75-second status polling; stage timings are emitted by fusion.run.",
+  "performance": {
+    "scope": "fusion.run; excludes queue wait, subprocess startup, and JSON serialization",
+    "elapsed_ms": 213470,
+    "stages": {
+      "scene_split": {
+        "start_ms": 9091,
+        "end_ms": 20498,
+        "elapsed_ms": 11407
+      },
+      "audio_extract": {
+        "start_ms": 20498,
+        "end_ms": 21392,
+        "elapsed_ms": 895
+      },
+      "video_score": {
+        "start_ms": 21395,
+        "end_ms": 35016,
+        "elapsed_ms": 13621
+      },
+      "speech_transcription": {
+        "start_ms": 21395,
+        "end_ms": 202141,
+        "elapsed_ms": 180746
+      },
+      "audio_events": {
+        "start_ms": 202145,
+        "end_ms": 213470,
+        "elapsed_ms": 11325
+      },
+      "event_assembly": {
+        "start_ms": 213470,
+        "end_ms": 213470,
+        "elapsed_ms": 0
+      }
+    }
+  },
+  "worker_timing": {
+    "subprocess_ms": 216313,
+    "result_validation_ms": 18,
+    "runtime_before_status_update_ms": 216331
+  }
+}

@@ -29,6 +29,7 @@ outputs/
 /docs/reports/261103-02-fusion-output/media/
 /docs/reports/261103-03-fusion-results-site/media/
 /data/korean-eval/videos/
+/data/261118-01-spoken-words/*.webm
 
 # Local-only state, datasets, checkpoints, and generated media
 /.workflow/

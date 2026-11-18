@@ -1,15 +1,17 @@
 """Persistent single-worker job queue used by the Fusion HTTP service."""
 
 import os
+import shutil
 import sqlite3
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
 DATA_DIR = Path(os.environ.get("FUSION_DATA_DIR", "/data"))
 JOBS_DIR = DATA_DIR / "jobs"
 DB_PATH = DATA_DIR / "jobs.sqlite3"
+RETENTION_DAYS = int(os.environ.get("FUSION_RETENTION_DAYS", "7"))
 
 
 def now() -> str:
@@ -87,6 +89,38 @@ def requeue_interrupted() -> None:
             "UPDATE analyses SET status = 'queued', updated_at = ? WHERE status = 'running'",
             (now(),),
         )
+
+
+def cleanup_expired(now: datetime | None = None) -> int:
+    """Delete result files and records for terminal jobs older than retention."""
+    if RETENTION_DAYS <= 0:
+        raise ValueError("FUSION_RETENTION_DAYS must be positive")
+    cutoff = (now or datetime.now(timezone.utc)) - timedelta(days=RETENTION_DAYS)
+    cutoff_text = cutoff.isoformat(timespec="seconds")
+    with connect() as db:
+        expired = db.execute(
+            "SELECT id FROM analyses "
+            "WHERE status IN ('succeeded', 'failed') AND updated_at < ?",
+            (cutoff_text,),
+        ).fetchall()
+
+    deleted = 0
+    for row in expired:
+        try:
+            shutil.rmtree(JOBS_DIR / row["id"])
+        except FileNotFoundError:
+            pass
+        except OSError as exc:
+            print(f"Could not remove expired analysis {row['id']}: {exc}", flush=True)
+            continue
+        with connect() as db:
+            result = db.execute(
+                "DELETE FROM analyses WHERE id = ? "
+                "AND status IN ('succeeded', 'failed') AND updated_at < ?",
+                (row["id"], cutoff_text),
+            )
+            deleted += result.rowcount
+    return deleted
 
 
 def mark_worker_heartbeat() -> None:

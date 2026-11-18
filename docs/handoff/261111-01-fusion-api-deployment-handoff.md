@@ -74,7 +74,7 @@ unset FUSION_API_KEY VIDEO_PATH
 ## 4. 운영 주의와 원복
 
 - 큐는 단일 worker, SQLite WAL 작업 장부, 영속 `job-data` 볼륨을 사용한다. Worker 동시 복제 수를 1로 유지한다.
-- 업로드/중간 WAV/Whisper 산출물/결과는 `job-data` 볼륨에 저장되며 자동 삭제 정책은 없다. 개인정보·저장 기간 요구를 정하고 담당자가 백업 및 만료 정리 절차를 추가하기 전까지 실제 사용자 영상으로 운영하지 않는다.
+- 업로드/중간 WAV/Whisper 산출물/결과는 `job-data` 볼륨에 저장한다. 완료·실패 작업은 기본 7일 보존 후 worker가 파일과 DB 행을 정리하며, `FUSION_RETENTION_DAYS`로 기간을 조정할 수 있다. 대기·실행 중 작업은 정리 대상이 아니다.
 - 모델 캐시는 별도 `model-cache` 볼륨에 저장된다. 이 볼륨은 Hugging Face/TensorFlow Hub 캐시(`/cache`)와 faster-whisper의 다운로드 경로(`/app/speech/work`)에 함께 연결된다. CUDA, 체크포인트 해시 또는 YAMNet이 준비되지 않으면 worker는 시작을 거부한다.
 - API 키가 노출되면 서버 `.env`에서 키를 교체하고 컨테이너를 재기동한다.
 - 롤백은 이전 코드 버전으로 이미지를 다시 빌드/기동한다. `job-data`, `model-cache`, 모델 체크포인트 볼륨은 삭제하지 않는다.

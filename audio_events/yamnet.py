@@ -54,7 +54,11 @@ def _scores(samples):
     scores, _, _ = model(samples)
     with open(model.class_map_path().numpy()) as f:
         names = class_names(f.read())
-    return scores.numpy().tolist(), names
+    target_indices = [i for i, name in enumerate(names) if name in TARGET_CLASSES]
+    if not target_indices:
+        raise ValueError("TARGET_CLASSES가 클래스 목록에 없다")
+    target_names = [names[i] for i in target_indices]
+    return scores[:, target_indices].numpy().tolist(), target_names
 
 
 def _read(wav_path):

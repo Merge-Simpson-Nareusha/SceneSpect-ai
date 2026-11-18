@@ -58,7 +58,7 @@ def _scores(samples):
     if not target_indices:
         raise ValueError("TARGET_CLASSES가 클래스 목록에 없다")
     target_names = [names[i] for i in target_indices]
-    return scores[:, target_indices].numpy().tolist(), target_names
+    return scores.numpy()[:, target_indices].tolist(), target_names
 
 
 def _read(wav_path):

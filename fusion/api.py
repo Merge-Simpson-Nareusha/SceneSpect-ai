@@ -11,7 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -25,6 +25,8 @@ ALLOWED_EXTENSIONS = {
     ".mp4", ".mov", ".mkv", ".avi", ".webm", ".m4v", ".flv", ".wmv",
     ".mpg", ".mpeg", ".ts", ".mts", ".3gp",
 }
+# CONSTRAINT: BE ID는 BE 요청 URL 경로에 그대로 들어가므로 경로 구분자를 허용하지 않는다.
+BE_ID_PATTERN = re.compile(r"[A-Za-z0-9_-]{1,64}")
 bearer = HTTPBearer(auto_error=False)
 
 
@@ -58,6 +60,9 @@ def public_job(job: dict) -> dict:
         "status": job["status"],
         "filename": job["filename"],
         "error_code": job["error_code"],
+        "be_analysis_id": job["be_analysis_id"],
+        "delivery_status": job["delivery_status"],
+        "delivery_error": job["delivery_error"],
         "created_at": job["created_at"],
         "updated_at": job["updated_at"],
         "status_url": f"/v1/analyses/{job['id']}",
@@ -95,7 +100,12 @@ def health() -> dict:
 
 
 @app.post("/v1/analyses", status_code=202, dependencies=[Depends(require_api_key)])
-async def create_analysis(video: UploadFile = File(...)) -> dict:
+async def create_analysis(
+    video: UploadFile = File(...),
+    be_analysis_id: str | None = Form(None, description="BE가 발급한 분석 ID. 주면 진행 상황과 결과를 BE로 전송"),
+) -> dict:
+    if be_analysis_id is not None and not BE_ID_PATTERN.fullmatch(be_analysis_id):
+        raise HTTPException(status_code=422, detail="be_analysis_id must match [A-Za-z0-9_-]{1,64}")
     suffix = Path((video.filename or "").replace("\\", "/")).suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=415, detail="Unsupported video file extension")
@@ -127,7 +137,8 @@ async def create_analysis(video: UploadFile = File(...)) -> dict:
             raise HTTPException(status_code=400, detail="Uploaded file is not a readable video") from exc
         if duration > MAX_VIDEO_SECONDS:
             raise HTTPException(status_code=413, detail="Video exceeds maximum duration")
-        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING)
+        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING,
+                     be_analysis_id or None)
     except OverflowError as exc:
         shutil.rmtree(job_dir, ignore_errors=True)
         raise HTTPException(status_code=429, detail="Analysis queue is full") from exc

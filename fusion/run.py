@@ -3,11 +3,15 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import threading
 import time
 
 from .evidence import AUDIO_THRESHOLD, build_events, split_presented
 from .timeline import shot_windows, shots_from_cuts, to_ms
 
+# CONTRACT: 단계 이름은 BE 명세(FusionProgress.stages)와 같아야 한다.
+STAGES = ("scene_split", "audio_extract", "video_score", "speech_transcription",
+          "audio_events", "event_assembly")
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
 
 
@@ -69,6 +73,7 @@ def main():
     p.add_argument("video", type=Path)
     p.add_argument("--ckpt", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--progress-file", type=Path, help="단계별 진행 상태(pending/running/done/failed) JSON을 이 경로에 갱신")
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
     p.add_argument("--skip-speech", action="store_true")
@@ -81,10 +86,30 @@ def main():
     pipeline_started = time.perf_counter()
     stage_timings = {}
 
+    stage_state = {name: "pending" for name in STAGES}
+    # CONSTRAINT: 영상 점수화와 음성 전사가 병렬이라 상태 갱신에 락이 필요하다.
+    stage_lock = threading.Lock()
+
+    def mark_stage(name, state):
+        if not a.progress_file:
+            return
+        with stage_lock:
+            stage_state[name] = state
+            # WHY: 임시 파일에 쓴 뒤 교체해야 worker가 쓰다 만 JSON을 읽지 않는다.
+            tmp = a.progress_file.with_suffix(".tmp")
+            tmp.write_text(json.dumps(stage_state), encoding="utf-8")
+            tmp.replace(a.progress_file)
+
     def timed(name, operation):
         started = time.perf_counter()
+        mark_stage(name, "running")
         try:
-            return operation()
+            result = operation()
+            mark_stage(name, "done")
+            return result
+        except BaseException:
+            mark_stage(name, "failed")
+            raise
         finally:
             ended = time.perf_counter()
             stage_timings[name] = {

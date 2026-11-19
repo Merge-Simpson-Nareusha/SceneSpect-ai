@@ -47,14 +47,22 @@ def initialize() -> None:
                 result_path TEXT NOT NULL,
                 error_code TEXT,
                 created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
+                updated_at TEXT NOT NULL,
+                be_analysis_id TEXT,
+                delivery_status TEXT,
+                delivery_error TEXT
             )
         """)
+        columns = {row[1] for row in db.execute("PRAGMA table_info(analyses)")}
+        for column in ("be_analysis_id", "delivery_status", "delivery_error"):
+            # WHY: 이미 만든 jobs.sqlite3를 지우지 않고 컬럼만 추가해 기존 작업을 보존한다.
+            if column not in columns:
+                db.execute(f"ALTER TABLE analyses ADD COLUMN {column} TEXT")
         db.execute("CREATE TABLE IF NOT EXISTS service_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
 
 def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
-            max_pending: int) -> None:
+            max_pending: int, be_analysis_id: str | None = None) -> None:
     stamp = now()
     with connect() as db:
         db.execute("BEGIN IMMEDIATE")
@@ -64,8 +72,12 @@ def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
         if count >= max_pending:
             raise OverflowError("Analysis queue is full")
         db.execute(
-            "INSERT INTO analyses VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?)",
-            (job_id, filename, str(input_path), str(result_path), stamp, stamp),
+            "INSERT INTO analyses (id, status, filename, input_path, result_path, "
+            "created_at, updated_at, be_analysis_id, delivery_status) "
+            "VALUES (?, 'queued', ?, ?, ?, ?, ?, ?, ?)",
+            (job_id, filename, str(input_path), str(result_path), stamp, stamp,
+             # CONTRACT: delivery_status는 None, pending, delivered, failed, skipped 중 하나.
+             be_analysis_id, "pending" if be_analysis_id else None),
         )
 
 
@@ -162,4 +174,12 @@ def finish(job_id: str, status: str, error_code: str | None = None) -> None:
         db.execute(
             "UPDATE analyses SET status = ?, error_code = ?, updated_at = ? WHERE id = ?",
             (status, error_code, now(), job_id),
+        )
+
+
+def set_delivery(job_id: str, status: str, error: str | None = None) -> None:
+    with connect() as db:
+        db.execute(
+            "UPDATE analyses SET delivery_status = ?, delivery_error = ? WHERE id = ?",
+            (status, error, job_id),
         )

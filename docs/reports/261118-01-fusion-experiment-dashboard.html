@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fusion 실험 성능 대시보드</title>
+  <style>
+    :root{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#17233b;background:#f3f6fb;font-synthesis:none;text-rendering:optimizeLegibility;--muted:#68758d;--line:#e3e9f2;--blue:#3268d5;--teal:#138a83;--amber:#d18a27;--red:#cc5962;--card:#fff}
+    *{box-sizing:border-box}body{margin:0;line-height:1.5}.wrap{max-width:1180px;margin:auto;padding:30px 22px 48px}.hero{background:linear-gradient(120deg,#142747,#234a7e);color:#fff;border-radius:18px;padding:28px 32px;box-shadow:0 12px 32px #1c3d6a22}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#b8ccee;font-weight:700}.hero h1{font-size:clamp(25px,4vw,38px);margin:7px 0 5px}.hero p{margin:0;color:#d3def0}.badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.badge{border:1px solid #ffffff3b;border-radius:99px;padding:5px 10px;font-size:12px;color:#edf4ff}.section-title{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:30px 2px 12px}.section-title h2{font-size:19px;margin:0}.section-title p{color:var(--muted);font-size:13px;margin:0}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 15px #1f34520a}.kpi{padding:18px 19px;min-height:118px}.label{color:var(--muted);font-size:12px;font-weight:650}.value{font-size:29px;letter-spacing:-.04em;font-weight:750;margin-top:6px}.sub{font-size:12px;color:var(--muted);margin-top:3px}.grid2{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.panel{padding:20px 22px}.panel h3{font-size:15px;margin:0 0 4px}.panel .desc{margin:0 0 16px;color:var(--muted);font-size:12px}.bars{display:grid;gap:15px}.bar-row{display:grid;grid-template-columns:minmax(130px,190px) 1fr 68px;align-items:center;gap:12px;font-size:13px}.bar-label{color:#40506b}.track{height:12px;background:#edf1f7;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:var(--blue)}.fill.teal{background:var(--teal)}.fill.amber{background:var(--amber)}.bar-value{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}.axis{display:flex;justify-content:space-between;color:#8792a5;font-size:10px;margin:8px 68px 0 202px}.stat-list{display:grid;gap:0}.stat{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.stat:last-child{border-bottom:0}.stat span{color:var(--muted)}.stat strong{font-variant-numeric:tabular-nums}.flow{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:stretch}.flow-item{position:relative;padding:14px 12px;background:#f7f9fd;border:1px solid var(--line);border-radius:11px;min-height:82px}.flow-item:not(:last-child):after{content:"›";position:absolute;right:-9px;top:25px;color:#9ba7ba;font-size:20px;z-index:1}.flow-item b{display:block;font-size:20px}.flow-item span{display:block;font-size:11px;color:var(--muted)}.notice{border-left:4px solid var(--amber);background:#fff9ef;padding:13px 15px;border-radius:8px;color:#6e552b;font-size:12px;margin-top:14px}.quality{border-left-color:var(--red);background:#fff5f5;color:#75464a}.details{margin-top:20px}.details summary{cursor:pointer;font-weight:700;padding:15px 18px;list-style:none}.details summary::-webkit-details-marker{display:none}.details summary:after{content:"＋";float:right;color:var(--blue)}.details[open] summary:after{content:"－"}.details-body{padding:0 18px 18px}.table{width:100%;border-collapse:collapse;font-size:12px}.table th,.table td{text-align:left;padding:10px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:650}.tag{display:inline-block;border-radius:99px;padding:3px 8px;background:#edf3ff;color:#315ca4;font-size:10px;font-weight:700}.foot{margin-top:23px;color:#78849a;font-size:11px;text-align:center}.mono{font-variant-numeric:tabular-nums}.good{color:#13776f}.bad{color:#b24852}
+    .tabs{display:flex;gap:8px;margin:20px 0 2px;border-bottom:1px solid var(--line)}.tab{appearance:none;border:0;border-bottom:3px solid transparent;background:transparent;color:var(--muted);padding:11px 16px;font:inherit;font-weight:700;cursor:pointer}.tab[aria-selected=true]{color:var(--blue);border-bottom-color:var(--blue)}.tab:focus-visible{outline:3px solid #3268d566;outline-offset:2px;border-radius:5px}.tab-panel[hidden]{display:none!important}
+    .cpu-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px}.cpu-list{display:grid;gap:13px}.cpu-row{display:grid;grid-template-columns:70px 1fr 74px;align-items:center;gap:12px;font-size:13px}.cpu-row .track{height:15px}.cpu-row .fill{background:var(--blue)}.cpu-row .fill.teal{background:var(--teal)}.cpu-row .fill.amber{background:var(--amber)}.cpu-note{border-left:4px solid var(--blue);background:#f2f6ff;padding:13px 15px;border-radius:8px;color:#405777;font-size:12px;margin-top:14px}
+    .decode-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}.decode-step{position:relative;background:#f7f9fd;border:1px solid var(--line);border-radius:12px;padding:14px;min-height:120px}.decode-step:not(:last-child):after{content:"›";position:absolute;right:-9px;top:35px;color:#9ba7ba;font-size:22px;z-index:1}.decode-step b{display:block;margin:7px 0 4px;font-size:14px}.decode-step p{margin:0;color:var(--muted);font-size:11px}.step-num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e9f0ff;color:#315ca4;font-size:12px;font-weight:800}.decode-step.fail{background:#fff5f5;border-color:#f0c8cb}.decode-step.fail .step-num{background:#ffe2e4;color:#a83f49}.decode-step.fail b{color:#a83f49}
+    .diag-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.diag{padding:14px;border:1px solid var(--line);border-radius:11px;background:#fff}.diag strong{display:block;font-size:18px}.diag span{display:block;margin-top:4px;color:var(--muted);font-size:11px}.frame-track{display:flex;height:22px;overflow:hidden;border-radius:7px;background:#edf1f7;margin:12px 0 6px}.frame-seg{height:100%;min-width:7px}.frame-seg.s1{width:5.8%;background:#6094ed}.frame-seg.s2{width:26.8%;background:#36a79d}.frame-seg.s3{width:9.3%;background:#d7a64c}.frame-seg.s4{width:58.1%;background:#d26b73}.frame-legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:11px}.frame-legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.mini-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}.mini-table th,.mini-table td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}.mini-table th{color:var(--muted);font-weight:650}.mini-table tr:last-child td{border-bottom:0}.source-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.source-tags .tag{font-size:10px}
+    @media(max-width:850px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.cpu-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}.flow-item:nth-child(3):after{display:none}.decode-flow{grid-template-columns:repeat(2,minmax(0,1fr))}.decode-step:after{display:none!important}.diag-grid{grid-template-columns:1fr}}
+    @media print{body{background:#fff}.wrap{max-width:none;padding:0}.hero,.card{box-shadow:none}.details-body{display:block}}
+  
+    .vwr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:13px;margin-top:4px}
+    .vlist{padding:8px;align-self:start;position:sticky;top:8px}.vlist button{display:block;width:100%;text-align:left;background:none;border:0;color:inherit;padding:9px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}.vlist button small{display:block;color:var(--muted);font-size:11px}.vlist button:hover{background:#f1f5fb}.vlist button.on{background:var(--blue);color:#fff}.vlist button.on small{color:#dbe6ff}
+    .vlist button:focus-visible,.vseg:focus-visible,tr.row:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+    .vtop{display:grid;grid-template-columns:minmax(280px,5fr) 7fr;gap:14px}.vtop video{width:100%;max-height:340px;background:#101827;border-radius:10px}
+    .vtitle{font-weight:700;font-size:15px}.vlab{display:flex;justify-content:space-between;font-size:12px;margin:9px 0 3px;font-weight:650;color:#40506b}
+    .vbar{position:relative;height:30px;border-radius:6px;overflow:hidden;background:#edf1f7}.vseg{position:absolute;top:0;bottom:0;border:0;padding:0;cursor:pointer;color:#fff;font-size:11px;font-weight:700;border-right:2px solid #fff}
+    .vseg.fail{background:repeating-linear-gradient(45deg,#cc5962,#cc5962 5px,#e9a3a8 5px,#e9a3a8 10px)!important}.vseg.on{outline:2px solid #17233b;outline-offset:-2px;z-index:1}
+    .vbar.sp .vseg{background:var(--teal);font-weight:600}.ph{position:absolute;top:0;bottom:0;width:2px;background:#17233b;pointer-events:none;opacity:.85;z-index:2}
+    .vaxis{display:flex;justify-content:space-between;font-size:10px;color:#8792a5;margin-top:3px}.vhint{font-size:11px;color:var(--muted);margin-top:8px}
+    .vtwo{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}.wrapt{overflow:auto;max-height:340px}.wrapt .mini-table{margin-top:0}.wrapt th{position:sticky;top:0;background:#fff}
+    tr.row{cursor:pointer}tr.row:hover td{background:#f1f5fb}tr.row.on td{background:#e4edff}
+    .seek{border:0;border-radius:7px;background:#edf3ff;color:#315ca4;padding:5px 9px;font:inherit;font-weight:700;cursor:pointer}.failure-row{background:#fff6f6}.score-badge{font-weight:750;font-variant-numeric:tabular-nums}
+    .wk{margin-top:6px}.wk-grid{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:10px;align-items:center}
+    .wk-lane{font-size:12px;color:#40506b;font-weight:650;height:44px;display:flex;align-items:center}.wk-lane small{display:block;color:var(--muted);font-weight:500;font-size:10px}
+    .wk-track{position:relative;height:44px;border-top:1px dashed var(--line)}.wk-box{position:absolute;top:5px;height:34px;border-radius:8px;border:2px solid;color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;padding:0 7px 0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px #1c3d6a22;cursor:default}
+    .wk-out{position:absolute;top:13px;font-size:11px;font-weight:650;color:#40506b;white-space:nowrap}
+    .wk-axis{position:relative;height:18px;font-size:10px;color:#8792a5}.wk-axis span{position:absolute;transform:translateX(-50%)}
+    .c-init{background:#8290a7;border-color:#6a7890}.c-scene_split{background:#3268d5;border-color:#27529f}.c-audio_extract{background:#138a83;border-color:#0e6b66}.c-video_score{background:#d18a27;border-color:#a76d1b}.c-speech_transcription{background:#cc5962;border-color:#a3434b}.c-audio_events{background:#7a5fc4;border-color:#5f489e}.c-event_assembly{background:#445068;border-color:#2f394d}
+    .cpu-wrap{position:relative}.cpu-wrap svg{display:block;width:100%}.cpu-tip{position:absolute;top:2px;pointer-events:none;background:#17233bee;color:#fff;font-size:11px;padding:4px 8px;border-radius:6px;white-space:nowrap;display:none;z-index:3}
+    .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}.kv div{padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:#fafcff;font-size:11px;color:var(--muted)}.kv b{display:block;font-size:19px;color:#17233b;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+    
+    @media(max-width:850px){.vwr,.vtop,.vtwo{grid-template-columns:1fr}.vlist{position:static;display:flex;gap:6px}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.wk-grid{grid-template-columns:96px minmax(0,1fr)}}
+    @media(max-width:540px){.wrap{padding:15px 12px 30px}.hero{padding:22px}.kpis{grid-template-columns:1fr 1fr;gap:8px}.kpi{padding:14px;min-height:105px}.value{font-size:23px}.panel{padding:17px 14px}.bar-row{grid-template-columns:105px 1fr 54px;gap:7px;font-size:11px}.axis{margin-left:112px;margin-right:54px}.flow{grid-template-columns:repeat(2,1fr)}.flow-item:after{display:none!important}.section-title{align-items:start;flex-direction:column}}
+
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Video + audio fusion · experiment snapshot</div>
+    <h1>Fusion 실험 성능</h1>
+    <p>CPU 단독 모델 탐침과 실제 API → worker 전체 처리 결과를 분리해 보여줍니다. 한국어 음성 영상 2개(연출 격투·일상)는 영상·숏 타임라인과 worker 시간축 위에서 함께 봅니다.</p>
+    <div class="badges"><span class="badge">Apple M5 · 10 CPU cores · 16 GB</span><span class="badge">Docker linux/amd64 에뮬레이션</span><span class="badge">CUDA=False · CPU fallback</span><span class="badge">2026-11-18 · 4 CPU runs + 2 Korean-speech experiments</span></div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Fusion 보고서 탭">
+    <button class="tab" id="tab-summary" role="tab" aria-selected="true" aria-controls="panel-summary" tabindex="0" type="button">실험 요약</button>
+    <button class="tab" id="tab-decoding" role="tab" aria-selected="false" aria-controls="panel-decoding" tabindex="-1" type="button">인코딩·디코딩 분석</button>
+    <button class="tab" id="tab-experiments" role="tab" aria-selected="false" aria-controls="panel-experiments" tabindex="-1" type="button">한국어 음성 실험 2개</button>
+  </div>
+
+  <section class="tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary" tabindex="0">
+  <div class="section-title"><h2>실제 Fusion 요청</h2><p>샘플 1개 · 16.65초 영상 · worker 완료까지 약 98초</p></div>
+  <section class="kpis" aria-label="실제 Fusion 실행 요약">
+    <article class="card kpi"><div class="label">전체 처리 시간</div><div class="value">98초</div><div class="sub">API 제출부터 succeeded까지</div></article>
+    <article class="card kpi"><div class="label">영상 처리 배율</div><div class="value">5.9×</div><div class="sub">처리시간 ÷ 영상 길이 · 실시간 기준보다 느림</div></article>
+    <article class="card kpi"><div class="label">영상 점수화</div><div class="value">3 / 4</div><div class="sub">숏 1개 디코딩 실패</div></article>
+    <article class="card kpi"><div class="label">음향 패치 / 이벤트</div><div class="value">30 / 0</div><div class="sub">YAMNet 실행 · visual_and_audio 게이트</div></article>
+  </section>
+
+  <div class="section-title"><h2>CPU 할당량 비교</h2><p>같은 영상 · 단일 실행 · 2026-11-18</p></div>
+  <section class="cpu-grid">
+    <article class="card panel">
+      <h3>CPU 한도별 전체 Fusion 처리 시간</h3>
+      <p class="desc">컨테이너 시작과 모델 로드를 포함한 직접 fusion.run 실행입니다. 기존 API 98초 측정과 실행 경로가 다릅니다.</p>
+      <div class="cpu-list" role="img" aria-label="CPU 한도 1개 383초, 2개 200.5초, 4개 121.4초, 8개 94.9초">
+        <div class="cpu-row"><span>1 CPU</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="bar-value">383.0초</span></div>
+        <div class="cpu-row"><span>2 CPU</span><div class="track"><div class="fill teal" style="width:52.4%"></div></div><span class="bar-value">200.5초</span></div>
+        <div class="cpu-row"><span>4 CPU</span><div class="track"><div class="fill amber" style="width:31.7%"></div></div><span class="bar-value">121.4초</span></div>
+        <div class="cpu-row"><span>8 CPU</span><div class="track"><div class="fill" style="width:24.8%"></div></div><span class="bar-value">94.9초</span></div>
+      </div>
+    </article>
+    <article class="card panel">
+      <h3>관찰</h3>
+      <div class="stat-list">
+        <div class="stat"><span>1 → 8 CPU 시간 감소</span><strong>약 75%</strong></div>
+        <div class="stat"><span>4 → 8 CPU 추가 감소</span><strong>약 22%</strong></div>
+        <div class="stat"><span>숏 점수화</span><strong>3 / 4</strong></div>
+        <div class="stat"><span>조건별 실행 횟수</span><strong>1회</strong></div>
+      </div>
+      <div class="cpu-note">이번 비교에서 8 CPU가 가장 빨랐습니다. 에뮬레이션 환경의 단일 영상·1회 측정이므로 서버 권장치로 일반화할 수 없습니다.</div>
+    </article>
+  </section>
+
+  <div class="section-title"><h2>Fusion 경로 CPU 시간</h2><p>입력과 포함 단계가 달라 항목 간 직접 속도 비교는 제한적입니다.</p></div>
+  <section class="grid2">
+    <article class="card panel">
+      <h3>모델·단계 추론 시간</h3>
+      <p class="desc">단일 샘플 워밍업 이후 실측. CLIP은 모델 로드와 장면 분할을 포함합니다.</p>
+      <div class="bars" role="img" aria-label="R2+1D forward 0.21초, 영상 점수화 0.588초, CLIP 장면분할 2.447초">
+        <div class="bar-row"><span class="bar-label">R(2+1)D · 16프레임 forward</span><div class="track"><div class="fill teal" style="width:8.6%"></div></div><span class="bar-value">0.21초</span></div>
+        <div class="bar-row"><span class="bar-label">R(2+1)D · 4.43초 영상 점수화</span><div class="track"><div class="fill" style="width:24%"></div></div><span class="bar-value">0.588초</span></div>
+        <div class="bar-row"><span class="bar-label">CLIP + HSV · 4.43초 장면 분할</span><div class="track"><div class="fill amber" style="width:100%"></div></div><span class="bar-value">2.447초</span></div>
+      </div>
+      <div class="axis"><span>0초</span><span>최대 2.45초</span></div>
+      <div class="notice">R(2+1)D 점수화는 4.43초 샘플 1개, CLIP 장면 분할도 4.43초 샘플 1개입니다. 전체 Fusion 98초에는 Whisper, YAMNet, 디코딩, API/worker 비용이 함께 포함됩니다.</div>
+    </article>
+    <article class="card panel">
+      <h3>단계별 메모리 최고치</h3>
+      <p class="desc">개별 프로세스 전체 RSS. 모델만의 메모리 점유량은 아닙니다.</p>
+      <div class="stat-list">
+        <div class="stat"><span>R(2+1)D 프로세스</span><strong>1,063 MiB</strong></div>
+        <div class="stat"><span>CLIP 장면 분할 프로세스</span><strong>847 MiB</strong></div>
+        <div class="stat"><span>측정 방법</span><strong>단일 프로세스 peak RSS</strong></div>
+        <div class="stat"><span>전체 Fusion 동시 peak</span><strong>미측정</strong></div>
+      </div>
+      <div class="notice">Whisper medium 및 TensorFlow는 이번 M5 네이티브 환경에서 빠져 있어 전체 Fusion peak RAM은 측정하지 못했습니다. Docker worker는 별도 런타임을 사용했습니다.</div>
+    </article>
+  </section>
+
+  <div class="section-title"><h2>실제 Fusion 결과 흐름</h2><p>작업 상태 succeeded는 결과 파일 생성 완료를 뜻합니다.</p></div>
+  <section class="card panel">
+    <div class="flow" aria-label="Fusion 결과 단계">
+      <div class="flow-item"><b>4</b><span>장면 분할</span></div>
+      <div class="flow-item"><b>3</b><span>영상 점수화 성공</span></div>
+      <div class="flow-item"><b class="bad">1</b><span>디코딩 실패</span></div>
+      <div class="flow-item"><b>30</b><span>YAMNet 음향 패치</span></div>
+      <div class="flow-item"><b>0</b><span>최종 이벤트</span></div>
+    </div>
+    <div class="notice quality"><strong>품질 결론을 내릴 수 없는 스모크입니다.</strong> 라벨과 대조한 평가가 아니며, 이벤트 0개는 이 입력에서 나온 출력입니다. 실패한 영상 숏 하나도 점수에 반영되지 않았습니다.</div>
+  </section>
+
+  <details class="card details">
+    <summary>과거 GPU 실험 참고값 보기 (이번 CPU 실행과 별도)</summary>
+    <div class="details-body">
+      <table class="table">
+        <thead><tr><th>실험</th><th>환경·표본</th><th>평균 시간/영상</th><th>조건</th></tr></thead>
+        <tbody>
+          <tr><td>YAMNet 미적용</td><td>RTX 3090 · 59클립</td><td class="mono">18.1초</td><td>GPU Fusion 실행</td></tr>
+          <tr><td>YAMNet 적용</td><td>RTX 3090 · 59클립</td><td class="mono">24.0초</td><td>음향 패치 포함 · 약 +32.6%</td></tr>
+        </tbody>
+      </table>
+      <p class="desc">서버 2026-11-09 결과 요약. 현재 CPU 샘플과 장치·입력·실행 조건이 다르며, 당시 데이터 라벨은 AI 임시 라벨이므로 속도 참고에만 사용합니다.</p>
+    </div>
+  </details>
+  </section>
+
+  <section class="tab-panel" id="panel-decoding" role="tabpanel" aria-labelledby="tab-decoding" tabindex="0" hidden>
+    <div class="section-title"><h2>영상 디코딩 경로와 실패 분석</h2><p>실험 입력의 실제 프레임 접근을 재현해 확인했습니다.</p></div>
+    <section class="card panel">
+      <h3>현재 Fusion 처리 흐름</h3>
+      <p class="desc">Fusion은 영상을 다시 인코딩하지 않습니다. MP4 안의 H.264 프레임을 읽고, 모델 입력용 이미지 텐서로 변환합니다.</p>
+      <div class="decode-flow" aria-label="영상 디코딩 파이프라인">
+        <article class="decode-step"><span class="step-num">1</span><b>MP4 입력</b><p>H.264 High<br>956×720 · 497 frames</p></article>
+        <article class="decode-step"><span class="step-num">2</span><b>장면 분할</b><p>OpenCV가 프레임을 순차로 읽어 CLIP·HSV 컷 후보를 찾음</p></article>
+        <article class="decode-step"><span class="step-num">3</span><b>숏·표본 프레임</b><p>FPS·프레임 수로 숏 범위와 16장 표본 인덱스를 계산</p></article>
+        <article class="decode-step"><span class="step-num">4</span><b>임의 프레임 접근</b><p>각 표본마다 set(POS_FRAMES, idx) 후 cap.read()</p></article>
+        <article class="decode-step fail"><span class="step-num">5</span><b>숏 점수 누락</b><p>표본 하나라도 읽기 실패하면 해당 숏 score=null</p></article>
+      </div>
+      <div class="source-tags"><span class="tag">fusion/run.py:86–110</span><span class="tag">shot_split/detector.py:70–123</span><span class="tag">fusion/visual.py:55–98</span><span class="tag">r2plus1d_training/video.py:12–25</span></div>
+    </section>
+
+    <div class="section-title"><h2>이번 파일에서 확인한 사실</h2><p>코덱 전체 손상과 프레임 임의 접근 실패를 분리했습니다.</p></div>
+    <section class="diag-grid" aria-label="디코딩 진단 결과">
+      <article class="diag"><span>ffprobe 프레임 수</span><strong>497 / 497</strong><span>컨테이너 프레임과 전체 읽기 프레임이 일치</span></article>
+      <article class="diag"><span>FFmpeg 전체 디코딩</span><strong class="good">성공</strong><span>오류 출력 없이 파일 끝까지 디코딩</span></article>
+      <article class="diag"><span>OpenCV 순차 디코딩</span><strong class="good">497 / 497</strong><span>마지막 프레임 인덱스 496까지 읽음</span></article>
+    </section>
+
+    <div class="section-title"><h2>실패 숏과 마지막 표본</h2><p>S0004 · 6.970–16.653초 · 16프레임 간격 10</p></div>
+    <section class="grid2">
+      <article class="card panel">
+        <h3>영상 시간축에서 실패 숏</h3>
+        <p class="desc">빨간 구간 S0004의 두 번째 서브클립이 프레임 495까지 읽으려다 실패합니다.</p>
+        <div class="frame-track" role="img" aria-label="S0001 0초, S0002 0.972초, S0003 5.428초, S0004 6.970초부터 16.653초">
+          <span class="frame-seg s1"></span><span class="frame-seg s2"></span><span class="frame-seg s3"></span><span class="frame-seg s4"></span>
+        </div>
+        <div class="frame-legend"><span><i style="background:#6094ed"></i>S0001 · 0–0.972초</span><span><i style="background:#36a79d"></i>S0002 · 0.972–5.428초</span><span><i style="background:#d7a64c"></i>S0003 · 5.428–6.970초</span><span><i style="background:#d26b73"></i>S0004 · 실패</span></div>
+        <table class="mini-table">
+          <tbody>
+            <tr><th>계산된 범위</th><td>프레임 208–495</td></tr>
+            <tr><th>서브클립 끝 표본</th><td>358, 495</td></tr>
+            <tr><th>문제 표본 시각</th><td>495 / 29.8439 ≈ 16.59초</td></tr>
+            <tr><th>직접 재현</th><td>임의 seek 493–494 성공, 495–496 실패</td></tr>
+          </tbody>
+        </table>
+      </article>
+      <article class="card panel">
+        <h3>실패가 숏 전체로 전파되는 이유</h3>
+        <div class="flow" style="grid-template-columns:repeat(3,1fr)">
+          <div class="flow-item"><b>1</b><span>16장 표본 읽기 시작</span></div>
+          <div class="flow-item"><b class="bad">read=False</b><span>한 프레임 실패</span></div>
+          <div class="flow-item"><b class="bad">score=null</b><span>S0004 점수 제외</span></div>
+        </div>
+        <div class="notice quality"><strong>확인된 직접 원인:</strong> 이 파일은 끝까지 순차 디코딩되지만, 현재 OpenCV 임의 seek 방식은 프레임 495에서 읽기를 실패했습니다. 코드가 실패한 인덱스와 백엔드 오류를 결과에 남기지 않아, JSON에는 S0004 실패만 기록됩니다.</div>
+        <div class="notice"><strong>현재 판단의 한계:</strong> 실패가 임의 seek 경로에서 재현된 것은 확인했습니다. OpenCV FFmpeg 백엔드가 이 H.264 MP4의 마지막 표본에서 실패하는 더 낮은 수준의 이유까지는 특정하지 않았습니다. 파일 전체 손상 증거는 없습니다.</div>
+      </article>
+    </section>
+
+    <div class="section-title"><h2>오디오 경로</h2><p>같은 입력에서 오디오 추출·분석은 완료됐습니다.</p></div>
+    <section class="card panel">
+      <div class="flow" aria-label="오디오 처리 파이프라인">
+        <div class="flow-item"><b>ffprobe</b><span>길이·오디오 트랙 확인</span></div>
+        <div class="flow-item"><b>FFmpeg</b><span>비디오 제거 · 모노 · 16 kHz PCM WAV 변환</span></div>
+        <div class="flow-item"><b>공통 WAV</b><span>Whisper/VAD 및 YAMNet 입력</span></div>
+        <div class="flow-item"><b>30 패치</b><span>YAMNet 음향 구간 추론</span></div>
+        <div class="flow-item"><b>0 이벤트</b><span>이번 출력 · 라벨 품질 판정 아님</span></div>
+      </div>
+      <div class="source-tags"><span class="tag">fusion/run.py:17–22, 112–124</span><span class="tag">speech/audio.py:10–61</span></div>
+    </section>
+    <div class="notice">다음 코드 개선 후보는 프레임을 순차로 디코딩해 필요한 인덱스를 모으거나, seek 이후 다음 프레임까지 순차 읽는 방식입니다. 이 변경은 이번 보고서 범위에서 적용하지 않았습니다.</div>
+  </section>
+
+  <section class="tab-panel" id="panel-experiments" role="tabpanel" aria-labelledby="tab-experiments" tabindex="0" hidden>
+    <div class="section-title"><h2>한국어 음성 실험 2개 · 연출 격투 / 일상 수다</h2><p>각 30초 · Docker worker CPU 4개 한도 · CUDA 미사용 · API → worker 실제 경로 · 조건별 1회</p></div>
+    <div class="vwr">
+      <aside class="card vlist" id="vlist" aria-label="실험 목록"></aside>
+      <div>
+        <section class="card panel">
+          <div class="vtitle" id="vtitle"></div><p class="desc" id="vdesc" style="margin:4px 0 12px"></p>
+          <div class="vtop">
+            <div><video id="vv" controls preload="metadata"></video><p class="desc" id="vsrc" style="margin-top:8px"></p></div>
+            <div>
+              <div class="vlab"><span>숏 구간 · 색이 진할수록 영상 폭력 점수 높음 (빗금 = 디코딩 실패)</span></div><div class="vbar" id="bShot"></div>
+              <div class="vlab"><span>Whisper 음성 구간 (한국어 전사)</span></div><div class="vbar sp" id="bSp"></div>
+              <div class="vlab"><span>YAMNet 음향 패치 · 진할수록 대상 음향 클래스 점수 높음</span></div><div class="vbar" id="bAu"></div>
+              <div class="vaxis"><span>0초</span><span id="vax1"></span><span id="vax2"></span></div>
+              <div class="vhint">막대나 표의 행을 누르면 그 구간이 소리와 함께 재생됩니다. 검은 세로선이 재생 위치입니다.</div>
+            </div>
+          </div>
+        </section>
+        <div class="vtwo">
+          <article class="card panel"><h3>숏별 영상 점수</h3><p class="desc">모델 출력 score(0–1)이며 정답률이 아닙니다.</p><div class="wrapt"><table class="mini-table"><thead><tr><th>숏</th><th>구간(초)</th><th>영상 score</th></tr></thead><tbody id="tShot"></tbody></table></div></article>
+          <article class="card panel"><h3>Whisper 전사 (자동 인식 그대로)</h3><p class="desc">인식 오류가 있을 수 있습니다.</p><div class="wrapt"><table class="mini-table"><thead><tr><th>시각</th><th>문구</th></tr></thead><tbody id="tSp"></tbody></table></div></article>
+        </div>
+        <section class="card panel" style="margin-top:13px">
+          <h3>음향 패치·최종 이벤트</h3>
+          <div class="kv" id="vkv"></div>
+          <details class="details"><summary style="padding:8px 0">YAMNet 전체 패치 보기</summary><div class="wrapt"><table class="mini-table"><thead><tr><th>시간</th><th>클래스</th><th>score</th></tr></thead><tbody id="tAu"></tbody></table></div></details>
+          <div class="notice quality" id="vnote"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="section-title"><h2>Worker 시점별 처리 흐름 · CPU 할당과 사용 수준</h2><p>가로축은 worker 시작 후 경과 시간(초). 모든 박스·그래프가 같은 축에 길이를 맞춰 그려집니다.</p></div>
+    <section class="card panel wk">
+      <div class="kv" id="wkv"></div>
+      <h3>처리 흐름 (박스 가로 길이 = 실제 소요 시간)</h3>
+      <p class="desc">박스 왼쪽 끝 = 시작 시각, 오른쪽 끝 = 종료 시각입니다. 같은 시각에 걸친 박스는 병렬 처리입니다.</p>
+      <div class="wk-grid" id="wkGrid"></div>
+      <h3 style="margin-top:22px">CPU 할당 대비 사용 수준</h3>
+      <p class="desc">컨테이너 CPU 사용률(docker stats, 코어 1개 = 100%). 붉은 점선이 할당 한도, 배경 색은 같은 시각에 진행 중인 단계입니다.</p>
+      <div class="wk-grid"><div class="wk-lane"><span>CPU 사용률<small id="cpuSub"></small></span></div><div class="cpu-wrap" id="cpuWrap"><svg id="cpuSvg"></svg><div class="cpu-tip" id="cpuTip"></div></div></div>
+      <div class="wk-grid"><div></div><div class="wk-axis" id="cpuAxis"></div></div>
+      <table class="mini-table" style="margin-top:16px"><thead><tr><th>단계</th><th>시작</th><th>종료</th><th>소요</th><th>평균 CPU</th><th>최대 CPU</th><th>할당 대비 평균</th></tr></thead><tbody id="wkTbl"></tbody></table>
+      <div class="notice">단계 시간은 fusion.run 내부 perf_counter 측정입니다. fusion.run 시작 전 지연(프로세스 시작·import)은 worker 총 소요와 단계 합의 차이로 추정했으며 ±1초 오차가 있습니다. CPU는 약 1–2초 간격 docker stats 표본이라 짧은 구간(0.9초 오디오 추출 등)은 표본이 없을 수 있습니다. 에뮬레이션(linux/amd64) 환경 1회 측정이며 정확도·재현율 평가가 아닙니다.</div>
+    </section>
+
+    <div class="section-title"><h2>실험 환경 구성</h2><p>docker inspect·compose.yaml·Dockerfile·컨테이너 내부 조회로 확인한 실제 값입니다.</p></div>
+    <section class="grid2">
+      <article class="card panel"><h3>호스트·컨테이너 자원</h3><table class="mini-table"><tbody><tr><th>호스트</th><td>Apple M5 · 10코어(성능 4 + 효율 6) · 메모리 16 GB · macOS 26.4</td></tr><tr><th>Docker</th><td>Docker Desktop 29.9.3 · VM linux/arm64 · VM 자원 10 CPU / 약 7.9 GiB</td></tr><tr><th>컨테이너 실행 방식</th><td>linux/amd64(x86_64) 에뮬레이션 — 호스트(arm64)와 아키텍처가 달라 실제 Linux 서버 CPU 성능과 다름</td></tr><tr><th>CPU 할당</th><td>컨테이너 cpus=4.0(Compose <code>cpus: 4</code>), 컨테이너 안 nproc=4 · 메모리 한도 없음</td></tr><tr><th>GPU</th><td>사용 안 함 · FUSION_REQUIRE_CUDA=0 · Whisper device=cpu / int8</td></tr><tr><th>보안 설정</th><td>cap_drop ALL · no-new-privileges · 비root 사용자(UID 10001)</td></tr></tbody></table></article>
+      <article class="card panel"><h3>소프트웨어 스택 (컨테이너 내부 조회)</h3><table class="mini-table"><tbody><tr><th>베이스 이미지</th><td>nvidia/cuda:12.6.3-cudnn-runtime-ubuntu22.04 · Python 3.10.12 · FFmpeg(apt)</td></tr><tr><th>딥러닝</th><td>torch 2.14.1+cu126 · torchvision 0.29.1 · transformers 5.20.2</td></tr><tr><th>영상·수치</th><td>opencv(cv2) 5.0.0 · numpy 2.2.6 · soundfile 0.14.0</td></tr><tr><th>음성</th><td>faster-whisper 1.2.1 · ctranslate2 4.8.3</td></tr><tr><th>음향</th><td>tensorflow 2.21.0 · tensorflow-hub 0.16.1</td></tr><tr><th>API</th><td>fastapi 0.141.1 · uvicorn 0.53.0 · nginx 1.28-alpine(127.0.0.1:8080 → 80)</td></tr></tbody></table></article>
+      <article class="card panel"><h3>worker 설정</h3><table class="mini-table"><tbody><tr><th>스레드</th><td>OMP / MKL / OPENBLAS / TF intra-op = 4 · TF inter-op = 1</td></tr><tr><th>서비스 구성</th><td>api(uvicorn:8000) · worker(<code>fusion.worker</code>) · nginx — 작업 큐는 공유 볼륨 job-data</td></tr><tr><th>worker 설정</th><td>작업 타임아웃 21600초 · 결과 보존 7일 · 유휴 확인 2초</td></tr><tr><th>모델 캐시</th><td>볼륨 model-cache 유지(실행 전 모델이 이미 내려받아진 warm 상태)</td></tr><tr><th>체크포인트</th><td>R(2+1)D-18 <code>best_randomsplit.pt</code> · sha256 6893832e…4fcdf (무작위 분할 학습본)</td></tr></tbody></table></article>
+      <article class="card panel"><h3>모델·처리 단계</h3><table class="mini-table"><tbody><tr><th>장면 분할</th><td>CLIP ViT-B/32(openai/clip-vit-base-patch32) + HSV 컷 후보</td></tr><tr><th>영상 점수</th><td>R(2+1)D-18 · 16프레임 표본 · 폭력 임계값 0.5(검증으로 정한 값 아님)</td></tr><tr><th>음성 인식</th><td>Whisper medium + Silero VAD · 언어 ko · beam_size 5 · 숏 단위 전사</td></tr><tr><th>음향 근거</th><td>YAMNet(TF Hub) · 음향 임계값 0.3(검증되지 않은 임시값) · visual_and_audio 게이트</td></tr><tr><th>실행 순서</th><td>장면 분할 → 오디오 추출 → (영상 점수화 ‖ Whisper, CPU Whisper는 병렬) → YAMNet → 이벤트 조립</td></tr></tbody></table></article>
+    </section>
+    <section class="card panel" style="margin-top:13px"><h3>측정 방법</h3><table class="mini-table"><tbody><tr><th>실행 경로</th><td>API 업로드 → 대기열 → worker 컨테이너(<code>merge-simpson-worker-1</code>) · 실험당 1회</td></tr><tr><th>시간 측정</th><td>단계: fusion.run 내부 perf_counter · queue/worker 경계: 0.75초 간격 상태 폴링</td></tr><tr><th>CPU 측정</th><td><code>docker stats --no-stream</code> 반복 호출(표본 약 1–2초 간격) · 코어 1개 = 100%</td></tr><tr><th>입력</th><td>30초 한국어 음성 영상 2개(연출 격투 854×480, 일상 640×360, H.264 + AAC)</td></tr></tbody></table>
+      <div class="source-tags"><span class="tag">compose.yaml</span><span class="tag">Dockerfile</span><span class="tag">requirements-fusion-api.txt</span><span class="tag">.env(API 키 제외)</span><span class="tag">fusion/run.py</span><span class="tag">speech/config.py</span></div></section>
+  </section>
+
+
+  <footer class="foot">측정 결과 스냅샷 · YOLO 실험 제외 · 외부 차트 라이브러리 없이 동작 · 정확도/재현율 보고서가 아닙니다.</footer>
+</main>
+<script type="application/json" id="data">{"fight":{"meta":{"id":"fight","dir":"261118-04-experiment-fight","name":"실험 1 · 연출 격투","file":"fight.mp4","desc":"영화 속 연출 격투(링 위 실전 격투 장면) · 한국어 내레이션","src":"https://www.youtube.com/watch?v=Iq_BHssRygk","chan":"무비쀼 · EP.089 (600–630초 구간)"},"dur":30000,"shots":[["S0001",0,3533],["S0002",3533,5667],["S0003",5667,6767],["S0004",6767,8433],["S0005",8433,10733],["S0006",10733,13733],["S0007",13733,14267],["S0008",14267,19033],["S0009",19033,19767],["S0010",19767,22067],["S0011",22067,22900],["S0012",22900,28233],["S0013",28233,30000]],"win":{"S0001":0.9999,"S0002":0.8888,"S0003":0.8618,"S0004":0.9405,"S0005":0.8873,"S0006":0.9974,"S0007":0.1484,"S0008":0.9949,"S0009":0.0396,"S0010":0.9892,"S0011":0.1097,"S0012":0.9995,"S0013":0.9277},"fail":[],"speech":[["S0012",22900,28200,"폭발적인 힘과 유연한 몸놀림을 자랑하는 실전 격투가로서..."],["S0013",28233,29973,"현재는 100만 구독자를 자랑합니다."]],"patches":[[0,960,"Slam",0.09621904790401459],[480,1440,"Slap, smack",0.02129545621573925],[960,1920,"Shout",0.007742153946310282],[1440,2400,"Shout",0.0014348904369398952],[1920,2880,"Slam",0.03786085173487663],[2400,3360,"Slam",0.014891275204718113],[3533,4493,"Slam",0.2630622088909149],[4013,4973,"Slam",0.03292263299226761],[4493,5453,"Slam",0.11398649960756302],[5667,6627,"Slam",0.032913289964199066],[6767,7727,"Shout",8.743941725697368e-05],[7247,8207,"Slam",0.0022406221833080053],[8433,9393,"Slam",0.0011800428619608283],[8913,9873,"Slam",0.24757878482341766],[9393,10353,"Slam",0.03345783054828644],[10733,11693,"Slap, smack",0.0013349878136068583],[11213,12173,"Slam",0.000903613050468266],[11693,12653,"Slam",0.2444009780883789],[12173,13133,"Slam",0.5012060403823853],[12653,13613,"Slam",0.00791935995221138],[14267,15227,"Slam",0.031090393662452698],[14747,15707,"Slam",0.09417559951543808],[15227,16187,"Shout",2.557353764132131e-05],[15707,16667,"Screaming",0.0026454089675098658],[16187,17147,"Screaming",0.005829844623804092],[16667,17627,"Slam",0.005017153453081846],[17147,18107,"Slam",0.009274193085730076],[17627,18587,"Screaming",0.0048833382315933704],[19767,20727,"Shout",0.0002482821582816541],[20247,21207,"Slap, smack",0.01879344880580902],[20727,21687,"Slam",0.09164202213287354],[22900,23860,"Shout",2.322283762623556e-05],[23380,24340,"Shout",6.013986876496347e-06],[23860,24820,"Shout",1.3765456969849765e-05],[24340,25300,"Shout",9.936949936673045e-05],[24820,25780,"Shout",3.0342338504851796e-05],[25300,26260,"Shout",0.00029381903004832566],[25780,26740,"Shout",0.001655303523875773],[26260,27220,"Shout",9.212274744641036e-05],[26740,27700,"Shout",3.5588955142884515e-06],[27220,28180,"Shout",2.431818393233698e-05],[28233,29193,"Shout",5.7299359923490556e-08],[28713,29673,"Slap, smack",8.224736666306853e-05]],"events":1,"suppressed":9,"end":212.71,"stages":[{"k":"init","n":"시작 지연·모델 로드","a":0,"b":13.561,"avg":80.8,"max":179.65,"n_s":7},{"k":"scene_split","n":"장면 분할","a":13.561,"b":35.216,"avg":297.1,"max":368.86,"n_s":11},{"k":"audio_extract","n":"오디오 추출","a":35.216,"b":36.256,"avg":null,"max":null,"n_s":0},{"k":"video_score","n":"영상 점수화(R(2+1)D)","a":36.263,"b":107.425,"avg":376.3,"max":409.49,"n_s":36},{"k":"speech_transcription","n":"음성 인식(Whisper)","a":36.263,"b":200.153,"avg":369.6,"max":409.49,"n_s":82},{"k":"audio_events","n":"YAMNet 음향 점수","a":200.162,"b":212.684,"avg":100.2,"max":132.43,"n_s":6},{"k":"event_assembly","n":"이벤트 조립","a":212.684,"b":212.684,"avg":null,"max":null,"n_s":0}],"cpu":[{"t":0.14,"p":57.74,"m":"431.7MiB"},{"t":2.15,"p":100.69,"m":"582.7MiB"},{"t":4.15,"p":179.65,"m":"726.7MiB"},{"t":6.17,"p":67.05,"m":"786.1MiB"},{"t":8.18,"p":88.42,"m":"853.5MiB"},{"t":10.19,"p":42.83,"m":"915.6MiB"},{"t":12.21,"p":29.12,"m":"953.9MiB"},{"t":14.22,"p":287.12,"m":"1.059GiB"},{"t":16.22,"p":364.21,"m":"1.14GiB"},{"t":18.24,"p":368.86,"m":"1.143GiB"},{"t":20.25,"p":344.13,"m":"1.145GiB"},{"t":22.25,"p":344.91,"m":"1.155GiB"},{"t":24.26,"p":332.8,"m":"1.155GiB"},{"t":26.27,"p":326.04,"m":"1.157GiB"},{"t":28.28,"p":338.88,"m":"1.157GiB"},{"t":30.28,"p":333.63,"m":"1.159GiB"},{"t":32.3,"p":108.36,"m":"1.171GiB"},{"t":34.34,"p":119.06,"m":"1.427GiB"},{"t":36.34,"p":162.87,"m":"1.64GiB"},{"t":38.4,"p":145.92,"m":"1.969GiB"},{"t":40.43,"p":379.14,"m":"2.179GiB"},{"t":42.44,"p":369.62,"m":"2.373GiB"},{"t":44.46,"p":405.34,"m":"2.553GiB"},{"t":46.46,"p":405.48,"m":"2.691GiB"},{"t":48.49,"p":399.04,"m":"2.772GiB"},{"t":50.55,"p":219.66,"m":"2.865GiB"},{"t":52.55,"p":396.38,"m":"3.044GiB"},{"t":54.56,"p":403.22,"m":"3.098GiB"},{"t":56.6,"p":292.58,"m":"3.88GiB"},{"t":58.61,"p":397.09,"m":"4.099GiB"},{"t":60.62,"p":396.83,"m":"3.97GiB"},{"t":62.63,"p":397.44,"m":"4.02GiB"},{"t":64.63,"p":402.68,"m":"3.971GiB"},{"t":66.64,"p":398.69,"m":"4.011GiB"},{"t":68.65,"p":398.89,"m":"3.971GiB"},{"t":70.65,"p":398.94,"m":"4.105GiB"},{"t":72.66,"p":398.47,"m":"3.975GiB"},{"t":74.67,"p":409.49,"m":"3.984GiB"},{"t":76.67,"p":400.55,"m":"3.975GiB"},{"t":78.68,"p":397.57,"m":"4.112GiB"},{"t":80.69,"p":395.22,"m":"3.978GiB"},{"t":82.7,"p":396.72,"m":"4.052GiB"},{"t":84.71,"p":396.24,"m":"3.978GiB"},{"t":86.72,"p":399.42,"m":"4.112GiB"},{"t":88.73,"p":394.77,"m":"3.978GiB"},{"t":90.73,"p":400.01,"m":"3.979GiB"},{"t":92.74,"p":396.09,"m":"4.081GiB"},{"t":94.74,"p":396.54,"m":"4.258GiB"},{"t":96.75,"p":400.29,"m":"4.221GiB"},{"t":98.76,"p":405.11,"m":"4.154GiB"},{"t":100.77,"p":402.36,"m":"4.26GiB"},{"t":102.78,"p":399.93,"m":"4.154GiB"},{"t":104.78,"p":394.03,"m":"4.098GiB"},{"t":106.79,"p":393.96,"m":"4.098GiB"},{"t":108.8,"p":395.75,"m":"4.098GiB"},{"t":110.81,"p":394.53,"m":"4.098GiB"},{"t":112.81,"p":394.36,"m":"4.098GiB"},{"t":114.82,"p":392.25,"m":"4.098GiB"},{"t":116.83,"p":393.89,"m":"4.099GiB"},{"t":118.84,"p":389.77,"m":"4.104GiB"},{"t":120.85,"p":295.21,"m":"4.157GiB"},{"t":122.87,"p":384.49,"m":"4.29GiB"},{"t":124.88,"p":392.04,"m":"4.224GiB"},{"t":126.89,"p":391.42,"m":"4.156GiB"},{"t":128.9,"p":392.48,"m":"4.156GiB"},{"t":130.92,"p":395.25,"m":"4.156GiB"},{"t":132.92,"p":391.84,"m":"4.156GiB"},{"t":134.92,"p":388.99,"m":"4.155GiB"},{"t":136.93,"p":392.76,"m":"4.156GiB"},{"t":138.94,"p":387.02,"m":"4.156GiB"},{"t":140.95,"p":339.66,"m":"4.173GiB"},{"t":142.96,"p":313.98,"m":"4.281GiB"},{"t":144.96,"p":386.86,"m":"4.16GiB"},{"t":146.97,"p":372.99,"m":"4.161GiB"},{"t":148.98,"p":389.74,"m":"4.16GiB"},{"t":150.99,"p":388.48,"m":"4.16GiB"},{"t":152.99,"p":389.35,"m":"4.16GiB"},{"t":155.0,"p":392.48,"m":"4.285GiB"},{"t":157.0,"p":396.75,"m":"4.202GiB"},{"t":159.01,"p":388.48,"m":"4.16GiB"},{"t":161.01,"p":388.29,"m":"4.16GiB"},{"t":163.02,"p":312.21,"m":"4.178GiB"},{"t":165.02,"p":295.4,"m":"4.178GiB"},{"t":167.02,"p":295.48,"m":"4.193GiB"},{"t":169.03,"p":392.46,"m":"4.16GiB"},{"t":171.04,"p":359.52,"m":"4.163GiB"},{"t":173.05,"p":386.02,"m":"4.163GiB"},{"t":175.05,"p":392.6,"m":"4.297GiB"},{"t":177.05,"p":393.21,"m":"4.188GiB"},{"t":179.06,"p":396.37,"m":"4.163GiB"},{"t":181.06,"p":396.26,"m":"4.163GiB"},{"t":183.07,"p":394.37,"m":"4.162GiB"},{"t":185.07,"p":395.88,"m":"4.163GiB"},{"t":187.07,"p":394.59,"m":"4.163GiB"},{"t":189.08,"p":387.52,"m":"4.163GiB"},{"t":191.08,"p":300.14,"m":"4.181GiB"},{"t":193.41,"p":395.43,"m":"4.163GiB"},{"t":195.17,"p":387.26,"m":"4.163GiB"},{"t":197.19,"p":80.22,"m":"3.521GiB"},{"t":199.2,"p":88.05,"m":"3.797GiB"},{"t":201.21,"p":83.18,"m":"3.864GiB"},{"t":203.22,"p":75.21,"m":"3.956GiB"},{"t":205.23,"p":132.43,"m":"2.29GiB"},{"t":207.24,"p":100.45,"m":"2.31GiB"},{"t":209.26,"p":109.16,"m":"2.355GiB"},{"t":211.28,"p":100.67,"m":"2.352GiB"},{"t":213.31,"p":2.84,"m":"1.213GiB"}],"limit":4,"host":10,"sum":{"e2e":215.924,"queue":2.294,"worker":212.707,"run":208.482,"avg":324.7,"peak":409.49,"nsamp":107}},"daily":{"meta":{"id":"daily","dir":"261118-04-experiment-daily","name":"실험 2 · 일상 수다","file":"daily.mp4","desc":"일상 수다 브이로그(비폭력) · 한국어 대화","src":"https://www.youtube.com/watch?v=xrnLRMLSeVw","chan":"가령킴 Garyung in DE (200–230초 구간)"},"dur":30030,"shots":[["S0001",0,2302],["S0002",2302,6974],["S0003",6974,9409],["S0004",9409,30030]],"win":{"S0001":0.0405,"S0002":0.0044,"S0003":0.0418,"S0004":0.0193},"fail":[],"speech":[["S0001",40,2140,"제가 그쪽 방향으로"],["S0002",2302,6862,"찍고 만들려고 한번 노력을 해볼까 생각 중이에요."],["S0003",6974,9254,"그렇지만 오늘은 좀 말을 해야 될 것 같아요."],["S0004",9409,11269,"이거 베이스를 발라야겠죠."],["S0004",12189,15129,"저는 막 영상에서 몇 번 나왔었는데"],["S0004",15129,17349,"저는 파운데이션을 주로 써요."],["S0004",17629,19569,"제가 최근에 앞머리를 만들었잖아요."],["S0004",20569,22209,"그래서 앞머리를 내릴 때는"],["S0004",22209,24529,"이마를 조금 많이 안 하는 편이고요."],["S0004",24889,27689,"왜냐면 금방 떡이 져가지고"],["S0004",27689,29969,"최대한 앞머리 있는 쪽에는 하죠."]],"patches":[[0,960,"Shout",3.5260652175850282e-09],[480,1440,"Shout",0.00029070634627714753],[960,1920,"Shout",3.1440599741472397e-06],[2302,3262,"Shout",3.875268248521024e-06],[2782,3742,"Shout",8.727495810489927e-07],[3262,4222,"Shout",0.0005185180343687534],[3742,4702,"Shout",0.0007627817685715854],[4222,5182,"Shout",2.4585224309703335e-05],[4702,5662,"Shout",0.0003367651952430606],[5182,6142,"Shout",1.032079217111459e-05],[5662,6622,"Shout",2.5762890345504275e-06],[6974,7934,"Shout",7.261671726155328e-07],[7454,8414,"Shout",1.883205527519749e-06],[7934,8894,"Shout",2.104025952576194e-05],[8414,9374,"Shout",1.7096856481657596e-06],[9409,10369,"Shout",0.0004050962452311069],[9889,10849,"Shout",4.944666898154537e-09],[10369,11329,"Shout",1.0582012919257977e-06],[10849,11809,"Shout",4.622532401299395e-07],[11329,12289,"Shout",5.400273948907852e-05],[11809,12769,"Shout",3.6887795431539416e-05],[12289,13249,"Shout",2.36981431953609e-05],[12769,13729,"Shout",0.0009175481973215938],[13249,14209,"Shout",0.0002796531771309674],[13729,14689,"Shout",1.4362122158217971e-07],[14209,15169,"Shout",1.5439951539519825e-09],[14689,15649,"Shout",7.35064231704996e-10],[15169,16129,"Shout",2.7310843506711535e-05],[15649,16609,"Shout",0.00012525903002824634],[16129,17089,"Shout",9.614578999617152e-08],[16609,17569,"Shout",1.1912629815924447e-06],[17089,18049,"Shout",0.00014760438352823257],[17569,18529,"Shout",1.584050914971158e-05],[18049,19009,"Shout",0.0005746070528402925],[18529,19489,"Shout",8.115240234474186e-06],[19009,19969,"Shout",3.6579492643795675e-06],[19489,20449,"Shout",9.70011024037376e-06],[19969,20929,"Shout",7.449103183246319e-13],[20449,21409,"Shout",3.3025121410901193e-06],[20929,21889,"Shout",0.0003830404893960804],[21409,22369,"Shout",1.8670591089176014e-05],[21889,22849,"Shout",1.7972025716517237e-06],[22369,23329,"Shout",0.00015910930233076215],[22849,23809,"Shout",1.658818291616626e-05],[23329,24289,"Shout",0.0003998437023255974],[23809,24769,"Shout",5.641970446390587e-09],[24289,25249,"Shout",1.1797582864953044e-23],[24769,25729,"Shout",5.597325525741326e-06],[25249,26209,"Shout",8.040714760682022e-08],[25729,26689,"Shout",1.6501027857884765e-05],[26209,27169,"Shout",0.000548290612641722],[26689,27649,"Shout",1.9586498183343792e-06],[27169,28129,"Shout",8.714587274027963e-09],[27649,28609,"Shout",0.00011048543092329055],[28129,29089,"Shout",3.3208768854819937e-06],[28609,29569,"Shout",2.3093842571597634e-07]],"events":0,"suppressed":0,"end":191.82,"stages":[{"k":"init","n":"시작 지연·모델 로드","a":0,"b":14.705,"avg":102.4,"max":177.5,"n_s":7},{"k":"scene_split","n":"장면 분할","a":14.705,"b":32.166,"avg":319.5,"max":385.02,"n_s":9},{"k":"audio_extract","n":"오디오 추출","a":32.166,"b":33.192,"avg":132.8,"max":132.83,"n_s":1},{"k":"video_score","n":"영상 점수화(R(2+1)D)","a":33.196,"b":60.141,"avg":395.1,"max":404.64,"n_s":13},{"k":"speech_transcription","n":"음성 인식(Whisper)","a":33.196,"b":178.16,"avg":367.4,"max":413.22,"n_s":71},{"k":"audio_events","n":"YAMNet 음향 점수","a":178.167,"b":191.508,"avg":92.7,"max":101.26,"n_s":7},{"k":"event_assembly","n":"이벤트 조립","a":191.508,"b":191.508,"avg":null,"max":null,"n_s":0}],"cpu":[{"t":0.71,"p":93.5,"m":"1.294GiB"},{"t":2.74,"p":105.5,"m":"1.427GiB"},{"t":4.74,"p":177.5,"m":"1.548GiB"},{"t":6.76,"p":104.05,"m":"1.599GiB"},{"t":8.77,"p":99.77,"m":"1.662GiB"},{"t":10.79,"p":99.35,"m":"1.736GiB"},{"t":12.79,"p":36.99,"m":"1.78GiB"},{"t":14.83,"p":305.6,"m":"1.968GiB"},{"t":16.82,"p":366.2,"m":"1.962GiB"},{"t":18.83,"p":374.17,"m":"1.971GiB"},{"t":20.84,"p":385.02,"m":"1.971GiB"},{"t":22.84,"p":366.98,"m":"1.971GiB"},{"t":24.85,"p":378.2,"m":"1.971GiB"},{"t":26.85,"p":365.86,"m":"1.971GiB"},{"t":28.87,"p":209.82,"m":"1.981GiB"},{"t":30.88,"p":124.09,"m":"2.182GiB"},{"t":32.92,"p":132.83,"m":"2.746GiB"},{"t":34.93,"p":391.86,"m":"2.972GiB"},{"t":36.94,"p":400.03,"m":"3.359GiB"},{"t":38.97,"p":399.15,"m":"3.781GiB"},{"t":40.99,"p":404.64,"m":"4.033GiB"},{"t":43.01,"p":401.92,"m":"3.987GiB"},{"t":45.07,"p":365.1,"m":"4.757GiB"},{"t":47.07,"p":401.61,"m":"4.891GiB"},{"t":49.07,"p":398.46,"m":"4.897GiB"},{"t":51.09,"p":396.74,"m":"4.898GiB"},{"t":53.11,"p":400.92,"m":"4.906GiB"},{"t":55.11,"p":398.55,"m":"4.906GiB"},{"t":57.12,"p":385.88,"m":"4.866GiB"},{"t":59.12,"p":391.48,"m":"4.865GiB"},{"t":61.19,"p":400.83,"m":"4.937GiB"},{"t":63.2,"p":392.48,"m":"4.865GiB"},{"t":65.21,"p":390.49,"m":"4.865GiB"},{"t":67.22,"p":391.97,"m":"4.865GiB"},{"t":69.22,"p":377.82,"m":"4.935GiB"},{"t":71.22,"p":358.09,"m":"5.109GiB"},{"t":73.24,"p":336.68,"m":"5.098GiB"},{"t":75.32,"p":387.41,"m":"5.098GiB"},{"t":77.33,"p":389.12,"m":"5.099GiB"},{"t":79.34,"p":396.01,"m":"5.098GiB"},{"t":81.35,"p":393.47,"m":"5.232GiB"},{"t":83.36,"p":395.28,"m":"5.098GiB"},{"t":85.36,"p":395.66,"m":"5.099GiB"},{"t":87.37,"p":399.1,"m":"5.098GiB"},{"t":89.38,"p":395.21,"m":"5.098GiB"},{"t":91.39,"p":397.78,"m":"5.098GiB"},{"t":93.39,"p":390.58,"m":"5.099GiB"},{"t":95.4,"p":389.33,"m":"5.099GiB"},{"t":97.41,"p":283.01,"m":"5.116GiB"},{"t":99.41,"p":315.22,"m":"5.099GiB"},{"t":101.42,"p":391.56,"m":"5.099GiB"},{"t":103.43,"p":392.93,"m":"5.098GiB"},{"t":105.45,"p":395.8,"m":"5.099GiB"},{"t":107.45,"p":395.95,"m":"5.233GiB"},{"t":109.45,"p":401.17,"m":"5.168GiB"},{"t":111.46,"p":398.37,"m":"5.099GiB"},{"t":113.47,"p":394.87,"m":"5.098GiB"},{"t":115.48,"p":398.66,"m":"5.099GiB"},{"t":117.5,"p":393.1,"m":"5.098GiB"},{"t":119.5,"p":386.12,"m":"5.099GiB"},{"t":121.51,"p":378.21,"m":"5.116GiB"},{"t":123.51,"p":287.43,"m":"5.117GiB"},{"t":125.52,"p":391.41,"m":"5.099GiB"},{"t":127.53,"p":360.87,"m":"5.099GiB"},{"t":129.54,"p":397.32,"m":"5.1GiB"},{"t":131.56,"p":395.48,"m":"5.099GiB"},{"t":133.58,"p":401.24,"m":"5.233GiB"},{"t":135.58,"p":401.97,"m":"5.1GiB"},{"t":137.59,"p":398.83,"m":"5.1GiB"},{"t":139.6,"p":397.66,"m":"5.106GiB"},{"t":141.61,"p":396.16,"m":"5.099GiB"},{"t":143.63,"p":396.94,"m":"5.099GiB"},{"t":145.63,"p":389.47,"m":"5.1GiB"},{"t":147.65,"p":303.42,"m":"5.117GiB"},{"t":149.65,"p":302.62,"m":"5.117GiB"},{"t":151.66,"p":299.82,"m":"5.126GiB"},{"t":153.67,"p":307.55,"m":"5.142GiB"},{"t":155.67,"p":306.16,"m":"5.158GiB"},{"t":157.68,"p":304.31,"m":"5.173GiB"},{"t":159.69,"p":307.08,"m":"5.189GiB"},{"t":161.71,"p":294.72,"m":"5.197GiB"},{"t":163.79,"p":303.37,"m":"5.208GiB"},{"t":166.4,"p":327.4,"m":"5.209GiB"},{"t":168.43,"p":290.49,"m":"5.222GiB"},{"t":170.54,"p":413.22,"m":"5.099GiB"},{"t":172.61,"p":323.17,"m":"5.099GiB"},{"t":174.61,"p":248.05,"m":"4.118GiB"},{"t":176.7,"p":100.33,"m":"4.14GiB"},{"t":178.7,"p":96.29,"m":"4.195GiB"},{"t":180.72,"p":95.71,"m":"4.237GiB"},{"t":182.73,"p":94.23,"m":"4.079GiB"},{"t":184.76,"p":99.65,"m":"2.603GiB"},{"t":186.78,"p":101.26,"m":"2.669GiB"},{"t":188.79,"p":100.44,"m":"2.744GiB"},{"t":190.81,"p":61.37,"m":"2.962GiB"},{"t":192.82,"p":0.0,"m":"1.733GiB"}],"limit":4,"host":10,"sum":{"e2e":194.765,"queue":2.302,"worker":191.821,"run":187.725,"avg":317.3,"peak":413.22,"nsamp":96}}}</script>
+<script>
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function activateTab(tab, focus = false) {
+  for (const item of tabs) {
+    const selected = item === tab;
+    item.setAttribute('aria-selected', String(selected));
+    item.tabIndex = selected ? 0 : -1;
+    document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+  }
+  if (focus) tab.focus();
+  if (tab.id === 'tab-experiments') draw();
+}
+for (const tab of tabs) tab.addEventListener('click', () => activateTab(tab));
+document.querySelector('[role="tablist"]').addEventListener('keydown', event => {
+  const index = tabs.indexOf(document.activeElement);
+  const next = event.key === 'ArrowRight' ? (index + 1) % tabs.length
+    : event.key === 'ArrowLeft' ? (index - 1 + tabs.length) % tabs.length
+    : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+  if (next >= 0) { event.preventDefault(); activateTab(tabs[next], true); }
+});
+
+const D = JSON.parse(document.getElementById('data').textContent), $ = s => document.querySelector(s), v = $('#vv');
+const sec = ms => (ms / 1000).toFixed(2), f1 = x => x.toFixed(1), esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const COLORS = {init:'#8290a7',scene_split:'#3268d5',audio_extract:'#138a83',video_score:'#d18a27',speech_transcription:'#cc5962',audio_events:'#7a5fc4',event_assembly:'#445068'};
+const LANE_NOTE = {init:'프로세스·모델 로드',scene_split:'CLIP+HSV',audio_extract:'FFmpeg 16kHz',video_score:'병렬',speech_transcription:'병렬 · 최장',audio_events:'음성 인식 후',event_assembly:'게이트·병합'};
+let cur = Object.keys(D)[0], T = 1, stopAt = null;
+$('#vlist').innerHTML = Object.keys(D).map(k => `<button type="button" data-k="${k}">${esc(D[k].meta.name)}<small>${esc(D[k].meta.desc.split(' · ')[0])}</small></button>`).join('');
+$('#vlist').onclick = e => { const b = e.target.closest('button'); if (b) select(b.dataset.k); };
+
+function play(a, b) { stopAt = b / 1000; v.currentTime = a / 1000; v.play().catch(() => {}); }
+function bind() {
+  document.querySelectorAll('#panel-experiments [data-a]').forEach(el => {
+    const f = () => play(+el.dataset.a, +el.dataset.b);
+    el.onclick = f; el.onkeydown = e => { if (e.key === 'Enter') f(); };
+  });
+}
+function select(k) {
+  cur = k; stopAt = null; const d = D[k], m = d.meta; T = d.dur;
+  document.querySelectorAll('#vlist button').forEach(b => b.classList.toggle('on', b.dataset.k === k));
+  v.src = `${m.dir}/${m.file}`;
+  $('#vtitle').textContent = `${m.name} · 길이 ${sec(d.dur)}초 · 숏 ${d.shots.length}개 · 음성 ${d.speech.length}구간 · 음향 패치 ${d.patches.length}개`;
+  $('#vdesc').textContent = m.desc;
+  $('#vsrc').innerHTML = `출처: <a href="${m.src}" target="_blank" rel="noopener">YouTube · ${esc(m.chan)}</a> · CC BY(재사용 허용) 라이선스 · 학습·평가 목적 30초 발췌`;
+  $('#vax1').textContent = sec(T / 2) + '초'; $('#vax2').textContent = sec(T) + '초';
+  const pos = (a, b) => `left:${a / T * 100}%;width:${(b - a) / T * 100}%`;
+  $('#bShot').innerHTML = d.shots.map(([id, a, b], i) => {
+    const sc = d.win[id], fail = sc === undefined;
+    return `<button class="vseg ${fail ? 'fail' : ''}" data-a="${a}" data-b="${b}" style="${pos(a, b)};${fail ? '' : `background:rgba(194,65,12,${(.12 + .85 * sc).toFixed(2)})`}" title="${id} ${sec(a)}~${sec(b)}초 · ${fail ? '디코딩 실패' : '영상 score ' + sc}">${(b - a) / T > .06 ? i + 1 : ''}</button>`;
+  }).join('');
+  $('#bSp').innerHTML = d.speech.map(([id, a, b, t]) => `<button class="vseg" data-a="${a}" data-b="${b}" style="${pos(a, b)}" title="${sec(a)}~${sec(b)}초 · ${esc(t)}"></button>`).join('');
+  const pm = Math.max(...d.patches.map(p => p[3]), 1e-9);
+  $('#bAu').innerHTML = d.patches.map(([a, b, l, s], i) => `<button class="vseg" data-a="${a}" data-b="${b}" style="left:${a / T * 100}%;width:${(b - a) / T * 100}%;background:rgba(122,95,196,${(.1 + .85 * s / pm).toFixed(2)});opacity:.9" title="${sec(a)}~${sec(b)}초 · ${l} ${s.toExponential(2)}"></button>`).join('');
+  document.querySelectorAll('.vbar').forEach(b => { const p = document.createElement('div'); p.className = 'ph'; p.style.left = '0'; b.appendChild(p); });
+  $('#tShot').innerHTML = d.shots.map(([id, a, b]) => { const sc = d.win[id]; return `<tr class="row ${sc === undefined ? 'failure-row' : ''}" tabindex="0" data-a="${a}" data-b="${b}"><td>${id}</td><td>${sec(a)} ~ ${sec(b)}</td><td class="score-badge">${sc === undefined ? '디코딩 실패 · 점수 없음' : sc.toFixed(4)}</td></tr>`; }).join('');
+  $('#tSp').innerHTML = d.speech.map(([id, a, b, t]) => `<tr class="row" tabindex="0" data-a="${a}" data-b="${b}"><td>${id} · ${sec(a)}초 <button class="seek" type="button">듣기</button></td><td>${esc(t)}</td></tr>`).join('') || '<tr><td colspan="2">인식된 음성 구간 없음</td></tr>';
+  $('#tAu').innerHTML = d.patches.map(([a, b, l, s]) => `<tr class="row" tabindex="0" data-a="${a}" data-b="${b}"><td>${sec(a)}–${sec(b)}초</td><td>${esc(l)}</td><td>${s.toExponential(3)}</td></tr>`).join('');
+  const top = {}; d.patches.forEach(p => top[p[2]] = (top[p[2]] || 0) + 1);
+  const best = d.patches.reduce((x, y) => y[3] > x[3] ? y : x, d.patches[0] || [0, 0, '-', 0]);
+  $('#vkv').innerHTML = `<div>패치 수<b>${d.patches.length}</b></div><div>최상위 클래스 분포<b style="font-size:13px">${Object.entries(top).map(([k2, n]) => k2 + ' ' + n).join(', ') || '-'}</b></div><div>패치 최고 점수<b>${best[3].toExponential(2)}</b>${esc(best[2])}</div><div>최종 Fusion 이벤트<b>${d.events}</b>억제 ${d.suppressed}</div>`;
+  $('#vnote').innerHTML = `<strong>해석 한계:</strong> 영상 점수와 음향 점수는 서로 다른 모델 출력이며 검증된 폭력 확률이 아닙니다. 이 실험은 영상 1개씩이라 정확도·재현율을 계산할 수 없습니다. 이벤트 ${d.events}개는 이번 입력의 출력일 뿐입니다.`;
+  bind(); draw();
+}
+v.addEventListener('timeupdate', () => {
+  const d = D[cur], t = v.currentTime * 1000;
+  document.querySelectorAll('.ph').forEach(p => p.style.left = (t / T * 100) + '%');
+  if (stopAt !== null && v.currentTime >= stopAt) { v.pause(); stopAt = null; }
+});
+
+/* Worker 흐름 + CPU: 같은 가로축(0..end초)에 맞춘다 */
+function ticks(end) { const step = end > 120 ? 20 : end > 60 ? 10 : 5, r = []; for (let t = 0; t <= end + 1e-6; t += step) r.push(t); return r; }
+function draw() {
+  if ($('#panel-experiments').hidden) return;
+  const d = D[cur], E = d.end, x = t => t / E * 100;
+  const rows = ['init', 'scene_split', 'audio_extract', 'video_score', 'speech_transcription', 'audio_events', 'event_assembly'];
+  const st = Object.fromEntries(d.stages.map(s => [s.k, s]));
+  const tk = ticks(E);
+  $('#wkv').innerHTML = `<div>요청 전체<b>${f1(d.sum.e2e)}초</b>queue 대기 ${f1(d.sum.queue)}초</div><div>worker 처리<b>${f1(d.sum.worker)}초</b>영상 길이의 ${(d.sum.worker / (d.dur / 1000)).toFixed(1)}배</div><div>CPU 할당<b>${d.limit}개 (${d.limit * 100}%)</b>호스트 ${d.host}코어 중</div><div>CPU 사용률 평균 / 최대<b>${f1(d.sum.avg)}% / ${f1(d.sum.peak)}%</b>표본 ${d.sum.nsamp}개</div>`;
+  $('#wkGrid').innerHTML = rows.map(k => { const s = st[k]; return `<div class="wk-lane"><span>${esc(s.n)}<small>${LANE_NOTE[k]}</small></span></div><div class="wk-track" data-k="${k}"><div class="wk-box c-${k}" style="left:${x(s.a)}%;width:${Math.max(x(s.b - s.a), .35)}%" title="${esc(s.n)} ${s.a.toFixed(1)}→${s.b.toFixed(1)}초 (${(s.b - s.a).toFixed(1)}초)">${x(s.b - s.a) > 14 ? `${esc(s.n)} · ${(s.b - s.a).toFixed(1)}초` : ''}</div>${x(s.b - s.a) <= 14 ? `<span class="wk-out" style="${x(s.b) > 78 ? `right:${100 - x(s.a)}%;margin-right:6px` : `left:${x(s.b)}%;margin-left:6px`}">${(s.b - s.a).toFixed(1)}초</span>` : ''}</div>`; }).join('') + `<div></div><div class="wk-axis">${tk.map(t => `<span style="left:${x(t)}%">${t}초</span>`).join('')}</div>`;
+  $('#cpuAxis').innerHTML = tk.map(t => `<span style="left:${x(t)}%">${t}초</span>`).join('');
+  drawCpu(d);
+  const f = t => t.toFixed(1);
+  $('#wkTbl').innerHTML = d.stages.map(s => `<tr><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:${COLORS[s.k]}"></i>${esc(s.n)}</td><td class="mono">${f(s.a)}초</td><td class="mono">${f(s.b)}초</td><td class="mono">${f(s.b - s.a)}초</td><td class="mono">${s.avg === null ? '표본 없음' : s.avg + '%'}</td><td class="mono">${s.max === null ? '-' : s.max + '%'}</td><td class="mono">${s.avg === null ? '-' : (s.avg / (d.limit * 100) * 100).toFixed(0) + '%'}</td></tr>`).join('');
+}
+function drawCpu(d) {
+  const wrap = $('#cpuWrap'), svg = $('#cpuSvg'), W = wrap.clientWidth || 700, H = 170, pad = 4, max = d.limit * 100 * 1.15, E = d.end;
+  const X = t => t / E * W, Y = p => H - 16 - p / max * (H - 24);
+  $('#cpuSub').textContent = `할당 ${d.limit * 100}%`;
+  let s = `<rect width="${W}" height="${H}" fill="#fafcff" rx="6"/>`;
+  d.stages.filter(g => g.k !== 'event_assembly').forEach(g => s += `<rect x="${X(g.a)}" y="0" width="${Math.max(X(g.b) - X(g.a), 1)}" height="${H - 16}" fill="${COLORS[g.k]}" opacity=".12"/>`);
+  for (let p = 0; p <= d.limit * 100; p += 100) s += `<line x1="0" x2="${W}" y1="${Y(p)}" y2="${Y(p)}" stroke="#e3e9f2"/><text x="${pad}" y="${Y(p) - 3}" font-size="10" fill="#8792a5">${p}%</text>`;
+  s += `<line x1="0" x2="${W}" y1="${Y(d.limit * 100)}" y2="${Y(d.limit * 100)}" stroke="#cc5962" stroke-dasharray="6 4" stroke-width="1.5"/><text x="${W - pad}" y="${Y(d.limit * 100) - 4}" font-size="10" fill="#cc5962" text-anchor="end" font-weight="700">할당 한도 ${d.limit} CPU</text>`;
+  if (d.cpu.length) {
+    const pts = d.cpu.map(c => `${X(Math.min(c.t, E)).toFixed(1)},${Y(Math.min(c.p, max)).toFixed(1)}`);
+    s += `<polygon points="${X(d.cpu[0].t)},${Y(0)} ${pts.join(' ')} ${X(Math.min(d.cpu.at(-1).t, E))},${Y(0)}" fill="#3268d5" opacity=".28"/><polyline points="${pts.join(' ')}" fill="none" stroke="#3268d5" stroke-width="1.8"/>`;
+  }
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = s;
+  const tip = $('#cpuTip');
+  svg.onmousemove = e => { const r = svg.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * E; let best = null; for (const c of d.cpu) if (!best || Math.abs(c.t - t) < Math.abs(best.t - t)) best = c; if (!best) return; const st = d.stages.find(g => g.k !== 'init' && best.t >= g.a && best.t <= g.b); tip.style.display = 'block'; tip.textContent = `${best.t.toFixed(1)}초 · CPU ${best.p}% (${(best.p / 100).toFixed(2)}코어) · 메모리 ${best.m}${st ? ' · ' + st.n : ''}`; tip.style.left = Math.min(e.clientX - r.left + 10, r.width - 260) + 'px'; };
+  svg.onmouseleave = () => tip.style.display = 'none';
+}
+new ResizeObserver(() => draw()).observe(document.getElementById('panel-experiments'));
+select(cur);
+
+</script>
+</body>
+</html>

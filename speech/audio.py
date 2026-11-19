@@ -42,13 +42,17 @@ def extract_audio(source, wav_path, out_dir):
         check=True,
     )
     props = sf.info(wav_path)
+    audio_hash = hashlib.sha256()
+    with wav_path.open("rb") as audio_file:
+        for chunk in iter(lambda: audio_file.read(1024 * 1024), b""):
+            audio_hash.update(chunk)
     data = dict(
         source=str(source),
         title=source.stem,
         format=source.suffix.lstrip(".").lower(),
         duration=duration if duration is not None else props.duration,
         audio_duration=props.duration,
-        audio_sha256=hashlib.sha256(wav_path.read_bytes()).hexdigest(),
+        audio_sha256=audio_hash.hexdigest(),
         sample_rate=props.samplerate,
         channels=props.channels,
         subtype=props.subtype,

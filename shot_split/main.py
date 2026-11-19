@@ -24,9 +24,7 @@ from .config import (
 )
 from .utils import get_device
 from .detector import (
-    extract_frames,
-    extract_embeddings,
-    detect_changes,
+    detect_video_changes,
     merge_nearby_candidates,
     refine_candidates
 )
@@ -86,30 +84,12 @@ def main():
         MODEL_NAME
     ).to(device)
 
-    frames, histograms, timestamps, duration, fps = (
-        extract_frames(video_path)
-    )
-
-    if len(frames) < 2:
-        raise RuntimeError("비교할 프레임이 부족합니다.")
-
-    embeddings = extract_embeddings(
-        frames,
-        model,
-        processor,
-        device
-    )
-
-    del frames
-
-    raw_candidates = detect_changes(
-        embeddings,
-        histograms,
-        timestamps
+    candidates, duration, fps = (
+        detect_video_changes(video_path, model, processor, device)
     )
 
     coarse_candidates = merge_nearby_candidates(
-        raw_candidates
+        candidates
     )
 
     final_candidates = refine_candidates(

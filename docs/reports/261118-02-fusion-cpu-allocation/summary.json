@@ -1,0 +1,55 @@
+{
+  "video": "gpu-bundle/multimodal-fusion/samples/videos/requirements-gpu.mp4",
+  "video_bytes": 3947501,
+  "conditions": [
+    {
+      "cpu_limit": 1,
+      "elapsed_seconds": 382.966,
+      "exit_code": 0,
+      "status": "succeeded",
+      "result_file": "docs/reports/261118-02-fusion-cpu-allocation/cpu-1.json",
+      "shots": 4,
+      "scored_windows": 3,
+      "decode_failed_windows": 1,
+      "audio_patches": 30,
+      "events": 0
+    },
+    {
+      "cpu_limit": 2,
+      "elapsed_seconds": 200.524,
+      "exit_code": 0,
+      "status": "succeeded",
+      "result_file": "docs/reports/261118-02-fusion-cpu-allocation/cpu-2.json",
+      "shots": 4,
+      "scored_windows": 3,
+      "decode_failed_windows": 1,
+      "audio_patches": 30,
+      "events": 0
+    },
+    {
+      "cpu_limit": 4,
+      "elapsed_seconds": 121.39,
+      "exit_code": 0,
+      "status": "succeeded",
+      "result_file": "docs/reports/261118-02-fusion-cpu-allocation/cpu-4.json",
+      "shots": 4,
+      "scored_windows": 3,
+      "decode_failed_windows": 1,
+      "audio_patches": 30,
+      "events": 0
+    },
+    {
+      "cpu_limit": 8,
+      "elapsed_seconds": 94.928,
+      "exit_code": 0,
+      "status": "succeeded",
+      "result_file": "docs/reports/261118-02-fusion-cpu-allocation/cpu-8.json",
+      "shots": 4,
+      "scored_windows": 3,
+      "decode_failed_windows": 1,
+      "audio_patches": 30,
+      "events": 0
+    }
+  ],
+  "note": "One run per CPU limit; same input and Docker image. Timing includes container startup and model loading."
+}

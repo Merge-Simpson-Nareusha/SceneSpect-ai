@@ -3,9 +3,9 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-from app import app
+from image_detection_api import app
 
-TEST_IMAGE = Path(__file__).parent / "test-image" / "input" / "test.jpeg"
+TEST_IMAGE = Path(__file__).parent / "test-image" / "input" / "pak.jpg"
 
 
 class DetectApiTests(unittest.TestCase):

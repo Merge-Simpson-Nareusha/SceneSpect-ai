@@ -156,6 +156,47 @@ def test_patches_need_at_least_one_target_class():
         patches_from_scores([[0.9, 0.1]], ["Speech", "Music"], 960)
 
 
+def test_yamnet_scores_convert_only_target_class_columns(tmp_path, monkeypatch):
+    import numpy as np
+    from audio_events import yamnet
+
+    class FakeTensor:
+        def __init__(self, values):
+            self.values = values
+
+        def __getitem__(self, key):
+            return FakeTensor(self.values[key])
+
+        def numpy(self):
+            return self.values
+
+    class FakeModel:
+        def __call__(self, samples):
+            return FakeTensor(np.array([[0.9, 0.2, 0.5, 0.99, 0.1, 0.7, 0.4]])), None, None
+
+        def class_map_path(self):
+            return FakeTensor(str(class_map))
+
+    class_map = tmp_path / "classes.csv"
+    class_map.write_text(
+        'index,mid,display_name\n'
+        '0,/m/speech,Speech\n'
+        '1,/m/slam,Slam\n'
+        '2,/m/shout,Shout\n'
+        '3,/m/music,Music\n'
+        '4,/m/yell,Yell\n'
+        '5,/m/scream,Screaming\n'
+        '6,/m/slap,"Slap, smack"\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(yamnet, "_load", lambda: FakeModel())
+
+    scores, names = yamnet._scores(np.zeros(1, dtype=np.float32))
+
+    assert names == ["Slam", "Shout", "Yell", "Screaming", "Slap, smack"]
+    assert scores == [[0.2, 0.5, 0.1, 0.7, 0.4]]
+
+
 def test_ablation_audio_threshold_changes_support():
     low = ablate(RESULT, LABELS, audio_threshold=0.1)["with_yamnet"]["review_rows"]
     high = ablate(RESULT, LABELS, audio_threshold=0.9)["with_yamnet"]["review_rows"]

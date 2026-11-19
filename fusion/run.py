@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
 from pathlib import Path
+import time
 
 from .evidence import AUDIO_THRESHOLD, build_events, split_presented
 from .timeline import shot_windows, shots_from_cuts, to_ms
@@ -77,16 +78,35 @@ def main():
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
 
+    pipeline_started = time.perf_counter()
+    stage_timings = {}
+
+    def timed(name, operation):
+        started = time.perf_counter()
+        try:
+            return operation()
+        finally:
+            ended = time.perf_counter()
+            stage_timings[name] = {
+                "start_ms": round((started - pipeline_started) * 1000),
+                "end_ms": round((ended - pipeline_started) * 1000),
+                "elapsed_ms": round((ended - started) * 1000),
+            }
+
     import torch
     from audio_events import yamnet
     from shot_split.api import detect
     from .visual import CLIP_LEN, TRAIN_STRIDE_SEC, load_model, probe_video, score_windows, stride_for
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    cuts, duration = detect(a.video)
-    shots = shots_from_cuts(cuts, duration)
-    meta = probe_video(a.video)
-    windows = shot_windows(shots)  # 숏 1개 = 분석 1회, 길이 제한 없음
+
+    def split_video():
+        cuts, duration = detect(a.video)
+        shots = shots_from_cuts(cuts, duration)
+        meta = probe_video(a.video)
+        return cuts, duration, shots, meta, shot_windows(shots)
+
+    cuts, duration, shots, meta, windows = timed("scene_split", split_video)
 
     def score_video():
         model = load_model(a.ckpt, device)
@@ -96,15 +116,17 @@ def main():
             torch.cuda.empty_cache()
         return result
 
-    wav = prepare_audio(a.video, a.work)  # WHY: 음향·언어가 같은 wav를 쓰되 --skip-speech가 음향을 끄지 않게 분리
+    wav = timed("audio_extract", lambda: prepare_audio(a.video, a.work))  # shared WAV for speech and audio events
     if a.skip_speech:
-        scored = score_video()
+        scored = timed("video_score", score_video)
         segments = []
     else:
         from speech.config import WHISPER_DEVICE
 
         scored, segments = run_modalities(
-            score_video, lambda: transcribe(wav, shots, a.work), WHISPER_DEVICE
+            lambda: timed("video_score", score_video),
+            lambda: timed("speech_transcription", lambda: transcribe(wav, shots, a.work)),
+            WHISPER_DEVICE,
         )
     failed = [w for w in scored if w["score"] is None]
     scored = [w for w in scored if w["score"] is not None]
@@ -112,27 +134,40 @@ def main():
     audio_ran = yamnet.AVAILABLE and wav is not None and not a.skip_audio
     # WHY: 두 torch 모델이 끝난 뒤 순차 실행. TF는 CPU 고정이라 VRAM과 겹치지 않는다.
     short_shots = []
-    if not audio_ran:
-        patches = []
-    elif a.audio_unit == "shot":
-        patches, short_shots = yamnet.run_shots(wav, shots)
-    else:
-        patches = yamnet.run(wav)
-    events = build_events(shots, scored, patches, segments, a.threshold, audio_ran, a.audio_threshold)
-    suppressed = []
-    if not a.no_gate:  # 영상·음향 모두 폭력일 때만 제시. 음향 미실행도 보류(엄격)
-        events, suppressed = split_presented(events)
+    def analyze_audio():
+        if not audio_ran:
+            return [], []
+        if a.audio_unit == "shot":
+            return yamnet.run_shots(wav, shots)
+        return yamnet.run(wav), []
+
+    patches, short_shots = timed("audio_events", analyze_audio)
+
+    def assemble_events():
+        result_events = build_events(
+            shots, scored, patches, segments, a.threshold, audio_ran, a.audio_threshold
+        )
+        result_suppressed = []
+        if not a.no_gate:  # Show only candidates supported by both modalities.
+            result_events, result_suppressed = split_presented(result_events)
+        return result_events, result_suppressed
+
+    events, suppressed = timed("event_assembly", assemble_events)
 
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps({
         "video": str(a.video), "duration_ms": to_ms(duration), "shots": shots,
         "windows": scored, "decode_failed_windows": failed, "events": events,
         "suppressed_events": suppressed,
+        "speech_segments": segments,
         "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
                      "gate": "none" if a.no_gate else "visual_and_audio", "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
                      "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
                                   "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},
+        "performance": {"scope": "fusion.run; excludes queue wait, subprocess startup, and JSON serialization",
+                        "elapsed_ms": round((time.perf_counter() - pipeline_started) * 1000),
+                        "stages": stage_timings},
     }, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"숏 {len(shots)}개, 분석 구간 {len(scored)}개, 이벤트 {len(events)}개 → {a.out}")
 

@@ -25,7 +25,7 @@ def save_detection(image_path: Path, base_url: str) -> None:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("image", type=Path)
-    parser.add_argument("--base-url", default="http://localhost:8000")
+    parser.add_argument("--base-url", default="http://localhost:8001")
     args = parser.parse_args()
 
     save_detection(args.image, args.base_url)

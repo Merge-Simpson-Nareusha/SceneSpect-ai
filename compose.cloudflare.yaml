@@ -1,0 +1,15 @@
+# Cloudflare Tunnel override: docker compose -f compose.yaml -f compose.gpu.yaml -f compose.cloudflare.yaml up -d
+# Ingress (Public Hostname -> http://nginx:80)는 Cloudflare Zero Trust 대시보드에서 설정한다.
+services:
+  cloudflared:
+    image: cloudflare/cloudflared:latest  # ponytail: 운영 전 검증된 태그로 고정
+    command: ["tunnel", "--no-autoupdate", "run"]
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?set CLOUDFLARE_TUNNEL_TOKEN in .env}
+    depends_on:
+      nginx:
+        condition: service_started
+    cap_drop: ["ALL"]
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped

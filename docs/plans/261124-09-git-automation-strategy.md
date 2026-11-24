@@ -23,8 +23,8 @@
 |---|---|---|
 | 작업 규칙 | `AGENTS.md`는 `workflow/261016-01-agent-workflow-plugin/skills/git-management/SKILL.md`를 사용하도록 안내 | branch·commit 규칙은 있지만 자동 커밋 실행 단계는 없음 |
 | 실험 지침 | `tools/261124-02-quantization-experiments/261124-03-experiment-overview.md`와 `261124-05-agent-runbook.md`가 commit·push·PR은 사용자 요청 때만 하도록 명시 | 이 작업 범위에서는 자동 커밋보다 명시적 사용자 요청이 우선됨 |
-| Git hooks | `.git/hooks/`에는 Git 제공 `*.sample`만 있음. `core.hooksPath` 미설정, 저장소 `.githooks/` 없음 | 활성 hook 없음 |
-| Git commit 설정 | `commit.*` 자동 동작 설정 없음. 사용자 이름·이메일만 설정 | Git 자체가 파일을 자동 stage/commit하지 않음 |
+| Git hooks | 저장소 `.githooks/pre-commit`, `commit-msg`를 추가했고 현재 clone의 `.git/config`에서 `core.hooksPath=.githooks`로 설정 | 이 clone에서 hook 활성화. 전역 Git 설정은 변경하지 않음 |
+| Git commit 설정 | `commit.*` 자동 동작 설정 없음. 사용자 이름·이메일만 설정 | Git 자체가 아니라 agent의 완료 규칙이 파일을 stage/commit함 |
 | GitHub Actions | `.github/workflows/convention-check.yml` 하나. `pull_request`에서 branch·PR 제목·Issue 링크 검사, `contents: read` | 로컬 파일을 commit하는 workflow 없음 |
 | branch 정책 | 기존 Git 지침은 `main` 직접 작업 금지, branch 1개당 작업 1개, worktree 생성은 사용자 요청 시에만 허용 | 현재 자동 branch 생성·격리 없음 |
 | branch 검사 불일치 | Actions 허용 유형은 `feature`, `fix`, `refactor`뿐. 기존 branch에는 `docs`, `chore`, `experiment`도 있고 현재 branch는 `experiment/#45-fusion-quantization` | 현재 branch로 `main` 대상 PR을 만들면 convention check가 거부할 수 있음 |

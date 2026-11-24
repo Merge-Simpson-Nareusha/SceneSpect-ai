@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if ! git diff --cached --check; then
+  echo "pre-commit: staged diff has whitespace errors" >&2
+  exit 1
+fi
+
+while IFS= read -r -d '' path; do
+  if git check-ignore --no-index -q -- "$path"; then
+    echo "pre-commit: refusing ignored/local-only path: $path" >&2
+    exit 1
+  fi
+done < <(git diff --cached --name-only -z)

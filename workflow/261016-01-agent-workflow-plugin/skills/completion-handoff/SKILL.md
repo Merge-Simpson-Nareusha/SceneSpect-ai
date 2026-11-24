@@ -15,7 +15,7 @@ metadata:
 Worker는 다음 상태까지 만든다.
 
 ```text
-코드 수정 → Phase 테스트 → 변경사항 검토 → Commit → 병합 가능 여부 확인
+코드·문서·설정 수정 → 검증 → 변경사항 검토 → 범위 내 Commit → 잔여 변경 확인 → 결과 반환
 ```
 
 다른 Domain의 코드와 충돌하면 임의로 재작성하지 않고 Head Agent에게 반환한다.
@@ -27,6 +27,10 @@ Worker는 다음 상태까지 만든다.
 ```text
 Phase 결과 확인 → HANDOFF/FAIL 확인 → 필요한 병합 → 통합 테스트 → PLAN 상태 정리 → 남은 문제 확인 → 결과 반환
 ```
+
+## 자동 커밋
+
+task 검증이 통과하면 `git-management`의 시작 기준선과 task 경로 목록을 사용해 해당 task 파일만 자동 commit한다. 시작 전 staged 변경이 있거나, 기존 변경 파일과 task 변경이 겹치거나, branch·`HEAD`가 시작 후 바뀌었으면 자동 커밋하지 않고 이유를 보고한다. `git add -A`를 쓰지 않는다. push·PR·merge는 별도 요청 전까지 수행하지 않는다. commit hook 실패 때 우회하거나 index를 reset하지 않는다.
 
 완료 내용을 별도 결과 문서에 다시 복사하지 않는다. 진행 상태는 `PLAN.md`, 구현 범위는 `TASK.md`, 검증 결과는 `TEST.md`, Domain 간 요청은 `HANDOFF.md`, 반복 실패는 `FAIL.md`에 둔다.
 

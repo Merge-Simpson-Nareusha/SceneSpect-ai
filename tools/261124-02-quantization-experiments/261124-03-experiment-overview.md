@@ -37,8 +37,9 @@
 ## 4. 브랜치 위치
 
 - 작업 브랜치: `experiment/#45-fusion-quantization` (기존 폴더에서 전환, 새 worktree 없음)
-- 분기 지점: `docs/261123-01-fusion-result-contract` @ `9e7b171` (main보다 57커밋 앞섬, Fusion API 스택 포함)
-- 커밋·푸시·PR은 사용자 요청이 있을 때만 한다. 현재 문서·폴더는 모두 untracked.
+- 분기 지점: `docs/261123-01-fusion-result-contract` @ `9e7b171` (기준 시점 Fusion API 스택 포함)
+- 기준 현황(2026-11-24, HEAD `4e89dd7`): 양자화 계획·파일럿은 `4247f27`, 업로드 보고서는 `8788a87`, 60분 CPU 기준선·dashboard 산출물은 `1c7b103`·`14eae9c`·`4e89dd7`에 기록됐다. `scenespect/main`보다 현재 branch가 55커밋 앞서 있다.
+- 검증을 통과한 실험 task의 변경은 Git 관리 규칙에 따라 범위가 확인된 파일만 자동 commit한다. push·PR·이슈 편집은 사용자 요청 때만 한다.
 
 ## 5. 앞으로 해야 할 일 (요약, 상세는 [status.md](status.md))
 
@@ -52,7 +53,7 @@
 
 | 대상 | 기록 내용 | 위치 |
 |---|---|---|
-| 실행 1회 | 결과 JSON(스키마: 순서 문서 §5): 시간, 단계별 시간, cgroup/RSS peak, CPU·메모리 시계열, 정확도 지표 | `docs/reports/261124-05-quantization-experiments/<exp_id>-<variant>-<run>.json` |
+| 실행 1회 | 결과 JSON(스키마: 순서 문서 §5): 시간, 단계별 시간, cgroup/RSS peak, CPU·메모리 시계열, 정확도 지표 | `docs/reports/261124-11-quantization-experiments/<exp_id>-<variant>-<run>.json` |
 | 환경 지문 | git 커밋, 브랜치, Docker 이미지 ID, 라이브러리 버전, CPU 한도, 스레드 env, 실행 전 호스트 부하, 캐시 상태(cold/warm) | 각 결과 JSON의 `env_fingerprint` |
 | 모델 | 변환 방식, 보정 목록 해시, 시드, 모델 파일 크기·sha256, 제외한 연산자 | 결과 JSON + 변환 보고서 |
 | 실패 | 명령, 오류, 원인 가설, 재시도 횟수. 지우지 않는다 | `handoff-log.md` |
@@ -62,7 +63,7 @@
 
 ## 7. 산출물 경로 (확정)
 
-- 결과 JSON: `docs/reports/261124-05-quantization-experiments/` (번호 충돌 시 다음 번호)
-- 대시보드: `docs/reports/261124-06-quantization-dashboard.html`, 생성 도구 `tools/261124-02-quantization-experiments/build_dashboard.py` (기존 `tools/261124-01-build-cpu-1gb-dashboard.py`는 수정하지 않고 스타일·함수를 가져와 쓴다)
-- 최종 보고서: `docs/reports/261124-07-quantization-final.md`
+- 결과 JSON: `docs/reports/261124-11-quantization-experiments/` (번호 충돌 시 다음 번호)
+- 대시보드: `docs/reports/261124-11-quantization-experiments/dashboard.html`, 생성 도구 `tools/261124-02-quantization-experiments/build_dashboard.py` (기존 `tools/261124-01-build-cpu-1gb-dashboard.py`는 수정하지 않고 스타일·함수를 가져와 쓴다)
+- 최종 보고서: `docs/reports/261124-11-quantization-experiments/final-report.md`
 - 변환 모델: `runs/quantization/` (로컬 전용)

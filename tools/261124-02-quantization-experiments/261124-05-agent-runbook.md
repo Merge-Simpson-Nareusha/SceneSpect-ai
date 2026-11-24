@@ -1,6 +1,6 @@
 # 에이전트 실행 지시서 (자율 진행용)
 
-이 문서를 읽은 에이전트는 사용자 확인 없이 아래 규칙대로 **한 사이클에 한 작업**을 수행하고 멈춘다. 목표: 이슈 #45의 Phase A→C를 진행하고 대시보드(`docs/reports/261124-06-quantization-dashboard.html`)와 최종 보고서를 만든다.
+이 문서를 읽은 에이전트는 사용자 확인 없이 아래 규칙대로 **한 사이클에 한 작업**을 수행하고 멈춘다. 목표: 이슈 #45의 Phase A→C를 진행하고 대시보드(`docs/reports/261124-11-quantization-experiments/dashboard.html`)와 최종 보고서를 만든다.
 
 ## 1. 시작 전 읽기 (이 순서, 이외는 읽지 않는다)
 
@@ -16,7 +16,7 @@
 1. `status.md`에서 선행 작업이 모두 `done`인 첫 `todo`를 고른다. 없으면 3절 중단 조건 확인 후 종료.
 2. 상태를 `doing`으로 바꾼다. 해당 페르소나로서만 행동한다(`261124-04-agent-personas.md` 담당·금지 준수).
 3. 실행 전 게이트 점검(4절). 걸리면 `needs-user`로 바꾸고 사유를 `handoff-log.md`에 남기고 멈춘다.
-4. 작업 수행. 측정은 `config.json`의 입력·CPU 한도 그대로. 결과는 JSON 스키마(순서 문서 §5)로 `docs/reports/261124-05-quantization-experiments/`에 저장하고 `validate_result.py`(P2 이후)로 검증한다.
+4. 작업 수행. 측정은 `config.json`의 입력·CPU 한도 그대로. 결과는 JSON 스키마(순서 문서 §5)로 `docs/reports/261124-11-quantization-experiments/`에 저장하고 `validate_result.py`(P2 이후)로 검증한다.
 5. 검증: 산출물이 실제로 존재하는지, 수치가 JSON과 일치하는지 확인한다. 확인 전에는 `done`으로 표시하지 않는다.
 6. 대시보드 도구가 있으면(P3 이후) 재생성해 렌더 오류가 없는지만 확인한다.
 7. `status.md`를 갱신하고 `handoff-log.md`에 항목을 추가한다.
@@ -41,7 +41,8 @@
 | 기준선 `261124-02-pilot-5min/` | 읽기 전용 |
 | RWF-2000 `val/` 또는 test로 임계값·보정·설정 선택 | 금지(#16). 보정은 `calib-list.txt`만 |
 | 평가 입력(pilot-5min, fight-30s)으로 보정 | 금지 |
-| git commit / push / PR / 이슈 편집 | 사용자 요청 시에만 |
+| task 산출물 commit | 검증 후 Git 관리 규칙의 시작 기준선·허용 경로 안에서 자동 commit |
+| push / PR / 이슈 편집 | 사용자 요청 시에만 |
 | 브라우저 열기, GPU 사용 | 하지 않음 |
 | 파일 삭제·덮어쓰기 | 자기 사이클에서 만든 산출물만. 결과 JSON은 새 run 번호로 추가 |
 
@@ -60,7 +61,7 @@
 - `status.md`의 모든 작업이 `done` 또는 사유가 적힌 `blocked`/기각.
 - 결과 JSON이 스키마 검증을 통과하고 대시보드가 모든 결과를 렌더한다.
 - 최종 보고서에 모델별 도입/보류/기각, 근거, 환경 한계, 열린 질문이 있다.
-- 결정 로그(`_wiki/decisions/`)가 갱신됐다. 이슈 #45 갱신과 커밋은 사용자 요청 시.
+- 결정 로그(`_wiki/decisions/`)가 갱신됐다. task 변경은 Git 관리 규칙에 따라 자동 commit한다. 이슈 #45 갱신, push, PR은 사용자 요청 시.
 
 ## 7. 사용자에게 올리는 보고 형식
 

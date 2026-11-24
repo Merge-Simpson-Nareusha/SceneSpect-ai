@@ -1,7 +1,7 @@
 # AGENTS.md
 
 이 파일은 작업 규칙의 위치만 안내한다. 코드 작성을 제외한 작업 산출물은 날짜가 포함된 `MMNN-` 이름을 사용한다. 최상위 폴더를 `.gitignore`에 추가하는 규칙은 로컬 전용 데이터와 임시 산출물에만 적용하며, 문서 산출물을 문서라는 이유로 커밋 대상에서 제외하지 않는다.
-모든 규칙 문서를 한 번에 읽지 말고, 현재 작업 단계에 필요한 문서만 `agent-workflow-bundle` 폴더안에서 선택해서 읽는다.
+모든 규칙 문서를 한 번에 읽지 말고, 현재 작업 단계에 필요한 문서만 `workflow/261016-01-agent-workflow-plugin/skills/`에서 선택해서 읽는다.
 
 ## 디렉토리 구조와 산출물 위치
 
@@ -59,6 +59,8 @@
 | Phase 완료·통합 검증·결과 반환 | `$completion-handoff` |
 | branch·worktree·commit·merge | `$git-management` |
 | 코드 변경 후 결과 출력 | `$output-summary` |
+
+작업이 완료되고 검증을 통과하면 `$git-management`와 `$completion-handoff`에 정의한 경계 기반 자동 커밋을 적용한다. 이번 작업에서 만든 파일만 stage·commit하며, push·PR·merge는 별도 요청 전까지 하지 않는다.
 
 코드 또는 설정을 변경한 뒤에는 최종 응답 전에 `$output-summary`를 호출하고, 반드시 다음 형식으로 결과를 반환한다.
 

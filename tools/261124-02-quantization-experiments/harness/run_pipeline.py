@@ -112,6 +112,17 @@ def main():
 
     acquire_lock()
     try:
+        run = a.run or next_run(prefix)
+        path = RESULTS / f"{prefix}-r{run:02d}.json"
+        if path.exists():
+            sys.exit(f"이미 존재(덮어쓰기 금지): {path}")
+        name = f"quant45-{a.exp_id.lower()}-{a.input}-r{run:02d}".replace(".", "")
+        out_dir = RESULTS / f"_raw/{prefix}-r{run:02d}"
+        cmd, env = container_cmd(name, video, out_dir, a.cpus, a.fusion_args)
+        doc = {"exp_id": a.exp_id, "module": "pipeline", "variant": a.variant, "run": run, "input": a.input,
+               "cpu_limit": a.cpus, "env": "local-amd64", "metrics": {}}
+        if a.cache:
+            doc["cache"] = a.cache
         out_dir.mkdir(parents=True, exist_ok=True)
         out_dir.chmod(0o777)  # 컨테이너 사용자(uid 10001)가 쓰도록
         doc["env_fingerprint"] = fingerprint(thread_env=env, with_libs=True, lock_held=True)

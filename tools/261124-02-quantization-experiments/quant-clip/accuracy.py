@@ -1,8 +1,9 @@
 """FP32 vs ONNX int8 CLIP 정확도 (장면 분할 경로). shot_split 코드는 import만 하고 _embed_batch만 monkeypatch.
 사용: python accuracy.py <input-name> <video> [variants...]"""
 import hashlib, json, os, subprocess, sys, time
+from pathlib import Path
 os.environ["HF_HUB_OFFLINE"] = "1"
-ROOT = "/Users/dgsw19/Documents/USER-Charlotte-Code/Merge-simpson"
+ROOT = str(Path(__file__).resolve().parents[3])
 sys.path.insert(0, ROOT)
 import numpy as np, torch, onnxruntime as ort, onnx, cv2
 from transformers import CLIPModel, CLIPProcessor

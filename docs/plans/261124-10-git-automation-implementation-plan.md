@@ -76,7 +76,7 @@
 - [x] `commit-msg`는 `feature|fix|refactor|test|docs|config` 유형과 한 줄 설명을 검사한다.
 - [x] 설치 스크립트는 Git 저장소 내부에서만 작동한다. `core.hooksPath`가 비어 있거나 이미 `.githooks`인 경우만 설정하고, 다른 값이면 기존 설정을 덮지 않고 종료한다.
 - [x] 스크립트 실행 권한을 설정하고, `bash -n`으로 shell 문법을 확인한다.
-- [x] `/private/tmp`의 폐기 가능한 임시 저장소에서 hook smoke check를 한다: 정상 제목 통과, 잘못된 제목 거부, `.env` stage 거부, 기존 다른 `core.hooksPath` 보존.
+- [x] `/private/tmp`의 폐기 가능한 임시 저장소에서 hook smoke check를 한다: 정상 제목 통과, 잘못된 제목 거부, `.env` 추가 stage 거부, 이미 추적된 `.env` 삭제 허용, worktree별 설정과 다른 저장소 로컬 `core.hooksPath` 보존.
 - [x] 임시 저장소에서 installer 실행 후 `git config --local --get core.hooksPath`가 `.githooks`인지 확인한다. 전역 config는 바꾸지 않는다.
 - [x] 변경된 hook·설치 절차를 검토한 뒤 명시 경로만 commit한다.
 
@@ -112,6 +112,7 @@
 - [x] 시작 staged 변경·사용자 untracked 파일·동일 파일 충돌은 완료 단계에서 보류하고, 정상 문서와 무시 대상 local artifact는 hook에서 각각 허용·거부하는 경계를 문서와 smoke check로 대조한다.
 - [x] 초기 branch·HEAD·status와 완료 상태를 비교하고, 명시적으로 검토한 파일만 commit한다.
 - [x] 최종 commit hash, hook 설치 상태, branch/upstream 상태, 보류 파일을 확인한다. Push는 별도 요청 때만 수행한다. 이번 작업은 사용자가 명시적으로 push를 요청했다.
+- [x] 최종 검토에서 확인한 hook 설정 덮어쓰기·추적 파일 삭제 차단·동시 run 번호 충돌·개인 경로 고정 문제를 고치고 임시 환경에서 재검증한다.
 
 ## 작업 종료 조건
 

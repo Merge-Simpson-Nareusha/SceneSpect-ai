@@ -57,7 +57,7 @@
 - 새 branch가 필요한 경우, **시작 시 작업 디렉터리가 깨끗하고** 현재 branch가 `main`일 때만 명명 규칙에 맞춰 만든다. base는 확인된 `scenespect/main` 또는 사용자가 지정한 base로 한다. remote base를 최신화할 수 없거나 이슈 번호가 없으면 자동 switch를 멈춘다.
 - 한 branch에는 하나의 작업 주제만 담는다. 현재처럼 Issue `#45` 양자화 실험을 진행 중인 branch는 그 작업 범위에서만 사용한다.
 - 기존 지침대로 새 worktree는 자동 생성하지 않는다. 동시 작업 격리가 필요하거나 기존 dirty 상태 때문에 branch 전환이 안전하지 않으면 사용자에게 격리 방식을 제안한다.
-- 커밋은 branch에만 남기고 push·PR·merge는 자동화하지 않는다.
+- 커밋은 branch에 남긴다. push·PR·merge는 사용자가 명시적으로 요청한 경우에만 수행한다.
 - convention workflow의 branch·PR 유형 목록을 실제 사용 유형과 맞춘다. 제안 목록은 `feature`, `fix`, `refactor`, `docs`, `chore`, `experiment`이며, 제목 유형도 branch 유형과 동일하게 검증한다. Issue 번호 규칙은 유지한다.
 - branch가 해당 작업과 무관하거나 upstream·base가 불명확하면 자동으로 이름을 바꾸거나 다른 branch로 옮기지 않고 보고한다.
 
@@ -71,13 +71,13 @@
 4. staged diff, 날짜·저장 위치 규칙, 민감 자료·대용량 파일 포함 여부를 검토한다.
 5. `git diff --cached --check`와 작업에 해당하는 요청된 검증을 수행한다.
 6. 한국어 한 줄 규칙으로 commit한다.
-7. 최종 status와 commit hash를 보고한다. push는 하지 않는다.
+7. 최종 status와 commit hash를 보고한다. push는 사용자가 명시적으로 요청한 경우에만 한다.
 
 ### 저장소 hook
 
 - `pre-commit`: staged diff 공백 검사와 명시된 민감/대용량 파일 차단. hook 내부에서 파일을 stage하거나 commit하지 않는다.
-- `commit-msg`: `<타입>: <변경 대상> <변경 내용>` 형식을 확인한다. 기존 허용 타입은 `feature`, `fix`, `refactor`, `test`, `docs`, `config`다.
-- 설치 스크립트: `git config --local core.hooksPath .githooks` 설정과 설치 확인을 수행한다. 현재 `core.hooksPath`는 설정되지 않았으므로 설치 전에는 hook이 실행되지 않는다. 사용자 전역 Git 설정은 바꾸지 않는다.
+- `commit-msg`: `<타입>: <변경 대상> <변경 내용>` 형식을 확인한다. 허용 타입은 `feature`, `fix`, `refactor`, `test`, `docs`, `config`다.
+- 설치 스크립트: `git config --local core.hooksPath .githooks`를 설정한다. 현재 clone에는 `.githooks`가 저장소 로컬 설정으로 활성화되어 있고, 전역 Git 설정은 변경하지 않았다.
 - GitHub Actions: 현재 PR convention check를 유지하고 branch/PR 허용 유형을 합의된 목록으로 정합화한다. 자동 commit 권한은 부여하지 않는다.
 
 ## 6. 선택 가능한 운영 수준
@@ -88,7 +88,7 @@
 | **B. 깨끗한 시작에서만 자동 커밋** | 시작 시 staged/modified/untracked가 하나라도 있으면 자동 commit을 전부 건너뜀 | 경계가 가장 단순하고 오커밋 위험이 낮음 | 이 저장소처럼 기존 산출물이 자주 남으면 자동화가 자주 멈춤 |
 | **C. 수동 commit + 동일 hook** | 에이전트는 검토된 파일 목록과 메시지만 준비하고 commit은 사용자가 실행 | 사용자 통제가 가장 큼 | 현재의 “완료 후 자동 커밋 누락” 문제를 해결하지 못함 |
 
-**선택된 방식은 A**다. 시작 상태의 staged 파일은 자동 커밋에서 항상 분리하고, 같은 파일의 기존 변경은 자동 보류한다. 세부 경계와 branch 기준은 이 문서 검토를 거친 뒤 실제 설정에 반영한다.
+**선택된 방식은 A**다. 시작 상태의 staged 파일은 자동 커밋에서 항상 분리하고, 같은 파일의 기존 변경은 자동 보류한다. 세부 경계와 branch 기준은 아래와 같이 적용했다.
 
 ## 7. 채택 후 적용 순서
 
@@ -102,7 +102,9 @@
 ## 8. 사용자 선택
 
 - 선택된 운영 방식: **A. 경계 기반 자동 커밋 + 로컬 검증 hook + PR convention 검사**
-- 적용 중인 경계: 시작 staged 변경·기존 충돌 파일·동시 편집 파일은 자동 커밋을 보류한다. 이번 task 경로만 명시 stage하고 push는 하지 않는다.
-- 현재 machine의 hook 설치 여부와 구현 결과는 Task 4에서 실제 상태로 갱신한다.
+- 적용 중인 경계: 시작 staged 변경·기존 충돌 파일·동시 편집 파일은 자동 커밋을 보류한다. 커밋할 파일은 명시 stage한다.
+- hook 검증: invalid title, ignored `.env`, staged whitespace를 거부하고 정상 commit을 허용하는 임시 저장소 smoke check를 통과했다.
+- Actions는 branch·PR 제목 유형에 `feature`, `fix`, `refactor`, `docs`, `chore`, `experiment`를 허용하며 Issue 링크 검사를 유지한다. 권한은 `contents: read`다.
+- 2026-11-24 사용자가 push를 명시적으로 요청했다. 현재 branch 전체 이력은 일반 push로 게시하며 force push·merge는 하지 않는다.
 
 참고: [Git hooks](https://git-scm.com/docs/githooks), [Git `core.hooksPath`](https://git-scm.com/docs/git-config#Documentation/git-config.txt-corehooksPath)

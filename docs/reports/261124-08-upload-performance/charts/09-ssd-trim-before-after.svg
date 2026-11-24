@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 392" width="760" height="392" role="img" aria-label="SSD TRIM 전후: 동시 64개 업로드 중 SSD 쓰기 속도">
+<title>SSD TRIM 전후: 동시 64개 업로드 중 SSD 쓰기 속도</title>
+
+<style>
+.r{--surf:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mut:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--de:#aeada6;--crit:#d03b3b;--border:rgba(11,11,11,.10)}
+@media (prefers-color-scheme: dark){.r{--surf:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--grid:#2c2c2a;--axis:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--de:#64635e;--crit:#d03b3b;--border:rgba(255,255,255,.10)}}
+.bg{fill:var(--surf)}
+.t{fill:var(--ink);font-weight:600}.st{fill:var(--ink2)}.lab{fill:var(--ink2)}.val{fill:var(--ink);font-weight:600}.mut{fill:var(--mut)}
+.grid{stroke:var(--grid);stroke-width:1}.base{stroke:var(--axis);stroke-width:1}
+.thr{stroke:var(--crit);stroke-width:1}.lim{stroke:var(--axis);stroke-width:1}
+.f-s1{fill:var(--s1)}.f-s2{fill:var(--s2)}.f-s3{fill:var(--s3)}.f-de{fill:var(--de)}.f-crit{fill:var(--crit)}
+.l-s1{stroke:var(--s1)}.l-s2{stroke:var(--s2)}.l-s3{stroke:var(--s3)}.l-de{stroke:var(--de)}
+.ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring{stroke:var(--surf);stroke-width:2}
+.x{stroke:var(--crit);stroke-width:2.2;stroke-linecap:round}
+text{font-family:system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif}
+.num{font-variant-numeric:tabular-nums}
+</style>
+
+<g class="r">
+<rect class="bg" x="0" y="0" width="760" height="392" rx="12"/>
+<text class="t" x="24" y="34" font-size="17">SSD TRIM 전후: 동시 64개 업로드 중 SSD 쓰기 속도</text>
+<text class="st" x="24" y="56" font-size="12.5">지금 배포본 · 1GB 영상 64개 · 서버 CPU 2코어 · 메모리 512 MiB · TRIM으로 321.9 GiB를 SSD에 반납</text>
+<line class="ln l-de" x1="24" y1="78" x2="42" y2="78"/><circle class="f-de ring" cx="33" cy="78" r="4"/>
+<text class="lab" x="48.0" y="82.0" font-size="12" text-anchor="start" >TRIM 전</text>
+<line class="ln l-s1" x1="117.20000000000002" y1="78" x2="135.20000000000002" y2="78"/><circle class="f-s1 ring" cx="126.20000000000002" cy="78" r="4"/>
+<text class="lab" x="141.2" y="82.0" font-size="12" text-anchor="start" >TRIM 후</text>
+<line class="base" x1="78" y1="352.0" x2="716" y2="352.0"/>
+<text class="mut num" x="70.0" y="356.0" font-size="11" text-anchor="end" >0</text>
+<line class="grid" x1="78" y1="312.0" x2="716" y2="312.0"/>
+<text class="mut num" x="70.0" y="316.0" font-size="11" text-anchor="end" >250</text>
+<line class="grid" x1="78" y1="272.0" x2="716" y2="272.0"/>
+<text class="mut num" x="70.0" y="276.0" font-size="11" text-anchor="end" >500</text>
+<line class="grid" x1="78" y1="232.0" x2="716" y2="232.0"/>
+<text class="mut num" x="70.0" y="236.0" font-size="11" text-anchor="end" >750</text>
+<line class="grid" x1="78" y1="192.0" x2="716" y2="192.0"/>
+<text class="mut num" x="70.0" y="196.0" font-size="11" text-anchor="end" >1,000</text>
+<line class="grid" x1="78" y1="152.0" x2="716" y2="152.0"/>
+<text class="mut num" x="70.0" y="156.0" font-size="11" text-anchor="end" >1,250</text>
+<line class="grid" x1="78" y1="112.0" x2="716" y2="112.0"/>
+<text class="mut num" x="70.0" y="116.0" font-size="11" text-anchor="end" >1,500</text>
+<text class="mut" x="70.0" y="100.0" font-size="11" text-anchor="end" >MiB/s</text>
+<text class="mut num" x="78.0" y="370.0" font-size="11" text-anchor="middle" >0초</text>
+<text class="mut num" x="169.1" y="370.0" font-size="11" text-anchor="middle" >30초</text>
+<text class="mut num" x="260.3" y="370.0" font-size="11" text-anchor="middle" >60초</text>
+<text class="mut num" x="351.4" y="370.0" font-size="11" text-anchor="middle" >90초</text>
+<text class="mut num" x="442.6" y="370.0" font-size="11" text-anchor="middle" >120초</text>
+<text class="mut num" x="533.7" y="370.0" font-size="11" text-anchor="middle" >150초</text>
+<text class="mut num" x="624.9" y="370.0" font-size="11" text-anchor="middle" >180초</text>
+<text class="mut num" x="716.0" y="370.0" font-size="11" text-anchor="middle" >210초</text>
+<path class="ln l-de" d="M81.0,214.0 L84.1,152.4 L87.1,141.6 L90.2,142.5 L93.2,139.2 L96.2,137.1 L99.3,136.8 L102.3,141.4 L105.3,144.1 L108.4,138.0 L111.4,138.9 L114.5,148.9 L117.5,141.1 L120.5,142.9 L123.6,143.0 L126.6,139.8 L129.6,153.5 L132.7,256.0 L135.7,282.5 L138.8,285.7 L141.8,286.7 L144.8,288.9 L147.9,287.5 L150.9,303.2 L154.0,305.6 L157.0,304.2 L160.0,300.3 L163.1,301.5 L166.1,308.2 L169.1,316.3 L172.2,318.0 L175.2,317.0 L178.3,316.7 L181.3,316.8 L184.3,316.8 L187.4,318.3 L190.4,320.1 L193.4,320.7 L196.5,317.5 L199.5,316.3 L202.6,317.8 L205.6,317.0 L208.6,317.2 L211.7,316.8 L214.7,316.1 L217.8,317.4 L220.8,318.3 L223.8,316.9 L226.9,316.6 L229.9,316.3 L232.9,316.1 L236.0,316.3 L239.0,317.6 L242.1,317.3 L245.1,316.6 L248.1,316.9 L251.2,316.9 L254.2,316.6 L257.2,318.4 L260.3,317.0 L263.3,316.8 L266.4,316.8 L269.4,316.4 L272.4,317.2 L275.5,317.3 L278.5,317.5 L281.6,316.4 L284.6,317.1 L287.6,316.4 L290.7,316.8 L293.7,317.0 L296.7,317.6 L299.8,316.7 L302.8,316.4 L305.9,315.9 L308.9,316.4 L311.9,317.7 L315.0,317.9 L318.0,317.0 L321.0,316.3 L324.1,315.9 L327.1,315.9 L330.2,316.8 L333.2,317.1 L336.2,316.7 L339.3,316.3 L342.3,316.3 L345.4,316.3 L348.4,317.2 L351.4,319.5 L354.5,318.1 L357.5,317.8 L360.5,317.4 L363.6,316.5 L366.6,316.2 L369.7,317.3 L372.7,316.8 L375.7,317.4 L378.8,316.6 L381.8,316.7 L384.8,316.2 L387.9,317.7 L390.9,317.3 L394.0,317.3 L397.0,316.7 L400.0,318.2 L403.1,318.2 L406.1,318.2 L409.2,317.4 L412.2,317.5 L415.2,317.0 L418.3,316.8 L421.3,317.2 L424.3,318.0 L427.4,317.9 L430.4,317.1 L433.5,316.9 L436.5,317.3 L439.5,317.4 L442.6,318.0 L445.6,319.1 L448.6,318.1 L451.7,317.6 L454.7,317.9 L457.8,316.5 L460.8,317.4 L463.8,318.3 L466.9,317.9 L469.9,317.3 L473.0,317.5 L476.0,317.7 L479.0,318.3 L482.1,319.2 L485.1,320.3 L488.1,318.9 L491.2,317.7 L494.2,318.3 L497.3,317.8 L500.3,318.4 L503.3,319.0 L506.4,317.8 L509.4,317.4 L512.4,317.5 L515.5,317.8 L518.5,317.7 L521.6,319.0 L524.6,317.7 L527.6,317.6 L530.7,318.4 L533.7,319.3 L536.8,318.7 L539.8,319.2 L542.8,319.8 L545.9,317.8 L548.9,317.8 L551.9,318.2 L555.0,318.0 L558.0,318.8 L561.1,319.4 L564.1,318.2 L567.1,317.9 L570.2,318.1 L573.2,319.0 L576.2,319.4 L579.3,318.8 L582.3,318.6 L585.4,318.7 L588.4,319.1 L591.4,317.6 L594.5,317.4 L597.5,318.2 L600.6,318.9 L603.6,318.5 L606.6,317.7 L609.7,318.3 L612.7,319.1 L615.7,321.5 L618.8,324.2 L621.8,321.4 L624.9,318.2 L627.9,318.7 L630.9,318.9 L634.0,318.4 L637.0,318.7 L640.0,319.9 L643.1,318.8 L646.1,318.2 L649.2,318.4 L652.2,318.6 L655.2,318.5 L658.3,319.2 L661.3,319.7 L664.4,319.9 L667.4,318.8 L670.4,318.6 L673.5,318.7 L676.5,319.4 L679.5,320.8 L682.6,318.3 L685.6,318.5 L688.7,320.0 L691.7,319.9 L694.7,319.8 L697.8,320.4"/>
+<circle class="f-de ring" cx="697.8" cy="320.4" r="4.5"/>
+<path class="ln l-s1" d="M81.0,150.4 L84.1,137.2 L87.1,136.6 L90.2,131.5 L93.2,136.6 L96.2,142.5 L99.3,137.2 L102.3,133.4 L105.3,138.4 L108.4,129.3 L111.4,130.1 L114.5,141.6 L117.5,133.3 L120.5,143.8 L123.6,142.6 L126.6,139.0 L129.6,138.5 L132.7,142.4 L135.7,140.9 L138.8,134.5 L141.8,145.0 L144.8,140.8 L147.9,145.1 L150.9,146.5 L154.0,137.0 L157.0,159.5 L160.0,143.6 L163.1,138.0 L166.1,144.2 L169.1,152.1 L172.2,148.1 L175.2,138.6 L178.3,144.3 L181.3,143.4 L184.3,146.2 L187.4,151.8 L190.4,140.8 L193.4,139.4 L196.5,137.3 L199.5,145.2 L202.6,150.4 L205.6,143.0 L208.6,134.4 L211.7,148.4 L214.7,138.9 L217.8,146.5 L220.8,145.8"/>
+<circle class="f-s1 ring" cx="220.8" cy="145.8" r="4.5"/>
+<text class="val" x="228.8" y="135.8" font-size="12" text-anchor="start" >48.5초에 완료 (1,313 MiB/s)</text>
+<text class="lab num" x="695.8" y="308.4" font-size="12" text-anchor="end" >204.7초</text>
+<text class="lab" x="290.7" y="288.0" font-size="12" text-anchor="start" >TRIM 전: 약 22 GiB 뒤 SSD가 약 210 MiB/s로 떨어짐</text>
+<text class="lab" x="254.2" y="184.0" font-size="12" text-anchor="start" >TRIM 후: 62 GiB 내내 1.27~1.34 GB/s (SSD 사용률 50%) → 이제 서버 CPU가 한도</text>
+</g>
+</svg>

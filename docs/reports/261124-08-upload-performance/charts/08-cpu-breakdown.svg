@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img" aria-label="분할 업로드 서버 CPU는 어디에 쓰이나">
+<title>분할 업로드 서버 CPU는 어디에 쓰이나</title>
+
+<style>
+.r{--surf:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mut:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--de:#aeada6;--crit:#d03b3b;--border:rgba(11,11,11,.10)}
+@media (prefers-color-scheme: dark){.r{--surf:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--grid:#2c2c2a;--axis:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--de:#64635e;--crit:#d03b3b;--border:rgba(255,255,255,.10)}}
+.bg{fill:var(--surf)}
+.t{fill:var(--ink);font-weight:600}.st{fill:var(--ink2)}.lab{fill:var(--ink2)}.val{fill:var(--ink);font-weight:600}.mut{fill:var(--mut)}
+.grid{stroke:var(--grid);stroke-width:1}.base{stroke:var(--axis);stroke-width:1}
+.thr{stroke:var(--crit);stroke-width:1}.lim{stroke:var(--axis);stroke-width:1}
+.f-s1{fill:var(--s1)}.f-s2{fill:var(--s2)}.f-s3{fill:var(--s3)}.f-de{fill:var(--de)}.f-crit{fill:var(--crit)}
+.l-s1{stroke:var(--s1)}.l-s2{stroke:var(--s2)}.l-s3{stroke:var(--s3)}.l-de{stroke:var(--de)}
+.ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring{stroke:var(--surf);stroke-width:2}
+.x{stroke:var(--crit);stroke-width:2.2;stroke-linecap:round}
+text{font-family:system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif}
+.num{font-variant-numeric:tabular-nums}
+</style>
+
+<g class="r">
+<rect class="bg" x="0" y="0" width="760" height="230" rx="12"/>
+<text class="t" x="24" y="34" font-size="17">분할 업로드 서버 CPU는 어디에 쓰이나</text>
+<text class="st" x="24" y="56" font-size="12.5">Go CPU 프로파일 · 2코어 · 동시 4개 · CPU 표본 4.65초 (20261110-063034) · 약 90%가 커널 시스템 콜</text>
+<rect class="f-s1" x="24.0" y="92" width="351.7" height="28" rx="4"><title>소켓에서 읽기: 2.31초 (49.7%)</title></rect>
+<text x="32.0" y="111" font-size="12.5" font-weight="600" fill="#ffffff" class="num">50%</text>
+<rect class="f-s2" x="377.7" y="92" width="258.3" height="28" rx="4"><title>디스크 쓰기(O_DIRECT): 1.70초 (36.6%)</title></rect>
+<text x="385.7" y="111" font-size="12.5" font-weight="600" fill="#ffffff" class="num">37%</text>
+<rect class="f-s3" x="638.0" y="92" width="19.4" height="28" rx="4"><title>인증(JWT·DB 조회): 0.14초 (3.0%)</title></rect>
+<rect class="f-de" x="659.4" y="92" width="76.6" height="28" rx="4"><title>그 외(HTTP·Go 런타임): 0.50초 (10.8%)</title></rect>
+<text x="667.4" y="111" font-size="12.5" font-weight="600" fill="#ffffff" class="num">11%</text>
+<rect class="f-s1" x="24" y="146" width="12" height="12" rx="3"/>
+<text class="lab" x="42.0" y="156.0" font-size="12" text-anchor="start" >소켓에서 읽기</text>
+<rect class="f-s2" x="148.2" y="146" width="12" height="12" rx="3"/>
+<text class="lab" x="166.2" y="156.0" font-size="12" text-anchor="start" >디스크 쓰기(O_DIRECT)</text>
+<rect class="f-s3" x="330.2" y="146" width="12" height="12" rx="3"/>
+<text class="lab" x="348.2" y="156.0" font-size="12" text-anchor="start" >인증(JWT·DB 조회)</text>
+<rect class="f-de" x="486.0" y="146" width="12" height="12" rx="3"/>
+<text class="lab" x="504.0" y="156.0" font-size="12" text-anchor="start" >그 외(HTTP·Go 런타임)</text>
+<text class="mut" x="24.0" y="196.0" font-size="11.5" text-anchor="start" >같은 패턴이 동시 1개·조각 4개, 동시 1개·조각 1개에서도 나타났습니다(소켓 읽기 45~51%, 디스크 쓰기 35~40%).</text>
+</g>
+</svg>

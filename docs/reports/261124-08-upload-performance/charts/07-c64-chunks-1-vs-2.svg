@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img" aria-label="동시 64개: 업로드당 조각 1개씩 vs 2개씩">
+<title>동시 64개: 업로드당 조각 1개씩 vs 2개씩</title>
+
+<style>
+.r{--surf:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--mut:#898781;--grid:#e1e0d9;--axis:#c3c2b7;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--de:#aeada6;--crit:#d03b3b;--border:rgba(11,11,11,.10)}
+@media (prefers-color-scheme: dark){.r{--surf:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--mut:#898781;--grid:#2c2c2a;--axis:#383835;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--de:#64635e;--crit:#d03b3b;--border:rgba(255,255,255,.10)}}
+.bg{fill:var(--surf)}
+.t{fill:var(--ink);font-weight:600}.st{fill:var(--ink2)}.lab{fill:var(--ink2)}.val{fill:var(--ink);font-weight:600}.mut{fill:var(--mut)}
+.grid{stroke:var(--grid);stroke-width:1}.base{stroke:var(--axis);stroke-width:1}
+.thr{stroke:var(--crit);stroke-width:1}.lim{stroke:var(--axis);stroke-width:1}
+.f-s1{fill:var(--s1)}.f-s2{fill:var(--s2)}.f-s3{fill:var(--s3)}.f-de{fill:var(--de)}.f-crit{fill:var(--crit)}
+.l-s1{stroke:var(--s1)}.l-s2{stroke:var(--s2)}.l-s3{stroke:var(--s3)}.l-de{stroke:var(--de)}
+.ln{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ring{stroke:var(--surf);stroke-width:2}
+.x{stroke:var(--crit);stroke-width:2.2;stroke-linecap:round}
+text{font-family:system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif}
+.num{font-variant-numeric:tabular-nums}
+</style>
+
+<g class="r">
+<rect class="bg" x="0" y="0" width="760" height="340" rx="12"/>
+<text class="t" x="24" y="34" font-size="17">동시 64개: 업로드당 조각 1개씩 vs 2개씩</text>
+<text class="st" x="24" y="56" font-size="12.5">지금 서버 · 같은 SSD 상태로 교대 4회(1→2→2→1) · 막대 = 평균, 숫자 = 두 번 측정의 범위 (20261110-082609)</text>
+<rect class="f-s1" x="24" y="72" width="12" height="12" rx="3"/>
+<text class="lab" x="42.0" y="82.0" font-size="12" text-anchor="start" >조각 1개씩</text>
+<rect class="f-s2" x="126.79999999999998" y="72" width="12" height="12" rx="3"/>
+<text class="lab" x="144.8" y="82.0" font-size="12" text-anchor="start" >조각 2개씩</text>
+<text class="lab" x="30.0" y="112.0" font-size="12" text-anchor="start" font-weight="600" >배치 소요 (초)</text>
+<line class="base" x1="60" y1="300.0" x2="242" y2="300.0"/>
+<text class="mut num" x="52.0" y="304.0" font-size="11" text-anchor="end" >0</text>
+<line class="grid" x1="60" y1="267.2" x2="242" y2="267.2"/>
+<text class="mut num" x="52.0" y="271.2" font-size="11" text-anchor="end" >50</text>
+<line class="grid" x1="60" y1="234.4" x2="242" y2="234.4"/>
+<text class="mut num" x="52.0" y="238.4" font-size="11" text-anchor="end" >100</text>
+<line class="grid" x1="60" y1="201.6" x2="242" y2="201.6"/>
+<text class="mut num" x="52.0" y="205.6" font-size="11" text-anchor="end" >150</text>
+<line class="grid" x1="60" y1="168.8" x2="242" y2="168.8"/>
+<text class="mut num" x="52.0" y="172.8" font-size="11" text-anchor="end" >200</text>
+<line class="grid" x1="60" y1="136.0" x2="242" y2="136.0"/>
+<text class="mut num" x="52.0" y="140.0" font-size="11" text-anchor="end" >250</text>
+<text class="mut num" x="113.1" y="318.0" font-size="11.5" text-anchor="middle" >1개씩</text>
+<text class="mut num" x="188.9" y="318.0" font-size="11.5" text-anchor="middle" >2개씩</text>
+<path class="f-s1" d="M101.1,300.0 L101.1,171.5 Q101.1,167.5 105.1,167.5 L121.1,167.5 Q125.1,167.5 125.1,171.5 L125.1,300.0 Z"><title>조각 1개씩: 201~203</title></path>
+<text class="val num" x="113.1" y="160.5" font-size="11.5" text-anchor="middle" >201~203</text>
+<path class="f-s2" d="M176.9,300.0 L176.9,170.9 Q176.9,166.9 180.9,166.9 L196.9,166.9 Q200.9,166.9 200.9,170.9 L200.9,300.0 Z"><title>조각 2개씩: 200~206</title></path>
+<text class="val num" x="188.9" y="159.9" font-size="11.5" text-anchor="middle" >200~206</text>
+<text class="lab" x="266.0" y="112.0" font-size="12" text-anchor="start" font-weight="600" >조각 p95 (초)</text>
+<line class="base" x1="296" y1="300.0" x2="478" y2="300.0"/>
+<text class="mut num" x="288.0" y="304.0" font-size="11" text-anchor="end" >0</text>
+<line class="grid" x1="296" y1="245.3" x2="478" y2="245.3"/>
+<text class="mut num" x="288.0" y="249.3" font-size="11" text-anchor="end" >2</text>
+<line class="grid" x1="296" y1="190.7" x2="478" y2="190.7"/>
+<text class="mut num" x="288.0" y="194.7" font-size="11" text-anchor="end" >4</text>
+<line class="grid" x1="296" y1="136.0" x2="478" y2="136.0"/>
+<text class="mut num" x="288.0" y="140.0" font-size="11" text-anchor="end" >6</text>
+<text class="mut num" x="349.1" y="318.0" font-size="11.5" text-anchor="middle" >1개씩</text>
+<text class="mut num" x="424.9" y="318.0" font-size="11.5" text-anchor="middle" >2개씩</text>
+<path class="f-s1" d="M337.1,300.0 L337.1,236.2 Q337.1,232.2 341.1,232.2 L357.1,232.2 Q361.1,232.2 361.1,236.2 L361.1,300.0 Z"><title>조각 1개씩: 2.46~2.50</title></path>
+<text class="val num" x="349.1" y="225.2" font-size="11.5" text-anchor="middle" >2.46~2.50</text>
+<path class="f-s2" d="M412.9,300.0 L412.9,168.4 Q412.9,164.4 416.9,164.4 L432.9,164.4 Q436.9,164.4 436.9,168.4 L436.9,300.0 Z"><title>조각 2개씩: 4.87~5.05</title></path>
+<text class="val num" x="424.9" y="157.4" font-size="11.5" text-anchor="middle" >4.87~5.05</text>
+<text class="lab" x="502.0" y="112.0" font-size="12" text-anchor="start" font-weight="600" >작업 메모리 최고 (MiB)</text>
+<line class="base" x1="532" y1="300.0" x2="714" y2="300.0"/>
+<text class="mut num" x="524.0" y="304.0" font-size="11" text-anchor="end" >0</text>
+<line class="grid" x1="532" y1="245.3" x2="714" y2="245.3"/>
+<text class="mut num" x="524.0" y="249.3" font-size="11" text-anchor="end" >100</text>
+<line class="grid" x1="532" y1="190.7" x2="714" y2="190.7"/>
+<text class="mut num" x="524.0" y="194.7" font-size="11" text-anchor="end" >200</text>
+<line class="grid" x1="532" y1="136.0" x2="714" y2="136.0"/>
+<text class="mut num" x="524.0" y="140.0" font-size="11" text-anchor="end" >300</text>
+<text class="mut num" x="585.1" y="318.0" font-size="11.5" text-anchor="middle" >1개씩</text>
+<text class="mut num" x="660.9" y="318.0" font-size="11.5" text-anchor="middle" >2개씩</text>
+<path class="f-s1" d="M573.1,300.0 L573.1,229.1 Q573.1,225.1 577.1,225.1 L593.1,225.1 Q597.1,225.1 597.1,229.1 L597.1,300.0 Z"><title>조각 1개씩: 133~140</title></path>
+<text class="val num" x="585.1" y="218.1" font-size="11.5" text-anchor="middle" >133~140</text>
+<path class="f-s2" d="M648.9,300.0 L648.9,169.0 Q648.9,165.0 652.9,165.0 L668.9,165.0 Q672.9,165.0 672.9,169.0 L672.9,300.0 Z"><title>조각 2개씩: 246~248</title></path>
+<text class="val num" x="660.9" y="158.0" font-size="11.5" text-anchor="middle" >246~248</text>
+</g>
+</svg>

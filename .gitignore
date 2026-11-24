@@ -40,3 +40,5 @@ outputs/
 /tools/261027-01-rwf2000-review/media/
 /data/261118-02-two-experiments/*.mp4
 /docs/reports/261118-04-experiment-*/*.mp4
+/data/261124-01-cpu-1gb/*.mp4
+/data/261124-01-cpu-1gb/*.info.json

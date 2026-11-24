@@ -1,0 +1,96 @@
+{
+ "exp_id": "B2.1",
+ "module": "scene_split",
+ "variant": "fp32",
+ "run": 2,
+ "input": "fight-30s",
+ "cpu_limit": 2,
+ "env": "local-arm64",
+ "env_fingerprint": {
+  "git_head": "2516a25",
+  "branch": "experiment/#45-fusion-quantization",
+  "lib_versions": {
+   "torch": "2.7.1",
+   "onnxruntime": "1.20.1",
+   "onnx": "1.17.0",
+   "cv2": "4.10.0"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": "2",
+   "MKL_NUM_THREADS": "2"
+  },
+  "host_load_1m": 10.69775390625,
+  "timestamp": "2026-11-24T21:41:13+0900",
+  "measure_lock_held": false
+ },
+ "metrics": {
+  "model_file_mib": 335.3038921356201,
+  "model_sha256": "3e0922db284abfab18d5a18fe7b7701be64fef2a4b166b7c60751cc8d7671944"
+ },
+ "accuracy": {
+  "frames": 150,
+  "cos_mean": 1.0,
+  "cos_min": 0.9999996423721313,
+  "cos_p5": 0.9999997615814209,
+  "cos_mean_boot95": [
+   1.0,
+   1.0
+  ],
+  "adj_sim_pearson": 1.0,
+  "adj_sim_mae": 0.0,
+  "adj_sim_mae_boot95": [
+   0.0,
+   0.0
+  ],
+  "adj_sim_min_fp32": 0.6234167218208313,
+  "adj_sim_min_variant": 0.6234167218208313,
+  "cuts_fp32": 14,
+  "cuts_variant": 14,
+  "cut_count_diff": 0,
+  "cut_count_diff_pct": 0.0,
+  "cut_f1_tol0.2": 1.0,
+  "cut_precision": 1.0,
+  "cut_recall": 1.0,
+  "candidates_pre_merge": 16,
+  "shots_fp32": 15,
+  "shots_variant": 15,
+  "spurious_cut_vs_fp32": false,
+  "cut_f1_vs_report_13shots": 0.923076923076923,
+  "cuts_report": 12
+ },
+ "cut_times_s": {
+  "fp32": [
+   3.5333,
+   5.6333,
+   6.7667,
+   8.4333,
+   10.7333,
+   13.7333,
+   14.2667,
+   18.2667,
+   19.0333,
+   19.7667,
+   20.5333,
+   22.0667,
+   22.9,
+   28.2333
+  ],
+  "variant": [
+   3.5333,
+   5.6333,
+   6.7667,
+   8.4333,
+   10.7333,
+   13.7333,
+   14.2667,
+   18.2667,
+   19.0333,
+   19.7667,
+   20.5333,
+   22.0667,
+   22.9,
+   28.2333
+  ]
+ },
+ "notes": "시간 지표 없음. 비교는 같은 arm64 환경 torch FP32 대 ORT 동적 int8. fp32 행은 자기 대조(항등). 부트스트랩은 프레임 단위 seed 42, B=1000."
+}

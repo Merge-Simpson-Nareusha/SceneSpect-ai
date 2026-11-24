@@ -4,11 +4,11 @@
 
 | ID | 작업 | 페르소나 | 선행 | 상태 | 산출물 | 게이트 |
 |---|---|---|---|---|---|---|
-| P1 | 환경 지문 수집 스크립트, 스레드 env·이미지 ID 확인 후 `config.json` 보완 (W1) | 계측자 | – | doing | `env_fingerprint.py`, config 갱신 | – |
-| P2 | 결과 JSON 스키마 검증기 (W1) | 계측자 | – | doing | `validate_result.py` | – |
+| P1 | 환경 지문 수집 스크립트, 스레드 env·이미지 ID 확인 후 `config.json` 보완 (W1) | 계측자 | – | done | `env_fingerprint.py`, config 갱신 | – |
+| P2 | 결과 JSON 스키마 검증기 (W1) | 계측자 | – | done | `validate_result.py` | – |
 | P3 | 대시보드 뼈대: 기준선 JSON을 스키마로 변환해 렌더 (W2) | 대시보드 빌더 | P2 | done | `dashboard/build_dashboard.py`, `261124-11-…/dashboard.html` (결과 없이·`--fixtures` 렌더 확인, 시각 확인은 미실시) | Z1에서 허용 기준을 config.json `acceptance_proposed`에서 읽도록 수정 필요(현재 0.95/0.05/0.02 하드코딩) |
-| P4 | 계측 하네스(단독·동시·파이프라인 호출, cgroup 수집), `fusion/` 미수정 (W1) | 계측자 | P1,P2 | doing | `harness/` | – |
-| A0 | FP32 5분 영상 3회 재현 | 계측자 | P4 | todo | 결과 JSON 3개 | 장시간 실행(1회 약 6분): 시작 알림 |
+| P4 | 계측 하네스(단독·동시·파이프라인 호출, cgroup 수집), `fusion/` 미수정 (W1) | 계측자 | P1,P2 | done | `harness/` | – |
+| A0 | FP32 5분 영상 3회 재현 | 계측자 | P4 | needs-user | 결과 JSON 3개 | 사용자 승인(실행·`merge-simpson_model-cache` 볼륨 읽기 전용 재사용), W3/W4 종료 후 load 안정 시점에 시작 |
 | A1 | 모듈 단독 FP32 4종 | 계측자 | A0 | todo | 결과 JSON | – |
 | A2 | 디코딩·입출력·전달 오버헤드 | 계측자 | A1 | todo | 결과 JSON | – |
 | A3 | Whisper∥R(2+1)D 동시 vs 단독 | 계측자 | A1 | todo | 결과 JSON | – |
@@ -17,7 +17,8 @@
 | A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 | todo | 분석 보고 | 우선순위가 계획과 달라지면 `needs-user` |
 | B1.1 | R(2+1)D 양자화본 변환 + 정확도 (W3 오프라인 변환·정확도, Wave 1 병행) | 변환자→정확도 감사자 | A6, 설치 승인 | doing | 변환 기록, 정확도 JSON | **패키지 설치 승인**, 허용 기준 확정 |
 | B1.2–4 | R(2+1)D 단독·파이프라인·동시 메모리 | 계측자→분석가 | B1.1 통과 | todo | 결과 JSON | – |
-| B2.1–4 | CLIP 동일 절차 | 변환자 외 | B1 판정 | todo | 〃 | – |
+| B2.1 | CLIP 동적 int8 변환 3후보 + 오프라인 정확도 (W4) | 변환자→정확도 감사자 | – | done (판정: 제안 기준 불통과, 미결) | `quant-clip/`, `accuracy/clip/*.json` 9개(검증 PASS), `runs/quantization/clip/` | 기준 미확정. fight-30s FP32가 로컬 15숏 vs 기준 13숏(F1 0.92)이라 비교 기준 자체가 흔들림 |
+| B2.2–4 | CLIP 단독·파이프라인·동시 메모리 | 계측자→분석가 | B2.1 통과 | needs-user | `queue/B2.2-*.json` 2건 대기 | 정확도 불통과 — 측정 진행 여부 사용자 결정(접기/정적 양자화/기준 재검토) |
 | B3.1–4 | YAMNet 동일 절차 | 변환자 외 | B2 판정 | todo | 〃 | 변환본 출처·라이선스 확인 |
 | C1 | 통과본 누적 조합 | 계측자→분석가 | B3 판정 | todo | 결과 JSON | – |
 | C2 | 60분 e2e 대조 (60분 결과 폴더 생성 확인됨) | 분석가 | C1, 옆 세션 결과 존재 | todo | 대조 표 | 결과 폴더 생성 대기(읽기만) |

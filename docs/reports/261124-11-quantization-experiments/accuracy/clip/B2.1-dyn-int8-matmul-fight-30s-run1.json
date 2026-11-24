@@ -1,0 +1,100 @@
+{
+ "exp_id": "B2.1",
+ "module": "scene_split",
+ "variant": "dyn-int8-matmul",
+ "run": 1,
+ "input": "fight-30s",
+ "cpu_limit": 2,
+ "env": "local-arm64",
+ "env_fingerprint": {
+  "git_head": "2516a25",
+  "branch": "experiment/#45-fusion-quantization",
+  "lib_versions": {
+   "torch": "2.7.1",
+   "onnxruntime": "1.20.1",
+   "onnx": "1.17.0",
+   "cv2": "4.10.0"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": "2",
+   "MKL_NUM_THREADS": "2"
+  },
+  "host_load_1m": 16.67431640625,
+  "timestamp": "2026-11-24T21:40:05+0900",
+  "measure_lock_held": false
+ },
+ "metrics": {
+  "model_file_mib": 91.3424940109253,
+  "model_sha256": "52e778d2bff65a4cf27de16002847a53858ed402818634cd9e6065ba27310ac7"
+ },
+ "accuracy": {
+  "frames": 150,
+  "cos_mean": 0.9796954393386841,
+  "cos_min": 0.9645962715148926,
+  "cos_p5": 0.9679127007722854,
+  "cos_mean_boot95": [
+   0.9787224724888801,
+   0.9806625172495842
+  ],
+  "adj_sim_pearson": 0.9341366038725972,
+  "adj_sim_mae": 0.015819918364286423,
+  "adj_sim_mae_boot95": [
+   0.0140763372881338,
+   0.01770358560606837
+  ],
+  "adj_sim_min_fp32": 0.6234167218208313,
+  "adj_sim_min_variant": 0.6067797541618347,
+  "cuts_fp32": 14,
+  "cuts_variant": 18,
+  "cut_count_diff": 4,
+  "cut_count_diff_pct": 28.57142857142857,
+  "cut_f1_tol0.2": 0.8750000000000001,
+  "cut_precision": 0.7777777777777778,
+  "cut_recall": 1.0,
+  "candidates_pre_merge": 25,
+  "shots_fp32": 15,
+  "shots_variant": 19,
+  "spurious_cut_vs_fp32": true,
+  "cut_f1_vs_report_13shots": 0.8,
+  "cuts_report": 12
+ },
+ "cut_times_s": {
+  "fp32": [
+   3.5333,
+   5.6333,
+   6.7667,
+   8.4333,
+   10.7333,
+   13.7333,
+   14.2667,
+   18.2667,
+   19.0333,
+   19.7667,
+   20.5333,
+   22.0667,
+   22.9,
+   28.2333
+  ],
+  "variant": [
+   3.5333,
+   5.6333,
+   6.3667,
+   6.7667,
+   8.4333,
+   10.7333,
+   13.7333,
+   14.2667,
+   18.2667,
+   19.0333,
+   19.7667,
+   20.5333,
+   22.0667,
+   22.9,
+   23.8,
+   26.9667,
+   28.2333,
+   29.1333
+  ]
+ },
+ "notes": "시간 지표 없음. 비교는 같은 arm64 환경 torch FP32 대 ORT 동적 int8. fp32 행은 자기 대조(항등). 부트스트랩은 프레임 단위 seed 42, B=1000."
+}

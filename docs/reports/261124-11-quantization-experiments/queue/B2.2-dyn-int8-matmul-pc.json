@@ -1,0 +1,5 @@
+{"request_id":"B2.2-dyn-int8-matmul-pc","from":"W4","exp_id":"B2.2","module":"scene_split","variant":"dyn-int8-matmul-pc",
+ "model_path":"runs/quantization/clip/clip_dyn-int8-matmul-pc.onnx","sha256_in":"runs/quantization/clip/models.json",
+ "inputs":["pilot-5min","fight-30s"],"baseline_model":"runs/quantization/clip/clip_fp32.onnx (또는 torch FP32 기준선)",
+ "how":"장면 분할의 get_image_features만 ORT로 대체(accuracy.py의 patched _embed_batch 참고). 속도는 W1 하네스가 측정.",
+ "note":"정확도 판정 전(제안 기준 미달 가능). 판정 결과 뒤 측정 여부는 조정자 결정."}

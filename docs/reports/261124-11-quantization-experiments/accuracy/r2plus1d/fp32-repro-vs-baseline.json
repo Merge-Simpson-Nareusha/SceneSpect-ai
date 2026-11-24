@@ -1,0 +1,11 @@
+{
+ "n": 57,
+ "n_mine": 57,
+ "pearson": 0.9982553627418271,
+ "mae": 0.014959649122807022,
+ "max_abs": 0.07109999999999994,
+ "shot_score_mine": 0.9137,
+ "shot_score_base": 0.8956,
+ "ckpt_sha256": "6893832eb570a4cfd8fe1fdcc75fbe5f225baaeb9ee64d5bb1822f31a514fcdf",
+ "torch": "2.14.0"
+}

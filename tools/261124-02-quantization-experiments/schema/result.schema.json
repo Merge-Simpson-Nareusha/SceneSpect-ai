@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "quantization experiment result (1 run = 1 file)",
+  "type": "object",
+  "required": ["exp_id", "module", "variant", "run", "input", "cpu_limit", "env", "env_fingerprint", "metrics"],
+  "properties": {
+    "exp_id": {"type": "string", "description": "A0..A5, B1.1.. 등 status.md의 작업 ID"},
+    "module": {"enum": ["pipeline", "scene_split", "video_score", "speech_transcription", "audio_events"]},
+    "variant": {"type": "string", "description": "fp32 | onnx-int8 | openvino-int8 | ..."},
+    "run": {"type": "integer", "minimum": 1},
+    "input": {"enum": ["pilot-5min", "fight-30s", "other"]},
+    "cpu_limit": {"type": "number"},
+    "env": {"enum": ["local-amd64", "local-arm64", "linux-server"]},
+    "cache": {"enum": ["cold", "warm"]},
+    "env_fingerprint": {"type": "object", "required": ["git_head", "branch", "host_load_1m", "timestamp"],
+      "description": "git_head, branch, image_id, lib_versions{}, thread_env{}, host_load_1m, timestamp, measure_lock_held"},
+    "metrics": {"type": "object",
+      "properties": {
+        "elapsed_s": {"type": "number"},
+        "stage_s": {"type": "object", "additionalProperties": {"type": "number"}},
+        "rss_peak_mib": {"type": "number"},
+        "cgroup_peak_mib": {"type": "number"},
+        "model_file_mib": {"type": "number"},
+        "model_sha256": {"type": "string"},
+        "mem_series": {"type": "array", "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}},
+        "cpu_series": {"type": "array", "items": {"type": "array", "items": {"type": "number"}, "minItems": 2, "maxItems": 2}}
+      }},
+    "accuracy": {"type": "object", "description": "metric 이름 -> 값. 예: subclip_pearson, subclip_mae, flip_at_0.5, boot95_lo/hi"},
+    "notes": {"type": "string"}
+  }
+}

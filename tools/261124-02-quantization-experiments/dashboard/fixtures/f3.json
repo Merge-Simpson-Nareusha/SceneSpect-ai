@@ -1,0 +1,24 @@
+{
+ "cpu_limit": 4,
+ "env": "linux-server",
+ "cache": "warm",
+ "env_fingerprint": {
+  "git_head": "fixture",
+  "branch": "fixture",
+  "host_load_1m": 1.0,
+  "timestamp": "2026-11-24T00:00:00"
+ },
+ "exp_id": "A2",
+ "module": "pipeline",
+ "variant": "fp32",
+ "run": 1,
+ "input": "pilot-5min",
+ "metrics": {
+  "elapsed_s": 100,
+  "stage_s": {
+   "audio_extract": 8,
+   "event_assembly": 2,
+   "scene_split": 60
+  }
+ }
+}

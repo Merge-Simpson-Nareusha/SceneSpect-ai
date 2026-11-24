@@ -1,0 +1,4091 @@
+{
+  "video": "pilot-5min.mp4",
+  "duration_ms": 300033,
+  "shots": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 300033
+    }
+  ],
+  "windows": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 300033,
+      "score": 0.8956,
+      "subclip_scores": [
+        0.1693,
+        0.7322,
+        0.3474,
+        0.0709,
+        0.4351,
+        0.8642,
+        0.0606,
+        0.1642,
+        0.0679,
+        0.1128,
+        0.2648,
+        0.011,
+        0.0208,
+        0.0085,
+        0.0055,
+        0.0068,
+        0.0094,
+        0.0088,
+        0.0057,
+        0.0395,
+        0.1635,
+        0.107,
+        0.8956,
+        0.1141,
+        0.5331,
+        0.7301,
+        0.2885,
+        0.2162,
+        0.6783,
+        0.2364,
+        0.3025,
+        0.8887,
+        0.8015,
+        0.5834,
+        0.2728,
+        0.2648,
+        0.4448,
+        0.2709,
+        0.0432,
+        0.1039,
+        0.2168,
+        0.1017,
+        0.0636,
+        0.0479,
+        0.0161,
+        0.0095,
+        0.0146,
+        0.0115,
+        0.0076,
+        0.0059,
+        0.0051,
+        0.0193,
+        0.0715,
+        0.7826,
+        0.1764,
+        0.1612,
+        0.1226
+      ]
+    }
+  ],
+  "decode_failed_windows": [],
+  "events": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 300033,
+      "event_type": "physical_violence_candidate",
+      "rule_ids": [],
+      "evidence_status": "audio_supported",
+      "visual_score": 0.8956,
+      "audio_events": [
+        {
+          "start_ms": 12960,
+          "end_ms": 13920,
+          "label": "Slam",
+          "score": 0.49160730838775635
+        },
+        {
+          "start_ms": 28320,
+          "end_ms": 29280,
+          "label": "Slam",
+          "score": 0.3872165083885193
+        },
+        {
+          "start_ms": 31680,
+          "end_ms": 32640,
+          "label": "Slam",
+          "score": 0.5154677033424377
+        },
+        {
+          "start_ms": 37920,
+          "end_ms": 38880,
+          "label": "Slam",
+          "score": 0.4403546154499054
+        },
+        {
+          "start_ms": 40800,
+          "end_ms": 41760,
+          "label": "Slam",
+          "score": 0.4119003117084503
+        },
+        {
+          "start_ms": 128160,
+          "end_ms": 129120,
+          "label": "Slam",
+          "score": 0.3089863657951355
+        },
+        {
+          "start_ms": 146880,
+          "end_ms": 147840,
+          "label": "Slam",
+          "score": 0.3337411880493164
+        },
+        {
+          "start_ms": 148320,
+          "end_ms": 149280,
+          "label": "Slam",
+          "score": 0.5180343985557556
+        },
+        {
+          "start_ms": 150720,
+          "end_ms": 151680,
+          "label": "Slam",
+          "score": 0.6429077982902527
+        },
+        {
+          "start_ms": 178080,
+          "end_ms": 179040,
+          "label": "Slam",
+          "score": 0.4648650288581848
+        },
+        {
+          "start_ms": 181920,
+          "end_ms": 182880,
+          "label": "Slam",
+          "score": 0.498019814491272
+        }
+      ],
+      "transcript_span": [
+        {
+          "shot_id": "S0001",
+          "start_ms": 0,
+          "end_ms": 700,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 1340,
+          "end_ms": 1860,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 1860,
+          "end_ms": 2980,
+          "text": "더 펴!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 3880,
+          "end_ms": 3980,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 6420,
+          "end_ms": 7120,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 7620,
+          "end_ms": 8720,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 18760,
+          "end_ms": 19460,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 19460,
+          "end_ms": 19980,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 21160,
+          "end_ms": 22560,
+          "text": "스윙!"
+        },
+        {
+          "shot_id": "S0001",
+          "start_ms": 25840,
+          "end_ms": 26220,
+          "text": "스윙!"
+        }
+      ],
+      "review_status": "pending"
+    }
+  ],
+  "suppressed_events": [],
+  "speech_segments": [
+    {
+      "shot_id": "S0001",
+      "start_ms": 0,
+      "end_ms": 700,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 1340,
+      "end_ms": 1860,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 1860,
+      "end_ms": 2980,
+      "text": "더 펴!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 3880,
+      "end_ms": 3980,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 6420,
+      "end_ms": 7120,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 7620,
+      "end_ms": 8720,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 18760,
+      "end_ms": 19460,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 19460,
+      "end_ms": 19980,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 21160,
+      "end_ms": 22560,
+      "text": "스윙!"
+    },
+    {
+      "shot_id": "S0001",
+      "start_ms": 25840,
+      "end_ms": 26220,
+      "text": "스윙!"
+    }
+  ],
+  "audio_patches": [
+    {
+      "start_ms": 0,
+      "end_ms": 960,
+      "label": "Shout",
+      "score": 0.0019021725747734308
+    },
+    {
+      "start_ms": 480,
+      "end_ms": 1440,
+      "label": "Slam",
+      "score": 0.007346553727984428
+    },
+    {
+      "start_ms": 960,
+      "end_ms": 1920,
+      "label": "Slam",
+      "score": 0.0009712896426208317
+    },
+    {
+      "start_ms": 1440,
+      "end_ms": 2400,
+      "label": "Shout",
+      "score": 6.534208660013974e-05
+    },
+    {
+      "start_ms": 1920,
+      "end_ms": 2880,
+      "label": "Slam",
+      "score": 0.0011826293775811791
+    },
+    {
+      "start_ms": 2400,
+      "end_ms": 3360,
+      "label": "Shout",
+      "score": 0.001186205423437059
+    },
+    {
+      "start_ms": 2880,
+      "end_ms": 3840,
+      "label": "Slam",
+      "score": 0.03608902171254158
+    },
+    {
+      "start_ms": 3360,
+      "end_ms": 4320,
+      "label": "Slam",
+      "score": 0.01116552297025919
+    },
+    {
+      "start_ms": 3840,
+      "end_ms": 4800,
+      "label": "Slam",
+      "score": 0.22897154092788696
+    },
+    {
+      "start_ms": 4320,
+      "end_ms": 5280,
+      "label": "Slam",
+      "score": 0.04666300490498543
+    },
+    {
+      "start_ms": 4800,
+      "end_ms": 5760,
+      "label": "Slam",
+      "score": 0.002691746922209859
+    },
+    {
+      "start_ms": 5280,
+      "end_ms": 6240,
+      "label": "Slam",
+      "score": 0.05219803750514984
+    },
+    {
+      "start_ms": 5760,
+      "end_ms": 6720,
+      "label": "Slam",
+      "score": 0.07275647670030594
+    },
+    {
+      "start_ms": 6240,
+      "end_ms": 7200,
+      "label": "Slam",
+      "score": 0.02558148466050625
+    },
+    {
+      "start_ms": 6720,
+      "end_ms": 7680,
+      "label": "Shout",
+      "score": 0.002146570710465312
+    },
+    {
+      "start_ms": 7200,
+      "end_ms": 8160,
+      "label": "Shout",
+      "score": 0.00013248241157270968
+    },
+    {
+      "start_ms": 7680,
+      "end_ms": 8640,
+      "label": "Slam",
+      "score": 1.0880991794692818e-05
+    },
+    {
+      "start_ms": 8160,
+      "end_ms": 9120,
+      "label": "Slam",
+      "score": 0.0007342525641433895
+    },
+    {
+      "start_ms": 8640,
+      "end_ms": 9600,
+      "label": "Slam",
+      "score": 0.02212175913155079
+    },
+    {
+      "start_ms": 9120,
+      "end_ms": 10080,
+      "label": "Slam",
+      "score": 0.0041401581838727
+    },
+    {
+      "start_ms": 9600,
+      "end_ms": 10560,
+      "label": "Shout",
+      "score": 0.00013490916171576828
+    },
+    {
+      "start_ms": 10080,
+      "end_ms": 11040,
+      "label": "Shout",
+      "score": 0.0008931318880058825
+    },
+    {
+      "start_ms": 10560,
+      "end_ms": 11520,
+      "label": "Slam",
+      "score": 0.01959916017949581
+    },
+    {
+      "start_ms": 11040,
+      "end_ms": 12000,
+      "label": "Slam",
+      "score": 0.00034393189707770944
+    },
+    {
+      "start_ms": 11520,
+      "end_ms": 12480,
+      "label": "Shout",
+      "score": 0.00031115286401472986
+    },
+    {
+      "start_ms": 12000,
+      "end_ms": 12960,
+      "label": "Slam",
+      "score": 0.005759978201240301
+    },
+    {
+      "start_ms": 12480,
+      "end_ms": 13440,
+      "label": "Slam",
+      "score": 0.22930367290973663
+    },
+    {
+      "start_ms": 12960,
+      "end_ms": 13920,
+      "label": "Slam",
+      "score": 0.49160730838775635
+    },
+    {
+      "start_ms": 13440,
+      "end_ms": 14400,
+      "label": "Slam",
+      "score": 0.09984218329191208
+    },
+    {
+      "start_ms": 13920,
+      "end_ms": 14880,
+      "label": "Shout",
+      "score": 0.0001499197242083028
+    },
+    {
+      "start_ms": 14400,
+      "end_ms": 15360,
+      "label": "Slam",
+      "score": 0.0008894873317331076
+    },
+    {
+      "start_ms": 14880,
+      "end_ms": 15840,
+      "label": "Slam",
+      "score": 0.0014927932061254978
+    },
+    {
+      "start_ms": 15360,
+      "end_ms": 16320,
+      "label": "Slam",
+      "score": 0.0006982175400480628
+    },
+    {
+      "start_ms": 15840,
+      "end_ms": 16800,
+      "label": "Slap, smack",
+      "score": 0.001984060974791646
+    },
+    {
+      "start_ms": 16320,
+      "end_ms": 17280,
+      "label": "Shout",
+      "score": 0.01183872390538454
+    },
+    {
+      "start_ms": 16800,
+      "end_ms": 17760,
+      "label": "Slam",
+      "score": 0.020642805844545364
+    },
+    {
+      "start_ms": 17280,
+      "end_ms": 18240,
+      "label": "Slap, smack",
+      "score": 0.004714483395218849
+    },
+    {
+      "start_ms": 17760,
+      "end_ms": 18720,
+      "label": "Slam",
+      "score": 0.0005763504886999726
+    },
+    {
+      "start_ms": 18240,
+      "end_ms": 19200,
+      "label": "Slap, smack",
+      "score": 0.00867416337132454
+    },
+    {
+      "start_ms": 18720,
+      "end_ms": 19680,
+      "label": "Shout",
+      "score": 0.0006265275296755135
+    },
+    {
+      "start_ms": 19200,
+      "end_ms": 20160,
+      "label": "Shout",
+      "score": 0.025550413876771927
+    },
+    {
+      "start_ms": 19680,
+      "end_ms": 20640,
+      "label": "Shout",
+      "score": 0.0003704508126247674
+    },
+    {
+      "start_ms": 20160,
+      "end_ms": 21120,
+      "label": "Slam",
+      "score": 0.06092757731676102
+    },
+    {
+      "start_ms": 20640,
+      "end_ms": 21600,
+      "label": "Slam",
+      "score": 0.013252723962068558
+    },
+    {
+      "start_ms": 21120,
+      "end_ms": 22080,
+      "label": "Slam",
+      "score": 0.002449419116601348
+    },
+    {
+      "start_ms": 21600,
+      "end_ms": 22560,
+      "label": "Slam",
+      "score": 0.013461966067552567
+    },
+    {
+      "start_ms": 22080,
+      "end_ms": 23040,
+      "label": "Slam",
+      "score": 0.005540110636502504
+    },
+    {
+      "start_ms": 22560,
+      "end_ms": 23520,
+      "label": "Slam",
+      "score": 0.026867249980568886
+    },
+    {
+      "start_ms": 23040,
+      "end_ms": 24000,
+      "label": "Slam",
+      "score": 0.09324094653129578
+    },
+    {
+      "start_ms": 23520,
+      "end_ms": 24480,
+      "label": "Slam",
+      "score": 0.11628208309412003
+    },
+    {
+      "start_ms": 24000,
+      "end_ms": 24960,
+      "label": "Slam",
+      "score": 0.006966329645365477
+    },
+    {
+      "start_ms": 24480,
+      "end_ms": 25440,
+      "label": "Slam",
+      "score": 0.03242752328515053
+    },
+    {
+      "start_ms": 24960,
+      "end_ms": 25920,
+      "label": "Slap, smack",
+      "score": 0.006618314888328314
+    },
+    {
+      "start_ms": 25440,
+      "end_ms": 26400,
+      "label": "Slap, smack",
+      "score": 0.0009013329399749637
+    },
+    {
+      "start_ms": 25920,
+      "end_ms": 26880,
+      "label": "Slam",
+      "score": 0.00956000853329897
+    },
+    {
+      "start_ms": 26400,
+      "end_ms": 27360,
+      "label": "Slam",
+      "score": 0.001540643279440701
+    },
+    {
+      "start_ms": 26880,
+      "end_ms": 27840,
+      "label": "Slam",
+      "score": 0.004689961671829224
+    },
+    {
+      "start_ms": 27360,
+      "end_ms": 28320,
+      "label": "Slam",
+      "score": 0.0005677522858604789
+    },
+    {
+      "start_ms": 27840,
+      "end_ms": 28800,
+      "label": "Slam",
+      "score": 0.020203599706292152
+    },
+    {
+      "start_ms": 28320,
+      "end_ms": 29280,
+      "label": "Slam",
+      "score": 0.3872165083885193
+    },
+    {
+      "start_ms": 28800,
+      "end_ms": 29760,
+      "label": "Slam",
+      "score": 0.008489137515425682
+    },
+    {
+      "start_ms": 29280,
+      "end_ms": 30240,
+      "label": "Shout",
+      "score": 0.0029042824171483517
+    },
+    {
+      "start_ms": 29760,
+      "end_ms": 30720,
+      "label": "Shout",
+      "score": 0.00022853586415294558
+    },
+    {
+      "start_ms": 30240,
+      "end_ms": 31200,
+      "label": "Slam",
+      "score": 0.06061604991555214
+    },
+    {
+      "start_ms": 30720,
+      "end_ms": 31680,
+      "label": "Slam",
+      "score": 0.005177636630833149
+    },
+    {
+      "start_ms": 31200,
+      "end_ms": 32160,
+      "label": "Slam",
+      "score": 0.03583335876464844
+    },
+    {
+      "start_ms": 31680,
+      "end_ms": 32640,
+      "label": "Slam",
+      "score": 0.5154677033424377
+    },
+    {
+      "start_ms": 32160,
+      "end_ms": 33120,
+      "label": "Slam",
+      "score": 0.16129031777381897
+    },
+    {
+      "start_ms": 32640,
+      "end_ms": 33600,
+      "label": "Slam",
+      "score": 0.05671682208776474
+    },
+    {
+      "start_ms": 33120,
+      "end_ms": 34080,
+      "label": "Slam",
+      "score": 0.0022137644700706005
+    },
+    {
+      "start_ms": 33600,
+      "end_ms": 34560,
+      "label": "Slam",
+      "score": 0.0004571900353766978
+    },
+    {
+      "start_ms": 34080,
+      "end_ms": 35040,
+      "label": "Screaming",
+      "score": 0.003221534425392747
+    },
+    {
+      "start_ms": 34560,
+      "end_ms": 35520,
+      "label": "Slam",
+      "score": 0.0006602787761949003
+    },
+    {
+      "start_ms": 35040,
+      "end_ms": 36000,
+      "label": "Slap, smack",
+      "score": 0.0008838914218358696
+    },
+    {
+      "start_ms": 35520,
+      "end_ms": 36480,
+      "label": "Shout",
+      "score": 0.012128128670156002
+    },
+    {
+      "start_ms": 36000,
+      "end_ms": 36960,
+      "label": "Slam",
+      "score": 0.0024535509292036295
+    },
+    {
+      "start_ms": 36480,
+      "end_ms": 37440,
+      "label": "Screaming",
+      "score": 0.0038358403835445642
+    },
+    {
+      "start_ms": 36960,
+      "end_ms": 37920,
+      "label": "Slam",
+      "score": 0.024497004225850105
+    },
+    {
+      "start_ms": 37440,
+      "end_ms": 38400,
+      "label": "Slam",
+      "score": 0.07854409515857697
+    },
+    {
+      "start_ms": 37920,
+      "end_ms": 38880,
+      "label": "Slam",
+      "score": 0.4403546154499054
+    },
+    {
+      "start_ms": 38400,
+      "end_ms": 39360,
+      "label": "Slam",
+      "score": 0.035837121307849884
+    },
+    {
+      "start_ms": 38880,
+      "end_ms": 39840,
+      "label": "Slam",
+      "score": 0.0016506488900631666
+    },
+    {
+      "start_ms": 39360,
+      "end_ms": 40320,
+      "label": "Slam",
+      "score": 0.03931713476777077
+    },
+    {
+      "start_ms": 39840,
+      "end_ms": 40800,
+      "label": "Slam",
+      "score": 0.02121245115995407
+    },
+    {
+      "start_ms": 40320,
+      "end_ms": 41280,
+      "label": "Slam",
+      "score": 0.009447457268834114
+    },
+    {
+      "start_ms": 40800,
+      "end_ms": 41760,
+      "label": "Slam",
+      "score": 0.4119003117084503
+    },
+    {
+      "start_ms": 41280,
+      "end_ms": 42240,
+      "label": "Slam",
+      "score": 0.0845823809504509
+    },
+    {
+      "start_ms": 41760,
+      "end_ms": 42720,
+      "label": "Slam",
+      "score": 0.1661006063222885
+    },
+    {
+      "start_ms": 42240,
+      "end_ms": 43200,
+      "label": "Slam",
+      "score": 0.0003064025077037513
+    },
+    {
+      "start_ms": 42720,
+      "end_ms": 43680,
+      "label": "Slam",
+      "score": 0.04093566909432411
+    },
+    {
+      "start_ms": 43200,
+      "end_ms": 44160,
+      "label": "Slam",
+      "score": 0.2600165009498596
+    },
+    {
+      "start_ms": 43680,
+      "end_ms": 44640,
+      "label": "Slam",
+      "score": 0.0008086604066193104
+    },
+    {
+      "start_ms": 44160,
+      "end_ms": 45120,
+      "label": "Slam",
+      "score": 0.003947663586586714
+    },
+    {
+      "start_ms": 44640,
+      "end_ms": 45600,
+      "label": "Shout",
+      "score": 0.054542720317840576
+    },
+    {
+      "start_ms": 45120,
+      "end_ms": 46080,
+      "label": "Shout",
+      "score": 0.0030679707415401936
+    },
+    {
+      "start_ms": 45600,
+      "end_ms": 46560,
+      "label": "Slap, smack",
+      "score": 0.04419485107064247
+    },
+    {
+      "start_ms": 46080,
+      "end_ms": 47040,
+      "label": "Slam",
+      "score": 0.0017630246002227068
+    },
+    {
+      "start_ms": 46560,
+      "end_ms": 47520,
+      "label": "Slam",
+      "score": 0.0019767482299357653
+    },
+    {
+      "start_ms": 47040,
+      "end_ms": 48000,
+      "label": "Slam",
+      "score": 4.546371565083973e-05
+    },
+    {
+      "start_ms": 47520,
+      "end_ms": 48480,
+      "label": "Slam",
+      "score": 0.0003833034716080874
+    },
+    {
+      "start_ms": 48000,
+      "end_ms": 48960,
+      "label": "Slam",
+      "score": 0.002648303983733058
+    },
+    {
+      "start_ms": 48480,
+      "end_ms": 49440,
+      "label": "Slam",
+      "score": 0.00016253060312010348
+    },
+    {
+      "start_ms": 48960,
+      "end_ms": 49920,
+      "label": "Shout",
+      "score": 4.4639968109549955e-05
+    },
+    {
+      "start_ms": 49440,
+      "end_ms": 50400,
+      "label": "Shout",
+      "score": 8.118650293909013e-05
+    },
+    {
+      "start_ms": 49920,
+      "end_ms": 50880,
+      "label": "Shout",
+      "score": 4.60200899397023e-05
+    },
+    {
+      "start_ms": 50400,
+      "end_ms": 51360,
+      "label": "Shout",
+      "score": 1.8604190699988976e-05
+    },
+    {
+      "start_ms": 50880,
+      "end_ms": 51840,
+      "label": "Slam",
+      "score": 4.969017936673481e-06
+    },
+    {
+      "start_ms": 51360,
+      "end_ms": 52320,
+      "label": "Shout",
+      "score": 0.0002005145070143044
+    },
+    {
+      "start_ms": 51840,
+      "end_ms": 52800,
+      "label": "Shout",
+      "score": 0.006257238332182169
+    },
+    {
+      "start_ms": 52320,
+      "end_ms": 53280,
+      "label": "Shout",
+      "score": 0.0006504151388071477
+    },
+    {
+      "start_ms": 52800,
+      "end_ms": 53760,
+      "label": "Slam",
+      "score": 0.00031450120150111616
+    },
+    {
+      "start_ms": 53280,
+      "end_ms": 54240,
+      "label": "Shout",
+      "score": 0.00019564684771467
+    },
+    {
+      "start_ms": 53760,
+      "end_ms": 54720,
+      "label": "Shout",
+      "score": 0.0010152675677090883
+    },
+    {
+      "start_ms": 54240,
+      "end_ms": 55200,
+      "label": "Screaming",
+      "score": 0.00021813616331201047
+    },
+    {
+      "start_ms": 54720,
+      "end_ms": 55680,
+      "label": "Slap, smack",
+      "score": 6.777929229428992e-05
+    },
+    {
+      "start_ms": 55200,
+      "end_ms": 56160,
+      "label": "Shout",
+      "score": 6.196736649144441e-05
+    },
+    {
+      "start_ms": 55680,
+      "end_ms": 56640,
+      "label": "Shout",
+      "score": 9.366860467707738e-05
+    },
+    {
+      "start_ms": 56160,
+      "end_ms": 57120,
+      "label": "Shout",
+      "score": 7.710387581028044e-05
+    },
+    {
+      "start_ms": 56640,
+      "end_ms": 57600,
+      "label": "Shout",
+      "score": 0.0002459064999129623
+    },
+    {
+      "start_ms": 57120,
+      "end_ms": 58080,
+      "label": "Slap, smack",
+      "score": 0.00314712175168097
+    },
+    {
+      "start_ms": 57600,
+      "end_ms": 58560,
+      "label": "Shout",
+      "score": 7.961634400999174e-05
+    },
+    {
+      "start_ms": 58080,
+      "end_ms": 59040,
+      "label": "Shout",
+      "score": 2.1140023818588816e-05
+    },
+    {
+      "start_ms": 58560,
+      "end_ms": 59520,
+      "label": "Shout",
+      "score": 0.00022899042232893407
+    },
+    {
+      "start_ms": 59040,
+      "end_ms": 60000,
+      "label": "Shout",
+      "score": 0.0005729937693104148
+    },
+    {
+      "start_ms": 59520,
+      "end_ms": 60480,
+      "label": "Slap, smack",
+      "score": 0.0006194179295562208
+    },
+    {
+      "start_ms": 60000,
+      "end_ms": 60960,
+      "label": "Slap, smack",
+      "score": 0.000515060790348798
+    },
+    {
+      "start_ms": 60480,
+      "end_ms": 61440,
+      "label": "Shout",
+      "score": 0.00015221508510876447
+    },
+    {
+      "start_ms": 60960,
+      "end_ms": 61920,
+      "label": "Slam",
+      "score": 6.536558066727594e-05
+    },
+    {
+      "start_ms": 61440,
+      "end_ms": 62400,
+      "label": "Shout",
+      "score": 3.259802906541154e-05
+    },
+    {
+      "start_ms": 61920,
+      "end_ms": 62880,
+      "label": "Slam",
+      "score": 1.916311521199532e-05
+    },
+    {
+      "start_ms": 62400,
+      "end_ms": 63360,
+      "label": "Slam",
+      "score": 0.004280831664800644
+    },
+    {
+      "start_ms": 62880,
+      "end_ms": 63840,
+      "label": "Slam",
+      "score": 6.754063360858709e-05
+    },
+    {
+      "start_ms": 63360,
+      "end_ms": 64320,
+      "label": "Shout",
+      "score": 9.601294004824013e-05
+    },
+    {
+      "start_ms": 63840,
+      "end_ms": 64800,
+      "label": "Shout",
+      "score": 0.0004428595711942762
+    },
+    {
+      "start_ms": 64320,
+      "end_ms": 65280,
+      "label": "Shout",
+      "score": 9.647832484915853e-05
+    },
+    {
+      "start_ms": 64800,
+      "end_ms": 65760,
+      "label": "Shout",
+      "score": 2.5974617528845556e-05
+    },
+    {
+      "start_ms": 65280,
+      "end_ms": 66240,
+      "label": "Shout",
+      "score": 0.0006405420717783272
+    },
+    {
+      "start_ms": 65760,
+      "end_ms": 66720,
+      "label": "Shout",
+      "score": 0.00026186954346485436
+    },
+    {
+      "start_ms": 66240,
+      "end_ms": 67200,
+      "label": "Shout",
+      "score": 0.0064179664477705956
+    },
+    {
+      "start_ms": 66720,
+      "end_ms": 67680,
+      "label": "Shout",
+      "score": 0.00013500824570655823
+    },
+    {
+      "start_ms": 67200,
+      "end_ms": 68160,
+      "label": "Slam",
+      "score": 0.00011343054939061403
+    },
+    {
+      "start_ms": 67680,
+      "end_ms": 68640,
+      "label": "Shout",
+      "score": 0.00015177838213276118
+    },
+    {
+      "start_ms": 68160,
+      "end_ms": 69120,
+      "label": "Slam",
+      "score": 2.2619524315814488e-06
+    },
+    {
+      "start_ms": 68640,
+      "end_ms": 69600,
+      "label": "Shout",
+      "score": 3.052693136851303e-05
+    },
+    {
+      "start_ms": 69120,
+      "end_ms": 70080,
+      "label": "Slam",
+      "score": 6.007405318086967e-05
+    },
+    {
+      "start_ms": 69600,
+      "end_ms": 70560,
+      "label": "Slam",
+      "score": 0.000860396190546453
+    },
+    {
+      "start_ms": 70080,
+      "end_ms": 71040,
+      "label": "Slam",
+      "score": 4.02695732191205e-05
+    },
+    {
+      "start_ms": 70560,
+      "end_ms": 71520,
+      "label": "Slam",
+      "score": 3.721484245033935e-05
+    },
+    {
+      "start_ms": 71040,
+      "end_ms": 72000,
+      "label": "Shout",
+      "score": 2.934625911166222e-07
+    },
+    {
+      "start_ms": 71520,
+      "end_ms": 72480,
+      "label": "Slam",
+      "score": 2.6129575417144224e-05
+    },
+    {
+      "start_ms": 72000,
+      "end_ms": 72960,
+      "label": "Slam",
+      "score": 0.0003462113090790808
+    },
+    {
+      "start_ms": 72480,
+      "end_ms": 73440,
+      "label": "Screaming",
+      "score": 0.00029828358674421906
+    },
+    {
+      "start_ms": 72960,
+      "end_ms": 73920,
+      "label": "Slam",
+      "score": 4.5567059714812785e-05
+    },
+    {
+      "start_ms": 73440,
+      "end_ms": 74400,
+      "label": "Shout",
+      "score": 3.324720864839037e-06
+    },
+    {
+      "start_ms": 73920,
+      "end_ms": 74880,
+      "label": "Slap, smack",
+      "score": 0.00011296261800453067
+    },
+    {
+      "start_ms": 74400,
+      "end_ms": 75360,
+      "label": "Shout",
+      "score": 0.00011567147157620639
+    },
+    {
+      "start_ms": 74880,
+      "end_ms": 75840,
+      "label": "Shout",
+      "score": 7.321048906305805e-05
+    },
+    {
+      "start_ms": 75360,
+      "end_ms": 76320,
+      "label": "Shout",
+      "score": 0.00027645291993394494
+    },
+    {
+      "start_ms": 75840,
+      "end_ms": 76800,
+      "label": "Shout",
+      "score": 0.0007466671522706747
+    },
+    {
+      "start_ms": 76320,
+      "end_ms": 77280,
+      "label": "Shout",
+      "score": 0.00017283500346820801
+    },
+    {
+      "start_ms": 76800,
+      "end_ms": 77760,
+      "label": "Shout",
+      "score": 1.2539772797026671e-05
+    },
+    {
+      "start_ms": 77280,
+      "end_ms": 78240,
+      "label": "Shout",
+      "score": 0.0003828326007351279
+    },
+    {
+      "start_ms": 77760,
+      "end_ms": 78720,
+      "label": "Shout",
+      "score": 0.00047780212480574846
+    },
+    {
+      "start_ms": 78240,
+      "end_ms": 79200,
+      "label": "Slap, smack",
+      "score": 0.00023883618996478617
+    },
+    {
+      "start_ms": 78720,
+      "end_ms": 79680,
+      "label": "Shout",
+      "score": 3.0330538720590994e-05
+    },
+    {
+      "start_ms": 79200,
+      "end_ms": 80160,
+      "label": "Slap, smack",
+      "score": 0.0011705455835908651
+    },
+    {
+      "start_ms": 79680,
+      "end_ms": 80640,
+      "label": "Slap, smack",
+      "score": 0.0023528276942670345
+    },
+    {
+      "start_ms": 80160,
+      "end_ms": 81120,
+      "label": "Shout",
+      "score": 8.156720468832646e-06
+    },
+    {
+      "start_ms": 80640,
+      "end_ms": 81600,
+      "label": "Slam",
+      "score": 2.7731679438147694e-05
+    },
+    {
+      "start_ms": 81120,
+      "end_ms": 82080,
+      "label": "Shout",
+      "score": 0.00011590510985115543
+    },
+    {
+      "start_ms": 81600,
+      "end_ms": 82560,
+      "label": "Shout",
+      "score": 7.933332199172582e-06
+    },
+    {
+      "start_ms": 82080,
+      "end_ms": 83040,
+      "label": "Shout",
+      "score": 0.00013458998000714928
+    },
+    {
+      "start_ms": 82560,
+      "end_ms": 83520,
+      "label": "Shout",
+      "score": 2.6848261768464e-05
+    },
+    {
+      "start_ms": 83040,
+      "end_ms": 84000,
+      "label": "Slam",
+      "score": 0.0002133618254447356
+    },
+    {
+      "start_ms": 83520,
+      "end_ms": 84480,
+      "label": "Shout",
+      "score": 5.531642455025576e-05
+    },
+    {
+      "start_ms": 84000,
+      "end_ms": 84960,
+      "label": "Shout",
+      "score": 2.2536758024216397e-06
+    },
+    {
+      "start_ms": 84480,
+      "end_ms": 85440,
+      "label": "Shout",
+      "score": 3.334533903398551e-05
+    },
+    {
+      "start_ms": 84960,
+      "end_ms": 85920,
+      "label": "Shout",
+      "score": 5.406159289123025e-07
+    },
+    {
+      "start_ms": 85440,
+      "end_ms": 86400,
+      "label": "Shout",
+      "score": 1.7920355048772763e-06
+    },
+    {
+      "start_ms": 85920,
+      "end_ms": 86880,
+      "label": "Slam",
+      "score": 1.0477342584636062e-05
+    },
+    {
+      "start_ms": 86400,
+      "end_ms": 87360,
+      "label": "Shout",
+      "score": 6.829405901953578e-05
+    },
+    {
+      "start_ms": 86880,
+      "end_ms": 87840,
+      "label": "Shout",
+      "score": 1.882676951936446e-05
+    },
+    {
+      "start_ms": 87360,
+      "end_ms": 88320,
+      "label": "Shout",
+      "score": 9.147182936430909e-06
+    },
+    {
+      "start_ms": 87840,
+      "end_ms": 88800,
+      "label": "Shout",
+      "score": 3.389412540855119e-06
+    },
+    {
+      "start_ms": 88320,
+      "end_ms": 89280,
+      "label": "Slam",
+      "score": 0.00013247420429252088
+    },
+    {
+      "start_ms": 88800,
+      "end_ms": 89760,
+      "label": "Shout",
+      "score": 7.849116082070395e-05
+    },
+    {
+      "start_ms": 89280,
+      "end_ms": 90240,
+      "label": "Shout",
+      "score": 7.979793736012653e-05
+    },
+    {
+      "start_ms": 89760,
+      "end_ms": 90720,
+      "label": "Slam",
+      "score": 4.480975621845573e-05
+    },
+    {
+      "start_ms": 90240,
+      "end_ms": 91200,
+      "label": "Slam",
+      "score": 0.0001700610009720549
+    },
+    {
+      "start_ms": 90720,
+      "end_ms": 91680,
+      "label": "Shout",
+      "score": 2.0766068701050244e-05
+    },
+    {
+      "start_ms": 91200,
+      "end_ms": 92160,
+      "label": "Shout",
+      "score": 4.565600829664618e-05
+    },
+    {
+      "start_ms": 91680,
+      "end_ms": 92640,
+      "label": "Shout",
+      "score": 5.7653738622320816e-05
+    },
+    {
+      "start_ms": 92160,
+      "end_ms": 93120,
+      "label": "Slam",
+      "score": 0.00025136335170827806
+    },
+    {
+      "start_ms": 92640,
+      "end_ms": 93600,
+      "label": "Shout",
+      "score": 5.6421053159283474e-05
+    },
+    {
+      "start_ms": 93120,
+      "end_ms": 94080,
+      "label": "Shout",
+      "score": 0.0005422760732471943
+    },
+    {
+      "start_ms": 93600,
+      "end_ms": 94560,
+      "label": "Slam",
+      "score": 0.00024999765446409583
+    },
+    {
+      "start_ms": 94080,
+      "end_ms": 95040,
+      "label": "Shout",
+      "score": 1.377225635224022e-05
+    },
+    {
+      "start_ms": 94560,
+      "end_ms": 95520,
+      "label": "Slam",
+      "score": 3.968590317526832e-05
+    },
+    {
+      "start_ms": 95040,
+      "end_ms": 96000,
+      "label": "Shout",
+      "score": 1.962388887477573e-05
+    },
+    {
+      "start_ms": 95520,
+      "end_ms": 96480,
+      "label": "Slam",
+      "score": 7.604051643284038e-05
+    },
+    {
+      "start_ms": 96000,
+      "end_ms": 96960,
+      "label": "Shout",
+      "score": 0.00012017325934721157
+    },
+    {
+      "start_ms": 96480,
+      "end_ms": 97440,
+      "label": "Shout",
+      "score": 0.0001551446912344545
+    },
+    {
+      "start_ms": 96960,
+      "end_ms": 97920,
+      "label": "Shout",
+      "score": 1.6264271835098043e-05
+    },
+    {
+      "start_ms": 97440,
+      "end_ms": 98400,
+      "label": "Shout",
+      "score": 0.0024825125001370907
+    },
+    {
+      "start_ms": 97920,
+      "end_ms": 98880,
+      "label": "Shout",
+      "score": 1.0451675734657329e-05
+    },
+    {
+      "start_ms": 98400,
+      "end_ms": 99360,
+      "label": "Slam",
+      "score": 0.00027364419656805694
+    },
+    {
+      "start_ms": 98880,
+      "end_ms": 99840,
+      "label": "Slam",
+      "score": 0.011954543180763721
+    },
+    {
+      "start_ms": 99360,
+      "end_ms": 100320,
+      "label": "Slam",
+      "score": 0.00047700904542580247
+    },
+    {
+      "start_ms": 99840,
+      "end_ms": 100800,
+      "label": "Shout",
+      "score": 0.0007153181359171867
+    },
+    {
+      "start_ms": 100320,
+      "end_ms": 101280,
+      "label": "Shout",
+      "score": 0.0024271735455840826
+    },
+    {
+      "start_ms": 100800,
+      "end_ms": 101760,
+      "label": "Shout",
+      "score": 1.57369468070101e-05
+    },
+    {
+      "start_ms": 101280,
+      "end_ms": 102240,
+      "label": "Shout",
+      "score": 0.0003116361331194639
+    },
+    {
+      "start_ms": 101760,
+      "end_ms": 102720,
+      "label": "Shout",
+      "score": 0.0007752154488116503
+    },
+    {
+      "start_ms": 102240,
+      "end_ms": 103200,
+      "label": "Slam",
+      "score": 4.753558459924534e-05
+    },
+    {
+      "start_ms": 102720,
+      "end_ms": 103680,
+      "label": "Shout",
+      "score": 6.0010906963725574e-06
+    },
+    {
+      "start_ms": 103200,
+      "end_ms": 104160,
+      "label": "Slap, smack",
+      "score": 0.0011030843015760183
+    },
+    {
+      "start_ms": 103680,
+      "end_ms": 104640,
+      "label": "Slap, smack",
+      "score": 0.02545245550572872
+    },
+    {
+      "start_ms": 104160,
+      "end_ms": 105120,
+      "label": "Shout",
+      "score": 0.0004476797766983509
+    },
+    {
+      "start_ms": 104640,
+      "end_ms": 105600,
+      "label": "Slam",
+      "score": 0.000886175490450114
+    },
+    {
+      "start_ms": 105120,
+      "end_ms": 106080,
+      "label": "Shout",
+      "score": 1.289653965841353e-07
+    },
+    {
+      "start_ms": 105600,
+      "end_ms": 106560,
+      "label": "Shout",
+      "score": 3.54781697353701e-08
+    },
+    {
+      "start_ms": 106080,
+      "end_ms": 107040,
+      "label": "Screaming",
+      "score": 0.00339012173935771
+    },
+    {
+      "start_ms": 106560,
+      "end_ms": 107520,
+      "label": "Shout",
+      "score": 2.3005561899935856e-07
+    },
+    {
+      "start_ms": 107040,
+      "end_ms": 108000,
+      "label": "Shout",
+      "score": 8.191557571990415e-05
+    },
+    {
+      "start_ms": 107520,
+      "end_ms": 108480,
+      "label": "Slam",
+      "score": 0.005086514167487621
+    },
+    {
+      "start_ms": 108000,
+      "end_ms": 108960,
+      "label": "Slam",
+      "score": 0.010085401125252247
+    },
+    {
+      "start_ms": 108480,
+      "end_ms": 109440,
+      "label": "Slam",
+      "score": 0.0007875742739997804
+    },
+    {
+      "start_ms": 108960,
+      "end_ms": 109920,
+      "label": "Slam",
+      "score": 0.004951352719217539
+    },
+    {
+      "start_ms": 109440,
+      "end_ms": 110400,
+      "label": "Shout",
+      "score": 6.992661656113341e-05
+    },
+    {
+      "start_ms": 109920,
+      "end_ms": 110880,
+      "label": "Slam",
+      "score": 0.0011983737349510193
+    },
+    {
+      "start_ms": 110400,
+      "end_ms": 111360,
+      "label": "Slam",
+      "score": 0.14770936965942383
+    },
+    {
+      "start_ms": 110880,
+      "end_ms": 111840,
+      "label": "Shout",
+      "score": 0.00025833622203208506
+    },
+    {
+      "start_ms": 111360,
+      "end_ms": 112320,
+      "label": "Shout",
+      "score": 0.0010485593229532242
+    },
+    {
+      "start_ms": 111840,
+      "end_ms": 112800,
+      "label": "Shout",
+      "score": 0.0013830409152433276
+    },
+    {
+      "start_ms": 112320,
+      "end_ms": 113280,
+      "label": "Slam",
+      "score": 0.002085474319756031
+    },
+    {
+      "start_ms": 112800,
+      "end_ms": 113760,
+      "label": "Slam",
+      "score": 0.00811663269996643
+    },
+    {
+      "start_ms": 113280,
+      "end_ms": 114240,
+      "label": "Slam",
+      "score": 0.018646417185664177
+    },
+    {
+      "start_ms": 113760,
+      "end_ms": 114720,
+      "label": "Slam",
+      "score": 5.712660276913084e-05
+    },
+    {
+      "start_ms": 114240,
+      "end_ms": 115200,
+      "label": "Shout",
+      "score": 0.000322226231219247
+    },
+    {
+      "start_ms": 114720,
+      "end_ms": 115680,
+      "label": "Slam",
+      "score": 0.006767007522284985
+    },
+    {
+      "start_ms": 115200,
+      "end_ms": 116160,
+      "label": "Slam",
+      "score": 0.05140235275030136
+    },
+    {
+      "start_ms": 115680,
+      "end_ms": 116640,
+      "label": "Slam",
+      "score": 0.019615203142166138
+    },
+    {
+      "start_ms": 116160,
+      "end_ms": 117120,
+      "label": "Slam",
+      "score": 0.039370376616716385
+    },
+    {
+      "start_ms": 116640,
+      "end_ms": 117600,
+      "label": "Slam",
+      "score": 0.0075016263872385025
+    },
+    {
+      "start_ms": 117120,
+      "end_ms": 118080,
+      "label": "Slam",
+      "score": 0.06870351731777191
+    },
+    {
+      "start_ms": 117600,
+      "end_ms": 118560,
+      "label": "Slam",
+      "score": 0.011347264051437378
+    },
+    {
+      "start_ms": 118080,
+      "end_ms": 119040,
+      "label": "Slam",
+      "score": 0.10293037444353104
+    },
+    {
+      "start_ms": 118560,
+      "end_ms": 119520,
+      "label": "Slam",
+      "score": 0.04653822258114815
+    },
+    {
+      "start_ms": 119040,
+      "end_ms": 120000,
+      "label": "Slam",
+      "score": 0.055762216448783875
+    },
+    {
+      "start_ms": 119520,
+      "end_ms": 120480,
+      "label": "Slap, smack",
+      "score": 0.005062843207269907
+    },
+    {
+      "start_ms": 120000,
+      "end_ms": 120960,
+      "label": "Slap, smack",
+      "score": 0.02243392914533615
+    },
+    {
+      "start_ms": 120480,
+      "end_ms": 121440,
+      "label": "Slam",
+      "score": 0.08340603858232498
+    },
+    {
+      "start_ms": 120960,
+      "end_ms": 121920,
+      "label": "Slam",
+      "score": 0.006559534929692745
+    },
+    {
+      "start_ms": 121440,
+      "end_ms": 122400,
+      "label": "Slam",
+      "score": 0.013804773800075054
+    },
+    {
+      "start_ms": 121920,
+      "end_ms": 122880,
+      "label": "Slam",
+      "score": 0.0033324980176985264
+    },
+    {
+      "start_ms": 122400,
+      "end_ms": 123360,
+      "label": "Slam",
+      "score": 0.013280657120049
+    },
+    {
+      "start_ms": 122880,
+      "end_ms": 123840,
+      "label": "Slam",
+      "score": 0.03554029017686844
+    },
+    {
+      "start_ms": 123360,
+      "end_ms": 124320,
+      "label": "Slam",
+      "score": 0.0024074430111795664
+    },
+    {
+      "start_ms": 123840,
+      "end_ms": 124800,
+      "label": "Slam",
+      "score": 0.2842073142528534
+    },
+    {
+      "start_ms": 124320,
+      "end_ms": 125280,
+      "label": "Slam",
+      "score": 0.013618847355246544
+    },
+    {
+      "start_ms": 124800,
+      "end_ms": 125760,
+      "label": "Shout",
+      "score": 0.005504627712070942
+    },
+    {
+      "start_ms": 125280,
+      "end_ms": 126240,
+      "label": "Slam",
+      "score": 0.17253386974334717
+    },
+    {
+      "start_ms": 125760,
+      "end_ms": 126720,
+      "label": "Slam",
+      "score": 0.14374415576457977
+    },
+    {
+      "start_ms": 126240,
+      "end_ms": 127200,
+      "label": "Slam",
+      "score": 0.0025845509953796864
+    },
+    {
+      "start_ms": 126720,
+      "end_ms": 127680,
+      "label": "Slam",
+      "score": 0.006376815028488636
+    },
+    {
+      "start_ms": 127200,
+      "end_ms": 128160,
+      "label": "Slam",
+      "score": 0.02539759688079357
+    },
+    {
+      "start_ms": 127680,
+      "end_ms": 128640,
+      "label": "Slam",
+      "score": 0.003068930469453335
+    },
+    {
+      "start_ms": 128160,
+      "end_ms": 129120,
+      "label": "Slam",
+      "score": 0.3089863657951355
+    },
+    {
+      "start_ms": 128640,
+      "end_ms": 129600,
+      "label": "Slam",
+      "score": 0.044747017323970795
+    },
+    {
+      "start_ms": 129120,
+      "end_ms": 130080,
+      "label": "Slam",
+      "score": 0.01787358894944191
+    },
+    {
+      "start_ms": 129600,
+      "end_ms": 130560,
+      "label": "Slam",
+      "score": 0.03829721733927727
+    },
+    {
+      "start_ms": 130080,
+      "end_ms": 131040,
+      "label": "Shout",
+      "score": 8.677855657879263e-05
+    },
+    {
+      "start_ms": 130560,
+      "end_ms": 131520,
+      "label": "Slap, smack",
+      "score": 0.0001842839556047693
+    },
+    {
+      "start_ms": 131040,
+      "end_ms": 132000,
+      "label": "Slam",
+      "score": 0.00032336372532881796
+    },
+    {
+      "start_ms": 131520,
+      "end_ms": 132480,
+      "label": "Slap, smack",
+      "score": 0.000223685143282637
+    },
+    {
+      "start_ms": 132000,
+      "end_ms": 132960,
+      "label": "Slap, smack",
+      "score": 0.016689341515302658
+    },
+    {
+      "start_ms": 132480,
+      "end_ms": 133440,
+      "label": "Slam",
+      "score": 4.000234639534028e-06
+    },
+    {
+      "start_ms": 132960,
+      "end_ms": 133920,
+      "label": "Slam",
+      "score": 0.003575489856302738
+    },
+    {
+      "start_ms": 133440,
+      "end_ms": 134400,
+      "label": "Slam",
+      "score": 0.0046861786395311356
+    },
+    {
+      "start_ms": 133920,
+      "end_ms": 134880,
+      "label": "Shout",
+      "score": 0.00011949346662731841
+    },
+    {
+      "start_ms": 134400,
+      "end_ms": 135360,
+      "label": "Shout",
+      "score": 9.074197441805154e-05
+    },
+    {
+      "start_ms": 134880,
+      "end_ms": 135840,
+      "label": "Slam",
+      "score": 0.0011171040823683143
+    },
+    {
+      "start_ms": 135360,
+      "end_ms": 136320,
+      "label": "Shout",
+      "score": 7.360460585914552e-06
+    },
+    {
+      "start_ms": 135840,
+      "end_ms": 136800,
+      "label": "Shout",
+      "score": 2.2893182176630944e-05
+    },
+    {
+      "start_ms": 136320,
+      "end_ms": 137280,
+      "label": "Shout",
+      "score": 0.0004996705101802945
+    },
+    {
+      "start_ms": 136800,
+      "end_ms": 137760,
+      "label": "Shout",
+      "score": 0.001475056167691946
+    },
+    {
+      "start_ms": 137280,
+      "end_ms": 138240,
+      "label": "Shout",
+      "score": 0.00014880245726089925
+    },
+    {
+      "start_ms": 137760,
+      "end_ms": 138720,
+      "label": "Shout",
+      "score": 0.0008120863931253552
+    },
+    {
+      "start_ms": 138240,
+      "end_ms": 139200,
+      "label": "Shout",
+      "score": 0.00020676500571426004
+    },
+    {
+      "start_ms": 138720,
+      "end_ms": 139680,
+      "label": "Shout",
+      "score": 0.00012392672942951322
+    },
+    {
+      "start_ms": 139200,
+      "end_ms": 140160,
+      "label": "Shout",
+      "score": 3.7535403407673584e-06
+    },
+    {
+      "start_ms": 139680,
+      "end_ms": 140640,
+      "label": "Slam",
+      "score": 0.0023299348540604115
+    },
+    {
+      "start_ms": 140160,
+      "end_ms": 141120,
+      "label": "Slam",
+      "score": 0.001002289354801178
+    },
+    {
+      "start_ms": 140640,
+      "end_ms": 141600,
+      "label": "Slam",
+      "score": 0.05776422470808029
+    },
+    {
+      "start_ms": 141120,
+      "end_ms": 142080,
+      "label": "Shout",
+      "score": 0.019912000745534897
+    },
+    {
+      "start_ms": 141600,
+      "end_ms": 142560,
+      "label": "Slam",
+      "score": 0.003934852313250303
+    },
+    {
+      "start_ms": 142080,
+      "end_ms": 143040,
+      "label": "Slam",
+      "score": 0.27828070521354675
+    },
+    {
+      "start_ms": 142560,
+      "end_ms": 143520,
+      "label": "Slam",
+      "score": 0.005656805820763111
+    },
+    {
+      "start_ms": 143040,
+      "end_ms": 144000,
+      "label": "Slam",
+      "score": 0.00482796598225832
+    },
+    {
+      "start_ms": 143520,
+      "end_ms": 144480,
+      "label": "Slam",
+      "score": 0.2782476544380188
+    },
+    {
+      "start_ms": 144000,
+      "end_ms": 144960,
+      "label": "Shout",
+      "score": 0.002312260214239359
+    },
+    {
+      "start_ms": 144480,
+      "end_ms": 145440,
+      "label": "Slam",
+      "score": 0.008592348545789719
+    },
+    {
+      "start_ms": 144960,
+      "end_ms": 145920,
+      "label": "Slam",
+      "score": 0.03182455524802208
+    },
+    {
+      "start_ms": 145440,
+      "end_ms": 146400,
+      "label": "Slam",
+      "score": 0.016146942973136902
+    },
+    {
+      "start_ms": 145920,
+      "end_ms": 146880,
+      "label": "Slam",
+      "score": 0.0016771574737504125
+    },
+    {
+      "start_ms": 146400,
+      "end_ms": 147360,
+      "label": "Slam",
+      "score": 0.008635926060378551
+    },
+    {
+      "start_ms": 146880,
+      "end_ms": 147840,
+      "label": "Slam",
+      "score": 0.3337411880493164
+    },
+    {
+      "start_ms": 147360,
+      "end_ms": 148320,
+      "label": "Slam",
+      "score": 0.13115932047367096
+    },
+    {
+      "start_ms": 147840,
+      "end_ms": 148800,
+      "label": "Slam",
+      "score": 2.8189451768412255e-05
+    },
+    {
+      "start_ms": 148320,
+      "end_ms": 149280,
+      "label": "Slam",
+      "score": 0.5180343985557556
+    },
+    {
+      "start_ms": 148800,
+      "end_ms": 149760,
+      "label": "Slam",
+      "score": 0.2001258134841919
+    },
+    {
+      "start_ms": 149280,
+      "end_ms": 150240,
+      "label": "Slam",
+      "score": 0.017092367634177208
+    },
+    {
+      "start_ms": 149760,
+      "end_ms": 150720,
+      "label": "Slam",
+      "score": 0.010185902938246727
+    },
+    {
+      "start_ms": 150240,
+      "end_ms": 151200,
+      "label": "Slam",
+      "score": 0.1465776115655899
+    },
+    {
+      "start_ms": 150720,
+      "end_ms": 151680,
+      "label": "Slam",
+      "score": 0.6429077982902527
+    },
+    {
+      "start_ms": 151200,
+      "end_ms": 152160,
+      "label": "Slam",
+      "score": 0.09121072292327881
+    },
+    {
+      "start_ms": 151680,
+      "end_ms": 152640,
+      "label": "Slam",
+      "score": 0.21634337306022644
+    },
+    {
+      "start_ms": 152160,
+      "end_ms": 153120,
+      "label": "Slam",
+      "score": 0.03475136682391167
+    },
+    {
+      "start_ms": 152640,
+      "end_ms": 153600,
+      "label": "Shout",
+      "score": 0.0012576464796438813
+    },
+    {
+      "start_ms": 153120,
+      "end_ms": 154080,
+      "label": "Slam",
+      "score": 0.0031166132539510727
+    },
+    {
+      "start_ms": 153600,
+      "end_ms": 154560,
+      "label": "Slam",
+      "score": 0.024912172928452492
+    },
+    {
+      "start_ms": 154080,
+      "end_ms": 155040,
+      "label": "Slam",
+      "score": 0.10629282891750336
+    },
+    {
+      "start_ms": 154560,
+      "end_ms": 155520,
+      "label": "Slam",
+      "score": 0.16126112639904022
+    },
+    {
+      "start_ms": 155040,
+      "end_ms": 156000,
+      "label": "Slam",
+      "score": 0.022889139130711555
+    },
+    {
+      "start_ms": 155520,
+      "end_ms": 156480,
+      "label": "Slam",
+      "score": 0.0013429231476038694
+    },
+    {
+      "start_ms": 156000,
+      "end_ms": 156960,
+      "label": "Slam",
+      "score": 0.007417752407491207
+    },
+    {
+      "start_ms": 156480,
+      "end_ms": 157440,
+      "label": "Slam",
+      "score": 0.0009865514002740383
+    },
+    {
+      "start_ms": 156960,
+      "end_ms": 157920,
+      "label": "Slam",
+      "score": 0.013695350848138332
+    },
+    {
+      "start_ms": 157440,
+      "end_ms": 158400,
+      "label": "Slam",
+      "score": 0.004806774202734232
+    },
+    {
+      "start_ms": 157920,
+      "end_ms": 158880,
+      "label": "Slam",
+      "score": 0.026579927653074265
+    },
+    {
+      "start_ms": 158400,
+      "end_ms": 159360,
+      "label": "Slam",
+      "score": 0.038634177297353745
+    },
+    {
+      "start_ms": 158880,
+      "end_ms": 159840,
+      "label": "Slam",
+      "score": 0.020819419994950294
+    },
+    {
+      "start_ms": 159360,
+      "end_ms": 160320,
+      "label": "Slam",
+      "score": 0.027559226378798485
+    },
+    {
+      "start_ms": 159840,
+      "end_ms": 160800,
+      "label": "Slam",
+      "score": 0.011305950582027435
+    },
+    {
+      "start_ms": 160320,
+      "end_ms": 161280,
+      "label": "Slam",
+      "score": 0.00713563896715641
+    },
+    {
+      "start_ms": 160800,
+      "end_ms": 161760,
+      "label": "Slam",
+      "score": 0.006930984556674957
+    },
+    {
+      "start_ms": 161280,
+      "end_ms": 162240,
+      "label": "Slam",
+      "score": 0.0015156831359490752
+    },
+    {
+      "start_ms": 161760,
+      "end_ms": 162720,
+      "label": "Slam",
+      "score": 0.0005012304172851145
+    },
+    {
+      "start_ms": 162240,
+      "end_ms": 163200,
+      "label": "Shout",
+      "score": 0.0004707321641035378
+    },
+    {
+      "start_ms": 162720,
+      "end_ms": 163680,
+      "label": "Slam",
+      "score": 0.05747664347290993
+    },
+    {
+      "start_ms": 163200,
+      "end_ms": 164160,
+      "label": "Slam",
+      "score": 0.0014950495678931475
+    },
+    {
+      "start_ms": 163680,
+      "end_ms": 164640,
+      "label": "Slap, smack",
+      "score": 0.0027830859180539846
+    },
+    {
+      "start_ms": 164160,
+      "end_ms": 165120,
+      "label": "Slam",
+      "score": 0.000960482400842011
+    },
+    {
+      "start_ms": 164640,
+      "end_ms": 165600,
+      "label": "Slam",
+      "score": 0.00038885511457920074
+    },
+    {
+      "start_ms": 165120,
+      "end_ms": 166080,
+      "label": "Slam",
+      "score": 0.00031486994703300297
+    },
+    {
+      "start_ms": 165600,
+      "end_ms": 166560,
+      "label": "Shout",
+      "score": 0.00045878859236836433
+    },
+    {
+      "start_ms": 166080,
+      "end_ms": 167040,
+      "label": "Slam",
+      "score": 0.11380499601364136
+    },
+    {
+      "start_ms": 166560,
+      "end_ms": 167520,
+      "label": "Shout",
+      "score": 0.000786657736171037
+    },
+    {
+      "start_ms": 167040,
+      "end_ms": 168000,
+      "label": "Slam",
+      "score": 0.05024299770593643
+    },
+    {
+      "start_ms": 167520,
+      "end_ms": 168480,
+      "label": "Slam",
+      "score": 0.037515949457883835
+    },
+    {
+      "start_ms": 168000,
+      "end_ms": 168960,
+      "label": "Slam",
+      "score": 0.012736065313220024
+    },
+    {
+      "start_ms": 168480,
+      "end_ms": 169440,
+      "label": "Slam",
+      "score": 0.0017229560762643814
+    },
+    {
+      "start_ms": 168960,
+      "end_ms": 169920,
+      "label": "Shout",
+      "score": 0.005462870467454195
+    },
+    {
+      "start_ms": 169440,
+      "end_ms": 170400,
+      "label": "Slam",
+      "score": 0.008657277561724186
+    },
+    {
+      "start_ms": 169920,
+      "end_ms": 170880,
+      "label": "Slam",
+      "score": 0.010221404954791069
+    },
+    {
+      "start_ms": 170400,
+      "end_ms": 171360,
+      "label": "Slam",
+      "score": 0.20915187895298004
+    },
+    {
+      "start_ms": 170880,
+      "end_ms": 171840,
+      "label": "Slam",
+      "score": 0.0007795022102072835
+    },
+    {
+      "start_ms": 171360,
+      "end_ms": 172320,
+      "label": "Slam",
+      "score": 0.000154091467265971
+    },
+    {
+      "start_ms": 171840,
+      "end_ms": 172800,
+      "label": "Slam",
+      "score": 0.014362294226884842
+    },
+    {
+      "start_ms": 172320,
+      "end_ms": 173280,
+      "label": "Slam",
+      "score": 0.0470733605325222
+    },
+    {
+      "start_ms": 172800,
+      "end_ms": 173760,
+      "label": "Slam",
+      "score": 0.0008255169959738851
+    },
+    {
+      "start_ms": 173280,
+      "end_ms": 174240,
+      "label": "Shout",
+      "score": 0.00029529022867791355
+    },
+    {
+      "start_ms": 173760,
+      "end_ms": 174720,
+      "label": "Slam",
+      "score": 0.003626161953434348
+    },
+    {
+      "start_ms": 174240,
+      "end_ms": 175200,
+      "label": "Slam",
+      "score": 0.004740650299936533
+    },
+    {
+      "start_ms": 174720,
+      "end_ms": 175680,
+      "label": "Slam",
+      "score": 0.0008537868270650506
+    },
+    {
+      "start_ms": 175200,
+      "end_ms": 176160,
+      "label": "Shout",
+      "score": 8.468310261378065e-05
+    },
+    {
+      "start_ms": 175680,
+      "end_ms": 176640,
+      "label": "Shout",
+      "score": 0.0018879387062042952
+    },
+    {
+      "start_ms": 176160,
+      "end_ms": 177120,
+      "label": "Slam",
+      "score": 0.008718146942555904
+    },
+    {
+      "start_ms": 176640,
+      "end_ms": 177600,
+      "label": "Slam",
+      "score": 0.002370051108300686
+    },
+    {
+      "start_ms": 177120,
+      "end_ms": 178080,
+      "label": "Slam",
+      "score": 0.00929649081081152
+    },
+    {
+      "start_ms": 177600,
+      "end_ms": 178560,
+      "label": "Slam",
+      "score": 0.007054126355797052
+    },
+    {
+      "start_ms": 178080,
+      "end_ms": 179040,
+      "label": "Slam",
+      "score": 0.4648650288581848
+    },
+    {
+      "start_ms": 178560,
+      "end_ms": 179520,
+      "label": "Slam",
+      "score": 0.03962194174528122
+    },
+    {
+      "start_ms": 179040,
+      "end_ms": 180000,
+      "label": "Slam",
+      "score": 0.016727346926927567
+    },
+    {
+      "start_ms": 179520,
+      "end_ms": 180480,
+      "label": "Slam",
+      "score": 0.1940060704946518
+    },
+    {
+      "start_ms": 180000,
+      "end_ms": 180960,
+      "label": "Slam",
+      "score": 0.051942549645900726
+    },
+    {
+      "start_ms": 180480,
+      "end_ms": 181440,
+      "label": "Shout",
+      "score": 0.00037091851118020713
+    },
+    {
+      "start_ms": 180960,
+      "end_ms": 181920,
+      "label": "Slam",
+      "score": 0.005286536645144224
+    },
+    {
+      "start_ms": 181440,
+      "end_ms": 182400,
+      "label": "Slam",
+      "score": 0.17327000200748444
+    },
+    {
+      "start_ms": 181920,
+      "end_ms": 182880,
+      "label": "Slam",
+      "score": 0.498019814491272
+    },
+    {
+      "start_ms": 182400,
+      "end_ms": 183360,
+      "label": "Slam",
+      "score": 0.03910471871495247
+    },
+    {
+      "start_ms": 182880,
+      "end_ms": 183840,
+      "label": "Slam",
+      "score": 0.0012892920058220625
+    },
+    {
+      "start_ms": 183360,
+      "end_ms": 184320,
+      "label": "Slam",
+      "score": 0.13912837207317352
+    },
+    {
+      "start_ms": 183840,
+      "end_ms": 184800,
+      "label": "Slam",
+      "score": 0.005385059397667646
+    },
+    {
+      "start_ms": 184320,
+      "end_ms": 185280,
+      "label": "Slam",
+      "score": 0.0007183266570791602
+    },
+    {
+      "start_ms": 184800,
+      "end_ms": 185760,
+      "label": "Slam",
+      "score": 0.006387459579855204
+    },
+    {
+      "start_ms": 185280,
+      "end_ms": 186240,
+      "label": "Shout",
+      "score": 0.0007103299722075462
+    },
+    {
+      "start_ms": 185760,
+      "end_ms": 186720,
+      "label": "Slam",
+      "score": 0.0003533015842549503
+    },
+    {
+      "start_ms": 186240,
+      "end_ms": 187200,
+      "label": "Slam",
+      "score": 0.017593853175640106
+    },
+    {
+      "start_ms": 186720,
+      "end_ms": 187680,
+      "label": "Slam",
+      "score": 0.17612531781196594
+    },
+    {
+      "start_ms": 187200,
+      "end_ms": 188160,
+      "label": "Slam",
+      "score": 0.004484978970140219
+    },
+    {
+      "start_ms": 187680,
+      "end_ms": 188640,
+      "label": "Slam",
+      "score": 0.05732773616909981
+    },
+    {
+      "start_ms": 188160,
+      "end_ms": 189120,
+      "label": "Slam",
+      "score": 0.03220100328326225
+    },
+    {
+      "start_ms": 188640,
+      "end_ms": 189600,
+      "label": "Slam",
+      "score": 0.12962837517261505
+    },
+    {
+      "start_ms": 189120,
+      "end_ms": 190080,
+      "label": "Shout",
+      "score": 0.00021556038700509816
+    },
+    {
+      "start_ms": 189600,
+      "end_ms": 190560,
+      "label": "Slam",
+      "score": 0.004407207947224379
+    },
+    {
+      "start_ms": 190080,
+      "end_ms": 191040,
+      "label": "Slam",
+      "score": 0.018758337944746017
+    },
+    {
+      "start_ms": 190560,
+      "end_ms": 191520,
+      "label": "Slam",
+      "score": 0.002071575028821826
+    },
+    {
+      "start_ms": 191040,
+      "end_ms": 192000,
+      "label": "Slam",
+      "score": 0.10694941878318787
+    },
+    {
+      "start_ms": 191520,
+      "end_ms": 192480,
+      "label": "Slam",
+      "score": 1.5752533727209084e-05
+    },
+    {
+      "start_ms": 192000,
+      "end_ms": 192960,
+      "label": "Slam",
+      "score": 0.004738254472613335
+    },
+    {
+      "start_ms": 192480,
+      "end_ms": 193440,
+      "label": "Shout",
+      "score": 0.00037320100818760693
+    },
+    {
+      "start_ms": 192960,
+      "end_ms": 193920,
+      "label": "Slap, smack",
+      "score": 0.0028717657551169395
+    },
+    {
+      "start_ms": 193440,
+      "end_ms": 194400,
+      "label": "Slam",
+      "score": 0.003120972076430917
+    },
+    {
+      "start_ms": 193920,
+      "end_ms": 194880,
+      "label": "Slam",
+      "score": 0.09417055547237396
+    },
+    {
+      "start_ms": 194400,
+      "end_ms": 195360,
+      "label": "Slam",
+      "score": 0.021943366155028343
+    },
+    {
+      "start_ms": 194880,
+      "end_ms": 195840,
+      "label": "Shout",
+      "score": 0.006656109355390072
+    },
+    {
+      "start_ms": 195360,
+      "end_ms": 196320,
+      "label": "Slam",
+      "score": 0.07311942428350449
+    },
+    {
+      "start_ms": 195840,
+      "end_ms": 196800,
+      "label": "Slam",
+      "score": 0.037383656948804855
+    },
+    {
+      "start_ms": 196320,
+      "end_ms": 197280,
+      "label": "Shout",
+      "score": 1.2093752275177394e-06
+    },
+    {
+      "start_ms": 196800,
+      "end_ms": 197760,
+      "label": "Shout",
+      "score": 0.0009269631700590253
+    },
+    {
+      "start_ms": 197280,
+      "end_ms": 198240,
+      "label": "Shout",
+      "score": 0.00037055701250210404
+    },
+    {
+      "start_ms": 197760,
+      "end_ms": 198720,
+      "label": "Slam",
+      "score": 0.033721741288900375
+    },
+    {
+      "start_ms": 198240,
+      "end_ms": 199200,
+      "label": "Slam",
+      "score": 0.0672173947095871
+    },
+    {
+      "start_ms": 198720,
+      "end_ms": 199680,
+      "label": "Slap, smack",
+      "score": 0.003937090281397104
+    },
+    {
+      "start_ms": 199200,
+      "end_ms": 200160,
+      "label": "Slam",
+      "score": 0.0014962222194299102
+    },
+    {
+      "start_ms": 199680,
+      "end_ms": 200640,
+      "label": "Slap, smack",
+      "score": 0.005055606365203857
+    },
+    {
+      "start_ms": 200160,
+      "end_ms": 201120,
+      "label": "Shout",
+      "score": 0.0001748107752064243
+    },
+    {
+      "start_ms": 200640,
+      "end_ms": 201600,
+      "label": "Shout",
+      "score": 0.0016209062887355685
+    },
+    {
+      "start_ms": 201120,
+      "end_ms": 202080,
+      "label": "Slam",
+      "score": 0.07877792418003082
+    },
+    {
+      "start_ms": 201600,
+      "end_ms": 202560,
+      "label": "Slap, smack",
+      "score": 0.000802915426902473
+    },
+    {
+      "start_ms": 202080,
+      "end_ms": 203040,
+      "label": "Slam",
+      "score": 0.001207744120620191
+    },
+    {
+      "start_ms": 202560,
+      "end_ms": 203520,
+      "label": "Slam",
+      "score": 0.045264676213264465
+    },
+    {
+      "start_ms": 203040,
+      "end_ms": 204000,
+      "label": "Slam",
+      "score": 0.29336899518966675
+    },
+    {
+      "start_ms": 203520,
+      "end_ms": 204480,
+      "label": "Slam",
+      "score": 0.01644347794353962
+    },
+    {
+      "start_ms": 204000,
+      "end_ms": 204960,
+      "label": "Shout",
+      "score": 0.007997372187674046
+    },
+    {
+      "start_ms": 204480,
+      "end_ms": 205440,
+      "label": "Shout",
+      "score": 0.0021274916362017393
+    },
+    {
+      "start_ms": 204960,
+      "end_ms": 205920,
+      "label": "Slam",
+      "score": 0.029779719188809395
+    },
+    {
+      "start_ms": 205440,
+      "end_ms": 206400,
+      "label": "Slam",
+      "score": 0.1675918996334076
+    },
+    {
+      "start_ms": 205920,
+      "end_ms": 206880,
+      "label": "Slam",
+      "score": 0.018382228910923004
+    },
+    {
+      "start_ms": 206400,
+      "end_ms": 207360,
+      "label": "Shout",
+      "score": 0.0012695310870185494
+    },
+    {
+      "start_ms": 206880,
+      "end_ms": 207840,
+      "label": "Shout",
+      "score": 0.00027157817385159433
+    },
+    {
+      "start_ms": 207360,
+      "end_ms": 208320,
+      "label": "Shout",
+      "score": 0.00038137880619615316
+    },
+    {
+      "start_ms": 207840,
+      "end_ms": 208800,
+      "label": "Shout",
+      "score": 0.0011954483343288302
+    },
+    {
+      "start_ms": 208320,
+      "end_ms": 209280,
+      "label": "Shout",
+      "score": 0.00025721359997987747
+    },
+    {
+      "start_ms": 208800,
+      "end_ms": 209760,
+      "label": "Slam",
+      "score": 0.14057162404060364
+    },
+    {
+      "start_ms": 209280,
+      "end_ms": 210240,
+      "label": "Slam",
+      "score": 0.0021439390257000923
+    },
+    {
+      "start_ms": 209760,
+      "end_ms": 210720,
+      "label": "Slam",
+      "score": 0.0005608049686998129
+    },
+    {
+      "start_ms": 210240,
+      "end_ms": 211200,
+      "label": "Slam",
+      "score": 0.10405480861663818
+    },
+    {
+      "start_ms": 210720,
+      "end_ms": 211680,
+      "label": "Slam",
+      "score": 0.0074537089094519615
+    },
+    {
+      "start_ms": 211200,
+      "end_ms": 212160,
+      "label": "Slam",
+      "score": 0.08372815698385239
+    },
+    {
+      "start_ms": 211680,
+      "end_ms": 212640,
+      "label": "Slam",
+      "score": 0.005113573744893074
+    },
+    {
+      "start_ms": 212160,
+      "end_ms": 213120,
+      "label": "Slam",
+      "score": 0.03222494199872017
+    },
+    {
+      "start_ms": 212640,
+      "end_ms": 213600,
+      "label": "Slam",
+      "score": 0.02155330404639244
+    },
+    {
+      "start_ms": 213120,
+      "end_ms": 214080,
+      "label": "Slam",
+      "score": 0.09571303427219391
+    },
+    {
+      "start_ms": 213600,
+      "end_ms": 214560,
+      "label": "Slam",
+      "score": 0.04882930591702461
+    },
+    {
+      "start_ms": 214080,
+      "end_ms": 215040,
+      "label": "Slam",
+      "score": 0.12169886380434036
+    },
+    {
+      "start_ms": 214560,
+      "end_ms": 215520,
+      "label": "Slam",
+      "score": 0.0001549265143694356
+    },
+    {
+      "start_ms": 215040,
+      "end_ms": 216000,
+      "label": "Slam",
+      "score": 0.002194389933720231
+    },
+    {
+      "start_ms": 215520,
+      "end_ms": 216480,
+      "label": "Slam",
+      "score": 0.014753137715160847
+    },
+    {
+      "start_ms": 216000,
+      "end_ms": 216960,
+      "label": "Slam",
+      "score": 2.437407056277152e-05
+    },
+    {
+      "start_ms": 216480,
+      "end_ms": 217440,
+      "label": "Slam",
+      "score": 0.030049536377191544
+    },
+    {
+      "start_ms": 216960,
+      "end_ms": 217920,
+      "label": "Slam",
+      "score": 0.0024206326343119144
+    },
+    {
+      "start_ms": 217440,
+      "end_ms": 218400,
+      "label": "Shout",
+      "score": 0.00023200207215268165
+    },
+    {
+      "start_ms": 217920,
+      "end_ms": 218880,
+      "label": "Slam",
+      "score": 0.036515288054943085
+    },
+    {
+      "start_ms": 218400,
+      "end_ms": 219360,
+      "label": "Slam",
+      "score": 0.055758923292160034
+    },
+    {
+      "start_ms": 218880,
+      "end_ms": 219840,
+      "label": "Slam",
+      "score": 0.00013625744031742215
+    },
+    {
+      "start_ms": 219360,
+      "end_ms": 220320,
+      "label": "Slam",
+      "score": 0.031210636720061302
+    },
+    {
+      "start_ms": 219840,
+      "end_ms": 220800,
+      "label": "Slam",
+      "score": 0.07444118708372116
+    },
+    {
+      "start_ms": 220320,
+      "end_ms": 221280,
+      "label": "Slam",
+      "score": 0.0028618257492780685
+    },
+    {
+      "start_ms": 220800,
+      "end_ms": 221760,
+      "label": "Shout",
+      "score": 0.0007751264492981136
+    },
+    {
+      "start_ms": 221280,
+      "end_ms": 222240,
+      "label": "Slam",
+      "score": 0.0035295612178742886
+    },
+    {
+      "start_ms": 221760,
+      "end_ms": 222720,
+      "label": "Slam",
+      "score": 0.003202906111255288
+    },
+    {
+      "start_ms": 222240,
+      "end_ms": 223200,
+      "label": "Slam",
+      "score": 0.08916252851486206
+    },
+    {
+      "start_ms": 222720,
+      "end_ms": 223680,
+      "label": "Screaming",
+      "score": 1.010837536341569e-06
+    },
+    {
+      "start_ms": 223200,
+      "end_ms": 224160,
+      "label": "Shout",
+      "score": 1.251273945568343e-10
+    },
+    {
+      "start_ms": 223680,
+      "end_ms": 224640,
+      "label": "Shout",
+      "score": 2.7026785573980305e-06
+    },
+    {
+      "start_ms": 224160,
+      "end_ms": 225120,
+      "label": "Slam",
+      "score": 0.0003358895773999393
+    },
+    {
+      "start_ms": 224640,
+      "end_ms": 225600,
+      "label": "Slam",
+      "score": 0.013580073602497578
+    },
+    {
+      "start_ms": 225120,
+      "end_ms": 226080,
+      "label": "Shout",
+      "score": 0.0002503862197045237
+    },
+    {
+      "start_ms": 225600,
+      "end_ms": 226560,
+      "label": "Shout",
+      "score": 0.0005156335537321866
+    },
+    {
+      "start_ms": 226080,
+      "end_ms": 227040,
+      "label": "Shout",
+      "score": 0.0007224664441309869
+    },
+    {
+      "start_ms": 226560,
+      "end_ms": 227520,
+      "label": "Shout",
+      "score": 0.004807479213923216
+    },
+    {
+      "start_ms": 227040,
+      "end_ms": 228000,
+      "label": "Shout",
+      "score": 0.0032965538557618856
+    },
+    {
+      "start_ms": 227520,
+      "end_ms": 228480,
+      "label": "Slap, smack",
+      "score": 0.0024705338291823864
+    },
+    {
+      "start_ms": 228000,
+      "end_ms": 228960,
+      "label": "Slap, smack",
+      "score": 0.00010677307000150904
+    },
+    {
+      "start_ms": 228480,
+      "end_ms": 229440,
+      "label": "Shout",
+      "score": 0.0002127069456037134
+    },
+    {
+      "start_ms": 228960,
+      "end_ms": 229920,
+      "label": "Shout",
+      "score": 5.8359397371532395e-05
+    },
+    {
+      "start_ms": 229440,
+      "end_ms": 230400,
+      "label": "Shout",
+      "score": 0.0030646459199488163
+    },
+    {
+      "start_ms": 229920,
+      "end_ms": 230880,
+      "label": "Slap, smack",
+      "score": 0.03967728465795517
+    },
+    {
+      "start_ms": 230400,
+      "end_ms": 231360,
+      "label": "Shout",
+      "score": 0.00258011557161808
+    },
+    {
+      "start_ms": 230880,
+      "end_ms": 231840,
+      "label": "Slap, smack",
+      "score": 0.00016310955106746405
+    },
+    {
+      "start_ms": 231360,
+      "end_ms": 232320,
+      "label": "Shout",
+      "score": 3.305765858385712e-05
+    },
+    {
+      "start_ms": 231840,
+      "end_ms": 232800,
+      "label": "Shout",
+      "score": 1.086302290786989e-05
+    },
+    {
+      "start_ms": 232320,
+      "end_ms": 233280,
+      "label": "Shout",
+      "score": 0.0010371118551120162
+    },
+    {
+      "start_ms": 232800,
+      "end_ms": 233760,
+      "label": "Slam",
+      "score": 0.0013379646698012948
+    },
+    {
+      "start_ms": 233280,
+      "end_ms": 234240,
+      "label": "Shout",
+      "score": 0.00029965376597829163
+    },
+    {
+      "start_ms": 233760,
+      "end_ms": 234720,
+      "label": "Slam",
+      "score": 8.171131776180118e-05
+    },
+    {
+      "start_ms": 234240,
+      "end_ms": 235200,
+      "label": "Slam",
+      "score": 2.917458004958462e-06
+    },
+    {
+      "start_ms": 234720,
+      "end_ms": 235680,
+      "label": "Shout",
+      "score": 7.53501444705762e-06
+    },
+    {
+      "start_ms": 235200,
+      "end_ms": 236160,
+      "label": "Shout",
+      "score": 2.8213455607328797e-06
+    },
+    {
+      "start_ms": 235680,
+      "end_ms": 236640,
+      "label": "Shout",
+      "score": 4.227863610140048e-05
+    },
+    {
+      "start_ms": 236160,
+      "end_ms": 237120,
+      "label": "Shout",
+      "score": 5.458328359964071e-06
+    },
+    {
+      "start_ms": 236640,
+      "end_ms": 237600,
+      "label": "Slam",
+      "score": 0.00236156745813787
+    },
+    {
+      "start_ms": 237120,
+      "end_ms": 238080,
+      "label": "Slam",
+      "score": 0.00012580679322127253
+    },
+    {
+      "start_ms": 237600,
+      "end_ms": 238560,
+      "label": "Slam",
+      "score": 1.393846559949452e-05
+    },
+    {
+      "start_ms": 238080,
+      "end_ms": 239040,
+      "label": "Slam",
+      "score": 0.0001232616777997464
+    },
+    {
+      "start_ms": 238560,
+      "end_ms": 239520,
+      "label": "Shout",
+      "score": 1.948600220202934e-05
+    },
+    {
+      "start_ms": 239040,
+      "end_ms": 240000,
+      "label": "Slam",
+      "score": 0.0015061048325151205
+    },
+    {
+      "start_ms": 239520,
+      "end_ms": 240480,
+      "label": "Slam",
+      "score": 0.00012170006084488705
+    },
+    {
+      "start_ms": 240000,
+      "end_ms": 240960,
+      "label": "Slam",
+      "score": 3.767347152461298e-05
+    },
+    {
+      "start_ms": 240480,
+      "end_ms": 241440,
+      "label": "Slam",
+      "score": 1.1382152479200158e-05
+    },
+    {
+      "start_ms": 240960,
+      "end_ms": 241920,
+      "label": "Slam",
+      "score": 0.0003052188258152455
+    },
+    {
+      "start_ms": 241440,
+      "end_ms": 242400,
+      "label": "Slam",
+      "score": 0.004784680902957916
+    },
+    {
+      "start_ms": 241920,
+      "end_ms": 242880,
+      "label": "Slam",
+      "score": 6.426331674447283e-05
+    },
+    {
+      "start_ms": 242400,
+      "end_ms": 243360,
+      "label": "Slam",
+      "score": 0.00019533128943294287
+    },
+    {
+      "start_ms": 242880,
+      "end_ms": 243840,
+      "label": "Shout",
+      "score": 0.00014580613060388714
+    },
+    {
+      "start_ms": 243360,
+      "end_ms": 244320,
+      "label": "Slam",
+      "score": 0.0013587558642029762
+    },
+    {
+      "start_ms": 243840,
+      "end_ms": 244800,
+      "label": "Slam",
+      "score": 0.0004126938874833286
+    },
+    {
+      "start_ms": 244320,
+      "end_ms": 245280,
+      "label": "Slam",
+      "score": 1.1868338333442807e-05
+    },
+    {
+      "start_ms": 244800,
+      "end_ms": 245760,
+      "label": "Slam",
+      "score": 0.00018302799435332417
+    },
+    {
+      "start_ms": 245280,
+      "end_ms": 246240,
+      "label": "Slam",
+      "score": 0.0005576887633651495
+    },
+    {
+      "start_ms": 245760,
+      "end_ms": 246720,
+      "label": "Shout",
+      "score": 0.0007081374642439187
+    },
+    {
+      "start_ms": 246240,
+      "end_ms": 247200,
+      "label": "Slam",
+      "score": 4.458781040739268e-05
+    },
+    {
+      "start_ms": 246720,
+      "end_ms": 247680,
+      "label": "Slam",
+      "score": 3.488329457468353e-05
+    },
+    {
+      "start_ms": 247200,
+      "end_ms": 248160,
+      "label": "Slam",
+      "score": 0.007231953088194132
+    },
+    {
+      "start_ms": 247680,
+      "end_ms": 248640,
+      "label": "Slam",
+      "score": 0.021731356158852577
+    },
+    {
+      "start_ms": 248160,
+      "end_ms": 249120,
+      "label": "Shout",
+      "score": 5.9198326198384166e-05
+    },
+    {
+      "start_ms": 248640,
+      "end_ms": 249600,
+      "label": "Slam",
+      "score": 3.752087286557071e-05
+    },
+    {
+      "start_ms": 249120,
+      "end_ms": 250080,
+      "label": "Slam",
+      "score": 2.5993474991992116e-05
+    },
+    {
+      "start_ms": 249600,
+      "end_ms": 250560,
+      "label": "Shout",
+      "score": 2.681119894987205e-06
+    },
+    {
+      "start_ms": 250080,
+      "end_ms": 251040,
+      "label": "Slam",
+      "score": 0.004662789404392242
+    },
+    {
+      "start_ms": 250560,
+      "end_ms": 251520,
+      "label": "Slam",
+      "score": 1.3564856999437325e-05
+    },
+    {
+      "start_ms": 251040,
+      "end_ms": 252000,
+      "label": "Slam",
+      "score": 2.196605237259064e-05
+    },
+    {
+      "start_ms": 251520,
+      "end_ms": 252480,
+      "label": "Shout",
+      "score": 3.658925834315596e-06
+    },
+    {
+      "start_ms": 252000,
+      "end_ms": 252960,
+      "label": "Slam",
+      "score": 1.209175707117538e-06
+    },
+    {
+      "start_ms": 252480,
+      "end_ms": 253440,
+      "label": "Slam",
+      "score": 0.006547067314386368
+    },
+    {
+      "start_ms": 252960,
+      "end_ms": 253920,
+      "label": "Slam",
+      "score": 0.08252518624067307
+    },
+    {
+      "start_ms": 253440,
+      "end_ms": 254400,
+      "label": "Slam",
+      "score": 0.00028653538902290165
+    },
+    {
+      "start_ms": 253920,
+      "end_ms": 254880,
+      "label": "Shout",
+      "score": 0.00029218150302767754
+    },
+    {
+      "start_ms": 254400,
+      "end_ms": 255360,
+      "label": "Slap, smack",
+      "score": 0.0004697167605627328
+    },
+    {
+      "start_ms": 254880,
+      "end_ms": 255840,
+      "label": "Shout",
+      "score": 1.4763112403670675e-06
+    },
+    {
+      "start_ms": 255360,
+      "end_ms": 256320,
+      "label": "Slam",
+      "score": 4.098366480320692e-05
+    },
+    {
+      "start_ms": 255840,
+      "end_ms": 256800,
+      "label": "Shout",
+      "score": 2.5666919100331143e-05
+    },
+    {
+      "start_ms": 256320,
+      "end_ms": 257280,
+      "label": "Shout",
+      "score": 0.00017745145305525512
+    },
+    {
+      "start_ms": 256800,
+      "end_ms": 257760,
+      "label": "Slap, smack",
+      "score": 0.00010685549204936251
+    },
+    {
+      "start_ms": 257280,
+      "end_ms": 258240,
+      "label": "Shout",
+      "score": 2.6631079890648834e-05
+    },
+    {
+      "start_ms": 257760,
+      "end_ms": 258720,
+      "label": "Slam",
+      "score": 2.680287798284553e-05
+    },
+    {
+      "start_ms": 258240,
+      "end_ms": 259200,
+      "label": "Slam",
+      "score": 0.0001632218627491966
+    },
+    {
+      "start_ms": 258720,
+      "end_ms": 259680,
+      "label": "Shout",
+      "score": 3.515852222335525e-05
+    },
+    {
+      "start_ms": 259200,
+      "end_ms": 260160,
+      "label": "Slam",
+      "score": 0.00025763592566363513
+    },
+    {
+      "start_ms": 259680,
+      "end_ms": 260640,
+      "label": "Slam",
+      "score": 0.0002967244363389909
+    },
+    {
+      "start_ms": 260160,
+      "end_ms": 261120,
+      "label": "Slap, smack",
+      "score": 0.00013695578672923148
+    },
+    {
+      "start_ms": 260640,
+      "end_ms": 261600,
+      "label": "Slam",
+      "score": 0.000798037915956229
+    },
+    {
+      "start_ms": 261120,
+      "end_ms": 262080,
+      "label": "Slap, smack",
+      "score": 0.0008896294166333973
+    },
+    {
+      "start_ms": 261600,
+      "end_ms": 262560,
+      "label": "Shout",
+      "score": 0.00022851211542729288
+    },
+    {
+      "start_ms": 262080,
+      "end_ms": 263040,
+      "label": "Slam",
+      "score": 0.008304587565362453
+    },
+    {
+      "start_ms": 262560,
+      "end_ms": 263520,
+      "label": "Shout",
+      "score": 8.967848407337442e-05
+    },
+    {
+      "start_ms": 263040,
+      "end_ms": 264000,
+      "label": "Slam",
+      "score": 0.0074144527316093445
+    },
+    {
+      "start_ms": 263520,
+      "end_ms": 264480,
+      "label": "Slap, smack",
+      "score": 0.0002311392454430461
+    },
+    {
+      "start_ms": 264000,
+      "end_ms": 264960,
+      "label": "Slap, smack",
+      "score": 0.0005355734028853476
+    },
+    {
+      "start_ms": 264480,
+      "end_ms": 265440,
+      "label": "Shout",
+      "score": 2.440227945044171e-05
+    },
+    {
+      "start_ms": 264960,
+      "end_ms": 265920,
+      "label": "Slam",
+      "score": 9.21484661375871e-06
+    },
+    {
+      "start_ms": 265440,
+      "end_ms": 266400,
+      "label": "Slam",
+      "score": 0.00046445612679235637
+    },
+    {
+      "start_ms": 265920,
+      "end_ms": 266880,
+      "label": "Slam",
+      "score": 0.002026529982686043
+    },
+    {
+      "start_ms": 266400,
+      "end_ms": 267360,
+      "label": "Slam",
+      "score": 0.003542348276823759
+    },
+    {
+      "start_ms": 266880,
+      "end_ms": 267840,
+      "label": "Slam",
+      "score": 0.028257187455892563
+    },
+    {
+      "start_ms": 267360,
+      "end_ms": 268320,
+      "label": "Slam",
+      "score": 0.00048520296695642173
+    },
+    {
+      "start_ms": 267840,
+      "end_ms": 268800,
+      "label": "Shout",
+      "score": 5.1492033890099265e-06
+    },
+    {
+      "start_ms": 268320,
+      "end_ms": 269280,
+      "label": "Shout",
+      "score": 0.00010032169666374102
+    },
+    {
+      "start_ms": 268800,
+      "end_ms": 269760,
+      "label": "Shout",
+      "score": 0.00017162057338282466
+    },
+    {
+      "start_ms": 269280,
+      "end_ms": 270240,
+      "label": "Shout",
+      "score": 1.314819087383512e-06
+    },
+    {
+      "start_ms": 269760,
+      "end_ms": 270720,
+      "label": "Shout",
+      "score": 2.4653760192450136e-05
+    },
+    {
+      "start_ms": 270240,
+      "end_ms": 271200,
+      "label": "Shout",
+      "score": 9.940447853296064e-06
+    },
+    {
+      "start_ms": 270720,
+      "end_ms": 271680,
+      "label": "Shout",
+      "score": 4.600561169354478e-06
+    },
+    {
+      "start_ms": 271200,
+      "end_ms": 272160,
+      "label": "Slam",
+      "score": 0.00015222247748170048
+    },
+    {
+      "start_ms": 271680,
+      "end_ms": 272640,
+      "label": "Slam",
+      "score": 0.0006468045176006854
+    },
+    {
+      "start_ms": 272160,
+      "end_ms": 273120,
+      "label": "Slam",
+      "score": 0.0005584643222391605
+    },
+    {
+      "start_ms": 272640,
+      "end_ms": 273600,
+      "label": "Slam",
+      "score": 0.0006171482382342219
+    },
+    {
+      "start_ms": 273120,
+      "end_ms": 274080,
+      "label": "Shout",
+      "score": 9.562812010699417e-06
+    },
+    {
+      "start_ms": 273600,
+      "end_ms": 274560,
+      "label": "Slap, smack",
+      "score": 0.005530798342078924
+    },
+    {
+      "start_ms": 274080,
+      "end_ms": 275040,
+      "label": "Shout",
+      "score": 0.0044034793972969055
+    },
+    {
+      "start_ms": 274560,
+      "end_ms": 275520,
+      "label": "Shout",
+      "score": 6.232519081095234e-05
+    },
+    {
+      "start_ms": 275040,
+      "end_ms": 276000,
+      "label": "Shout",
+      "score": 3.765684084555687e-07
+    },
+    {
+      "start_ms": 275520,
+      "end_ms": 276480,
+      "label": "Slam",
+      "score": 0.00017968770407605916
+    },
+    {
+      "start_ms": 276000,
+      "end_ms": 276960,
+      "label": "Slam",
+      "score": 0.0007128115394152701
+    },
+    {
+      "start_ms": 276480,
+      "end_ms": 277440,
+      "label": "Slam",
+      "score": 0.0003631923464126885
+    },
+    {
+      "start_ms": 276960,
+      "end_ms": 277920,
+      "label": "Shout",
+      "score": 3.351228588144295e-05
+    },
+    {
+      "start_ms": 277440,
+      "end_ms": 278400,
+      "label": "Slam",
+      "score": 0.0015286206034943461
+    },
+    {
+      "start_ms": 277920,
+      "end_ms": 278880,
+      "label": "Shout",
+      "score": 0.0001593318593222648
+    },
+    {
+      "start_ms": 278400,
+      "end_ms": 279360,
+      "label": "Slam",
+      "score": 2.9979362807353027e-05
+    },
+    {
+      "start_ms": 278880,
+      "end_ms": 279840,
+      "label": "Shout",
+      "score": 0.0012272029416635633
+    },
+    {
+      "start_ms": 279360,
+      "end_ms": 280320,
+      "label": "Slap, smack",
+      "score": 0.00012575759319588542
+    },
+    {
+      "start_ms": 279840,
+      "end_ms": 280800,
+      "label": "Slap, smack",
+      "score": 8.223209988500457e-06
+    },
+    {
+      "start_ms": 280320,
+      "end_ms": 281280,
+      "label": "Shout",
+      "score": 0.00029482884565368295
+    },
+    {
+      "start_ms": 280800,
+      "end_ms": 281760,
+      "label": "Shout",
+      "score": 0.0010668248869478703
+    },
+    {
+      "start_ms": 281280,
+      "end_ms": 282240,
+      "label": "Slam",
+      "score": 0.0006708757719025016
+    },
+    {
+      "start_ms": 281760,
+      "end_ms": 282720,
+      "label": "Slam",
+      "score": 0.007839077152311802
+    },
+    {
+      "start_ms": 282240,
+      "end_ms": 283200,
+      "label": "Slam",
+      "score": 0.003966225311160088
+    },
+    {
+      "start_ms": 282720,
+      "end_ms": 283680,
+      "label": "Screaming",
+      "score": 0.003475286765024066
+    },
+    {
+      "start_ms": 283200,
+      "end_ms": 284160,
+      "label": "Slam",
+      "score": 0.011318116448819637
+    },
+    {
+      "start_ms": 283680,
+      "end_ms": 284640,
+      "label": "Slam",
+      "score": 0.28534117341041565
+    },
+    {
+      "start_ms": 284160,
+      "end_ms": 285120,
+      "label": "Slam",
+      "score": 0.0034334552474319935
+    },
+    {
+      "start_ms": 284640,
+      "end_ms": 285600,
+      "label": "Slam",
+      "score": 0.13940726220607758
+    },
+    {
+      "start_ms": 285120,
+      "end_ms": 286080,
+      "label": "Slam",
+      "score": 0.030680669471621513
+    },
+    {
+      "start_ms": 285600,
+      "end_ms": 286560,
+      "label": "Slam",
+      "score": 0.002891115378588438
+    },
+    {
+      "start_ms": 286080,
+      "end_ms": 287040,
+      "label": "Slam",
+      "score": 0.024784907698631287
+    },
+    {
+      "start_ms": 286560,
+      "end_ms": 287520,
+      "label": "Slam",
+      "score": 0.0051196664571762085
+    },
+    {
+      "start_ms": 287040,
+      "end_ms": 288000,
+      "label": "Shout",
+      "score": 0.00047924905084073544
+    },
+    {
+      "start_ms": 287520,
+      "end_ms": 288480,
+      "label": "Slam",
+      "score": 0.0003300802782177925
+    },
+    {
+      "start_ms": 288000,
+      "end_ms": 288960,
+      "label": "Shout",
+      "score": 1.8820961145138426e-07
+    },
+    {
+      "start_ms": 288480,
+      "end_ms": 289440,
+      "label": "Slam",
+      "score": 0.019713247194886208
+    },
+    {
+      "start_ms": 288960,
+      "end_ms": 289920,
+      "label": "Slam",
+      "score": 0.0014658557483926415
+    },
+    {
+      "start_ms": 289440,
+      "end_ms": 290400,
+      "label": "Slam",
+      "score": 0.0018089893274009228
+    },
+    {
+      "start_ms": 289920,
+      "end_ms": 290880,
+      "label": "Slam",
+      "score": 0.017534149810671806
+    },
+    {
+      "start_ms": 290400,
+      "end_ms": 291360,
+      "label": "Slam",
+      "score": 5.499087365024025e-06
+    },
+    {
+      "start_ms": 290880,
+      "end_ms": 291840,
+      "label": "Slam",
+      "score": 0.01681685447692871
+    },
+    {
+      "start_ms": 291360,
+      "end_ms": 292320,
+      "label": "Slam",
+      "score": 0.11306273937225342
+    },
+    {
+      "start_ms": 291840,
+      "end_ms": 292800,
+      "label": "Slam",
+      "score": 0.02217932976782322
+    },
+    {
+      "start_ms": 292320,
+      "end_ms": 293280,
+      "label": "Slam",
+      "score": 0.008468791842460632
+    },
+    {
+      "start_ms": 292800,
+      "end_ms": 293760,
+      "label": "Slam",
+      "score": 0.0052856807596981525
+    },
+    {
+      "start_ms": 293280,
+      "end_ms": 294240,
+      "label": "Slam",
+      "score": 0.04818123206496239
+    },
+    {
+      "start_ms": 293760,
+      "end_ms": 294720,
+      "label": "Slam",
+      "score": 0.0025197011418640614
+    },
+    {
+      "start_ms": 294240,
+      "end_ms": 295200,
+      "label": "Slam",
+      "score": 0.010317525826394558
+    },
+    {
+      "start_ms": 294720,
+      "end_ms": 295680,
+      "label": "Slam",
+      "score": 0.10318399965763092
+    },
+    {
+      "start_ms": 295200,
+      "end_ms": 296160,
+      "label": "Slam",
+      "score": 0.009732264094054699
+    },
+    {
+      "start_ms": 295680,
+      "end_ms": 296640,
+      "label": "Shout",
+      "score": 0.0012683188542723656
+    },
+    {
+      "start_ms": 296160,
+      "end_ms": 297120,
+      "label": "Slam",
+      "score": 0.0006394369411282241
+    },
+    {
+      "start_ms": 296640,
+      "end_ms": 297600,
+      "label": "Slam",
+      "score": 0.009608471766114235
+    },
+    {
+      "start_ms": 297120,
+      "end_ms": 298080,
+      "label": "Slam",
+      "score": 1.617568159417715e-05
+    },
+    {
+      "start_ms": 297600,
+      "end_ms": 298560,
+      "label": "Slap, smack",
+      "score": 0.001902943360619247
+    },
+    {
+      "start_ms": 298080,
+      "end_ms": 299040,
+      "label": "Slap, smack",
+      "score": 0.020902065560221672
+    },
+    {
+      "start_ms": 298560,
+      "end_ms": 299520,
+      "label": "Slam",
+      "score": 0.0011345688253641129
+    },
+    {
+      "start_ms": 299040,
+      "end_ms": 300000,
+      "label": "Slam",
+      "score": 0.11506465077400208
+    }
+  ],
+  "audio_short_shots": [],
+  "settings": {
+    "analysis_unit": "shot",
+    "speech_unit": "shot",
+    "threshold": 0.5,
+    "gate": "visual_and_audio",
+    "yamnet": true,
+    "audio_unit": "shot",
+    "audio_threshold": 0.3,
+    "audio_track": true,
+    "video_meta": {
+      "fps": 30.0,
+      "frame_count": 9001
+    },
+    "sampling": {
+      "train_stride_sec": 0.3311,
+      "stride_frames": 10,
+      "clip_len": 16
+    }
+  },
+  "performance": {
+    "scope": "fusion.run; excludes queue wait, subprocess startup, and JSON serialization",
+    "elapsed_ms": 351258,
+    "stages": {
+      "scene_split": {
+        "start_ms": 14334,
+        "end_ms": 127084,
+        "elapsed_ms": 112750
+      },
+      "audio_extract": {
+        "start_ms": 127084,
+        "end_ms": 128545,
+        "elapsed_ms": 1461
+      },
+      "speech_transcription": {
+        "start_ms": 128548,
+        "end_ms": 265151,
+        "elapsed_ms": 136604
+      },
+      "video_score": {
+        "start_ms": 128548,
+        "end_ms": 333503,
+        "elapsed_ms": 204956
+      },
+      "audio_events": {
+        "start_ms": 333523,
+        "end_ms": 351257,
+        "elapsed_ms": 17735
+      },
+      "event_assembly": {
+        "start_ms": 351257,
+        "end_ms": 351258,
+        "elapsed_ms": 0
+      }
+    }
+  },
+  "worker_timing": {
+    "subprocess_ms": 356878,
+    "result_validation_ms": 63,
+    "runtime_before_status_update_ms": 356940
+  }
+}

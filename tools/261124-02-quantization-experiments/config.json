@@ -1,0 +1,13 @@
+{
+  "cpu_limit": 4,
+  "threads_env": "기준선(261124-02-pilot-5min)과 동일하게 compose 설정값 사용. 값은 A0에서 기준선 실행 설정을 확인해 채운다",
+  "inputs": {
+    "pilot-5min": {"path": "data/261124-01-cpu-1gb/pilot-5min.mp4", "duration_s": 300.03, "shots_fp32": 1,
+                   "fp32_reference": "docs/reports/261124-02-pilot-5min/result.json", "use": "속도·메모리·연속값 정확도"},
+    "fight-30s": {"path": "docs/reports/261118-04-experiment-fight/fight.mp4", "duration_s": 30.0, "shots_fp32": 13,
+                  "fp32_reference": "docs/reports/261118-04-experiment-fight/result.json", "use": "컷 일치율(다숏). 기존 FP32 결과는 참고용, 비교용 FP32는 같은 조건으로 재실행"}
+  },
+  "calibration": {"list": "calib-list.txt", "source": "RWF-2000 grouped manifest의 train만", "seed": 42, "per_class": 100},
+  "results_dir": "docs/reports/261124-05-quantization-experiments/",
+  "converted_models_dir": "runs/quantization/ (로컬 전용, *.pt는 .gitignore)"
+}

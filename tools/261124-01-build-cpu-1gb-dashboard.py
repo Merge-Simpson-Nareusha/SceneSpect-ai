@@ -141,6 +141,49 @@ def main():
         pilot_note = (f'<div class="stat"><span>5분 시험 실행 (같은 영상 10~15분)</span><strong>{P["worker_duration_observed_seconds"]:.0f}초 · '
                       f'{P["worker_duration_observed_seconds"] / 300:.2f}×</strong></div>')
 
+
+    # ---- 영상 뷰어 데이터 (11/18 통합 뷰어 코드 재사용) ----
+    CLIP_MS = round(R["settings"]["sampling"]["stride_frames"] * R["settings"]["sampling"]["clip_len"] / R["settings"]["video_meta"]["fps"] * 1000)
+    vis = []
+    for w in R["windows"]:
+        for i, sc in enumerate(w["subclip_scores"]):
+            a_ = w["start_ms"] + i * CLIP_MS
+            vis.append([a_, min(a_ + CLIP_MS, w["end_ms"]), sc])
+    bins = {}
+    for p_ in R["audio_patches"]:
+        b_ = p_["start_ms"] // 10000
+        if b_ not in bins or p_["score"] > bins[b_][3]:
+            bins[b_] = [b_ * 10000, p_["start_ms"], p_["label"], p_["score"]]
+    NOISE = "[(끄덕끄덕)]"
+    sp = [[x["start_ms"], x["end_ms"], x["text"], x["text"].strip() == NOISE] for x in R["speech_segments"]]
+    sbins = {}
+    for a_, b_, t_, n_ in sp:
+        if not n_:
+            sbins[a_ // 10000] = sbins.get(a_ // 10000, 0) + min(b_ - a_, 10000)
+    top = sorted(R["audio_patches"], key=lambda x: -x["score"])[:25]
+    vdata = {"dur": R["duration_ms"], "shots": [[x["shot_id"], x["start_ms"], x["end_ms"]] for x in R["shots"]], "vis": vis,
+             "abins": sorted(bins.values()), "sbins": sorted([k * 10000, v_] for k, v_ in sbins.items()), "sp": sp,
+             "top": [[x["start_ms"], x["end_ms"], x["label"], x["score"]] for x in top],
+             "ev": [[e["shot_id"], e["start_ms"], e["end_ms"], e["visual_score"], e["evidence_status"],
+                     [[x["start_ms"], x["label"], round(x["score"], 3)] for x in e["audio_events"][:3]]] for e in R["events"]],
+             "noise": sum(1 for x in sp if x[3]), "clip_ms": CLIP_MS}
+    vjson = json.dumps(vdata, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    VIDEO_SRC = "../../data/261124-01-cpu-1gb/tas-sporting-42.mp4"
+    viewer_html = f"""<section class="tab-panel" id="panel-viewer" role="tabpanel" aria-labelledby="tab-viewer" tabindex="0" hidden>
+<div class="section-title"><h2>영상 뷰어 · 모델 출력 타임라인</h2><p>막대를 누르면 해당 구간을 재생합니다</p></div>
+<article class="card panel"><div class="vtop"><div><video id="vv" controls preload="metadata" src="{VIDEO_SRC}"></video>
+<p class="desc" style="margin-top:8px">{esc(info["title"])} · {esc(info["channel"])} · CC BY · 영상이 안 열리면 <code>python3 tools/261124-02-serve-dashboard.py</code>로 열어 주세요(탐색에 Range 지원 필요).</p>
+<div id="vcap" class="notice" style="margin-top:8px">재생하면 현재 시점의 음성·음향·영상 점수가 여기에 표시됩니다.</div></div>
+<div><div class="vlab"><span>영상 점수(R(2+1)D) · {CLIP_MS / 1000:.2f}초 단위</span><span id="vvis"></span></div><div class="vbar" id="bVis"></div>
+<div class="vlab"><span>YAMNet 최고 패치 · 10초 구간</span><span id="vaud"></span></div><div class="vbar" id="bAud"></div>
+<div class="vlab"><span>Whisper 음성(비음성 표기 제외) · 10초 구간 발화 비율</span><span id="vspc"></span></div><div class="vbar sp" id="bSp"></div>
+<div class="vaxis" id="vaxis"></div><div class="vhint">진한 색일수록 점수·발화가 높음. 빗금 없음 = 디코딩 실패 0개. 점수는 모델 출력(0–1)이며 정답률이 아닙니다.</div></div></div></article>
+<section class="vtwo"><article class="card panel"><h3>YAMNet 상위 패치 25개</h3><div class="wrapt"><table class="mini-table"><thead><tr><th>시각</th><th>라벨</th><th>점수</th><th></th></tr></thead><tbody id="tTop"></tbody></table></div></article>
+<article class="card panel"><h3>최종 이벤트 {len(ev)}개</h3><div class="wrapt"><table class="mini-table"><thead><tr><th>숏</th><th>구간</th><th>영상</th><th>음향 근거</th></tr></thead><tbody id="tEv"></tbody></table></div></article></section>
+<article class="card panel" style="margin-top:13px"><h3>Whisper 전사 (자동 인식 그대로)</h3><p class="desc"><label><input type="checkbox" id="hideNoise" checked> 비음성 표기 "[(끄덕끄덕)]" 숨기기 ({vdata["noise"]}개 / 전체 {len(sp)}개)</label></p>
+<div class="wrapt" style="max-height:380px"><table class="mini-table"><thead><tr><th>시각</th><th>문구</th><th></th></tr></thead><tbody id="tSp"></tbody></table></div></article>
+<script type="application/json" id="vdata">{vjson}</script></section>"""
+
     kpis = [
         ("전체 처리 시간", hms(S["end_to_end_observed_seconds"]), "API 제출 → succeeded"),
         ("영상 처리 배율", f"{run_s / dur:.2f}×", f"fusion.run {hms(run_s)} ÷ 영상 {hms(dur)}"),
@@ -165,6 +208,8 @@ def main():
 <div class="badges"><span class="badge">{esc(S["video"].split("/")[-1])} · {S["video_bytes"] / 1e6:.0f} MB · {hms(dur)}</span>
 <span class="badge">Apple M5 호스트 · Docker linux/amd64 에뮬레이션</span><span class="badge">CPU 한도 {S["cpu_limit"]}개 · CUDA=False</span><span class="badge">2026-11-24</span></div></header>
 
+<div class="tabs" role="tablist" aria-label="보고서 탭"><button class="tab" id="tab-summary" role="tab" aria-selected="true" aria-controls="panel-summary" type="button">성능 요약</button><button class="tab" id="tab-viewer" role="tab" aria-selected="false" aria-controls="panel-viewer" type="button">영상 뷰어</button></div>
+<section class="tab-panel" id="panel-summary" role="tabpanel" aria-labelledby="tab-summary">
 <div class="section-title"><h2>실행 요약</h2><p>조건 1회 · 단일 영상</p></div>
 <section class="kpis">{kpi_html}</section>
 
@@ -206,7 +251,35 @@ def main():
 <div class="stat"><span>게이트</span><strong>{esc(R["settings"]["gate"])}</strong></div>
 <div class="stat"><span>CPU·메모리 표본</span><strong>docker stats ~2초 간격</strong></div></div></article></section>
 <div class="notice">단일 영상·1회 측정입니다. M5 위의 amd64 에뮬레이션이라 Linux CPU 서버 성능으로 일반화할 수 없습니다. 캐시 상태·스레드 설정이 결과에 영향을 줍니다. CPU 한도(400%)를 넘는 표본은 docker stats 샘플링 오차로 보며, 음성 인식 결과 상당수가 "[(끄덕끄덕)]" 같은 비음성 표기라 전사 품질은 별도 검증이 필요합니다. YOLO26s/m-pose의 FP32 CPU 수치는 Fusion 경로 밖이며 <code>261117-03-cpu-model-benchmark.md</code>(YOLO26s 0.061초/이미지, YOLO26m-pose 0.200초/프레임)를 참고하세요.</div>
-</main></body></html>"""
+</main>"""+f"""</section>
+{viewer_html}
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
+for(const t of document.querySelectorAll('[role=tab]'))t.onclick=()=>{{for(const x of document.querySelectorAll('[role=tab]')){{const on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on}}}};
+const D=JSON.parse($('#vdata').textContent),v=$('#vv'),T=D.dur,pc=a=>a/T*100,mmss=ms=>{{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}};
+let stopAt=null;
+function play(a,b){{stopAt=b/1000;v.currentTime=a/1000;v.play().catch(()=>{{}})}}
+const seg=(a,b,sty,title,cls='')=>`<button class="vseg ${{cls}}" data-a="${{a}}" data-b="${{b}}" style="left:${{pc(a)}}%;width:${{Math.max(pc(b-a),.12)}}%;${{sty}}" title="${{esc(title)}}"></button>`;
+const maxA=Math.max(...D.abins.map(x=>x[3]),1e-9),maxS=1e4;
+$('#bVis').innerHTML=D.vis.map(([a,b,s])=>seg(a,b,`background:rgba(194,65,12,${{(.1+.88*s).toFixed(2)}})`,`${{mmss(a)}} · 영상 score ${{s}}`)).join('')+D.shots.slice(1).map(x=>`<i style="position:absolute;top:0;bottom:0;left:${{pc(x[1])}}%;width:2px;background:#17233b;z-index:1"></i>`).join('');
+$('#bAud').innerHTML=D.abins.map(([bs,a,l,s])=>seg(bs,bs+1e4,`background:rgba(122,95,196,${{(.08+.9*s/maxA).toFixed(2)}})`,`${{mmss(a)}} · ${{l}} ${{s.toFixed(3)}}`)).join('');
+$('#bSp').innerHTML=D.sbins.map(([bs,d])=>seg(bs,bs+1e4,`opacity:${{(.15+.85*d/maxS).toFixed(2)}}`,`${{mmss(bs)}} 발화 ${{(d/1000).toFixed(1)}}초`)).join('');
+$('#vvis').textContent=`숏 ${{D.shots.length}}개 · 검은 선 = 숏 경계`;$('#vaud').textContent=`최고 ${{maxA.toFixed(3)}}`;$('#vspc').textContent=`${{D.sbins.length}}구간`;
+const ticks=[];for(let i=0;i<=6;i++)ticks.push(`<span>${{mmss(T*i/6)}}</span>`);$('#vaxis').innerHTML=ticks.join('');
+document.querySelectorAll('.vbar').forEach(b=>{{const p=document.createElement('div');p.className='ph';p.style.left='0';b.appendChild(p)}});
+document.querySelectorAll('.vbar').forEach(b=>b.onclick=e=>{{const t=e.target.closest('.vseg');if(t)play(+t.dataset.a,Math.min(+t.dataset.b+3000,T))}});
+$('#tTop').innerHTML=D.top.map(([a,b,l,s])=>`<tr><td>${{mmss(a)}}</td><td>${{esc(l)}}</td><td>${{s.toFixed(3)}}</td><td><button class="seek" data-a="${{Math.max(a-2000,0)}}" data-b="${{b+2000}}">듣기</button></td></tr>`).join('');
+$('#tEv').innerHTML=D.ev.map(([id,a,b,vs,st,au])=>`<tr><td>${{id}}</td><td>${{mmss(a)}}~${{mmss(b)}}</td><td>${{vs}}</td><td>${{au.map(x=>`<button class="seek" data-a="${{Math.max(x[0]-2000,0)}}" data-b="${{x[0]+3000}}">${{mmss(x[0])}} ${{esc(x[1])}} ${{x[2]}}</button>`).join(' ')}}</td></tr>`).join('');
+function spRows(){{const hide=$('#hideNoise').checked;$('#tSp').innerHTML=D.sp.filter(x=>!(hide&&x[3])).map(([a,b,t,n])=>`<tr><td>${{mmss(a)}}</td><td style="${{n?'color:#8792a5':''}}">${{esc(t)}}</td><td><button class="seek" data-a="${{Math.max(a-500,0)}}" data-b="${{b+500}}">듣기</button></td></tr>`).join('')}}
+$('#hideNoise').onchange=spRows;spRows();
+document.addEventListener('click',e=>{{const b=e.target.closest('button.seek');if(b)play(+b.dataset.a,+b.dataset.b)}});
+function find(arr,t,k=0){{let r=null;for(const x of arr){{if(x[k]<=t&&t<(x[k+1]||0))return x}}return r}}
+v.addEventListener('timeupdate',()=>{{const t=v.currentTime*1000;document.querySelectorAll('.ph').forEach(p=>p.style.left=pc(t)+'%');
+if(stopAt!==null&&v.currentTime>=stopAt){{v.pause();stopAt=null}}
+const s=D.sp.find(x=>x[0]<=t&&t<x[1]),a=D.abins.find(x=>x[0]<=t&&t<x[0]+1e4),w=D.vis.find(x=>x[0]<=t&&t<x[1]);
+$('#vcap').innerHTML=`<b>${{mmss(t)}}</b> · 영상 score ${{w?w[2]:'—'}} · YAMNet(10초 최고) ${{a?esc(a[2])+' '+a[3].toFixed(3):'—'}}<br>음성: ${{s?esc(s[2]):'—'}}`}});
+</script>
+"""+"""</body></html>"""
     a.out.write_text(doc, encoding="utf-8")
     print("wrote", a.out, len(doc))
 

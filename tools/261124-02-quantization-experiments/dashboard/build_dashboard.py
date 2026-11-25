@@ -300,12 +300,158 @@ def s_env(res):
                f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>실험</th><th>모듈/변종</th><th>입력</th><th>run</th><th>cache</th><th>env</th><th>시작 load</th><th>CPU 한도</th></tr></thead><tbody>{t}</tbody></table></div>')
 
 
+def s_reading_guide():
+    body = '''<div class="guide-grid">
+<div><b>1 · 정확도</b><p>양자화 점수가 FP32와 얼마나 달라졌는지 봅니다. 현재 기준은 제안값이며 사용자 확정 전입니다.</p></div>
+<div><b>2 · 실행 성능</b><p>같은 모델·입력·CPU·런타임에서 시간과 메모리를 반복 측정해야 비교할 수 있습니다. 현재 양자화 후보의 이 수치는 없습니다.</p></div>
+<div><b>3 · 도입 판단</b><p>정확도 gate를 통과한 후보만 실서버 속도·메모리와 Fusion 통합을 확인합니다. 파일 크기 감소는 RSS 감소나 속도 향상을 뜻하지 않습니다.</p></div>
+</div><div class="notice"><b>이 대시보드가 답하는 질문:</b> FP32와 비교해 점수 품질을 지키면서 실제 Fusion 처리 시간 또는 메모리를 줄였는가?<br>
+현재 답: 정확도 후보는 비교했지만, 양자화 변환본의 실행 시간·메모리를 FP32와 나란히 잰 결과가 없어 속도·메모리 승자는 아직 판정할 수 없습니다.</div>'''
+    return sec("읽는 방법 · 지금 말할 수 있는 결론", "품질 비교, 실행 성능, 제품 도입은 서로 다른 검증 단계", body)
+
+
+def s_experiment_story(res):
+    a0 = [r for r in res if r.get("exp_id") == "A0" and r.get("module") == "pipeline" and r.get("metrics", {}).get("elapsed_s")]
+    a0b = [r for r in res if r.get("exp_id") == "A0b" and r.get("module") == "pipeline" and r.get("metrics", {}).get("elapsed_s")]
+    a0_m = med([r["metrics"]["elapsed_s"] for r in a0]) if a0 else None
+    a0b_m = med([r["metrics"]["elapsed_s"] for r in a0b]) if a0b else None
+    base = next((r["metrics"]["elapsed_s"] for r in res if r.get("_baseline")), None)
+    a0_txt = f'{a0_m:.1f}초 / {len(a0)}회' if a0_m is not None else "기록 없음"
+    a0b_txt = f'{a0b_m:.1f}초 / {len(a0b)}회' if a0b_m is not None else "기록 없음"
+    base_txt = f'{base:.1f}초' if base is not None else "기록 없음"
+    change = f'{(a0b_m / base - 1) * 100:+.1f}%' if a0b_m is not None and base else "—"
+    rows = [
+        ("0 · 계획과 기준선", "같은 5분 영상에서 한 번에 변수를 하나씩 바꾸고 3회 중앙값을 보도록 계획. 먼저 기존 FP32 기준선과 환경을 확인했습니다.", f"기준선 {base_txt}", "속도·메모리 판정 기준점"),
+        ("1 · A0: FP32 반복", "양자화 전 반복 편차부터 확인. 기준선보다 느린 run이 나온 이유를 로그에서 추적했습니다.", f"{a0_txt}", "HF Hub 오프라인 재시도 약 69초가 섞임"),
+        ("2 · 원인 수정 후 A0b", "네트워크가 막힌 컨테이너에서 모델 캐시를 조회하며 기다리지 않도록 HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE을 설정했습니다.", f"{a0b_txt} · 기준선 대비 {change}", "scene_split 잔차는 기준선보다 여전히 김"),
+        ("3 · A1/A2: 병목 분리", "모듈 단독 실행과 디코딩·입출력을 나눠 양자화 전에 비용이 큰 위치를 찾았습니다.", "CLIP scene_split · R(2+1)D video_score · Whisper · YAMNet", "video_score 디코딩+전처리가 약 60%"),
+        ("4 · A3/A4/A5: 대조군", "모델 간 동시 실행, 메모리 상한 조건, YAMNet 스레드 수만 바꾸는 FP32 대조를 측정했습니다.", "결과 JSON 존재 · status.md 상태 미정리", "양자화가 아닌 병목·환경 진단"),
+        ("5 · B1/B2/B3: 모델 후보", "같은 입력의 FP32 출력과 변환본 출력을 대조한 뒤 제안 허용 기준을 적용했습니다. 정확도 gate 실패 모델은 시간 측정으로 넘기지 않았습니다.", "R(2+1)D 정적 QDQ · CLIP 동적 · YAMNet 동적", "양자화 변환본 속도·RSS는 미측정"),
+        ("6 · 다음 판정", "정확도 기준을 먼저 확정하고, 통과 후보만 FP32/ONNX FP32/양자화본을 같은 환경에서 3회 비교합니다.", "R(2+1)D B1.2 계획에 상세 절차", "Linux x86 성능 결론은 별도 필요"),
+    ]
+    trs = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>' for a,b,c,d in rows)
+    body = f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>순서</th><th>무엇을 했나 · 이유</th><th>현재 기록</th><th>해석·실패 원인</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    body += '<div class="notice">A0/A0b는 오프라인 동작을 고치기 전·후 비교입니다. 기준선 당시의 host 상태 기록이 없어 절대 성능으로 일반화하지 않습니다. A3/A4/A5 JSON은 작업 트리에 있으나 status.md가 todo라 완료로 단정하지 않았습니다.</div>'
+    return sec("실험은 왜 이 순서였나", "기준선 신뢰도 → 병목 격리 → 정확도 gate → 속도·메모리 → 통합", body)
+
+
+def s_speed_evidence(res):
+    def group(eid, module=None, variant=None):
+        return [r for r in res if r.get("exp_id") == eid and (module is None or r.get("module") == module)
+                and (variant is None or r.get("variant") == variant) and r.get("metrics", {}).get("elapsed_s") is not None]
+    def medv(rs, key):
+        vals = [r["metrics"].get(key) for r in rs if isinstance(r["metrics"].get(key), (int,float))]
+        return med(vals) if vals else None
+    def show(x, unit="초"):
+        return "미측정" if x is None else f"{x:,.1f} {unit}"
+    base = next((r for r in res if r.get("_baseline")), None)
+    a0, a0b = group("A0", "pipeline", "fp32"), group("A0b", "pipeline", "fp32")
+    cases = [
+        ("전체 Fusion FP32", "기준선 1회", show(base["metrics"].get("elapsed_s") if base else None), show(base["metrics"].get("cgroup_peak_mib") if base else None, "MiB"), "기준선 환경 지문·host load 일부 없음"),
+        ("전체 Fusion FP32", f"A0 {len(a0)}회 (Hub 재시도 포함)", show(medv(a0,"elapsed_s")), show(medv(a0,"cgroup_peak_mib"),"MiB"), "첫 재현군; 양자화 실행 아님"),
+        ("전체 Fusion FP32", f"A0b {len(a0b)}회 (오프라인 env)", show(medv(a0b,"elapsed_s")), show(medv(a0b,"cgroup_peak_mib"),"MiB"), "수정 후 중앙값; 기준선 대비 참고값"),
+    ]
+    a1spec = [("scene_split","fp32-scene_split","CLIP+HSV 단독"),("video_score","fp32-video_score","R(2+1)D 단독"),
+              ("speech_transcription","fp32-speech_transcription","Whisper 단독"),("audio_events","fp32-audio_events","YAMNet 단독")]
+    for mod,var,label in a1spec:
+        rs=group("A1",mod,var)
+        stages=[r.get("metrics",{}).get("stage_s",{}).get(mod) for r in rs]
+        stages=[x for x in stages if isinstance(x,(int,float))]
+        rss=[r["metrics"].get("rss_peak_mib") for r in rs if r["metrics"].get("rss_peak_mib")]
+        cases.append((label,f"A1 {len(rs)}회",show(med(stages) if stages else None),show(med(rss) if rss else None,"MiB"),"FP32 병목 기준; int8 대조 없음"))
+    trs="".join(f'<tr><td>{esc(a)}</td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td><td>{esc(e)}</td></tr>' for a,b,c,d,e in cases)
+    body=f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>비교 대상</th><th>조건</th><th>시간 중앙값</th><th>메모리 값</th><th>비교 가능 범위</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    body += '<div class="notice"><b>직접 양자화 성능 비교:</b> 현재 없음. 위 시간은 FP32 재현 또는 FP32 모듈별 진단입니다. 양자화 모델 파일 크기는 아래 표에 있지만, 처리 시간이나 프로세스 RSS 비교가 아닙니다. 정량적인 “25% 성능 향상” 판정을 내릴 수 없습니다.</div>'
+    return sec("기존과 대비할 수 있는 성능 실험", "기준선·FP32 재현은 존재; FP32 대 양자화 runtime 실험은 아직 없음", body)
+
+
+def _variant(res, module, variant, input_name=None):
+    return next((r for r in res if r.get("module")==module and r.get("variant")==variant
+                 and (input_name is None or r.get("input")==input_name) and r.get("accuracy")), None)
+
+
+def s_candidate_shortlist(res):
+    specs = [
+        ("R(2+1)D-18 · 정적 QDQ int8 / per-channel", "video_score", "onnx-fp32", "onnx-int8-static-qdq-pc", "pilot-5min"),
+        ("CLIP ViT-B/32 · dynamic int8 / per-channel + skip-tail", "scene_split", "fp32", "dyn-int8-pc-skip-tail", "pilot-5min"),
+        ("YAMNet · dynamic int8", "audio_events", "onnx-fp32", "onnx-int8-dynamic", "pilot-5min"),
+    ]
+    rows=[]
+    for title,mod,basevar,qvar,inp in specs:
+        ref=_variant(res,mod,basevar,inp); cand=_variant(res,mod,qvar,inp)
+        bsize=(ref or {}).get("metrics",{}).get("model_file_mib")
+        qsize=(cand or {}).get("metrics",{}).get("model_file_mib")
+        shrink=f"{(1-qsize/bsize)*100:.1f}%" if bsize and qsize else "—"
+        a=(cand or {}).get("accuracy",{})
+        if mod=="video_score":
+            metric=f'상관 {a.get("subclip_pearson",float("nan")):.4f} · MAE {a.get("subclip_mae",float("nan")):.4f} · 0.5 뒤집힘 {a.get("flip_at_0.5","—")}/{a.get("n","—")} ({a.get("flip_rate",0)*100:.2f}%)'
+            verdict="제안 기준 통과 · 뒤집힘 한계에 근접"
+        elif mod=="scene_split":
+            fight=_variant(res,mod,qvar,"fight-30s"); fa=(fight or {}).get("accuracy",{})
+            metric=f'pilot 코사인 {a.get("cos_mean",float("nan")):.4f} · fight F1 {fa.get("cut_f1_tol0.2",float("nan")):.3f} · 컷 수 {fa.get("cuts_fp32","—")}→{fa.get("cuts_variant","—")}'
+            verdict="제안 기준 미통과 · 로컬 FP32 컷 수가 보고서와 불일치"
+        else:
+            metric=f'E4 평균 |Δ| {a.get("e4_score_abs_mean",float("nan")):.5f} · Top-1 일치 {a.get("top1_match",float("nan"))*100:.1f}% · gate 뒤집힘 {a.get("gate_flips_at_0.3","—")}/{a.get("n_patches","—")} ({a.get("gate_flip_rate",0)*100:.2f}%)'
+            verdict="평균 오차 통과 · gate 뒤집힘 기준 미통과"
+        rows.append((title, f'{bsize:.1f} → {qsize:.1f} MiB' if bsize and qsize else "모델 크기 기록 없음", shrink, metric, verdict))
+    trs="".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td><td>{esc(e)}</td><td>시간/RSS 미측정</td></tr>' for a,b,c,d,e in rows)
+    body=('<div class="table-wrap"><table class="mini-table"><thead><tr><th>대표 후보 (속도 순위 아님)</th><th>FP32 → int8 파일</th><th>파일 감소</th><th>FP32 대비 정확도 관찰</th><th>현재 판정</th><th>실행 성능</th></tr></thead><tbody>'+trs+'</tbody></table></div>')
+    body += '<div class="notice">후보는 모델별 정확도·용량을 설명하는 대표 설정입니다. CLIP/YAMNet 정확도 비교는 라벨 정답 평가가 아니며 표본도 제한적입니다. 세 후보를 묶은 Fusion 조합 실험은 없습니다.</div>'
+    return sec("양자화 후보 3종 · 현재 가장 나은 기록", "모델별 정확도/파일 크기 대표 후보; 속도·메모리 1~3위가 아님", body)
+
+
+def _flow_card(title, intro, nodes, mermaid):
+    tiles=''.join(f'<div class="flow-node"><b>{esc(n)}</b><small>{esc(d)}</small></div>' for n,d in nodes)
+    visual='<div class="flow-row">'+tiles+'</div>'
+    source=f'<details><summary>Mermaid 소스 보기</summary><pre>{esc(mermaid)}</pre></details>'
+    return f'<article class="flow-card"><h3>{esc(title)}</h3><p class="desc">{intro}</p>{visual}{source}</article>'
+
+
+def s_architecture():
+    cards=[]
+    cards.append(_flow_card("R(2+1)D-18 · 영상 점수화", "Fusion의 Python 전처리·숏 점수 결합을 두고 모델 실행만 ONNX Runtime으로 바꾸는 것이 실험 경로입니다. Fusion 코드에는 아직 연결되지 않았습니다.",
+        [("현재 Fusion", "프레임 추출 → preprocess_video"),("Torch R(2+1)D-18", "체크포인트 · 2-class logits"),("점수 결합", "softmax → subclip max → shot score"),("실험 변환", "ONNX FP32 → static QDQ INT8 per-channel")],
+        "flowchart LR\n  V[숏 영상] --> P[visual.py: 16-frame sampling + preprocess_video]\n  P --> T[Torch R(2+1)D-18 checkpoint]\n  T --> O[2-class logits → softmax violent score]\n  O --> S[subclip scores → per-shot max]\n  T -. quantization experiment .-> X[ONNX FP32 export]\n  X --> Q[Static QDQ INT8, per-channel weights]\n  Q --> R[ONNX Runtime score; wrapper not integrated]"))
+    cards.append(_flow_card("CLIP ViT-B/32 · 장면 경계 후보", "양자화 대상은 get_image_features의 image tower입니다. frame sampling, CLIP 전처리, 정규화, HSV 분기, 후보 병합·정밀화 로직은 그대로 두었습니다.",
+        [("프레임", "0.2초 간격 · resize · CLIPProcessor"),("CLIP image tower", "vision_model + visual_projection"),("임베딩 판단", "L2 normalize · cosine 0.88 + HSV"),("후보 후처리", "merge → refine → cut times"),("실험 변환", "MatMul dynamic INT8; 일부 tail FP32")],
+        "flowchart LR\n  V[Video frames] --> P[Sampling + CLIPProcessor + resize]\n  P --> T[CLIP ViT-B/32 vision_model + visual_projection]\n  T --> N[L2-normalized image embeddings]\n  N --> H[Cosine threshold 0.88 + HSV histogram rule]\n  H --> C[Merge candidates → refine cut locations]\n  T -. quantization experiment .-> Q[ONNX Runtime dynamic INT8 MatMul]\n  Q --> N\n  Q -. c3 keeps projection + last two MLP blocks FP32 .-> F[Mixed precision graph]"))
+    cards.append(_flow_card("YAMNet · 음향 이벤트", "실험은 TensorFlow SavedModel을 ONNX로 변환해 점수를 대조했지만, 기존 Fusion은 여전히 TensorFlow Hub 경로를 씁니다.",
+        [("입력", "ffmpeg · 16 kHz mono wav"),("현재 Fusion", "TF Hub YAMNet SavedModel"),("패치·이벤트", "0.96s patch / 0.48s hop · 5 target classes"),("Fusion gate", "visual score + audio score"),("실험 변환", "tf2onnx FP32 → dynamic INT8 → ORT")],
+        "flowchart LR\n  V[Video/audio] --> A[ffmpeg extract 16 kHz mono wav]\n  A --> T[TensorFlow Hub YAMNet SavedModel]\n  T --> P[0.96s patches / 0.48s hop → target class scores]\n  P --> G[Fusion visual_and_audio gate]\n  T -. quantization experiment .-> X[tf2onnx → ONNX FP32]\n  X --> Q[ONNX Runtime dynamic INT8]\n  Q --> P\n  Q -. not wired into Fusion .-> U[Production path unchanged]"))
+    body=''.join(cards)+'<div class="notice">점선은 연구용 변환·평가 경로입니다. 기존 Fusion의 모델 런타임을 바꾸거나 배포한 변경은 이번 실험에 포함되지 않았습니다.</div>'
+    return sec("기존 Fusion 모델 구조와 양자화 실험 경로", "세 후보 모두 전처리·이벤트 규칙과 모델 실행부를 나눠 평가", body)
+
+
+def s_failures():
+    rows=[
+        ("A0 FP32 반복", "격리 컨테이너에서 CLIP 로드가 Hugging Face Hub를 조회했지만 DNS/네트워크가 차단되어 1·2·4·8·8초 재시도 3묶음(약 69초)이 추가됨", "HF_HUB_OFFLINE=1 / TRANSFORMERS_OFFLINE=1 설정 후 A0b 재측정"),
+        ("CLIP c3 변환 시도", "ONNX 그래프에 Gemm 노드가 없는데 Gemm을 양자화 대상으로 지정해도 c2와 같은 파일이 만들어짐", "미사용 결과로 남기고 MatMul per-channel + 민감한 projection/tail 제외로 재구성"),
+        ("YAMNet ONNX 변환", "macOS TensorFlow 2.20의 Grappler 가상 CPU 클러스터 종료에서 교착이 두 차례 발생", "가상 CPU cluster 설정을 변환 스크립트에 전달해 우회"),
+        ("CLIP 정확도 판정", "fight-30s 로컬 FP32가 기준 보고서의 13숏이 아니라 15숏(14 cuts)을 내고 후보 F1 최고도 0.857", "플랫폼·디코딩 원인은 미확인. 같은 환경 기준으로만 비교"),
+        ("YAMNet gate 판정", "평균 오차는 작지만 임계 0.3에서 9/624 패치(1.44%)가 뒤집힘; 기준 양성은 11개", "제안 1% gate-flip 기준 초과. 표본 확장 전 도입 판정 보류"),
+    ]
+    trs=''.join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a,b,c in rows)
+    body=f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>작업</th><th>실패·문제 원인</th><th>후속 처리</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    return sec("실패·이상과 원인", "실험 기록에서 원인이 확인된 항목만 분리", body)
+
+
+def s_followup_links():
+    links=[("정확도 기준·라벨 검증", "261125-01-quantization-accuracy-followup-plan.md"),
+           ("양자화 실행 성능 비교", "261125-02-quantization-runtime-followup-plan.md"),
+           ("Fusion 통합·e2e 판정", "261125-03-quantization-integration-followup-plan.md")]
+    body='<ul class="plan-links">'+''.join(f'<li><a href="../../plans/{esc(p)}">{esc(label)}</a></li>' for label,p in links)+'</ul>'
+    body+='<div class="notice">세 계획은 정확도 gate → 모델 단독 runtime → Fusion 통합 순입니다. 기존 실험 순서와 R(2+1)D 후속 계획의 측정 조건을 이어받습니다.</div>'
+    return sec("아직 답을 내려면 필요한 일", "근거 없는 결론은 만들지 않고 선행 조건과 산출물을 나눔", body)
+
+
 def build(res, fixture):
-    css = re.search(r"<style>(.*?)</style>", OLD.read_text(encoding="utf-8"), re.S).group(1) if OLD.exists() else ""
+    css = "\n".join(line.rstrip() for line in re.search(r"<style>(.*?)</style>", OLD.read_text(encoding="utf-8"), re.S).group(1).splitlines()) if OLD.exists() else ""
     nreal = sum(1 for r in res if not r.get("_baseline"))
     banner = ('<div class="notice" style="border-color:#cc5962">합성 fixture 데이터입니다. 실제 결과가 아닙니다.</div>' if fixture
               else f'<div class="notice">측정 결과 {nreal}개 + 기준선 {"1개" if any(r.get("_baseline") for r in res) else "없음"}. 결과가 추가되면 다시 생성하세요.</div>')
-    body = "".join([s_status(status_rows(), res), s_compare(res), s_series(res), s_overhead(res), s_accuracy(res), s_env(res)])
+    body = "".join([s_reading_guide(), s_experiment_story(res), s_failures(), s_speed_evidence(res),
+                     s_candidate_shortlist(res), s_architecture(), s_status(status_rows(), res),
+                     s_compare(res), s_series(res), s_overhead(res), s_accuracy(res), s_env(res), s_followup_links()])
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion 양자화 실험 대시보드</title><style>{css}
 .tag{{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:11px;background:#f7f9fd}}
@@ -314,8 +460,15 @@ def build(res, fixture):
 .legend i{{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}}
 .notice{{border-left:4px solid var(--amber);background:#fff9ee;padding:12px 14px;border-radius:8px;color:#6b5320;font-size:12px;margin-top:14px}}
 .table-wrap{{overflow:auto}}
+.guide-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}}.guide-grid>div,.flow-card{{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}}
+.guide-grid p,.flow-card .desc{{margin:6px 0 0}}.flow-card{{margin:12px 0}}.flow-row{{display:flex;align-items:stretch;gap:20px;overflow-x:auto;padding:14px 2px}}
+.flow-node{{position:relative;flex:1 0 145px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #b9c8df;border-radius:10px;padding:10px;background:#f7f9fd;font-size:12px}}
+.flow-node:not(:last-child):after{{content:'→';position:absolute;right:-17px;color:#62738d;font-size:17px;font-weight:700}}
+.flow-node small{{color:var(--muted);line-height:1.35}}.flow-card details{{margin-top:8px}}.flow-card pre{{white-space:pre-wrap;overflow:auto;background:#f6f7fa;padding:12px;border-radius:8px;font-size:11px}}
+.plan-links{{margin:0;padding-left:22px}}.plan-links li{{padding:5px}}
+@media(max-width:640px){{.flow-node{{flex-basis:180px}}}}
 </style></head><body><main class="wrap"><header class="hero"><div class="eyebrow">Fusion quantization experiments · #45</div>
-<h1>Fusion 양자화 실험 대시보드</h1><p>모듈별 FP32 기준선과 양자화 변종의 시간·메모리·정확도를 비교합니다.</p>
+<h1>양자화 실험: 품질은 비교했고, 속도는 아직 모릅니다</h1><p>실험 순서와 실패 원인, FP32 진단 수치, 모델별 양자화 후보를 나눠 현재 근거와 미완료 판단을 설명합니다.</p>
 <div class="badges"><span class="badge">CPU 한도 4</span><span class="badge">{"FIXTURE" if fixture else "실측"}</span></div></header>
 {banner}{body}</main></body></html>"""
 

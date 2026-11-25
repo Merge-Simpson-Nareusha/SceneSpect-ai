@@ -19,8 +19,33 @@ STAGE_NAME = {"scene_split": "장면 분할", "audio_extract": "오디오 추출
 STAGE_COLOR = {"scene_split": "#3268d5", "audio_extract": "#138a83", "video_score": "#d18a27",
                "speech_transcription": "#7a5fc4", "audio_events": "#cc5962", "event_assembly": "#8290a7"}
 VCOL = ["#3268d5", "#d18a27", "#138a83", "#cc5962", "#7a5fc4", "#8290a7"]
-# 허용 기준은 config.json에 없다 -> 제안값(확정 아님). 상관 하한, MAE 상한, 뒤집힘 상한
-PROPOSED = {"subclip_pearson": (">=", 0.95), "subclip_mae": ("<=", 0.05), "flip_at_0.5": ("<=", 0.02)}
+# 허용 기준은 config.json 의 acceptance_proposed 단일 출처. 키가 없으면 "기준 없음".
+# 기준 키 -> 정확도 JSON 실제 키 (flip_at_0.5 는 JSON 에서 건수이고 비율은 flip_rate, 장면 분할 임베딩은 cos_mean)
+ALIAS = {"flip_at_0.5": "flip_rate", "embed_cosine_mean": "cos_mean"}
+MOD_ACC = [("video_score", "R(2+1)D 영상 점수화"), ("scene_split", "CLIP 장면 분할"), ("audio_events", "YAMNet 음향 이벤트")]
+
+
+def load_accept():
+    try:
+        c = json.load(open(EXP / "config.json", encoding="utf-8")).get("acceptance_proposed") or {}
+    except Exception:
+        c = {}
+    return c
+
+
+ACCEPT = load_accept()
+
+
+def criteria(mod):
+    """모듈의 판정 기준 [(config키, op, 임계값)]. 비교 가능한 [op, 값] 항목만."""
+    out = []
+    for k, v in (ACCEPT.get(mod) or {}).items():
+        if isinstance(v, list) and len(v) == 2: out.append((k, v[0], v[1]))
+    return out
+
+
+def judge(op, th, x):
+    return {">=": x >= th, "<=": x <= th, "==": x == th}[op]
 
 
 def esc(x): return html.escape(str(x))
@@ -62,10 +87,11 @@ def baseline():
 
 
 def load_results(rdir):
-    res = [r for f in sorted(glob.glob(str(rdir / "results/*.json"))) if (r := load_json(f)) and "metrics" in r]
+    # baseline-import 는 기준선 폴더(BASE)에서 직접 만든 baseline 과 중복이라 제외
+    res = [r for f in sorted(glob.glob(str(rdir / "results/*.json"))) if "baseline-import" not in f and (r := load_json(f)) and "metrics" in r]
     for f in sorted(glob.glob(str(rdir / "accuracy/*/*.json"))):  # 정확도 JSON: 스키마형이면 결과로, 평면 dict면 accuracy로
         a = load_json(f)
-        if not isinstance(a, dict): continue
+        if not isinstance(a, dict) or not ("exp_id" in a or "metrics" in a): continue  # 보조 JSON(fp32-repro 등) 제외
         if "metrics" in a: res.append(a)
         else:
             acc = a.get("accuracy", a)
@@ -94,11 +120,31 @@ def sec(title, sub, body):
 def empty(msg): return f'<p class="desc">{msg}</p>'
 
 
-def s_status(rows):
+def has_result(sid, res, kind):
+    """status ID(B1.1, 'B1.2–4' 범위 포함)에 해당하는 결과 수. kind: time|acc"""
+    m = re.match(r"^([A-Z]\d+\.?)(\d+)?(?:[–-](\d+))?", sid)
+    if not m: return 0
+    base, lo, hi = m.group(1), m.group(2), m.group(3)
+    n = 0
+    for r in res:
+        if r.get("_baseline"): continue
+        e = r["exp_id"]
+        ok = (e == sid) if not hi else (e.startswith(base) and e[len(base):].isdigit() and int(lo) <= int(e[len(base):]) <= int(hi))
+        if not hi and not lo: ok = e == base or e.startswith(base + ".")
+        if ok and ((kind == "acc") == bool(r.get("accuracy"))): n += 1
+    return n
+
+
+def s_status(rows, res=()):
     if not rows: return ""
     col = {"done": "#138a83", "doing": "#3268d5", "blocked": "#cc5962", "needs-user": "#d18a27", "todo": "#8290a7"}
-    t = "".join(f'<tr><td><b>{esc(i)}</b></td><td>{esc(n)}</td><td><span class="tag" style="color:{col.get(s, "#555")}">{esc(s)}</span></td></tr>' for i, n, s in rows)
-    return sec("1. 진행표", "status.md 파싱", f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>ID</th><th>작업</th><th>상태</th></tr></thead><tbody>{t}</tbody></table></div>')
+    t = ""
+    for i, n, st in rows:
+        key = re.match(r"^(\w+)", st).group(1) if st else ""
+        nt, na = has_result(i, res, "time"), has_result(i, res, "acc")
+        got = " · ".join(x for x in (f"시간 {nt}건" if nt else "", f"정확도 {na}건" if na else "") if x) or "미측정"
+        t += f'<tr><td><b>{esc(i)}</b></td><td>{esc(n)}</td><td><span class="tag" style="color:{col.get(key, "#555")}">{esc(st[:40])}</span></td><td>{esc(got)}</td></tr>'
+    return sec("1. 진행표", "status.md 파싱 + 결과 JSON 매칭(exp_id)", f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>ID</th><th>작업</th><th>상태</th><th>결과</th></tr></thead><tbody>{t}</tbody></table></div>')
 
 
 def latest(res):
@@ -109,26 +155,58 @@ def latest(res):
     return d
 
 
+def med(v):
+    v = sorted(v); n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) / 2
+
+
 def s_compare(res):
-    L = latest([r for r in res if r["metrics"].get("elapsed_s") is not None or r["metrics"].get("stage_s")])
-    if not L: return sec("2. 모듈별 FP32 대 변종", "", empty("시간 결과 없음"))
+    """exp_id/모듈/변종/입력별로 run 을 묶어 중앙값·범위·단계 막대·기준선 대비 배율을 낸다."""
+    timed = [r for r in res if r["metrics"].get("elapsed_s") is not None or r["metrics"].get("stage_s")]
+    G = {}
+    for r in timed: G.setdefault((r["exp_id"], r["module"], r["variant"], r["input"]), []).append(r)
+    base = next((r for r in res if r.get("_baseline")), None)
+    if not G: return sec("2. 실행 묶음(중앙값·범위)", "", empty("시간 결과 없음 (미측정)"))
     body = ""
-    for (mod, inp) in sorted({(k[0], k[2]) for k in L}):
-        vs = sorted([(k[1], r) for k, r in L.items() if k[0] == mod and k[2] == inp], key=lambda x: (x[0] != "fp32", x[0]))
-        stages = [s for s in STAGE_NAME if any(s in r["metrics"].get("stage_s", {}) for _, r in vs)]
-        mx = max([sum(r["metrics"].get("stage_s", {}).values()) or r["metrics"].get("elapsed_s", 0) for _, r in vs] + [1e-9])
-        rowsh = ""
-        for v, r in vs:
-            ss = r["metrics"].get("stage_s", {})
-            segs = "".join(f'<div class="fill" title="{STAGE_NAME[s]} {ss[s]:.1f}초" style="display:inline-block;height:100%;width:{ss[s] / mx * 100:.2f}%;background:{STAGE_COLOR[s]}"></div>' for s in stages if s in ss)
-            if not ss: segs = f'<div class="fill" style="width:{r["metrics"].get("elapsed_s", 0) / mx * 100:.1f}%;background:{VCOL[0]}"></div>'
-            m = r["metrics"]
-            peak = m.get("cgroup_peak_mib") or m.get("rss_peak_mib")
-            rowsh += (f'<div class="bar-row"><span class="bar-label">{esc(v)} <small>run {r["run"]}</small></span><div class="track" style="white-space:nowrap">{segs}</div>'
-                      f'<span class="bar-value">{hms(m["elapsed_s"]) if "elapsed_s" in m else "—"} · {f"{peak / 1024:.2f} GiB" if peak else "—"}</span></div>')
-        leg = "".join(f'<span><i style="background:{STAGE_COLOR[s]}"></i>{STAGE_NAME[s]}</span>' for s in stages)
-        body += f'<h3>{esc(mod)} · {esc(inp)}</h3>{rowsh}<div class="legend">{leg}<span>값: 소요 · peak 메모리(cgroup 우선)</span></div>'
-    return sec("2. 모듈별 FP32 대 변종", "단계 시간·peak 메모리, 변종이 없으면 FP32만", body)
+    for (eid, mod, var, inp), rs in sorted(G.items(), key=lambda kv: (kv[0][0] == "baseline", kv[0])):
+        rs = sorted(rs, key=lambda r: r["run"])
+        ref = base if (base and mod == "pipeline" and inp == base["input"] and eid != "baseline") else None
+        stages = [k for k in STAGE_NAME if any(k in r["metrics"].get("stage_s", {}) for r in rs)]
+        el = [r["metrics"]["elapsed_s"] for r in rs if "elapsed_s" in r["metrics"]]
+        peak = [r["metrics"].get("cgroup_peak_mib") or r["metrics"].get("rss_peak_mib") for r in rs]; peak = [p for p in peak if p]
+        loads = [(r.get("env_fingerprint") or {}).get("host_load_1m") for r in rs]
+        badges = (f'<span class="tag">n={len(rs)}</span> <span class="tag">env {esc(rs[0].get("env"))}</span>'
+                  + (' <span class="tag" style="color:#cc5962"><b>에뮬레이션 · 속도 결론 불가</b></span>' if rs[0].get("env") == "local-amd64" else "")
+                  + (f' <span class="tag">시작 load {", ".join("-" if x is None else f"{x:.2f}" for x in loads)}</span>' if any(x is not None for x in loads) else ""))
+        head = f'<h3>{esc(eid)} · {esc(mod)}/{esc(var)} · {esc(inp)}</h3><p class="desc">{badges}</p>'
+        if not stages and not el:
+            body += head + empty("시간 단계 없음"); continue
+        rows = ""; mx = 1e-9
+        for k in stages:
+            v = [r["metrics"]["stage_s"][k] for r in rs if k in r["metrics"].get("stage_s", {})]
+            mx = max(mx, med(v))
+        for k in stages:
+            v = [r["metrics"]["stage_s"][k] for r in rs if k in r["metrics"].get("stage_s", {})]
+            m = med(v); b = (ref["metrics"].get("stage_s") or {}).get(k) if ref else None
+            ratio = "—"
+            if b: ratio = f"×{m / b:.2f} <small>(×{min(v) / b:.2f}~×{max(v) / b:.2f})</small>"
+            hl = ' style="background:#fff9ee"' if k == "scene_split" and b else ""
+            runs = " / ".join(f"{x:.1f}" for x in v)
+            rows += (f'<tr{hl}><td><i style="display:inline-block;width:9px;height:9px;border-radius:2px;background:{STAGE_COLOR[k]}"></i> {STAGE_NAME[k]}</td>'
+                     f'<td>{"—" if not b else f"{b:.1f}"}</td><td>{runs}</td><td><b>{m:.1f}</b></td><td>{min(v):.1f} ~ {max(v):.1f} <small>(편차 {max(v) - min(v):.1f}초)</small></td><td>{ratio}</td>'
+                     f'<td style="min-width:120px"><div class="track"><div class="fill" style="width:{m / mx * 100:.1f}%;background:{STAGE_COLOR[k]}"></div></div></td></tr>')
+        if el:
+            b = ref["metrics"].get("elapsed_s") if ref else None
+            rows += (f'<tr><td><b>총 소요</b></td><td>{"—" if not b else f"{b:.1f}"}</td><td>{" / ".join(f"{x:.1f}" for x in el)}</td><td><b>{med(el):.1f}</b></td>'
+                     f'<td>{min(el):.1f} ~ {max(el):.1f}</td><td>{"—" if not b else f"×{med(el) / b:.2f} <small>(×{min(el) / b:.2f}~×{max(el) / b:.2f})</small>"}</td><td></td></tr>')
+        if peak:
+            b = (ref["metrics"].get("cgroup_peak_mib") or ref["metrics"].get("rss_peak_mib")) if ref else None
+            rows += (f'<tr><td><b>peak 메모리(MiB)</b></td><td>{"—" if not b else f"{b:.0f}"}</td><td>{" / ".join(f"{x:.0f}" for x in peak)}</td><td><b>{med(peak):.0f}</b></td>'
+                     f'<td>{min(peak):.0f} ~ {max(peak):.0f}</td><td>{"—" if not b else f"×{med(peak) / b:.2f}"}</td><td></td></tr>')
+        note = '<div class="notice">기준선 = 261124-02-pilot-5min 1회(배율 분모). scene_split 행이 run마다 비슷한 배율이면 환경 효과로 일정하다는 뜻이며 편차 범위를 함께 본다.</div>' if ref else ""
+        body += (head + '<div class="table-wrap"><table class="mini-table"><thead><tr><th>단계</th><th>기준선(초)</th><th>run별(초)</th><th>중앙값</th><th>범위</th><th>기준선 대비 배율(범위)</th><th>중앙값 막대</th></tr></thead>'
+                 f'<tbody>{rows}</tbody></table></div>{note}')
+    return sec("2. 실행 묶음(중앙값·범위·기준선 대비)", "exp_id·모듈·변종·입력으로 자동 그룹핑, 새 결과 JSON이 생기면 재생성만으로 포함", body)
 
 
 def s_series(res):
@@ -173,34 +251,53 @@ def s_overhead(res):
 
 
 def s_accuracy(res):
-    rows = ""
-    for r in sorted((r for r in res if r.get("accuracy")), key=lambda r: (r["module"], r["variant"], r["run"])):
-        a = r["accuracy"]
-        def cell(k):
-            if k not in a: return "<td>—</td>"
-            op, th = PROPOSED[k]
-            ok = a[k] >= th if op == ">=" else a[k] <= th
-            return f'<td>{a[k]:.4f} <span class="tag" style="color:{"#138a83" if ok else "#cc5962"}">{"통과" if ok else "미달"}</span></td>'
-        ci = f'{a["boot95_lo"]:.4f} ~ {a["boot95_hi"]:.4f}' if "boot95_lo" in a and "boot95_hi" in a else "—"
-        pend = "" if all(k in a for k in PROPOSED) else ' <span class="tag">미결</span>'
-        rows += f'<tr><td>{esc(r["module"])}</td><td>{esc(r["variant"])}</td><td>{esc(r["exp_id"])}</td>{cell("subclip_pearson")}{cell("subclip_mae")}{cell("flip_at_0.5")}<td>{ci}</td><td>{pend or "판정"}</td></tr>'
-    if not rows: return sec("5. 정확도 Δ", "FP32 대비", empty("정확도 결과 없음 (미결)"))
-    note = '<span class="tag">제안값</span> 기준: ' + ", ".join(f"{k} {op} {v}" for k, (op, v) in PROPOSED.items()) + " · config.json에 확정 기준 없음, 사용자 확정 필요."
-    return sec("5. 정확도 Δ", "FP32 기준선 대비 · 상관/MAE/0.5 뒤집힘/부트스트랩 95%",
-               f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>모듈</th><th>변종</th><th>실험</th><th>상관</th><th>MAE</th><th>0.5 뒤집힘</th><th>부트스트랩 95%</th><th>판정</th></tr></thead><tbody>{rows}</tbody></table></div><div class="notice">{note}</div>')
+    acc = [r for r in res if r.get("accuracy")]
+    done = ACCEPT.get("confirmed")
+    badge = '<span class="tag" style="color:#138a83">확정</span>' if done else '<span class="tag" style="color:#d18a27"><b>미확정(작업 채택)</b></span>'
+    why = ACCEPT.get("adopted_as_working_assumption", "")
+    body = f'<p class="desc">허용 기준 {badge} · 출처 config.json acceptance_proposed. {esc(why)}</p>'
+    if not ACCEPT: body += '<div class="notice">config.json 에 acceptance_proposed 없음 — 모든 판정은 "기준 없음".</div>'
+    for mod, title in MOD_ACC:
+        rs = sorted((r for r in acc if r["module"] == mod), key=lambda r: (r["input"], r["variant"], r["run"]))
+        cr = criteria(mod)
+        body += f'<h3>{esc(title)} <small>({mod})</small></h3>'
+        if not rs: body += empty("정확도 결과 없음 (미측정)"); continue
+        th = "".join(f'<th>{esc(k)}<br><small>{esc(ALIAS.get(k, k))} {op} {v}</small></th>' for k, op, v in cr)
+        trs = ""
+        for r in rs:
+            a = r["accuracy"]; cells = ""; verdicts = []
+            for k, op, v in cr:
+                x = a.get(ALIAS.get(k, k), a.get(k))
+                if x is None: cells += "<td>—</td>"; verdicts.append(None); continue
+                ok = judge(op, v, x); verdicts.append(ok)
+                cells += f'<td>{x:.4g} <span class="tag" style="color:{"#138a83" if ok else "#cc5962"}">{"통과" if ok else "미달"}</span></td>'
+            ref = "fp32" in r["variant"] and "int8" not in r["variant"]
+            if not cr: ver = "기준 없음"
+            elif ref: ver = "참조(FP32)"
+            elif any(x is False for x in verdicts): ver = '<b style="color:#cc5962">미달</b>'
+            elif any(x is None for x in verdicts): ver = "미결"
+            else: ver = '<b style="color:#138a83">통과</b>'
+            extra = ""
+            if mod == "scene_split" and "cut_f1_tol0.2" in a: extra = f' <small>F1(±0.2s) {a["cut_f1_tol0.2"]:.2f}</small>'
+            if mod == "audio_events" and "gate_positive_ref" in a: extra = f' <small>양성 {a["gate_positive_ref"]}개</small>'
+            trs += f'<tr><td>{esc(r["variant"])}{extra}</td><td>{esc(r["input"])}</td><td>{esc(r["exp_id"])} r{r["run"]}</td>{cells}<td>{ver}</td></tr>'
+        body += f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>변종</th><th>입력</th><th>실험</th>{th}<th>판정</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    body += '<div class="notice">정확도 JSON은 시간 지표가 없다(속도 결론에 사용 금지). R(2+1)D 뒤집힘은 JSON의 flip_rate(비율)로 판정하며 flip_at_0.5는 건수다. 전체 sub-clip 기준(official_57 아님). 시험 표본·FP32 기준 흔들림은 status.md 참고.</div>'
+    return sec("5. 정확도 Δ · 후보별 판정", "FP32 기준선 대비, 기준값 병기", body)
 
 
 def s_env(res):
     t = ""
-    for r in sorted(res, key=lambda r: (r["exp_id"], r["module"], r["variant"], r["run"])):
+    for r in sorted(res, key=lambda r: (r["exp_id"], r["module"], r["variant"], r["input"], r["run"])):
         local = r.get("env") == "local-amd64"
-        t += (f'<tr><td>{esc(r["exp_id"])}</td><td>{esc(r["module"])}/{esc(r["variant"])}</td><td>{r["run"]}</td><td>{esc(r.get("cache") or "—")}</td>'
-              f'<td><span class="tag">{esc(r.get("env"))}</span>{" <b style=color:#cc5962>속도 결론 불가</b>" if local else ""}</td><td>{esc(r.get("cpu_limit", "—"))}</td></tr>')
-    cnt = {}
-    for r in res: cnt[(r["module"], r["variant"], r["input"])] = cnt.get((r["module"], r["variant"], r["input"]), 0) + 1
-    runs = " · ".join(f'{m}/{v}/{i} {n}회' for (m, v, i), n in sorted(cnt.items()))
-    return sec("6. 환경·실행 횟수", "local-amd64는 Apple 호스트 위 에뮬레이션이라 속도 결론 불가",
-               f'<p class="desc">{esc(runs)}</p><div class="table-wrap"><table class="mini-table"><thead><tr><th>실험</th><th>모듈/변종</th><th>run</th><th>cache</th><th>env</th><th>CPU 한도</th></tr></thead><tbody>{t}</tbody></table></div>')
+        ld = (r.get("env_fingerprint") or {}).get("host_load_1m")
+        ldc = "—" if ld is None else f'<span style="color:{"#cc5962" if ld >= 6 else "inherit"}">{ld:.2f}</span>'
+        timed = r["metrics"].get("elapsed_s") is not None
+        verdict = "<b style=color:#cc5962>속도 결론 불가</b>" if (local or not timed) else ""
+        t += (f'<tr><td>{esc(r["exp_id"])}</td><td>{esc(r["module"])}/{esc(r["variant"])}</td><td>{esc(r["input"])}</td><td>{r["run"]}</td><td>{esc(r.get("cache") or "—")}</td>'
+              f'<td><span class="tag">{esc(r.get("env"))}</span>{" 에뮬레이션" if local else ""} {verdict}</td><td>{ldc}</td><td>{esc(r.get("cpu_limit", "—"))}</td></tr>')
+    return sec("6. 환경·실행 배지", "시작 load(1분) 6 이상은 붉게. local-amd64는 Apple 호스트 위 에뮬레이션이라 속도 결론 불가, 정확도 전용 행은 시간 지표 없음",
+               f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>실험</th><th>모듈/변종</th><th>입력</th><th>run</th><th>cache</th><th>env</th><th>시작 load</th><th>CPU 한도</th></tr></thead><tbody>{t}</tbody></table></div>')
 
 
 def build(res, fixture):
@@ -208,7 +305,7 @@ def build(res, fixture):
     nreal = sum(1 for r in res if not r.get("_baseline"))
     banner = ('<div class="notice" style="border-color:#cc5962">합성 fixture 데이터입니다. 실제 결과가 아닙니다.</div>' if fixture
               else f'<div class="notice">측정 결과 {nreal}개 + 기준선 {"1개" if any(r.get("_baseline") for r in res) else "없음"}. 결과가 추가되면 다시 생성하세요.</div>')
-    body = "".join([s_status(status_rows()), s_compare(res), s_series(res), s_overhead(res), s_accuracy(res), s_env(res)])
+    body = "".join([s_status(status_rows(), res), s_compare(res), s_series(res), s_overhead(res), s_accuracy(res), s_env(res)])
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fusion 양자화 실험 대시보드</title><style>{css}
 .tag{{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:2px 8px;font-size:11px;background:#f7f9fd}}

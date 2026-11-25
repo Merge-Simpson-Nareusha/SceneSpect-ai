@@ -13,7 +13,7 @@ docker run --rm --name quant45-a0-pilot-5min-r01 --label com.docker.compose.proj
   -e OMP_NUM_THREADS=4 -e MKL_NUM_THREADS=4 -e OPENBLAS_NUM_THREADS=4 -e TF_NUM_INTRAOP_THREADS=4 -e TF_NUM_INTEROP_THREADS=1 \
   -e FUSION_REQUIRE_CUDA=0 -e WHISPER_DEVICE=cpu -e WHISPER_COMPUTE_TYPE=int8 -e HF_HOME=/cache/huggingface -e TFHUB_CACHE_DIR=/cache/tfhub \
   -v <repo>/gpu-bundle/multimodal-fusion/models:/models:ro -v merge-simpson_model-cache:/cache:ro \
-  --tmpfs /app/speech/work:uid=10001 --tmpfs /work:size=3g,uid=10001 \
+  -v merge-simpson_model-cache:/app/speech/work:ro --tmpfs /work:size=3g,uid=10001 \
   -v <repo>/data/261124-01-cpu-1gb/pilot-5min.mp4:/input/video.mp4:ro -v <results>/_raw/<id>:/out \
   fusion-api:local python -m fusion.run /input/video.mp4 --ckpt /models/r2plus1d18/best_randomsplit.pt --out /out/result.json --work /work
 ```
@@ -26,3 +26,13 @@ docker run --rm --name quant45-a0-pilot-5min-r01 --label com.docker.compose.proj
 - 기준선 실행 방식(compose API 업로드→워커 vs 직접 `fusion.run`). 기준선 `elapsed_ms`는 `fusion.run` 범위, 하네스도 같은 범위를 `elapsed_s`로 쓰고 컨테이너 전체 벽시계는 `wall_s`로 별도 기록한다.
 - 호스트 외부 프로세스 간섭: 측정 락은 하네스끼리만 직렬화한다(다른 세션·컨테이너는 못 막음). 결과 `notes`에 load·`docker ps`를 남긴다.
 - `rss_peak_mib`: 수집하지 않음(`cgroup_peak_mib`=docker stats 1초 샘플 최댓값).
+
+## 수정 기록 (Wave 2, A0 run1 첫 실패)
+- `/app/speech/work`를 tmpfs로 덮으면 Whisper가 `WORK/models`(볼륨의 `/cache/models`, 약 1.5G)를 못 찾아 hub 다운로드를 시도, `--network none`이라 실패(rc=1, `_raw/A0-fp32-pilot-5min-r01/container.log`). 같은 볼륨을 `/app/speech/work:ro`로 마운트하도록 수정(다운로드 없음). `fusion/` 미수정.
+
+## 수정 기록 (Wave 2c, 이슈 #47: scene_split 2배)
+- 원인: `--network none`에서 CLIP(`CLIPProcessor.from_pretrained`)이 HF 허브 조회 → 이름 해석 실패 → 재시도 5회(1+2+4+8+8초)×3묶음 ≈ 69~70초 대기(CPU 0%). A0 r01~r03의 scene_split 구간 앞쪽 약 66초 CPU 0과 일치.
+- 수정: `run_pipeline.py`가 `HF_HUB_OFFLINE=1`, `TRANSFORMERS_OFFLINE=1`을 기본으로 전달(캐시만 사용, 다운로드 없음). 이후 A0b·A1·A2는 모두 이 설정.
+- 추가 옵션(격리·단독 측정용): `--module`, `--wrap <harness/NAME.py>`(`fusion.run` 대신 래퍼 실행, `/harness:ro` 마운트), `--env K=V`, `--video-mode bind|copy`, `--cache-mode ro|tmpfs`, `--network`, `--no-hardening`. 측정 중 10초 간격 `load.log`(호스트 load 1/5/15분)를 `_raw/<id>/`에 기록.
+- 래퍼: `wrap_scene_split.py`(CLIP 로드/임베딩/디코딩/정밀탐색 분리, `--mode decode`는 모델 없이 디코딩만), `wrap_module.py`(video_score·speech_transcription·audio_events 단독: cold 로드→처리→warm 로드, 하위 항목 시간, RSS 피크). `iso_matrix.sh`는 실행 전 1분 load<6 대기·쿨다운 30초로 직렬 반복.
+- 미해결: 수정 후에도 scene_split이 기준선보다 +33~49% 길다(CLIP 임베딩 구간). 상세는 `results/SCENE-SPLIT-ISOLATION.md`.

@@ -1,0 +1,316 @@
+{
+  "exp_id": "A1",
+  "module": "speech_transcription",
+  "variant": "fp32-speech_transcription",
+  "run": 2,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-amd64",
+  "metrics": {
+    "wall_s": 66.06,
+    "cpu_series": [
+      [
+        3.09,
+        98.93
+      ],
+      [
+        5.14,
+        87.36
+      ],
+      [
+        7.19,
+        86.33
+      ],
+      [
+        9.41,
+        98.18
+      ],
+      [
+        12.47,
+        153.46
+      ],
+      [
+        14.55,
+        217.42
+      ],
+      [
+        16.62,
+        102.2
+      ],
+      [
+        18.66,
+        344.64
+      ],
+      [
+        20.7,
+        387.56
+      ],
+      [
+        23.76,
+        390.56
+      ],
+      [
+        25.81,
+        388.47
+      ],
+      [
+        27.87,
+        388.69
+      ],
+      [
+        29.95,
+        395.63
+      ],
+      [
+        32.99,
+        391.3
+      ],
+      [
+        35.03,
+        391.07
+      ],
+      [
+        37.08,
+        390.23
+      ],
+      [
+        39.12,
+        380.55
+      ],
+      [
+        41.19,
+        389.92
+      ],
+      [
+        43.24,
+        387.64
+      ],
+      [
+        45.29,
+        388.52
+      ],
+      [
+        47.34,
+        387.49
+      ],
+      [
+        49.38,
+        392.28
+      ],
+      [
+        51.48,
+        109.44
+      ],
+      [
+        53.57,
+        95.46
+      ],
+      [
+        55.65,
+        180.91
+      ],
+      [
+        57.74,
+        100.75
+      ],
+      [
+        59.87,
+        99.07
+      ],
+      [
+        62.96,
+        21.18
+      ],
+      [
+        65.01,
+        47.78
+      ]
+    ],
+    "mem_series": [
+      [
+        3.09,
+        659.4
+      ],
+      [
+        5.14,
+        833.1
+      ],
+      [
+        7.19,
+        1108.992
+      ],
+      [
+        9.41,
+        2212.864
+      ],
+      [
+        12.47,
+        2318.336
+      ],
+      [
+        14.55,
+        2857.984
+      ],
+      [
+        16.62,
+        2877.44
+      ],
+      [
+        18.66,
+        3023.872
+      ],
+      [
+        20.7,
+        3037.184
+      ],
+      [
+        23.76,
+        3020.8
+      ],
+      [
+        25.81,
+        3007.488
+      ],
+      [
+        27.87,
+        3109.888
+      ],
+      [
+        29.95,
+        3047.424
+      ],
+      [
+        32.99,
+        3031.04
+      ],
+      [
+        35.03,
+        2996.224
+      ],
+      [
+        37.08,
+        3107.84
+      ],
+      [
+        39.12,
+        3250.176
+      ],
+      [
+        41.19,
+        3250.176
+      ],
+      [
+        43.24,
+        3268.608
+      ],
+      [
+        45.29,
+        3291.136
+      ],
+      [
+        47.34,
+        3227.648
+      ],
+      [
+        49.38,
+        3226.624
+      ],
+      [
+        51.48,
+        3512.32
+      ],
+      [
+        53.57,
+        3551.232
+      ],
+      [
+        55.65,
+        3604.48
+      ],
+      [
+        57.74,
+        4633.6
+      ],
+      [
+        59.87,
+        4359.168
+      ],
+      [
+        62.96,
+        5293.056
+      ],
+      [
+        65.01,
+        5244.928
+      ]
+    ],
+    "elapsed_s": 55.865,
+    "stage_s": {
+      "speech_transcription": 42.833
+    },
+    "rss_peak_mib": 3558.2,
+    "stage_detail_s": {
+      "import_s": 4.386,
+      "torch_threads": 4,
+      "audio_extract_s": 1.708,
+      "rss_after_load_mib": 2351.2,
+      "segments": 10,
+      "model_load_cold_s": 7.39,
+      "process_s": 35.443,
+      "model_load_warm_s": 4.936,
+      "rss_before_load_mib": 614.0,
+      "wav_read_s": 0.06,
+      "wav_read_n": 2,
+      "wav_write_s": 0.056,
+      "wav_write_n": 1,
+      "whisper_transcribe_call_s": 35.347,
+      "whisper_transcribe_call_n": 1
+    },
+    "cgroup_peak_mib": 5293.056
+  },
+  "env_fingerprint": {
+    "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": "sha256:33b7a7fdaf4ce4710d84eb82578f78655049772d4c087d12cf1e65ff3fe21a05",
+    "lib_versions": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.2.6",
+      "tensorflow": "2.21.0",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.8.3",
+      "open_clip": null,
+      "onnxruntime": "1.23.2"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "TF_NUM_INTRAOP_THREADS": "4",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "FUSION_REQUIRE_CUDA": "0",
+      "WHISPER_DEVICE": "cpu",
+      "WHISPER_COMPUTE_TYPE": "int8",
+      "HF_HOME": "/cache/huggingface",
+      "TFHUB_CACHE_DIR": "/cache/tfhub",
+      "FUSION_DATA_DIR": "/data",
+      "FUSION_CHECKPOINT": "/models/r2plus1d18/best_randomsplit.pt",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "host_load_1m": 5.12,
+    "docker_ps": [
+      "eloquent_fermi",
+      "server-wiki-mcp-1",
+      "server-qdrant-1",
+      "server-wiki-web-1",
+      "server-embeddings-1",
+      "merge-simpson-worker-1",
+      "merge-simpson-api-1",
+      "merge-simpson-nginx-1"
+    ],
+    "timestamp": "2026-11-25T06:28:50+00:00",
+    "measure_lock_held": true
+  },
+  "notes": "load_1m=5.12; docker ps=['eloquent_fermi', 'server-wiki-mcp-1', 'server-qdrant-1', 'server-wiki-web-1', 'server-embeddings-1', 'merge-simpson-worker-1', 'merge-simpson-api-1', 'merge-simpson-nginx-1']. A1단독"
+}

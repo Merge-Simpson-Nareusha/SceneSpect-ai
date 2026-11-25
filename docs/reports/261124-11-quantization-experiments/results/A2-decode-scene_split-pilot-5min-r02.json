@@ -1,0 +1,195 @@
+{
+  "exp_id": "A2",
+  "module": "scene_split",
+  "variant": "decode-scene_split",
+  "run": 2,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-amd64",
+  "metrics": {
+    "wall_s": 34.48,
+    "cpu_series": [
+      [
+        2.08,
+        184.01
+      ],
+      [
+        4.16,
+        101.14
+      ],
+      [
+        7.23,
+        248.74
+      ],
+      [
+        9.28,
+        243.91
+      ],
+      [
+        11.32,
+        239.18
+      ],
+      [
+        13.36,
+        224.85
+      ],
+      [
+        16.43,
+        245.78
+      ],
+      [
+        18.47,
+        237.72
+      ],
+      [
+        20.54,
+        245.11
+      ],
+      [
+        22.61,
+        245.18
+      ],
+      [
+        24.67,
+        242.71
+      ],
+      [
+        27.72,
+        228.86
+      ],
+      [
+        29.76,
+        228.16
+      ],
+      [
+        31.8,
+        239.9
+      ],
+      [
+        33.84,
+        186.71
+      ]
+    ],
+    "mem_series": [
+      [
+        2.08,
+        165.5
+      ],
+      [
+        4.16,
+        328.7
+      ],
+      [
+        7.23,
+        403.9
+      ],
+      [
+        9.28,
+        404.2
+      ],
+      [
+        11.32,
+        404.1
+      ],
+      [
+        13.36,
+        405.0
+      ],
+      [
+        16.43,
+        404.1
+      ],
+      [
+        18.47,
+        404.1
+      ],
+      [
+        20.54,
+        404.1
+      ],
+      [
+        22.61,
+        404.2
+      ],
+      [
+        24.67,
+        404.1
+      ],
+      [
+        27.72,
+        405.1
+      ],
+      [
+        29.76,
+        404.7
+      ],
+      [
+        31.8,
+        404.2
+      ],
+      [
+        33.84,
+        402.0
+      ]
+    ],
+    "elapsed_s": 32.672,
+    "stage_s": {
+      "scene_split": 28.372
+    },
+    "rss_peak_mib": 646.7,
+    "stage_detail_s": {
+      "import_s": 4.298,
+      "torch_threads": 4,
+      "decode_read_s": 10.485,
+      "sample_prep_s": 17.677,
+      "frames_read": 9001,
+      "frames_sampled": 1501
+    },
+    "cgroup_peak_mib": 405.1
+  },
+  "env_fingerprint": {
+    "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": "sha256:33b7a7fdaf4ce4710d84eb82578f78655049772d4c087d12cf1e65ff3fe21a05",
+    "lib_versions": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.2.6",
+      "tensorflow": "2.21.0",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.8.3",
+      "open_clip": null,
+      "onnxruntime": "1.23.2"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "TF_NUM_INTRAOP_THREADS": "4",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "FUSION_REQUIRE_CUDA": "0",
+      "WHISPER_DEVICE": "cpu",
+      "WHISPER_COMPUTE_TYPE": "int8",
+      "HF_HOME": "/cache/huggingface",
+      "TFHUB_CACHE_DIR": "/cache/tfhub",
+      "FUSION_DATA_DIR": "/data",
+      "FUSION_CHECKPOINT": "/models/r2plus1d18/best_randomsplit.pt",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "host_load_1m": 4.91,
+    "docker_ps": [
+      "eloquent_fermi",
+      "server-wiki-mcp-1",
+      "server-qdrant-1",
+      "server-wiki-web-1",
+      "server-embeddings-1",
+      "merge-simpson-worker-1",
+      "merge-simpson-api-1",
+      "merge-simpson-nginx-1"
+    ],
+    "timestamp": "2026-11-25T06:54:46+00:00",
+    "measure_lock_held": true
+  },
+  "notes": "load_1m=4.91; docker ps=['eloquent_fermi', 'server-wiki-mcp-1', 'server-qdrant-1', 'server-wiki-web-1', 'server-embeddings-1', 'merge-simpson-worker-1', 'merge-simpson-api-1', 'merge-simpson-nginx-1']. A2디코딩만"
+}

@@ -1,0 +1,360 @@
+{
+  "exp_id": "A1",
+  "module": "speech_transcription",
+  "variant": "fp32-speech_transcription",
+  "run": 1,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-amd64",
+  "metrics": {
+    "wall_s": 76.42,
+    "cpu_series": [
+      [
+        2.09,
+        124.21
+      ],
+      [
+        4.14,
+        99.38
+      ],
+      [
+        6.2,
+        95.41
+      ],
+      [
+        8.31,
+        93.77
+      ],
+      [
+        11.44,
+        100.1
+      ],
+      [
+        13.52,
+        83.47
+      ],
+      [
+        15.59,
+        193.77
+      ],
+      [
+        17.66,
+        209.26
+      ],
+      [
+        20.72,
+        204.33
+      ],
+      [
+        22.76,
+        385.89
+      ],
+      [
+        24.8,
+        384.97
+      ],
+      [
+        26.84,
+        390.6
+      ],
+      [
+        29.9,
+        393.53
+      ],
+      [
+        31.94,
+        385.19
+      ],
+      [
+        33.99,
+        385.48
+      ],
+      [
+        36.03,
+        388.86
+      ],
+      [
+        38.08,
+        391.29
+      ],
+      [
+        40.13,
+        385.58
+      ],
+      [
+        42.17,
+        365.87
+      ],
+      [
+        44.21,
+        375.9
+      ],
+      [
+        46.25,
+        378.3
+      ],
+      [
+        48.32,
+        364.49
+      ],
+      [
+        51.37,
+        380.2
+      ],
+      [
+        53.42,
+        398.3
+      ],
+      [
+        55.49,
+        99.81
+      ],
+      [
+        57.58,
+        115.8
+      ],
+      [
+        60.68,
+        102.55
+      ],
+      [
+        62.87,
+        147.51
+      ],
+      [
+        64.95,
+        155.65
+      ],
+      [
+        67.04,
+        99.98
+      ],
+      [
+        69.14,
+        99.98
+      ],
+      [
+        71.2,
+        100.98
+      ],
+      [
+        73.26,
+        20.25
+      ],
+      [
+        75.31,
+        27.08
+      ],
+      [
+        76.35,
+        0.0
+      ]
+    ],
+    "mem_series": [
+      [
+        2.09,
+        165.2
+      ],
+      [
+        4.14,
+        343.9
+      ],
+      [
+        6.2,
+        420.1
+      ],
+      [
+        8.31,
+        921.7
+      ],
+      [
+        11.44,
+        1364.992
+      ],
+      [
+        13.52,
+        1724.416
+      ],
+      [
+        15.59,
+        1679.36
+      ],
+      [
+        17.66,
+        2199.552
+      ],
+      [
+        20.72,
+        2281.472
+      ],
+      [
+        22.76,
+        2379.776
+      ],
+      [
+        24.8,
+        2379.776
+      ],
+      [
+        26.84,
+        2356.224
+      ],
+      [
+        29.9,
+        2379.776
+      ],
+      [
+        31.94,
+        2356.224
+      ],
+      [
+        33.99,
+        2350.08
+      ],
+      [
+        36.03,
+        2458.624
+      ],
+      [
+        38.08,
+        2332.672
+      ],
+      [
+        40.13,
+        2440.192
+      ],
+      [
+        42.17,
+        2582.528
+      ],
+      [
+        44.21,
+        2582.528
+      ],
+      [
+        46.25,
+        2596.864
+      ],
+      [
+        48.32,
+        2613.248
+      ],
+      [
+        51.37,
+        2560.0
+      ],
+      [
+        53.42,
+        2558.976
+      ],
+      [
+        55.49,
+        2708.48
+      ],
+      [
+        57.58,
+        2887.68
+      ],
+      [
+        60.68,
+        2919.424
+      ],
+      [
+        62.87,
+        2969.6
+      ],
+      [
+        64.95,
+        3479.552
+      ],
+      [
+        67.04,
+        3815.424
+      ],
+      [
+        69.14,
+        4796.416
+      ],
+      [
+        71.2,
+        5050.368
+      ],
+      [
+        73.26,
+        5219.328
+      ],
+      [
+        75.31,
+        5431.296
+      ]
+    ],
+    "elapsed_s": 63.702,
+    "stage_s": {
+      "speech_transcription": 47.333
+    },
+    "rss_peak_mib": 3546.2,
+    "stage_detail_s": {
+      "import_s": 3.914,
+      "torch_threads": 4,
+      "audio_extract_s": 1.838,
+      "rss_after_load_mib": 2317.1,
+      "segments": 10,
+      "model_load_cold_s": 10.748,
+      "process_s": 36.585,
+      "model_load_warm_s": 6.674,
+      "rss_before_load_mib": 613.9,
+      "wav_read_s": 0.073,
+      "wav_read_n": 2,
+      "wav_write_s": 0.05,
+      "wav_write_n": 1,
+      "whisper_transcribe_call_s": 36.491,
+      "whisper_transcribe_call_n": 1
+    },
+    "cgroup_peak_mib": 5431.296
+  },
+  "env_fingerprint": {
+    "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": "sha256:33b7a7fdaf4ce4710d84eb82578f78655049772d4c087d12cf1e65ff3fe21a05",
+    "lib_versions": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.2.6",
+      "tensorflow": "2.21.0",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.8.3",
+      "open_clip": null,
+      "onnxruntime": "1.23.2"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "TF_NUM_INTRAOP_THREADS": "4",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "FUSION_REQUIRE_CUDA": "0",
+      "WHISPER_DEVICE": "cpu",
+      "WHISPER_COMPUTE_TYPE": "int8",
+      "HF_HOME": "/cache/huggingface",
+      "TFHUB_CACHE_DIR": "/cache/tfhub",
+      "FUSION_DATA_DIR": "/data",
+      "FUSION_CHECKPOINT": "/models/r2plus1d18/best_randomsplit.pt",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "host_load_1m": 4.62,
+    "docker_ps": [
+      "eloquent_fermi",
+      "server-wiki-mcp-1",
+      "server-qdrant-1",
+      "server-wiki-web-1",
+      "server-embeddings-1",
+      "merge-simpson-worker-1",
+      "merge-simpson-api-1",
+      "merge-simpson-nginx-1"
+    ],
+    "timestamp": "2026-11-25T06:27:03+00:00",
+    "measure_lock_held": true
+  },
+  "notes": "load_1m=4.62; docker ps=['eloquent_fermi', 'server-wiki-mcp-1', 'server-qdrant-1', 'server-wiki-web-1', 'server-embeddings-1', 'merge-simpson-worker-1', 'merge-simpson-api-1', 'merge-simpson-nginx-1']. A1단독"
+}

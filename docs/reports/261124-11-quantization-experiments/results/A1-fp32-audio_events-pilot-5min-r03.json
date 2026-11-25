@@ -1,0 +1,194 @@
+{
+  "exp_id": "A1",
+  "module": "audio_events",
+  "variant": "fp32-audio_events",
+  "run": 3,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-amd64",
+  "metrics": {
+    "wall_s": 34.14,
+    "cpu_series": [
+      [
+        3.25,
+        132.77
+      ],
+      [
+        5.38,
+        181.79
+      ],
+      [
+        8.5,
+        106.1
+      ],
+      [
+        10.83,
+        101.7
+      ],
+      [
+        12.9,
+        99.91
+      ],
+      [
+        14.97,
+        100.79
+      ],
+      [
+        18.03,
+        100.35
+      ],
+      [
+        20.09,
+        100.17
+      ],
+      [
+        22.16,
+        99.91
+      ],
+      [
+        24.22,
+        238.22
+      ],
+      [
+        26.31,
+        101.3
+      ],
+      [
+        28.43,
+        99.48
+      ],
+      [
+        31.09,
+        102.27
+      ],
+      [
+        33.41,
+        100.21
+      ]
+    ],
+    "mem_series": [
+      [
+        3.25,
+        7.938
+      ],
+      [
+        5.38,
+        49.07
+      ],
+      [
+        8.5,
+        251.1
+      ],
+      [
+        10.83,
+        329.8
+      ],
+      [
+        12.9,
+        398.3
+      ],
+      [
+        14.97,
+        438.2
+      ],
+      [
+        18.03,
+        577.1
+      ],
+      [
+        20.09,
+        676.7
+      ],
+      [
+        22.16,
+        766.5
+      ],
+      [
+        24.22,
+        988.5
+      ],
+      [
+        26.31,
+        866.9
+      ],
+      [
+        28.43,
+        960.3
+      ],
+      [
+        31.09,
+        976.8
+      ],
+      [
+        33.41,
+        870.2
+      ]
+    ],
+    "elapsed_s": 25.273,
+    "stage_s": {
+      "audio_events": 11.018
+    },
+    "rss_peak_mib": 1845.6,
+    "stage_detail_s": {
+      "import_s": 7.848,
+      "torch_threads": 4,
+      "audio_extract_s": 1.916,
+      "rss_after_load_mib": 1375.6,
+      "patches": 624,
+      "model_load_cold_s": 8.978,
+      "process_s": 2.039,
+      "model_load_warm_s": 4.361,
+      "rss_before_load_mib": 612.7,
+      "wav_read_s": 0.058,
+      "wav_read_n": 1,
+      "inference_s": 1.958,
+      "inference_n": 1
+    },
+    "cgroup_peak_mib": 988.5
+  },
+  "env_fingerprint": {
+    "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": "sha256:33b7a7fdaf4ce4710d84eb82578f78655049772d4c087d12cf1e65ff3fe21a05",
+    "lib_versions": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.2.6",
+      "tensorflow": "2.21.0",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.8.3",
+      "open_clip": null,
+      "onnxruntime": "1.23.2"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "TF_NUM_INTRAOP_THREADS": "4",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "FUSION_REQUIRE_CUDA": "0",
+      "WHISPER_DEVICE": "cpu",
+      "WHISPER_COMPUTE_TYPE": "int8",
+      "HF_HOME": "/cache/huggingface",
+      "TFHUB_CACHE_DIR": "/cache/tfhub",
+      "FUSION_DATA_DIR": "/data",
+      "FUSION_CHECKPOINT": "/models/r2plus1d18/best_randomsplit.pt",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "host_load_1m": 5.06,
+    "docker_ps": [
+      "eloquent_fermi",
+      "server-wiki-mcp-1",
+      "server-qdrant-1",
+      "server-wiki-web-1",
+      "server-embeddings-1",
+      "merge-simpson-worker-1",
+      "merge-simpson-api-1",
+      "merge-simpson-nginx-1"
+    ],
+    "timestamp": "2026-11-25T06:36:06+00:00",
+    "measure_lock_held": true
+  },
+  "notes": "load_1m=5.06; docker ps=['eloquent_fermi', 'server-wiki-mcp-1', 'server-qdrant-1', 'server-wiki-web-1', 'server-embeddings-1', 'merge-simpson-worker-1', 'merge-simpson-api-1', 'merge-simpson-nginx-1']. A1단독"
+}

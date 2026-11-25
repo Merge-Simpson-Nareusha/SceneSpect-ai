@@ -27,7 +27,7 @@
   "converted_models_dir": "runs/quantization/ (로컬 전용, *.pt는 .gitignore)",
   "acceptance_proposed": {
     "confirmed": false,
-    "note": "제안값, 사용자 확정 전. 대시보드·W3·W4는 이 값을 단일 출처로 사용",
+    "adopted_as_working_assumption": "2026-11-25 조정자(사용자 '마저 진행' 지시에 따라 권장안을 작업 기준으로 채택, 사용자 미확정)",
     "video_score": {
       "subclip_pearson": [
         ">=",
@@ -35,7 +35,7 @@
       ],
       "subclip_mae": [
         "<=",
-        0.02
+        0.03
       ],
       "flip_at_0.5": [
         "<=",
@@ -43,24 +43,32 @@
       ]
     },
     "scene_split": {
-      "cut_f1": [
-        ">=",
-        0.98
-      ],
       "cut_count_diff": [
-        "<=",
-        0.02
+        "==",
+        0
       ],
+      "cut_position_tol_s": 0.2,
       "embed_cosine_mean": [
         ">=",
         0.99
+      ]
+    },
+    "audio_events": {
+      "e4_score_abs_mean": [
+        "<=",
+        0.02
+      ],
+      "gate_flip_rate": [
+        "<=",
+        0.01
       ]
     },
     "speed_gain": {
       "time_or_peak_mem_improvement": [
         ">=",
         0.25
-      ]
+      ],
+      "requires_fp32_range_from_A0": true
     }
   }
 }

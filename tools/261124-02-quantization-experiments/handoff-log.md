@@ -34,3 +34,39 @@
 - 이상: 로컬 arm64 FP32 fight-30s 15숏(기존 result.json 13숏, F1 0.923). 컷 14개 기준이라 컷 1개 차이가 F1 약 7%p — 평가 해상도가 거칠다. 원인 미조사. 첫 c3 시도(Gemm 없음)는 c2와 동일해 폐기(파일 남음). W4가 venv 안 torch를 2.7.1로 올림(자기 venv 한정)
 - 조정자 메모: skip-tail(c3)이 코사인·컷 수 모두 가장 낫지만 크기 이득이 91→120MiB로 줄고 컷 F1은 c2와 같음
 - 사용자 확인 필요: CLIP int8을 접을지 / 정적 양자화·컷 임계값(0.98 F1) 재검토 / 기준 확정
+
+## 2026-11-24 22:20 B1.1 · W3(변환자+정확도 감사자) · done (정적 QDQ 제안 기준 통과, 경계 근접)
+- 한 일: ONNX 내보내기(fp32 119 MiB), 동적 int8(30 MiB), 정적 QDQ per-channel(30 MiB, calib-list 200개). 검증 재확인: JSON 3개 PASS
+- 핵심(JSON, 슬라이딩 윈도 885개, FP32 대비): 정적 QDQ 상관 0.9990 / MAE 0.0071 / p95|Δ| 0.0263 / 0.5 뒤집힘 7개(0.79%) — 통과. 동적 상관 0.9968 / MAE 0.0246 / 뒤집힘 25개(2.82%) — 탈락. ONNX fp32는 FP32와 완전 일치
+- FP32 재현: arm64 대 Docker amd64 기준선 서브클립 57개 Pearson 0.9983, MAE 0.0150(플랫폼 노이즈가 MAE 기준 0.02에 근접)
+- 이상/주의: 브리프의 '약 900개'와 달리 공식 sample_windows 경로는 57개 → 슬라이딩 885개를 주 평가로 사용(윈도가 겹쳐 부트스트랩 구간 낙관적). 정적 뒤집힘 0.79%는 한계 1%에 근접. OpenVINO/NNCF 미시도. 레이블 없는 영상이라 AUC·recall 미평가
+- 후속: 측정 요청 B1.2를 queue/B1.2-static-qdq-pc.json로 대신 등록. fusion은 torch 경로라 ONNX 추론 래퍼 필요(W1 하네스)
+- 참고: W3가 '자체 백그라운드 작업 대기 중' 상태로 알림 — 잔여 프로세스 없음 확인(ps)
+
+## 2026-11-24 23:25 A0(run1) · W1(계측자) · needs-user
+- 한 일: load 대기(14.0→3.0) 후 A0 run1 성공(results/A0-fp32-pilot-5min-r01.json, 검증 PASS). 1차 실패 원인: /app/speech/work tmpfs가 볼륨의 Whisper 가중치를 가려 다운로드 시도→--network none에서 차단 → 해당 경로를 볼륨 ro 마운트로 수정(fusion/ 미수정, RUN-RECIPE.md 기록, 실패 로그 _raw/…-failed1 보존)
+- 수치(기준선 대비): elapsed 543.7s vs 351.3s(+55%), scene_split 233.7 vs 112.75(+107%), video_score 271.3 vs 205.0(+32%), speech 118.0 vs 136.6(-14%), audio_events 25.1 vs 17.7(+42%), peak 3845 vs 4535 MiB
+- 이상(가설, 미검증): 에뮬레이션 속도 차이, scene_split 초반 13~80s CPU 거의 0, 타 컨테이너 간섭, 실행 중 load 미기록. 규칙 8(±20% 초과)로 중단
+- 요청: run2·3·A1·A2를 편차 감수하고 진행할지 / 기준선 환경 확인 후 재측정할지
+
+## 2026-11-24 23:35 B3.1 · W5(변환자+정확도 감사자) · done (판정 미결)
+- 한 일: 로컬 가중치(yamnet-1, 다운로드 없음)로 tf2onnx fp32(15.3 MiB) → ORT 동적 int8(4.75 MiB). 검증 재확인: JSON 2개 PASS
+- FP32 재현: 패치 624개 기준선과 일치(점수 |Δ| 평균 1.8e-6, 라벨 일치 100%)
+- int8(JSON): E4 5개 클래스 |Δ| 평균 0.0030(95% 0.0025~0.0036, 최대 0.321), top-1 일치 92.1%, top-5 집합 일치 34.3%, 게이트(0.3) 뒤집힘 9/624=1.44%, 양성 11→8
+- 판정(제안 기준): 평균 ≤0.02 통과 / 뒤집힘 ≤1% 불통과. 양성 11개뿐이라 불확실
+- 이상: tf2onnx가 macOS TF 2.20에서 grappler 교착(2회) → 가상 CPU cluster 우회(convert_onnx.py). 락 때문에 대기, 락 재획득과 겹친 변환 1회 kill(자기 프로세스)
+- 주의(조정자): W5의 TF 설치·변환이 A0 run1 측정 시간대(약 23:05~23:25)와 겹쳤을 수 있음. W5는 락 존재 시 CPU 작업을 피했다고 보고하나 설치·import 부하는 미확인 → A0 +55% 편차의 교란 후보로 추가
+
+## 2026-11-25 14:30 A0 run2·3 · W1(Wave2b) · done (요약 문서 미작성)
+- 결과(JSON, 모두 검증 PASS): elapsed r01 543.7 / r02 615.2 / r03 536.5초(기준선 351.3). scene_split 233.7 / 226.2 / 229.8초(기준선 112.75) — **3회 모두 약 2배로 일정**(편차 ±2%) → 노이즈가 아니라 기준선과의 하네스·환경 차이 가능성. video_score 271.3 / 336.2 / 272.0(기준선 205.0), speech 118.0 / 221.4 / 132.5(기준선 136.6), cgroup peak 3845 / 3875 / 4414 MiB(기준선 4535)
+- 사용자가 W1을 중단(08:4x, run2 진행 중 표시)했으나 run2·run3 모두 rc=0으로 완료됨(wait.log 08:44, 08:53). load.log 존재
+- 조정자 결정(사용자 '마저 진행' 지시): 허용 기준을 권장안으로 작업 채택(config.json acceptance_proposed, 사용자 미확정). CLIP은 c2만 측정
+- 다음: W1c — A0-summary.md, scene_split 2배 원인 격리(A1·A2), 이후 측정 큐
+
+## 2026-11-25 14:50 P3 갱신 · W2 · done
+- 허용 기준을 config.json acceptance_proposed에서 읽음(미확정 배지), A0 3회 묶음(scene_split 중앙 229.8초 = 기준선 ×2.04), 정확도 탭 3종, 환경 배지, 결과 18개 포함. 키 매핑은 dashboard/done-update.md(flip_at_0.5는 건수라 flip_rate로 판정 등)
+- 이상: A0 run2 video_score 336.2초(다른 run 271~272초). 시각 확인 미실시
+
+## 2026-11-25 W1c 완료 (조정자 확인)
+- #47 원인: `--network none`에서 HF 허브 조회 재시도 ~70s. `HF_HUB_OFFLINE=1`/`TRANSFORMERS_OFFLINE=1`을 run_pipeline 기본 env에 추가. A0 r01~03은 속도 기준에서 제외, A0b(421.5s, 기준선 +20%)를 새 기준으로 사용. 잔차 scene_split +33~49% 미확인.
+- 다음: W1d(A3~A5, 호스트 네이티브 ONNX 단독 비교 B1.2/B2.2/B3.2, A0b 반복). 컨테이너 내 ONNX 파이프라인(Bx.3)은 이미지에 onnxruntime 없음 → 사용자 승인 전까지 보류.

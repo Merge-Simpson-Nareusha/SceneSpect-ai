@@ -1,0 +1,60 @@
+{
+ "exp_id": "B1.1",
+ "module": "video_score",
+ "variant": "onnx-int8-dynamic",
+ "run": 1,
+ "input": "pilot-5min",
+ "cpu_limit": 2,
+ "env": "local-arm64",
+ "env_fingerprint": {
+  "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+  "branch": "experiment/#45-fusion-quantization",
+  "host_load_1m": 6.478515625,
+  "timestamp": "2026-11-24T22:18:02+0900",
+  "lib_versions": {
+   "torch": "2.14.0",
+   "onnxruntime": "1.32.0"
+  },
+  "thread_env": {
+   "OMP_NUM_THREADS": "2",
+   "MKL_NUM_THREADS": "2"
+  },
+  "measure_lock_held": false
+ },
+ "metrics": {
+  "model_file_mib": 29.96373176574707,
+  "model_sha256": "7fc68d14687adaa7fb70620966ace13ce510d44e5f802f47f9c2714b3bfb2aea"
+ },
+ "accuracy": {
+  "n": 885,
+  "subclip_pearson": 0.9968159640055829,
+  "subclip_mae": 0.024634350282485878,
+  "p95_abs_delta": 0.08407999999999995,
+  "max_abs_delta": 0.16719999999999996,
+  "flip_at_0.5": 25,
+  "flip_rate": 0.02824858757062147,
+  "pearson_boot95_lo": 0.9963129017936758,
+  "pearson_boot95_hi": 0.9973013056145024,
+  "mae_boot95_lo": 0.022738064971751407,
+  "mae_boot95_hi": 0.026538494350282486,
+  "shot_max_fp32": 0.9987,
+  "shot_max_cand": 0.9991,
+  "official_57": {
+   "n": 56,
+   "subclip_pearson": 0.9983571927040242,
+   "subclip_mae": 0.025632142857142864,
+   "p95_abs_delta": 0.08330000000000001,
+   "max_abs_delta": 0.11040000000000005,
+   "flip_at_0.5": 2,
+   "flip_rate": 0.03571428571428571,
+   "pearson_boot95_lo": 0.9975013677012624,
+   "pearson_boot95_hi": 0.9992509908222112,
+   "mae_boot95_lo": 0.018118794642857143,
+   "mae_boot95_hi": 0.03378263392857143,
+   "shot_max_fp32": 0.9137,
+   "shot_max_cand": 0.9394
+  },
+  "verdict_proposed": "탈락(제안값 기준)"
+ },
+ "notes": "정확도 전용(시간 지표 없음). 기준=같은 환경 torch FP32. primary=10프레임 간격 슬라이딩 윈도 885개(공식 서브클립 중 마지막 1개 8850 시작은 제외, 56개 포함), 윈도가 겹쳐 부트스트랩 구간은 낙관적. 판정은 제안값(상관>=0.99, 뒤집힘<=1%, MAE<=0.02), 사용자 확정 전. 레이블 없어 AUC/recall 미적용. 보정=calib-list.txt 200개만."
+}

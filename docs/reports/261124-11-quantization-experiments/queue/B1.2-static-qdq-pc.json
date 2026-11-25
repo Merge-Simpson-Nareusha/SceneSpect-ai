@@ -1,0 +1,1 @@
+{"exp_id":"B1.2","module":"video_score","variant":"onnx-int8-static-qdq-pc","model_path":"runs/quantization/r2plus1d/r2plus1d18-static-pc.onnx","input":"pilot-5min","requested_by":"W3 (조정자 등록)","blocked_on":"fusion/visual.py가 torch 경로라 ONNX 추론 래퍼 필요(W1 하네스 설계 확인), A0 승인","note":"정확도 제안 기준 통과(경계 근접: 뒤집힘 0.79%/1%)"}

@@ -1,0 +1,59 @@
+{
+  "exp_id": "B3.1",
+  "module": "audio_events",
+  "variant": "onnx-fp32",
+  "run": 1,
+  "input": "pilot-5min",
+  "cpu_limit": 1,
+  "env": "local-arm64",
+  "env_fingerprint": {
+    "git_head": "0273a5a1eaabbf177c8677caae92ddc59549610f",
+    "branch": "experiment/#45-fusion-quantization",
+    "lib_versions": {
+      "onnxruntime": "1.32.0",
+      "tensorflow": "2.20.0",
+      "numpy": "2.5.5"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1"
+    },
+    "host_load_1m": 7.05078125,
+    "timestamp": "2026-11-24T23:27:11+0900",
+    "measure_lock_held": false
+  },
+  "metrics": {
+    "model_file_mib": 15.347832679748535,
+    "model_sha256": "db7bbbaac5f2cebd988fbb29b163475b2f620def8940ce79e235d2baa1209ebe"
+  },
+  "accuracy": {
+    "n_patches": 624,
+    "baseline_n_patches": 624,
+    "tf_vs_baseline_score_abs_mean": 1.835994593480024e-06,
+    "tf_vs_baseline_score_abs_max": 4.813075065612793e-05,
+    "tf_vs_baseline_label_match": 1.0,
+    "top5_set_match": 1.0,
+    "top5_overlap_mean": 1.0,
+    "top1_match": 1.0,
+    "e4_score_abs_mean": 3.867881659402883e-08,
+    "e4_score_abs_max": 2.1457672119140625e-06,
+    "e4_score_abs_mean_by_class": {
+      "Shout": 2.613279725949269e-08,
+      "Yell": 2.1602131639042454e-08,
+      "Screaming": 2.3760762246638478e-08,
+      "Slam": 9.412479329284906e-08,
+      "Slap, smack": 2.7773607413905665e-08
+    },
+    "patch_top_target_abs_max": 2.1457672119140625e-06,
+    "gate_flips_at_0.3": 0,
+    "gate_flip_rate": 0.0,
+    "gate_positive_ref": 11,
+    "gate_positive_cand": 11,
+    "e4_score_abs_mean_boot95_lo": 3.5264495323872325e-08,
+    "e4_score_abs_mean_boot95_hi": 4.22388417575803e-08,
+    "top5_set_match_boot95_lo": 1.0,
+    "top5_set_match_boot95_hi": 1.0,
+    "proposed_pass_mean_le_0.02": true,
+    "proposed_pass_flip_le_1pct": true
+  },
+  "notes": "정확도 전용(시간 지표 없음). 기준 = 같은 환경 TF SavedModel FP32. 임계 0.3 뒤집힘은 패치 단위(타깃 5클래스 최대점수). 합격 기준은 제안값(미확정)."
+}

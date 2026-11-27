@@ -1,0 +1,39 @@
+{
+  "exp_id": "B1.1-AIRTLab-VID",
+  "module": "video_score",
+  "variant": "onnx-int8-static-qdq-pc",
+  "run": 1,
+  "input": "AIRTLab-VID-n697",
+  "env": "local-arm64",
+  "metrics": {
+    "model_file_mib": 30.110536575317383
+  },
+  "accuracy": {
+    "threshold": 0.5,
+    "tp": 303,
+    "fp": 47,
+    "tn": 217,
+    "fn": 130,
+    "violent_precision": 0.8657142857142858,
+    "violent_recall": 0.6997690531177829,
+    "violent_f1": 0.7739463601532567,
+    "macro_f1": 0.7421286628916857,
+    "false_positive_rate": 0.17803030303030304,
+    "pr_auc": 0.8888691647861355,
+    "roc_auc": 0.8257532017635943,
+    "accuracy": 0.7460545193687231,
+    "balanced_accuracy": 0.76086937504374,
+    "mean_inference_seconds_per_video": 0.20094757403519808,
+    "vs_onnx_fp32": {
+      "pearson": 0.9991002770866025,
+      "mae": 0.009065967919423101,
+      "flip_at_0.5": 3,
+      "flip_rate": 0.00430416068866571
+    },
+    "subclip_pearson": 0.9991002770866025,
+    "subclip_mae": 0.009065967919423101,
+    "flip_at_0.5": 3,
+    "flip_rate": 0.00430416068866571
+  },
+  "notes": "Manifest SHA-256 de80af9da7eeab54bf8fe794fe69a9ddadb8a805194563f97abb1e113eca48e0; fixed threshold=0.5; all 697 samples, failed 0; no training/calibration/tuning. Per-forward time only, not target-host runtime gate. Raw scores and environment: docs/reports/261128-02-quantization-labeled-video-experiment/accuracy/airtlab-vid-r2plus1d.json."
+}

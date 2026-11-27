@@ -1,0 +1,4165 @@
+{
+  "experiment": "R2+1D fixed-threshold external label evaluation",
+  "protocol": "frozen models; threshold=0.5; no training, calibration, or threshold tuning on evaluation data",
+  "dataset": "data/261128-01-quantization-labeled-video/airtlab-manifest.csv",
+  "manifest_sha256": "0e71d5b53d2a931d2d0db04de7dcfdf079b350176026ef542b4e3a5320c2ead5",
+  "view_filter": "cam1",
+  "rows": 175,
+  "successful": 175,
+  "failed": 0,
+  "labels": {
+    "non_violent": 60,
+    "violent": 115
+  },
+  "threshold": 0.5,
+  "environment": {
+    "os": "macOS-26.4-arm64-arm-64bit",
+    "machine": "arm64",
+    "python": "3.12.0",
+    "torch": "2.14.0",
+    "onnxruntime": "1.32.0",
+    "opencv": "4.14.0",
+    "intra_op_threads": 2,
+    "inter_op_threads": 1,
+    "git_head": "3050bcd8d0482ec07ab43617ace8da1367e3089d"
+  },
+  "models": {
+    "torch-fp32": {
+      "path": "gpu-bundle/multimodal-fusion/models/r2plus1d18/best_randomsplit.pt",
+      "bytes": 376061593,
+      "sha256": "6893832eb570a4cfd8fe1fdcc75fbe5f225baaeb9ee64d5bb1822f31a514fcdf"
+    },
+    "onnx-fp32": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-fp32.onnx",
+      "bytes": 125173692,
+      "sha256": "46353ab48d21bcd89a646ec3c56aad99e7563ff6bec5aa89cf3c9d3819fdfdf8"
+    },
+    "onnx-int8-dynamic": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-dynamic.onnx",
+      "bytes": 31419250,
+      "sha256": "7fc68d14687adaa7fb70620966ace13ce510d44e5f802f47f9c2714b3bfb2aea"
+    },
+    "onnx-int8-static-qdq-pc": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-static-pc.onnx",
+      "bytes": 31573186,
+      "sha256": "07b4bc8ebff1932c8cff31069f214dc3d4f1da75b77539b0b93c42fc06438328"
+    }
+  },
+  "metrics": {
+    "torch-fp32": {
+      "threshold": 0.5,
+      "tp": 43,
+      "fp": 10,
+      "tn": 50,
+      "fn": 72,
+      "violent_precision": 0.8113207547169812,
+      "violent_recall": 0.3739130434782609,
+      "violent_f1": 0.5119047619047619,
+      "macro_f1": 0.5306776556776558,
+      "false_positive_rate": 0.16666666666666666,
+      "pr_auc": 0.8129034197405819,
+      "roc_auc": 0.7228985507246377,
+      "accuracy": 0.5314285714285715,
+      "mean_inference_seconds_per_video": 0.3001344075720824,
+      "vs_onnx_fp32": {
+        "pearson": 0.9999999999999049,
+        "mae": 7.752896744361081e-08,
+        "flip_at_0.5": 0,
+        "flip_rate": 0.0
+      },
+      "balanced_accuracy": 0.6036231884057971
+    },
+    "onnx-fp32": {
+      "threshold": 0.5,
+      "tp": 43,
+      "fp": 10,
+      "tn": 50,
+      "fn": 72,
+      "violent_precision": 0.8113207547169812,
+      "violent_recall": 0.3739130434782609,
+      "violent_f1": 0.5119047619047619,
+      "macro_f1": 0.5306776556776558,
+      "false_positive_rate": 0.16666666666666666,
+      "pr_auc": 0.8129034197405819,
+      "roc_auc": 0.7228985507246377,
+      "accuracy": 0.5314285714285715,
+      "mean_inference_seconds_per_video": 0.6838537332630118,
+      "balanced_accuracy": 0.6036231884057971
+    },
+    "onnx-int8-dynamic": {
+      "threshold": 0.5,
+      "tp": 44,
+      "fp": 9,
+      "tn": 51,
+      "fn": 71,
+      "violent_precision": 0.8301886792452831,
+      "violent_recall": 0.3826086956521739,
+      "violent_f1": 0.5238095238095238,
+      "macro_f1": 0.5421245421245422,
+      "false_positive_rate": 0.15,
+      "pr_auc": 0.8182244222330589,
+      "roc_auc": 0.7255072463768116,
+      "accuracy": 0.5428571428571428,
+      "mean_inference_seconds_per_video": 0.31644053546928,
+      "vs_onnx_fp32": {
+        "pearson": 0.9988461825080321,
+        "mae": 0.01063638071928686,
+        "flip_at_0.5": 2,
+        "flip_rate": 0.011428571428571429
+      },
+      "balanced_accuracy": 0.616304347826087
+    },
+    "onnx-int8-static-qdq-pc": {
+      "threshold": 0.5,
+      "tp": 43,
+      "fp": 9,
+      "tn": 51,
+      "fn": 72,
+      "violent_precision": 0.8269230769230769,
+      "violent_recall": 0.3739130434782609,
+      "violent_f1": 0.5149700598802395,
+      "macro_f1": 0.5361735545302837,
+      "false_positive_rate": 0.15,
+      "pr_auc": 0.8140011109219213,
+      "roc_auc": 0.7228985507246377,
+      "accuracy": 0.5371428571428571,
+      "mean_inference_seconds_per_video": 0.199945553537691,
+      "vs_onnx_fp32": {
+        "pearson": 0.9992374396879543,
+        "mae": 0.007904782206194243,
+        "flip_at_0.5": 1,
+        "flip_rate": 0.005714285714285714
+      },
+      "balanced_accuracy": 0.6119565217391305
+    }
+  },
+  "items": [
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-1",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/1.mp4",
+      "bytes": "3221320",
+      "sha256": "3a4506ecff9513682c7e03d42982d57ccda7f85d51519790ca6835acfe681525",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9488036777671557,
+        "onnx-fp32": 0.9488037298827294,
+        "onnx-int8-dynamic": 0.9663636551754169,
+        "onnx-int8-static-qdq-pc": 0.9458423324010469
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.6695400419994257,
+        "onnx-fp32": 0.9438630840159021,
+        "onnx-int8-dynamic": 0.4476372089702636,
+        "onnx-int8-static-qdq-pc": 0.2518743329856079
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-10",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/10.mp4",
+      "bytes": "3228062",
+      "sha256": "43271cea16f552fcd30695718cdd9c0feb0a5ff2694ac1b43de6fe09ff05220f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.021468752950047968,
+        "onnx-fp32": 0.021468732915414325,
+        "onnx-int8-dynamic": 0.027895505136128106,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4529661239939742,
+        "onnx-fp32": 0.8835692089924123,
+        "onnx-int8-dynamic": 0.4303629159985576,
+        "onnx-int8-static-qdq-pc": 0.2646317910403013
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-11",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/11.mp4",
+      "bytes": "3512465",
+      "sha256": "3e5bffc42d78f5efafa7a4da3be8fa10a0e607e1ca8707469ffc6e7577da37a8",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.00026640116172147696,
+        "onnx-fp32": 0.00026640084423133623,
+        "onnx-int8-dynamic": 0.0003207333295655316,
+        "onnx-int8-static-qdq-pc": 0.0002319713926602875
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.45936525097931735,
+        "onnx-fp32": 1.0407926669868175,
+        "onnx-int8-dynamic": 0.44342425002832897,
+        "onnx-int8-static-qdq-pc": 0.2754526250064373
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-12",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/12.mp4",
+      "bytes": "3090632",
+      "sha256": "b7c9675b601cfdc3b7da5acce9cd4cdca65d5655d0b68cc79bc6120391c6908a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.04612484206993464,
+        "onnx-fp32": 0.046124905008676685,
+        "onnx-int8-dynamic": 0.04448323285448192,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2542988749919459,
+        "onnx-fp32": 0.4243230000138283,
+        "onnx-int8-dynamic": 0.1990086669975426,
+        "onnx-int8-static-qdq-pc": 0.1123902499966789
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-13",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/13.mp4",
+      "bytes": "5782860",
+      "sha256": "1fc8e8393400567ef3fb56f3d6084aa04b745d1ea2b5dfb0e9fc1ca4da7713d5",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.09521586783821469,
+        "onnx-fp32": 0.09521603729099357,
+        "onnx-int8-dynamic": 0.09865603914014134,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.5630131660145707,
+        "onnx-fp32": 0.9274229170114268,
+        "onnx-int8-dynamic": 0.4891038759960793,
+        "onnx-int8-static-qdq-pc": 0.27593937498750165
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-14",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/14.mp4",
+      "bytes": "3319910",
+      "sha256": "87dbe82a885c707c43ec02df26b4c6ce442570f75998ea67ea37ab767c6bf149",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.003780965593676527,
+        "onnx-fp32": 0.0037809584093306562,
+        "onnx-int8-dynamic": 0.00418144172305632,
+        "onnx-int8-static-qdq-pc": 0.0032678407232613524
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.14852620800957084,
+        "onnx-fp32": 0.419470791995991,
+        "onnx-int8-dynamic": 0.20111979101784527,
+        "onnx-int8-static-qdq-pc": 0.11940850000246428
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-15",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/15.mp4",
+      "bytes": "8154828",
+      "sha256": "946c26f4e2403ef079ebaebcb9ecd4f7d4724783aed6e25873e3a1e3001eece8",
+      "subclips": 3,
+      "scores": {
+        "torch-fp32": 0.002163126651571837,
+        "onnx-fp32": 0.002163126651571837,
+        "onnx-int8-dynamic": 0.002697968713953157,
+        "onnx-int8-static-qdq-pc": 0.0015594211146813235
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.686799582967069,
+        "onnx-fp32": 1.3633007920579985,
+        "onnx-int8-dynamic": 0.6517202500253916,
+        "onnx-int8-static-qdq-pc": 0.3638967919687275
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-16",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/16.mp4",
+      "bytes": "3806643",
+      "sha256": "cebd563791f6d3ae975dc1e989db70f660ff702be5d4e43d878b4756a51cbe47",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9836236571698158,
+        "onnx-fp32": 0.9836236437281156,
+        "onnx-int8-dynamic": 0.9853983757322783,
+        "onnx-int8-static-qdq-pc": 0.9824575510609767
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.45178654202027246,
+        "onnx-fp32": 0.8459921260073315,
+        "onnx-int8-dynamic": 0.3594712920312304,
+        "onnx-int8-static-qdq-pc": 0.25108841600012966
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-17",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/17.mp4",
+      "bytes": "3726555",
+      "sha256": "675d1bac717e6307293227850d1afc19c4c49ee999b44a6a76a62e745d5ffde0",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0077782064093766855,
+        "onnx-fp32": 0.007778217449651328,
+        "onnx-int8-dynamic": 0.007896387417871707,
+        "onnx-int8-static-qdq-pc": 0.006835100291192818
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.383769208972808,
+        "onnx-fp32": 0.9438157090044115,
+        "onnx-int8-dynamic": 0.48527100004139356,
+        "onnx-int8-static-qdq-pc": 0.26150012502330355
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-18",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/18.mp4",
+      "bytes": "4330298",
+      "sha256": "c762e3a77ce57bddf74cd2bdb6b98a40f083b8a33d923b084116500e20576e65",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.050241796878494435,
+        "onnx-fp32": 0.050241819632004414,
+        "onnx-int8-dynamic": 0.04912869481672107,
+        "onnx-int8-static-qdq-pc": 0.04000307530411696
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4104750420083292,
+        "onnx-fp32": 0.8760239159746561,
+        "onnx-int8-dynamic": 0.4299350830260664,
+        "onnx-int8-static-qdq-pc": 0.2508152080117725
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-19",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/19.mp4",
+      "bytes": "1149746",
+      "sha256": "0a68def5d2f36c0916c6a394a561bcc2789c57d597deafa6e9a752fa613acfad",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 1.1446159984905063e-05,
+        "onnx-fp32": 1.1446089032529923e-05,
+        "onnx-int8-dynamic": 1.1253794006662528e-05,
+        "onnx-int8-static-qdq-pc": 9.668400406031644e-06
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13790358300320804,
+        "onnx-fp32": 0.4642690420150757,
+        "onnx-int8-dynamic": 0.1704407499928493,
+        "onnx-int8-static-qdq-pc": 0.12598595800227486
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-2",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/2.mp4",
+      "bytes": "3289529",
+      "sha256": "5211939c5e4dc36ad2a2703b9cd89c91d755810b3645ae735ab04524252fe542",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00918713956583006,
+        "onnx-fp32": 0.009187150417143363,
+        "onnx-int8-dynamic": 0.009994625906927047,
+        "onnx-int8-static-qdq-pc": 0.008434449393484634
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.21405974999652244,
+        "onnx-fp32": 0.49231699999654666,
+        "onnx-int8-dynamic": 0.25595166700077243,
+        "onnx-int8-static-qdq-pc": 0.14081904100021347
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-20",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/20.mp4",
+      "bytes": "1484507",
+      "sha256": "a892585876b98b09a16dec90b42c98d9c34a17d4df04779861f22573205c51cc",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00022193712229066223,
+        "onnx-fp32": 0.0002219377571178473,
+        "onnx-int8-dynamic": 0.00025178280712306265,
+        "onnx-int8-static-qdq-pc": 0.00015186079608381475
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2150708340050187,
+        "onnx-fp32": 0.5458457079948857,
+        "onnx-int8-dynamic": 0.2392434590146877,
+        "onnx-int8-static-qdq-pc": 0.13772029199753888
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-21",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/21.mp4",
+      "bytes": "2197156",
+      "sha256": "a3e267e86c60f3e36e2f270f4960175f34c698fd74ab69e9b523ea0094299927",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.001333666840874203,
+        "onnx-fp32": 0.001333665888233885,
+        "onnx-int8-dynamic": 0.0012182368174947847,
+        "onnx-int8-static-qdq-pc": 0.0012620627710486039
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.36342566699022427,
+        "onnx-fp32": 0.8047795419988688,
+        "onnx-int8-dynamic": 0.3493904999922961,
+        "onnx-int8-static-qdq-pc": 0.2386846260051243
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-22",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/22.mp4",
+      "bytes": "2434873",
+      "sha256": "2833cf45911dcff08ee2c1fa2bc52bde10c2a6722a5271c3c54de20451476b13",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.010379932563950724,
+        "onnx-fp32": 0.010379942360278662,
+        "onnx-int8-dynamic": 0.010878704934943924,
+        "onnx-int8-static-qdq-pc": 0.01040410831624881
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.17714691700530238,
+        "onnx-fp32": 0.41552224999759346,
+        "onnx-int8-dynamic": 0.16869095800211653,
+        "onnx-int8-static-qdq-pc": 0.12165008299052715
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-23",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/23.mp4",
+      "bytes": "4129430",
+      "sha256": "a57dbed58d5dbf4ff5d590e445dc22c6c7da7e5daed7371d3c65ee4b4ec754b9",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.5528609501047592,
+        "onnx-fp32": 0.5528607751312693,
+        "onnx-int8-dynamic": 0.5767062243325751,
+        "onnx-int8-static-qdq-pc": 0.5264583771352209
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.43008745898259804,
+        "onnx-fp32": 0.9061722090118565,
+        "onnx-int8-dynamic": 0.6164301669923589,
+        "onnx-int8-static-qdq-pc": 0.26187862499500625
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-24",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/24.mp4",
+      "bytes": "3349149",
+      "sha256": "e8ca66b64a4d6c6c1feffe67cd36e633e5c4975f106350bdbbd7e22b9efda159",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0009749274860154517,
+        "onnx-fp32": 0.000974924235021885,
+        "onnx-int8-dynamic": 0.0012399066718663818,
+        "onnx-int8-static-qdq-pc": 0.000918782123414877
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.44947550000506453,
+        "onnx-fp32": 0.8699311249947641,
+        "onnx-int8-dynamic": 0.3977345410094131,
+        "onnx-int8-static-qdq-pc": 0.26157591701485217
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-25",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/25.mp4",
+      "bytes": "1846702",
+      "sha256": "8eaa03c5155b88991491fec57483f837b2b7bf24963e238b8e8703d2cd0b2d9b",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0003026793564042238,
+        "onnx-fp32": 0.0003026792121191794,
+        "onnx-int8-dynamic": 0.00036199212290067407,
+        "onnx-int8-static-qdq-pc": 0.000286696528834015
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15009945799829438,
+        "onnx-fp32": 0.7038487910176627,
+        "onnx-int8-dynamic": 0.2303669159882702,
+        "onnx-int8-static-qdq-pc": 0.14429733401630074
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-26",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/26.mp4",
+      "bytes": "4122999",
+      "sha256": "b8e2d4754d5b2087879a4e803a66edb863c35034cb7c8a51ba68d63ec4db661e",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0027202135917667554,
+        "onnx-fp32": 0.0027202155321232446,
+        "onnx-int8-dynamic": 0.0024220996630827116,
+        "onnx-int8-static-qdq-pc": 0.0021415479066942537
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4710893750016112,
+        "onnx-fp32": 0.9399070829967968,
+        "onnx-int8-dynamic": 0.44290666599408723,
+        "onnx-int8-static-qdq-pc": 0.2657489160192199
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-27",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/27.mp4",
+      "bytes": "2433956",
+      "sha256": "8a08f2403f2c67937d87c0871833dfd02de5f492da21662de3c9e1b048c46984",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.029685683448727743,
+        "onnx-fp32": 0.029685693750001265,
+        "onnx-int8-dynamic": 0.023731387878851307,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.20463304201257415,
+        "onnx-fp32": 0.45383454198599793,
+        "onnx-int8-dynamic": 0.24265783399459906,
+        "onnx-int8-static-qdq-pc": 0.1691466250049416
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-28",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/28.mp4",
+      "bytes": "2596139",
+      "sha256": "18d8222a2640af12b7e5fcec5154b72c80db8fa244607c5bdb4ac460ee7151bc",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0020833434958553313,
+        "onnx-fp32": 0.0020833459742217175,
+        "onnx-int8-dynamic": 0.0021163065065911324,
+        "onnx-int8-static-qdq-pc": 0.0021415479066942537
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2134983750001993,
+        "onnx-fp32": 0.5292463329969905,
+        "onnx-int8-dynamic": 0.20183933302178048,
+        "onnx-int8-static-qdq-pc": 0.13684762502089143
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-29",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/29.mp4",
+      "bytes": "2278639",
+      "sha256": "82d594a18a082083c29026426fd9f7dd0b8033d0e8b8ca2fc5c8154b23a334ff",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0033632775113569807,
+        "onnx-fp32": 0.0033632767121861335,
+        "onnx-int8-dynamic": 0.0034751387923050905,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.21233249999932013,
+        "onnx-fp32": 0.48071649999474175,
+        "onnx-int8-dynamic": 0.21432699999422766,
+        "onnx-int8-static-qdq-pc": 0.1226369590149261
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-3",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/3.mp4",
+      "bytes": "2641899",
+      "sha256": "e4fabd94f9a5775728954f59883379035658f3986e91db72fa6e6baa2de6ce5a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.000403062715113176,
+        "onnx-fp32": 0.00040306252299540895,
+        "onnx-int8-dynamic": 0.00043237162672979585,
+        "onnx-int8-static-qdq-pc": 0.0003187237380778975
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.29625145898899063,
+        "onnx-fp32": 0.5009579999896232,
+        "onnx-int8-dynamic": 0.30400449997978285,
+        "onnx-int8-static-qdq-pc": 0.13674424999044277
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-30",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/30.mp4",
+      "bytes": "3765286",
+      "sha256": "d85221c5f047f6872e9859028323f0ecd8970bb2d7d21d395980e46ff3b86052",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.00032451466195473997,
+        "onnx-fp32": 0.00032451473929996595,
+        "onnx-int8-dynamic": 0.0004539755489317631,
+        "onnx-int8-static-qdq-pc": 0.000286696528834015
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.36475304199848324,
+        "onnx-fp32": 0.8308664999785833,
+        "onnx-int8-dynamic": 0.33962966696708463,
+        "onnx-int8-static-qdq-pc": 0.22966245797579177
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-31",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/31.mp4",
+      "bytes": "4809628",
+      "sha256": "8b71797b473b854be09920568506f94f5f44eb2cbb2674958ce369cf58727696",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.14090805780293944,
+        "onnx-fp32": 0.1409082526166838,
+        "onnx-int8-dynamic": 0.18159108355461423,
+        "onnx-int8-static-qdq-pc": 0.12934255096573502
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.431742833025055,
+        "onnx-fp32": 0.8848205830145162,
+        "onnx-int8-dynamic": 0.4245260409952607,
+        "onnx-int8-static-qdq-pc": 0.3023253340215888
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-32",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/32.mp4",
+      "bytes": "3651694",
+      "sha256": "b14bc3f601b36b9f983fc611617f4bc993d3a8d8b9c6dcde9b4f42f200f4104e",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.7444880250552051,
+        "onnx-fp32": 0.7444887337001627,
+        "onnx-int8-dynamic": 0.7442674944400559,
+        "onnx-int8-static-qdq-pc": 0.7217968424734736
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.45419441600097343,
+        "onnx-fp32": 0.9439081659947988,
+        "onnx-int8-dynamic": 0.541194000019459,
+        "onnx-int8-static-qdq-pc": 0.30489658398437314
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-33",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/33.mp4",
+      "bytes": "3551561",
+      "sha256": "4d8eb9b79e858826e9029617cc4e1e0d1e9adc068c64081567e10895c35e0342",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.5518893888637825,
+        "onnx-fp32": 0.5518896173442367,
+        "onnx-int8-dynamic": 0.5328066559819928,
+        "onnx-int8-static-qdq-pc": 0.552768987760076
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.679449334013043,
+        "onnx-fp32": 1.1856248750118539,
+        "onnx-int8-dynamic": 0.49054066601092927,
+        "onnx-int8-static-qdq-pc": 0.3455957089900039
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-34",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/34.mp4",
+      "bytes": "3185363",
+      "sha256": "a487ec10facddb8f535063ac8d4f15d192c3d730594e57cccb76ae47a2e8b0e0",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0001222498727983073,
+        "onnx-fp32": 0.000122250222515741,
+        "onnx-int8-dynamic": 0.00014839400813231572,
+        "onnx-int8-static-qdq-pc": 0.00011052134672088117
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.5322176669724286,
+        "onnx-fp32": 0.9858503740106244,
+        "onnx-int8-dynamic": 0.6239219999988563,
+        "onnx-int8-static-qdq-pc": 0.3163893739983905
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-35",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/35.mp4",
+      "bytes": "3925750",
+      "sha256": "a5077a371658ae53e3678aad50de8c43866f564e3df242555e7f2cc8b5103155",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9976108940395124,
+        "onnx-fp32": 0.9976108985854794,
+        "onnx-int8-dynamic": 0.9979807257067911,
+        "onnx-int8-static-qdq-pc": 0.9978584520933057
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4578884999791626,
+        "onnx-fp32": 0.9491834999935236,
+        "onnx-int8-dynamic": 0.48529254097957164,
+        "onnx-int8-static-qdq-pc": 0.2676795000152197
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-36",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/36.mp4",
+      "bytes": "3230043",
+      "sha256": "d794afa4609d5ec26a36a7fc0aa2df4d7d9b59ca584e2ccdbc1978548ab7ad0a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.5000297985970621,
+        "onnx-fp32": 0.500029809772933,
+        "onnx-int8-dynamic": 0.47930451591512563,
+        "onnx-int8-static-qdq-pc": 0.4735416228647791
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.29469145799521357,
+        "onnx-fp32": 0.4861259169992991,
+        "onnx-int8-dynamic": 0.23177762501291,
+        "onnx-int8-static-qdq-pc": 0.1285834580194205
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-37",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/37.mp4",
+      "bytes": "2814948",
+      "sha256": "10133b7a6f342de79e2aa9fa9080aa8c752075d5b49127922b2661161ec559ad",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.4693946621064808,
+        "onnx-fp32": 0.4693942835505754,
+        "onnx-int8-dynamic": 0.4864566568403581,
+        "onnx-int8-static-qdq-pc": 0.4472310085561271
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.24154066600021906,
+        "onnx-fp32": 0.49778029101435095,
+        "onnx-int8-dynamic": 0.23266745801083744,
+        "onnx-int8-static-qdq-pc": 0.1485820829984732
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-38",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/38.mp4",
+      "bytes": "3596312",
+      "sha256": "dfd19fbc52707fce2319c7bfc930e7da99a3152567a734713b794ca0753fc684",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.7037353832115688,
+        "onnx-fp32": 0.7037352589407012,
+        "onnx-int8-dynamic": 0.6632725840829097,
+        "onnx-int8-static-qdq-pc": 0.6537569746985684
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.416642875992693,
+        "onnx-fp32": 0.9794421670085285,
+        "onnx-int8-dynamic": 0.47051520898821764,
+        "onnx-int8-static-qdq-pc": 0.30281379201915115
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-39",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/39.mp4",
+      "bytes": "2673939",
+      "sha256": "6db9b03f8ab0ab0a2b4680302b0a6ea689ff1dab0b67f00581f3c52f16f8a769",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0002155166331624654,
+        "onnx-fp32": 0.0002155159653262581,
+        "onnx-int8-dynamic": 0.0002953977603464856,
+        "onnx-int8-static-qdq-pc": 0.0001876903700046245
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32291462502325885,
+        "onnx-fp32": 0.8864982910163235,
+        "onnx-int8-dynamic": 0.47425845797988586,
+        "onnx-int8-static-qdq-pc": 0.26316695800051093
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-4",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/4.mp4",
+      "bytes": "2363428",
+      "sha256": "b4b584f7c43b32596eb7ada515255bdfacc159fc3aa9ad0d6d6c1734abf51d28",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0005588826463485233,
+        "onnx-fp32": 0.0005588821136546315,
+        "onnx-int8-dynamic": 0.0007271290740987928,
+        "onnx-int8-static-qdq-pc": 0.00048681610267164137
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2891515000083018,
+        "onnx-fp32": 0.4442139169841539,
+        "onnx-int8-dynamic": 0.21251241699792445,
+        "onnx-int8-static-qdq-pc": 0.1374960419780109
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-40",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/40.mp4",
+      "bytes": "3232091",
+      "sha256": "84206f462a4dbdf6547baec50167eebce0bd48d5c4a83ff0373a01238326a626",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.1699821971501612,
+        "onnx-fp32": 0.16998249148338923,
+        "onnx-int8-dynamic": 0.18439508213395567,
+        "onnx-int8-static-qdq-pc": 0.15512998517971058
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4352083340345416,
+        "onnx-fp32": 1.0193335819640197,
+        "onnx-int8-dynamic": 0.46862870900076814,
+        "onnx-int8-static-qdq-pc": 0.276875250012381
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-41",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/41.mp4",
+      "bytes": "4243074",
+      "sha256": "91978a72594b094837c41a73d2f6955c9e77ef90a3e24a859898416b47ef909d",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0016353455935496173,
+        "onnx-fp32": 0.0016353405331883957,
+        "onnx-int8-dynamic": 0.0018200505374539792,
+        "onnx-int8-static-qdq-pc": 0.0015594211146813235
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.43032191597740166,
+        "onnx-fp32": 0.8952709159930237,
+        "onnx-int8-dynamic": 0.4753544999693986,
+        "onnx-int8-static-qdq-pc": 0.3132072910084389
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-42",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/42.mp4",
+      "bytes": "2799238",
+      "sha256": "7e95f243942b5c9b3645da774eaf9d582ea723accfdf2d5ca033f57962691863",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.002908081385634751,
+        "onnx-fp32": 0.002908075855045267,
+        "onnx-int8-dynamic": 0.003050514465184368,
+        "onnx-int8-static-qdq-pc": 0.0023802888413550446
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2456400829833001,
+        "onnx-fp32": 0.5276440409943461,
+        "onnx-int8-dynamic": 0.22288625000510365,
+        "onnx-int8-static-qdq-pc": 0.14187029100139625
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-43",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/43.mp4",
+      "bytes": "2079994",
+      "sha256": "702ab15bbaf487f13e88b924b5c62d2272f955de1a8bdd42dc0ec559365efe7a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0015905375012985193,
+        "onnx-fp32": 0.0015905352296369142,
+        "onnx-int8-dynamic": 0.002267469368933024,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.14593445797800086,
+        "onnx-fp32": 0.4420407910074573,
+        "onnx-int8-dynamic": 0.2391219999990426,
+        "onnx-int8-static-qdq-pc": 0.16569850000087172
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-44",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/44.mp4",
+      "bytes": "2310210",
+      "sha256": "8a455e4232f1246a19feee0b697a372909506d8933a98a6812b82dbbbe1a6160",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0004211847473068672,
+        "onnx-fp32": 0.0004211850484348979,
+        "onnx-int8-dynamic": 0.0005060408395285003,
+        "onnx-int8-static-qdq-pc": 0.0004379053969633235
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.146293958008755,
+        "onnx-fp32": 0.3965959170018323,
+        "onnx-int8-dynamic": 0.17272712499834597,
+        "onnx-int8-static-qdq-pc": 0.11137137498008087
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-45",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/45.mp4",
+      "bytes": "2249351",
+      "sha256": "47d4ea7ec27aaa1e0c9f8dec8bd4cf0aeb5453ea3a6310249bb1b3266a95e351",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 7.420461466196265e-05,
+        "onnx-fp32": 7.420482694761804e-05,
+        "onnx-int8-dynamic": 7.76433394498875e-05,
+        "onnx-int8-static-qdq-pc": 5.8537397811787904e-05
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.21646175000933,
+        "onnx-fp32": 0.40544070801115595,
+        "onnx-int8-dynamic": 0.22589854101534002,
+        "onnx-int8-static-qdq-pc": 0.11124658302287571
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-46",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/46.mp4",
+      "bytes": "3432017",
+      "sha256": "c08a89c9425c404682557d3a67f8c3f7dedce418a1730227fa47c58b573e423c",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.022158952012430663,
+        "onnx-fp32": 0.02215891585019515,
+        "onnx-int8-dynamic": 0.024578808617861353,
+        "onnx-int8-static-qdq-pc": 0.019464604803089734
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.29349612502846867,
+        "onnx-fp32": 0.926255249971291,
+        "onnx-int8-dynamic": 0.37901695899199694,
+        "onnx-int8-static-qdq-pc": 0.24031866702716798
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-47",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/47.mp4",
+      "bytes": "3431486",
+      "sha256": "a6d632e26acc97f66e68d5f48efb27685df4f06d461dfe8478c8ba5d9912025b",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0008534342953066645,
+        "onnx-fp32": 0.0008534367349214266,
+        "onnx-int8-dynamic": 0.0010408352381503982,
+        "onnx-int8-static-qdq-pc": 0.0007434932885065528
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.39035762500134297,
+        "onnx-fp32": 0.9043541250284761,
+        "onnx-int8-dynamic": 0.3852392080007121,
+        "onnx-int8-static-qdq-pc": 0.24559574996237643
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-48",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/48.mp4",
+      "bytes": "1955076",
+      "sha256": "58974f19e0a8cd8dccffbef2aee1ef2c90b781a9107c16a67a92b714a2f3d537",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00024692338841432514,
+        "onnx-fp32": 0.0002469236826974342,
+        "onnx-int8-dynamic": 0.0003509620756301058,
+        "onnx-int8-static-qdq-pc": 0.00023197144795375447
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.19907137501286343,
+        "onnx-fp32": 0.4029947909875773,
+        "onnx-int8-dynamic": 0.18068087499705143,
+        "onnx-int8-static-qdq-pc": 0.11640995802008547
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-49",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/49.mp4",
+      "bytes": "2983289",
+      "sha256": "2979dcaaaa213381de78984ff27934049da5a022239d7be190c3edf010e847f9",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.6482928791577657,
+        "onnx-fp32": 0.6482930422426525,
+        "onnx-int8-dynamic": 0.6175411086318757,
+        "onnx-int8-static-qdq-pc": 0.6043754216945829
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.24359508298221044,
+        "onnx-fp32": 0.4376895409950521,
+        "onnx-int8-dynamic": 0.18907758401473984,
+        "onnx-int8-static-qdq-pc": 0.11865970800863579
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-5",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/5.mp4",
+      "bytes": "3045567",
+      "sha256": "f9760f3d67cd7e9d77eca3a51d6e0fa005a6114c053493ffd2b58f3ff1d6484f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.028343035754576192,
+        "onnx-fp32": 0.028343029188598864,
+        "onnx-int8-dynamic": 0.02518697134083347,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.37627341601182707,
+        "onnx-fp32": 0.8359691680234391,
+        "onnx-int8-dynamic": 0.38960295799188316,
+        "onnx-int8-static-qdq-pc": 0.24848208401817828
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-50",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/50.mp4",
+      "bytes": "3706877",
+      "sha256": "b8ccf6d0078beb36c36c8749fcf6c70abac6cd37e7d4703a1c7f4189d4b55fd9",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 5.3675487344795314e-05,
+        "onnx-fp32": 5.367546175170836e-05,
+        "onnx-int8-dynamic": 8.153790602111858e-05,
+        "onnx-int8-static-qdq-pc": 4.2601271699236746e-05
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32973774999845773,
+        "onnx-fp32": 0.8175803329795599,
+        "onnx-int8-dynamic": 0.36507637400063686,
+        "onnx-int8-static-qdq-pc": 0.2338617910281755
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-51",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/51.mp4",
+      "bytes": "3069034",
+      "sha256": "091821473e87db58bd4ba77c318e66faa1f14704112f85ab09f8afe0ae3c58ba",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.04088962065487804,
+        "onnx-fp32": 0.04088950377730456,
+        "onnx-int8-dynamic": 0.03382115387598576,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13496400002622977,
+        "onnx-fp32": 0.3847869999881368,
+        "onnx-int8-dynamic": 0.1708367499813903,
+        "onnx-int8-static-qdq-pc": 0.11487391698756255
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-52",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/52.mp4",
+      "bytes": "2696780",
+      "sha256": "e0ce4a78a8f31fc50e63938848138c5d91c92432007b8f0c4906ff61bd0be4e0",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.040449786037547925,
+        "onnx-fp32": 0.04044975827590635,
+        "onnx-int8-dynamic": 0.04709119453392617,
+        "onnx-int8-static-qdq-pc": 0.04000307072614322
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.14002250001067296,
+        "onnx-fp32": 0.4608339169935789,
+        "onnx-int8-dynamic": 0.1701098330086097,
+        "onnx-int8-static-qdq-pc": 0.11778395899455063
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-53",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/53.mp4",
+      "bytes": "3054503",
+      "sha256": "30883b9bb1fa4fc3c583c67c292d4b2b8a996e2de67493b1c1c2b7c95437ee89",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0005243306474675567,
+        "onnx-fp32": 0.0005243310223015544,
+        "onnx-int8-dynamic": 0.0006005216520398849,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.14459658300620504,
+        "onnx-fp32": 0.3971447499934584,
+        "onnx-int8-dynamic": 0.18266962500638328,
+        "onnx-int8-static-qdq-pc": 0.11588754199328832
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-54",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/54.mp4",
+      "bytes": "3994401",
+      "sha256": "75e68734e575e548e51828370b6cfc553f3cb3b7c7ada2dc7f510ab33a640085",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.006472406700848604,
+        "onnx-fp32": 0.006472412833468155,
+        "onnx-int8-dynamic": 0.007691990323968421,
+        "onnx-int8-static-qdq-pc": 0.004983519204689477
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32560450001619756,
+        "onnx-fp32": 0.9197211670107208,
+        "onnx-int8-dynamic": 0.3491007080010604,
+        "onnx-int8-static-qdq-pc": 0.29019720896030776
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-55",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/55.mp4",
+      "bytes": "2384832",
+      "sha256": "6e2a67b95c8cc3dc172754222302ba6f79b93bc5bc6beda66fe7dbe98f47a3cf",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0019293171971050001,
+        "onnx-fp32": 0.0019293153607154415,
+        "onnx-int8-dynamic": 0.0019689178699290803,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.21668187499744818,
+        "onnx-fp32": 0.43198662498616613,
+        "onnx-int8-dynamic": 0.1923374170146417,
+        "onnx-int8-static-qdq-pc": 0.1335547500057146
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-56",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/56.mp4",
+      "bytes": "4423398",
+      "sha256": "e05e43ca426ae506b09efbd8575b4c7e92553670b584730737a8bdbe4a96724b",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.006898217184762829,
+        "onnx-fp32": 0.006898231884639447,
+        "onnx-int8-dynamic": 0.008053362880160094,
+        "onnx-int8-static-qdq-pc": 0.006152299612762404
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.35082550000515766,
+        "onnx-fp32": 0.8536103340156842,
+        "onnx-int8-dynamic": 0.3908625840267632,
+        "onnx-int8-static-qdq-pc": 0.25656883302144706
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-57",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/57.mp4",
+      "bytes": "3842735",
+      "sha256": "2878932c69ddb21ae46ca9f7a8306728ef71ef49c04e78c1f1156c84fb0155aa",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.006040541136978107,
+        "onnx-fp32": 0.00604054256845606,
+        "onnx-int8-dynamic": 0.0048149491207637365,
+        "onnx-int8-static-qdq-pc": 0.005537327844623181
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3486376670189202,
+        "onnx-fp32": 0.9200412509962916,
+        "onnx-int8-dynamic": 0.4235308330098633,
+        "onnx-int8-static-qdq-pc": 0.27005762499175034
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-58",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/58.mp4",
+      "bytes": "2977178",
+      "sha256": "39f054f0fae35071b40f0314f1bb886c835826ceb8c81525af22d453824a18e1",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.8926113262926351,
+        "onnx-fp32": 0.892611914780015,
+        "onnx-int8-dynamic": 0.8808414470612985,
+        "onnx-int8-static-qdq-pc": 0.8821257925988591
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.19287512497976422,
+        "onnx-fp32": 0.465750792005565,
+        "onnx-int8-dynamic": 0.18318212497979403,
+        "onnx-int8-static-qdq-pc": 0.12019983402569778
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-59",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/59.mp4",
+      "bytes": "4186537",
+      "sha256": "7fb62a8b0670f657f5db9fe6a1965ce4d25f8091b2f3cb5212311daacf513e19",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.01693046554304988,
+        "onnx-fp32": 0.016930481415845508,
+        "onnx-int8-dynamic": 0.01866388124417856,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3483724579855334,
+        "onnx-fp32": 1.044583040958969,
+        "onnx-int8-dynamic": 0.4053118320007343,
+        "onnx-int8-static-qdq-pc": 0.3416604170051869
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-6",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/6.mp4",
+      "bytes": "1766254",
+      "sha256": "18a18720e3f73838ca4de8a61bd00e0f8e984032ec4bb33ff93487cf304fe310",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0009305115547009499,
+        "onnx-fp32": 0.000930507786746843,
+        "onnx-int8-dynamic": 0.0010001510640894602,
+        "onnx-int8-static-qdq-pc": 0.0008265074204130451
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.16979212500154972,
+        "onnx-fp32": 0.4336938330088742,
+        "onnx-int8-dynamic": 0.17482337498222478,
+        "onnx-int8-static-qdq-pc": 0.11858170799678192
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-60",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/60.mp4",
+      "bytes": "3478353",
+      "sha256": "7a76c4e4737d9a79f235b4baee27c70ae3f4f61c2798a02efd3175a77e24bf61",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.00968961143526147,
+        "onnx-fp32": 0.009689609147463125,
+        "onnx-int8-dynamic": 0.009454264383992012,
+        "onnx-int8-static-qdq-pc": 0.008434449393484634
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3154839579947293,
+        "onnx-fp32": 0.7883940000028815,
+        "onnx-int8-dynamic": 0.40041924998513423,
+        "onnx-int8-static-qdq-pc": 0.2432579589949455
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-7",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/7.mp4",
+      "bytes": "2324883",
+      "sha256": "fbabf38d77713b2b6176904c9307ec1a6e35448388f72ee5d58ab14c7d9faf15",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00032347102258296646,
+        "onnx-fp32": 0.0003234704829075314,
+        "onnx-int8-dynamic": 0.0002875963955350291,
+        "onnx-int8-static-qdq-pc": 0.000286696528834015
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13546437499462627,
+        "onnx-fp32": 0.39198691700585186,
+        "onnx-int8-dynamic": 0.19530358299380168,
+        "onnx-int8-static-qdq-pc": 0.11144833301659673
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-8",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/8.mp4",
+      "bytes": "2100094",
+      "sha256": "2b0be13dfa77860af1db2c2d65b609a987817bd69678d79bfa0c03dbb8485fde",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0014805595229684726,
+        "onnx-fp32": 0.0014805623427333195,
+        "onnx-int8-dynamic": 0.002005729530567579,
+        "onnx-int8-static-qdq-pc": 0.0010213482249178767
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15112500000395812,
+        "onnx-fp32": 0.45002858398947865,
+        "onnx-int8-dynamic": 0.21506308400421403,
+        "onnx-int8-static-qdq-pc": 0.15272879201802425
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "non-violent-9",
+      "label": 0,
+      "class": "non_violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/non-violent/cam1/9.mp4",
+      "bytes": "2767127",
+      "sha256": "13d3bfdca1cb4842bb758f85725883056b1b1812cfe6392c1d3d97425a0f6324",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0006101919358632228,
+        "onnx-fp32": 0.0006101928082177838,
+        "onnx-int8-dynamic": 0.0008915766353909011,
+        "onnx-int8-static-qdq-pc": 0.00048681610267164137
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.14855770897702314,
+        "onnx-fp32": 0.38946062501054257,
+        "onnx-int8-dynamic": 0.16660054097883403,
+        "onnx-int8-static-qdq-pc": 0.11771487499936484
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-1",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/1.mp4",
+      "bytes": "2360533",
+      "sha256": "4c94625d8b6c4a6b75e67fa1a1a605f88e452e2688bf0883dac7973d77a0c6a8",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0006511178795618092,
+        "onnx-fp32": 0.0006511157076401347,
+        "onnx-int8-dynamic": 0.0007061432478401296,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13119008298963308,
+        "onnx-fp32": 0.3956244169967249,
+        "onnx-int8-dynamic": 0.17095087500638328,
+        "onnx-int8-static-qdq-pc": 0.11588087500422262
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-10",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/10.mp4",
+      "bytes": "4271919",
+      "sha256": "7a20d7f9140a87b59d811581d061a9056655f5236a71ea908c1cc8dcd333ae7f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.30598968019707506,
+        "onnx-fp32": 0.30598998398057015,
+        "onnx-int8-dynamic": 0.3247340901121471,
+        "onnx-int8-static-qdq-pc": 0.2999660202659413
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.31495416699908674,
+        "onnx-fp32": 0.7878454999881797,
+        "onnx-int8-dynamic": 0.3598133329942357,
+        "onnx-int8-static-qdq-pc": 0.22840858402196318
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-100",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/100.mp4",
+      "bytes": "2330860",
+      "sha256": "a5cf85d8da5a4471e1c7e0fb77bd8c97da63734197e6077f2a1b236a91af858d",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.07262175589841668,
+        "onnx-fp32": 0.07262173181295715,
+        "onnx-int8-dynamic": 0.11126769789082305,
+        "onnx-int8-static-qdq-pc": 0.054157667598953095
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1339243330003228,
+        "onnx-fp32": 0.38628258398966864,
+        "onnx-int8-dynamic": 0.1675982919987291,
+        "onnx-int8-static-qdq-pc": 0.11338824999984354
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-101",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/101.mp4",
+      "bytes": "3887103",
+      "sha256": "aaf27024a31dfdec436a357f416340671c9819ff204bf6ef6e6a0bc55a835a06",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9996770700507314,
+        "onnx-fp32": 0.9996770718209821,
+        "onnx-int8-dynamic": 0.9998003323688814,
+        "onnx-int8-static-qdq-pc": 0.9996812762619222
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.26115195802412927,
+        "onnx-fp32": 0.8492559580190573,
+        "onnx-int8-dynamic": 0.39752641701488756,
+        "onnx-int8-static-qdq-pc": 0.27150870801415294
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-102",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/102.mp4",
+      "bytes": "1611108",
+      "sha256": "9fffc973c84bc801488357ce4de502d171a1ba301bbba6fb3e4c905f2d063772",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 3.823117218615791e-05,
+        "onnx-fp32": 3.823084405932818e-05,
+        "onnx-int8-dynamic": 5.423480063757836e-05,
+        "onnx-int8-static-qdq-pc": 3.446787625390915e-05
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1843654999975115,
+        "onnx-fp32": 0.4480558340146672,
+        "onnx-int8-dynamic": 0.16874279201147147,
+        "onnx-int8-static-qdq-pc": 0.11439691597479396
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-103",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/103.mp4",
+      "bytes": "2373672",
+      "sha256": "1b34b44f96b67ea3df351c2c9d59545fe75e31d2b57a313714c6159baae480c7",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0014755498856272138,
+        "onnx-fp32": 0.001475547075394599,
+        "onnx-int8-dynamic": 0.0016170401923497734,
+        "onnx-int8-static-qdq-pc": 0.0012620627710486039
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1542074579920154,
+        "onnx-fp32": 0.40626599997631274,
+        "onnx-int8-dynamic": 0.24944754198077135,
+        "onnx-int8-static-qdq-pc": 0.12272791701252572
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-104",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/104.mp4",
+      "bytes": "4480061",
+      "sha256": "3160a1d17100de934a5317c4bd3c3bea96d1e6c30366a0b54d11bb9125693394",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.5677649950447795,
+        "onnx-fp32": 0.5677650206428186,
+        "onnx-int8-dynamic": 0.5842136786486063,
+        "onnx-int8-static-qdq-pc": 0.5
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3555504590040073,
+        "onnx-fp32": 0.8502769169863313,
+        "onnx-int8-dynamic": 0.38331833298434503,
+        "onnx-int8-static-qdq-pc": 0.23385683304513805
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-105",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/105.mp4",
+      "bytes": "2024274",
+      "sha256": "e41748cc71392fa7e72125227546d2e143ebb1b40c0faa2fad8762f8bbf6d9fb",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.011103190687127076,
+        "onnx-fp32": 0.011103203776207224,
+        "onnx-int8-dynamic": 0.009865825044112818,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1346854169969447,
+        "onnx-fp32": 0.3973042080178857,
+        "onnx-int8-dynamic": 0.1672977500129491,
+        "onnx-int8-static-qdq-pc": 0.11424762502429076
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-106",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/106.mp4",
+      "bytes": "3079744",
+      "sha256": "f4e1deca415acc6c910c6cc27e68ed58552cf0b44c083e413ce1ce0c420fd8d7",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.9806304567215032,
+        "onnx-fp32": 0.9806303933208714,
+        "onnx-int8-dynamic": 0.9837290087879421,
+        "onnx-int8-static-qdq-pc": 0.9784072543915301
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1284694999922067,
+        "onnx-fp32": 0.3836532079731114,
+        "onnx-int8-dynamic": 0.17068037498393096,
+        "onnx-int8-static-qdq-pc": 0.11042220797389746
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-107",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/107.mp4",
+      "bytes": "2274966",
+      "sha256": "bf47431c6ee348fb3a63416a7b2b105ffb71de917bafaf9d2ef206335fba0090",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0015073075564996706,
+        "onnx-fp32": 0.001507306480014721,
+        "onnx-int8-dynamic": 0.001760007601939692,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1422800419968553,
+        "onnx-fp32": 0.3930724590027239,
+        "onnx-int8-dynamic": 0.16276370800915174,
+        "onnx-int8-static-qdq-pc": 0.11117858398938552
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-108",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/108.mp4",
+      "bytes": "3407293",
+      "sha256": "cf6c465d0c2caa5a359be6436c1ab4352c61b5ab532317b99479634bd7da48aa",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.010763243149842533,
+        "onnx-fp32": 0.010763235534234302,
+        "onnx-int8-dynamic": 0.01320038621621819,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.26147758300066926,
+        "onnx-fp32": 0.8239214169734623,
+        "onnx-int8-dynamic": 0.3352407499914989,
+        "onnx-int8-static-qdq-pc": 0.229087998974137
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-109",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/109.mp4",
+      "bytes": "2253660",
+      "sha256": "14dc2cc4d72c874d292716b07a0244bbb5ece8886f5334b1579ef9438f96e018",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0003668366280319352,
+        "onnx-fp32": 0.0003668358411755243,
+        "onnx-int8-dynamic": 0.0004169015401942879,
+        "onnx-int8-static-qdq-pc": 0.0003543274767735694
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.132386499986751,
+        "onnx-fp32": 0.38392695802031085,
+        "onnx-int8-dynamic": 0.16214120801305398,
+        "onnx-int8-static-qdq-pc": 0.10823995800456032
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-11",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/11.mp4",
+      "bytes": "2962015",
+      "sha256": "c9db3ea5930d1071901df20ca8c47c8c1949fa2f53503d991b013ddbaaec5dfb",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0396306624124704,
+        "onnx-fp32": 0.039630676023815425,
+        "onnx-int8-dynamic": 0.061459972691674795,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15531737499986775,
+        "onnx-fp32": 0.3899064580036793,
+        "onnx-int8-dynamic": 0.16868820798117667,
+        "onnx-int8-static-qdq-pc": 0.11248658300610259
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-110",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/110.mp4",
+      "bytes": "2355669",
+      "sha256": "7d47238a8ec20748d7bc947d8bf441da09074d10e8c8de1eb25fdc9000d4a6a8",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.777304339089182,
+        "onnx-fp32": 0.7773043287714805,
+        "onnx-int8-dynamic": 0.7999379854961786,
+        "onnx-int8-static-qdq-pc": 0.7622866330854108
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13777912501245737,
+        "onnx-fp32": 0.4001613750006072,
+        "onnx-int8-dynamic": 0.16203579201828688,
+        "onnx-int8-static-qdq-pc": 0.1098551659961231
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-111",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/111.mp4",
+      "bytes": "4005714",
+      "sha256": "7d85ee10da1c30de40bcc1bdc9687e4bf7441a9438bc4d5eb3b5ab19c892f85f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9926130305035525,
+        "onnx-fp32": 0.9926130200144595,
+        "onnx-int8-dynamic": 0.9952542946259113,
+        "onnx-int8-static-qdq-pc": 0.9931648997088071
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3235545000061393,
+        "onnx-fp32": 0.7648968749854248,
+        "onnx-int8-dynamic": 0.33943766602897085,
+        "onnx-int8-static-qdq-pc": 0.2249167920090258
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-112",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/112.mp4",
+      "bytes": "1908050",
+      "sha256": "3ad79602dafe5cf53fe42deb8210f64fc330ea872e479e01cd38675a96ded417",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.10918650763832081,
+        "onnx-fp32": 0.10918644966398733,
+        "onnx-int8-dynamic": 0.13593068926329216,
+        "onnx-int8-static-qdq-pc": 0.10729738354130347
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13088779101963155,
+        "onnx-fp32": 0.3959132920135744,
+        "onnx-int8-dynamic": 0.1671367920062039,
+        "onnx-int8-static-qdq-pc": 0.11232779201236553
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-113",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/113.mp4",
+      "bytes": "3830199",
+      "sha256": "f43aae7ecb5c28ca6c655b6522506e6320caad7d82247274c6f4f15c7fc54613",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.05678139529090887,
+        "onnx-fp32": 0.05678134421473909,
+        "onnx-int8-dynamic": 0.06659148869702172,
+        "onnx-int8-static-qdq-pc": 0.05984741369925223
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.46366829198086634,
+        "onnx-fp32": 0.8598422080103774,
+        "onnx-int8-dynamic": 0.37358991702785715,
+        "onnx-int8-static-qdq-pc": 0.2356761249830015
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-114",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/114.mp4",
+      "bytes": "2735896",
+      "sha256": "fc4ec9f857dd0f66bd722cc76bcd735eaa7c08cc45abecc7e33caa9e998d0c70",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.01871651666932727,
+        "onnx-fp32": 0.018716472880923762,
+        "onnx-int8-dynamic": 0.017881975050512082,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.34321374900173396,
+        "onnx-fp32": 0.8411710000073072,
+        "onnx-int8-dynamic": 0.3582018750021234,
+        "onnx-int8-static-qdq-pc": 0.2322730000014417
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-115",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/115.mp4",
+      "bytes": "2814480",
+      "sha256": "cc6529c92edd9867392874c3fa8443d667cacbca797575c454fa7091718dac4e",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.027464098993061587,
+        "onnx-fp32": 0.02746413083366888,
+        "onnx-int8-dynamic": 0.021362496803654946,
+        "onnx-int8-static-qdq-pc": 0.023947881554343537
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.19347841601120308,
+        "onnx-fp32": 0.50052145801601,
+        "onnx-int8-dynamic": 0.17709816701244563,
+        "onnx-int8-static-qdq-pc": 0.12869912502355874
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-12",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/12.mp4",
+      "bytes": "2990114",
+      "sha256": "4ce5dc6137fad8570934a344f6c2785ee507ef28795b2c6aa7c98a42aab765b4",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0004212173707613808,
+        "onnx-fp32": 0.0004212170696102508,
+        "onnx-int8-dynamic": 0.0005189377113078478,
+        "onnx-int8-static-qdq-pc": 0.0003187237380778975
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.6872674579790328,
+        "onnx-fp32": 1.006273417006014,
+        "onnx-int8-dynamic": 0.4248949160100892,
+        "onnx-int8-static-qdq-pc": 0.25683029199717566
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-13",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/13.mp4",
+      "bytes": "4012424",
+      "sha256": "821ac5a4b446ff091bb211553dc4702171bd037db312e62e2507c379c22a0cbf",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.3047571239293948,
+        "onnx-fp32": 0.3047566945420276,
+        "onnx-int8-dynamic": 0.30128874921934123,
+        "onnx-int8-static-qdq-pc": 0.2574385528287821
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3366253330023028,
+        "onnx-fp32": 0.8400017079839017,
+        "onnx-int8-dynamic": 0.38020529100322165,
+        "onnx-int8-static-qdq-pc": 0.24382399997557513
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-14",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/14.mp4",
+      "bytes": "1969869",
+      "sha256": "2a751d87746adda7c63c0c55a67eccca5d956dd1dd46ec51e431bfd27cf08731",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0031131670137481827,
+        "onnx-fp32": 0.003113162574194447,
+        "onnx-int8-dynamic": 0.003918145012384226,
+        "onnx-int8-static-qdq-pc": 0.0029403407708669437
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1514502089994494,
+        "onnx-fp32": 0.3862884170084726,
+        "onnx-int8-dynamic": 0.16548462500213645,
+        "onnx-int8-static-qdq-pc": 0.11279791599372402
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-15",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/15.mp4",
+      "bytes": "7272778",
+      "sha256": "ccd673f92e1b5177eb5956079b825315b12418e331ed24b6c2d846d92e5d0fcb",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.31881010845187013,
+        "onnx-fp32": 0.31880971364920296,
+        "onnx-int8-dynamic": 0.33728448608696454,
+        "onnx-int8-static-qdq-pc": 0.3462430286744404
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.30177291700965725,
+        "onnx-fp32": 0.8129284160095267,
+        "onnx-int8-dynamic": 0.38225629201042466,
+        "onnx-int8-static-qdq-pc": 0.24051683401921764
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-16",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/16.mp4",
+      "bytes": "3804832",
+      "sha256": "d8b2d1ea3ba9f29128a18ea6e4a54e88d209e0226555a65409615e39f81acd21",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9963866185820597,
+        "onnx-fp32": 0.9963866288826573,
+        "onnx-int8-dynamic": 0.9966166212506161,
+        "onnx-int8-static-qdq-pc": 0.9959641233692914
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3199194580083713,
+        "onnx-fp32": 0.7882325419923291,
+        "onnx-int8-dynamic": 0.3612711670284625,
+        "onnx-int8-static-qdq-pc": 0.2538304589979816
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-17",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/17.mp4",
+      "bytes": "2191565",
+      "sha256": "9a8fb798fda9f1502c885cdad725df6beb946336d7bd8f8783ae5410904cc54b",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00961728365047378,
+        "onnx-fp32": 0.00961729954669759,
+        "onnx-int8-dynamic": 0.009761876263686157,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13798145900364034,
+        "onnx-fp32": 0.38098229200113565,
+        "onnx-int8-dynamic": 0.16897362499730662,
+        "onnx-int8-static-qdq-pc": 0.11479699998744763
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-18",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/18.mp4",
+      "bytes": "3208396",
+      "sha256": "8d98ec1a60c3650fad0fe3e2998521995a68eed1b2e5f7cefef4f6dbf8ea183c",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.011120882710813806,
+        "onnx-fp32": 0.011120861735322427,
+        "onnx-int8-dynamic": 0.012381711560414703,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.39497854199726135,
+        "onnx-fp32": 1.1358373750117607,
+        "onnx-int8-dynamic": 0.40826158301206306,
+        "onnx-int8-static-qdq-pc": 0.29794829196180217
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-19",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/19.mp4",
+      "bytes": "2896125",
+      "sha256": "841e7c1e9cd60450247dc4c4bacb55664e40a3a350f716d02ce1783695d4b96f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.014738806593928771,
+        "onnx-fp32": 0.014738792745082855,
+        "onnx-int8-dynamic": 0.013845116917940268,
+        "onnx-int8-static-qdq-pc": 0.01155330198409578
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.45911087401327677,
+        "onnx-fp32": 0.9892977090203203,
+        "onnx-int8-dynamic": 0.3901247500034515,
+        "onnx-int8-static-qdq-pc": 0.2646407919819467
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-2",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/2.mp4",
+      "bytes": "2637333",
+      "sha256": "258e1c261130b151c5e23f81cdc6eaf022b9a690bac46dad0d1ac557010be374",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.003984142851862526,
+        "onnx-fp32": 0.003984157989637818,
+        "onnx-int8-dynamic": 0.004398001511857879,
+        "onnx-int8-static-qdq-pc": 0.0036316844265783426
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.43367374999797903,
+        "onnx-fp32": 0.9109197499928996,
+        "onnx-int8-dynamic": 0.5052930829988327,
+        "onnx-int8-static-qdq-pc": 0.2428082909900695
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-20",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/20.mp4",
+      "bytes": "1789914",
+      "sha256": "f1f3cc28702d1b177259ac2d64f5060f7e9e7244794d40464646335f744c6cd2",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.03398262820558782,
+        "onnx-fp32": 0.03398260863869421,
+        "onnx-int8-dynamic": 0.037106395449301645,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13349133299198002,
+        "onnx-fp32": 0.37605116597842425,
+        "onnx-int8-dynamic": 0.16189179199864157,
+        "onnx-int8-static-qdq-pc": 0.11381700000492856
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-21",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/21.mp4",
+      "bytes": "3145053",
+      "sha256": "0d9329c155090351bf63f3d50ca71c367438870a0e75d00db6dd8790b9afda1a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.011019605007658565,
+        "onnx-fp32": 0.011019607605985861,
+        "onnx-int8-dynamic": 0.01147822341171595,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.12963954100268893,
+        "onnx-fp32": 0.3829753749887459,
+        "onnx-int8-dynamic": 0.16442158300196752,
+        "onnx-int8-static-qdq-pc": 0.11223166601848789
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-22",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/22.mp4",
+      "bytes": "2214616",
+      "sha256": "3a86f7df5c5a97b94529344fc2f8d700a42e0c1ce8ea3d7259cf8cdff1f7a53e",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0005618375564944541,
+        "onnx-fp32": 0.000561839163023778,
+        "onnx-int8-dynamic": 0.0005455507354259641,
+        "onnx-int8-static-qdq-pc": 0.00039390684254652053
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.16781449998961762,
+        "onnx-fp32": 0.43197949999012053,
+        "onnx-int8-dynamic": 0.2069348329969216,
+        "onnx-int8-static-qdq-pc": 0.12066245800815523
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-23",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/23.mp4",
+      "bytes": "4541571",
+      "sha256": "ba375c212fd1a14fdc3ba047d2b673a8f63ae678e9f8d9f4830f6d877bd74e76",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.8400917702256762,
+        "onnx-fp32": 0.8400918262756777,
+        "onnx-int8-dynamic": 0.8611249288695543,
+        "onnx-int8-static-qdq-pc": 0.8304735155365132
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3906009579950478,
+        "onnx-fp32": 0.8052630830206908,
+        "onnx-int8-dynamic": 0.377067376015475,
+        "onnx-int8-static-qdq-pc": 0.2375104169768747
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-24",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/24.mp4",
+      "bytes": "3053986",
+      "sha256": "18a01165817a8ee4a96de1c7d4b75e32d5ca55abbd89721230135d1d3311965a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.6243445446875001,
+        "onnx-fp32": 0.6243446006058188,
+        "onnx-int8-dynamic": 0.6416584564928325,
+        "onnx-int8-static-qdq-pc": 0.6043754181316293
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15448950001155026,
+        "onnx-fp32": 0.40292666701134294,
+        "onnx-int8-dynamic": 0.1693974160007201,
+        "onnx-int8-static-qdq-pc": 0.11329962499439716
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-25",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/25.mp4",
+      "bytes": "1895847",
+      "sha256": "f7eae8aeb9df522fb84cb86eb527644f153c61cf7d72f60d73fc6ad325df3875",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.28419607494755345,
+        "onnx-fp32": 0.28419594763199024,
+        "onnx-int8-dynamic": 0.2920846355106803,
+        "onnx-int8-static-qdq-pc": 0.2999660202659413
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.19550737499957904,
+        "onnx-fp32": 0.3980630000005476,
+        "onnx-int8-dynamic": 0.2053918750025332,
+        "onnx-int8-static-qdq-pc": 0.12580874998820946
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-26",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/26.mp4",
+      "bytes": "3866527",
+      "sha256": "794f686acf7816f62e011fab6029b5abf8937e878133bc99fa8f5557f9332328",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.07683034219726771,
+        "onnx-fp32": 0.07683035065247794,
+        "onnx-int8-dynamic": 0.09616692912855825,
+        "onnx-int8-static-qdq-pc": 0.07294014074153665
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3426126250124071,
+        "onnx-fp32": 0.8213455820223317,
+        "onnx-int8-dynamic": 0.37438079100684263,
+        "onnx-int8-static-qdq-pc": 0.23934745803126134
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-27",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/27.mp4",
+      "bytes": "2864976",
+      "sha256": "1442c9c75d2c391ceaf947864f737600980553e3fdd234486156138a9551e40a",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.9300650756314448,
+        "onnx-fp32": 0.9300651299083942,
+        "onnx-int8-dynamic": 0.9160536332008928,
+        "onnx-int8-static-qdq-pc": 0.9195646464612555
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.22252200002549216,
+        "onnx-fp32": 0.42676987501909025,
+        "onnx-int8-dynamic": 0.19098945800215006,
+        "onnx-int8-static-qdq-pc": 0.11808295801165514
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-28",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/28.mp4",
+      "bytes": "2586248",
+      "sha256": "82312e50d132b280195789326d9c39374726c729de4585218b77d50a5713fed3",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0014804470892151027,
+        "onnx-fp32": 0.0014804463843281826,
+        "onnx-int8-dynamic": 0.0015968987092971722,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.27408283299882896,
+        "onnx-fp32": 0.45565600000554696,
+        "onnx-int8-dynamic": 0.23633379201055504,
+        "onnx-int8-static-qdq-pc": 0.14358599999104626
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-29",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/29.mp4",
+      "bytes": "2611392",
+      "sha256": "65de032a96c65681a231ca716108cde965147de9949a3f4906058087f21d630b",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00019077524324181315,
+        "onnx-fp32": 0.0001907757434750053,
+        "onnx-int8-dynamic": 0.00025952122650110045,
+        "onnx-int8-static-qdq-pc": 0.0001876903700046245
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2113759579951875,
+        "onnx-fp32": 0.4056977499858476,
+        "onnx-int8-dynamic": 0.17152679202263243,
+        "onnx-int8-static-qdq-pc": 0.12083516700658947
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-3",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/3.mp4",
+      "bytes": "3447257",
+      "sha256": "c4bdd22f8763f6694b2494f266258e6055a68816c056a147656e7dd2b56e2226",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.030315089452662064,
+        "onnx-fp32": 0.030315078939804677,
+        "onnx-int8-dynamic": 0.027377047440932698,
+        "onnx-int8-static-qdq-pc": 0.023947881554343537
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.18302845800644718,
+        "onnx-fp32": 0.4105930000077933,
+        "onnx-int8-dynamic": 0.16989991697482765,
+        "onnx-int8-static-qdq-pc": 0.11042183300014585
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-30",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/30.mp4",
+      "bytes": "3984365",
+      "sha256": "4f7eb57576df1f65ceb1519b462d689f031754fda06ea24e658c6e645a561147",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9998035856342018,
+        "onnx-fp32": 0.9998035857278411,
+        "onnx-int8-dynamic": 0.9998759830662188,
+        "onnx-int8-static-qdq-pc": 0.9998123096299953
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.34638958401046693,
+        "onnx-fp32": 0.8399232070078142,
+        "onnx-int8-dynamic": 0.4060741249995772,
+        "onnx-int8-static-qdq-pc": 0.2656314990017563
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-31",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/31.mp4",
+      "bytes": "2993162",
+      "sha256": "606f2870bc316ea3e373438b319053278b0e12e5c159b0a20b9773a180290614",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.05640872941824034,
+        "onnx-fp32": 0.05640872941824034,
+        "onnx-int8-dynamic": 0.07603735612397862,
+        "onnx-int8-static-qdq-pc": 0.04000307530411696
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3474672920128796,
+        "onnx-fp32": 0.7955518749949988,
+        "onnx-int8-dynamic": 0.35173524997662753,
+        "onnx-int8-static-qdq-pc": 0.23081962499418296
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-32",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/32.mp4",
+      "bytes": "3590496",
+      "sha256": "505f54856b78fb62f0a05fff82857489f366302b99e583bb4f0ff609dbf2a6d3",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.8780028657864355,
+        "onnx-fp32": 0.8780030764741846,
+        "onnx-int8-dynamic": 0.8423075121483646,
+        "onnx-int8-static-qdq-pc": 0.8706574356097421
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3392635829804931,
+        "onnx-fp32": 0.8606796249805484,
+        "onnx-int8-dynamic": 0.39934904102119617,
+        "onnx-int8-static-qdq-pc": 0.28628370803198777
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-33",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/33.mp4",
+      "bytes": "4383821",
+      "sha256": "d7b68dd5d6278f2cd8ccc102b290c4a904efe28132c151752fbbbd81002000fd",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6707608701599815,
+        "onnx-fp32": 0.6707613308694717,
+        "onnx-int8-dynamic": 0.6830926801296726,
+        "onnx-int8-static-qdq-pc": 0.6294043479441687
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.40776675002416596,
+        "onnx-fp32": 0.9442899170098826,
+        "onnx-int8-dynamic": 0.41450929100392386,
+        "onnx-int8-static-qdq-pc": 0.27346566700725816
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-34",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/34.mp4",
+      "bytes": "3495768",
+      "sha256": "a1bbadeef91206f6db070305b8cfc092cc7da3d4d06a8ef3ad20cadae548c2de",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.5997621349714953,
+        "onnx-fp32": 0.5997619042558286,
+        "onnx-int8-dynamic": 0.5861328412275898,
+        "onnx-int8-static-qdq-pc": 0.6043754181316293
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.38377979199867696,
+        "onnx-fp32": 0.7936010830162559,
+        "onnx-int8-dynamic": 0.3505146249954123,
+        "onnx-int8-static-qdq-pc": 0.22796895800274797
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-35",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/35.mp4",
+      "bytes": "4460259",
+      "sha256": "1a6fefee2585bd9d776b1d92c25de4f6711fce71442d4cf4be01330b4ec377f5",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.3246683373045779,
+        "onnx-fp32": 0.32466806285892735,
+        "onnx-int8-dynamic": 0.3051677230650056,
+        "onnx-int8-static-qdq-pc": 0.32267027102397805
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4478978340048343,
+        "onnx-fp32": 0.8332074590143748,
+        "onnx-int8-dynamic": 0.40718608399038203,
+        "onnx-int8-static-qdq-pc": 0.24317341603455134
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-36",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/36.mp4",
+      "bytes": "3956322",
+      "sha256": "8c29407318317f1571793944c888fc1b8e979985245a03001685daf1d2eb96aa",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9752864664728735,
+        "onnx-fp32": 0.9752864722194221,
+        "onnx-int8-dynamic": 0.9822247847921468,
+        "onnx-int8-static-qdq-pc": 0.9705672064424469
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.41834837500937283,
+        "onnx-fp32": 0.9032465830096044,
+        "onnx-int8-dynamic": 0.4511127079895232,
+        "onnx-int8-static-qdq-pc": 0.25657208400662057
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-37",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/37.mp4",
+      "bytes": "7874223",
+      "sha256": "de40befd4ada5cb3f6aa656ea86583e0a627de0b0e5ac65ed3e34815e1be2d0c",
+      "subclips": 3,
+      "scores": {
+        "torch-fp32": 0.07411869189438315,
+        "onnx-fp32": 0.07411861826765981,
+        "onnx-int8-dynamic": 0.07302777106849823,
+        "onnx-int8-static-qdq-pc": 0.07294014074153665
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.5388868330046535,
+        "onnx-fp32": 1.2161322919710074,
+        "onnx-int8-dynamic": 0.5748648750013672,
+        "onnx-int8-static-qdq-pc": 0.350770208024187
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-38",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/38.mp4",
+      "bytes": "5827547",
+      "sha256": "2d17b802f4a0c7fb1a820993afdc68e04debae9f7869488127b23de744c89c32",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9880904194128802,
+        "onnx-fp32": 0.9880904320382917,
+        "onnx-int8-dynamic": 0.9905679034858661,
+        "onnx-int8-static-qdq-pc": 0.985759164442948
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3785106670111418,
+        "onnx-fp32": 0.811390917020617,
+        "onnx-int8-dynamic": 0.39035566701204516,
+        "onnx-int8-static-qdq-pc": 0.25723529199603945
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-39",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/39.mp4",
+      "bytes": "2284903",
+      "sha256": "5bb5391b4339f8ed858361918170ddd3ee61632d8dfa854d4499dac16d20d7f1",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.00014674767429770827,
+        "onnx-fp32": 0.0001467477442622003,
+        "onnx-int8-dynamic": 0.0001859818138535356,
+        "onnx-int8-static-qdq-pc": 0.00012287020701542647
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1591343330219388,
+        "onnx-fp32": 0.38114216597750783,
+        "onnx-int8-dynamic": 0.1648530839884188,
+        "onnx-int8-static-qdq-pc": 0.10955920798005536
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-4",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/4.mp4",
+      "bytes": "1979575",
+      "sha256": "c15976a5799e28364ff2c5365e028404031e1af71850caedfe1ec271d8c46d0d",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.006606239470170533,
+        "onnx-fp32": 0.006606242599461407,
+        "onnx-int8-dynamic": 0.007504921079233973,
+        "onnx-int8-static-qdq-pc": 0.005537327844623181
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15809124999213964,
+        "onnx-fp32": 0.41539391700644046,
+        "onnx-int8-dynamic": 0.18487445800565183,
+        "onnx-int8-static-qdq-pc": 0.11500741698546335
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-40",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/40.mp4",
+      "bytes": "2263044",
+      "sha256": "1eec04d7b17ee357f5380c79a67ac51c63298c8a876325454e5323a951d5fcff",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0023037597467625358,
+        "onnx-fp32": 0.0023037602947563658,
+        "onnx-int8-dynamic": 0.0025097170882110854,
+        "onnx-int8-static-qdq-pc": 0.0019267057790353184
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1605521249875892,
+        "onnx-fp32": 0.45425075001548976,
+        "onnx-int8-dynamic": 0.17638208298012614,
+        "onnx-int8-static-qdq-pc": 0.13005691702710465
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-41",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/41.mp4",
+      "bytes": "2959576",
+      "sha256": "b9b06d54a28edab1dcd24701a54d0762325138cffd111ffe6452dcbf9b8d82b2",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.01898451851262244,
+        "onnx-fp32": 0.018984527393290523,
+        "onnx-int8-dynamic": 0.02335287929959119,
+        "onnx-int8-static-qdq-pc": 0.019464604803089734
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3621160000038799,
+        "onnx-fp32": 0.8055269999604207,
+        "onnx-int8-dynamic": 0.380628291022731,
+        "onnx-int8-static-qdq-pc": 0.22242737401393242
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-42",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/42.mp4",
+      "bytes": "4320085",
+      "sha256": "6f0dc67981e93347a68fc668efb9ad32417cea77c82dca52281fc94d0c335d56",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9984252340604829,
+        "onnx-fp32": 0.9984252385588229,
+        "onnx-int8-dynamic": 0.9988637319944355,
+        "onnx-int8-static-qdq-pc": 0.9984405788853187
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.33696700001019053,
+        "onnx-fp32": 0.821937083004741,
+        "onnx-int8-dynamic": 0.43758624998736195,
+        "onnx-int8-static-qdq-pc": 0.2900777090108022
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-43",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/43.mp4",
+      "bytes": "6537687",
+      "sha256": "f33e53fb481cbdb0d7535367c2a7fc074280ee1daa01afbc96951b9b5bf0f030",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.999641622130995,
+        "onnx-fp32": 0.9996416209352065,
+        "onnx-int8-dynamic": 0.9997794194131431,
+        "onnx-int8-static-qdq-pc": 0.9995620946030367
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.41591895901365206,
+        "onnx-fp32": 1.1189750409976114,
+        "onnx-int8-dynamic": 0.3982939170091413,
+        "onnx-int8-static-qdq-pc": 0.285045333992457
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-44",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/44.mp4",
+      "bytes": "3459065",
+      "sha256": "5f08a166adce59b81c7ee4f716bbc6179bfbdc1c281db9ad697db148f0e9c0cc",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.40374424752991045,
+        "onnx-fp32": 0.40374450850081167,
+        "onnx-int8-dynamic": 0.4354293239644691,
+        "onnx-int8-static-qdq-pc": 0.395624578305417
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.5386610419955105,
+        "onnx-fp32": 0.9473673759785015,
+        "onnx-int8-dynamic": 0.45936529300524853,
+        "onnx-int8-static-qdq-pc": 0.2619164180068765
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-45",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/45.mp4",
+      "bytes": "4287566",
+      "sha256": "b2346c5fa0181b4a79397a5c9626d858e40ec2ddaa51e45951dc10cb57409b49",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6430706430965201,
+        "onnx-fp32": 0.6430704070974885,
+        "onnx-int8-dynamic": 0.6328031811474468,
+        "onnx-int8-static-qdq-pc": 0.6294043444684055
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3826149999804329,
+        "onnx-fp32": 0.8453755410155281,
+        "onnx-int8-dynamic": 0.3999773749965243,
+        "onnx-int8-static-qdq-pc": 0.24682549998397008
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-46",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/46.mp4",
+      "bytes": "2001932",
+      "sha256": "ddfa202e72f8bfbd9764e57a0b0181dfbc4c2d36deb3daf61cbdabfae4bd8637",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 3.105197758012157e-05,
+        "onnx-fp32": 3.105196277384813e-05,
+        "onnx-int8-dynamic": 3.8924298405872646e-05,
+        "onnx-int8-static-qdq-pc": 2.5084233222380687e-05
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.18850391698651947,
+        "onnx-fp32": 0.40138016699347645,
+        "onnx-int8-dynamic": 0.18031208298634738,
+        "onnx-int8-static-qdq-pc": 0.12479762500151992
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-47",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/47.mp4",
+      "bytes": "3252707",
+      "sha256": "b022daa94c256a141d6dd256cc9104677b469eeb3df3973a0e9b4acb1f5aa9ce",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.018343375477181234,
+        "onnx-fp32": 0.018343409822641356,
+        "onnx-int8-dynamic": 0.01931679212048193,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3445630409696605,
+        "onnx-fp32": 0.8138350000081118,
+        "onnx-int8-dynamic": 0.43025449899141677,
+        "onnx-int8-static-qdq-pc": 0.2997385420021601
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-48",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/48.mp4",
+      "bytes": "3499953",
+      "sha256": "c1d7988c78362995f10865029041049bf90d5ab3f67c9989f0c804a82e046f72",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.045577293223687976,
+        "onnx-fp32": 0.04557724655327004,
+        "onnx-int8-dynamic": 0.05127325895758249,
+        "onnx-int8-static-qdq-pc": 0.04000307530411696
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2879324579844251,
+        "onnx-fp32": 0.7811480410164222,
+        "onnx-int8-dynamic": 0.337026249995688,
+        "onnx-int8-static-qdq-pc": 0.22305870897253044
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-49",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/49.mp4",
+      "bytes": "4535825",
+      "sha256": "ddd054c047ee26cf44c340dbf18c221c954d6ca7fc051aae9a7a496297300cd9",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9054566392833341,
+        "onnx-fp32": 0.9054565984637223,
+        "onnx-int8-dynamic": 0.9361188935377354,
+        "onnx-int8-static-qdq-pc": 0.8927026164586964
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.34128945900010876,
+        "onnx-fp32": 0.8164646250079386,
+        "onnx-int8-dynamic": 0.3825815829914063,
+        "onnx-int8-static-qdq-pc": 0.24241208299645223
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-5",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/5.mp4",
+      "bytes": "2511968",
+      "sha256": "52eb652492a3905e7f03e5bc3675360555bfd57fc638d2ebd2d3a711131da264",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.05039493239083625,
+        "onnx-fp32": 0.050394920981248856,
+        "onnx-int8-dynamic": 0.045413103703679514,
+        "onnx-int8-static-qdq-pc": 0.04427537059300963
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13046862499322742,
+        "onnx-fp32": 0.39727912499802187,
+        "onnx-int8-dynamic": 0.1992318339762278,
+        "onnx-int8-static-qdq-pc": 0.12317145799170248
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-50",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/50.mp4",
+      "bytes": "4667658",
+      "sha256": "86f22e1497c3aacf9e8f6ca31de115d7c25e8e11703cfe0206b07d3787e7801f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.856946194099121,
+        "onnx-fp32": 0.856946548483333,
+        "onnx-int8-dynamic": 0.8893023623814681,
+        "onnx-int8-static-qdq-pc": 0.8448699991961622
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.452666292025242,
+        "onnx-fp32": 0.9000924160063732,
+        "onnx-int8-dynamic": 0.46417441600351594,
+        "onnx-int8-static-qdq-pc": 0.302704666974023
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-51",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/51.mp4",
+      "bytes": "4406582",
+      "sha256": "ba70b17e471066667b0f270c938015f0fca03656e7cf5984b3eda95f0e53615f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9936351643691332,
+        "onnx-fp32": 0.9936351553221082,
+        "onnx-int8-dynamic": 0.9956103505636785,
+        "onnx-int8-static-qdq-pc": 0.9931648997088071
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3476016670174431,
+        "onnx-fp32": 0.8321046250057407,
+        "onnx-int8-dynamic": 0.4691693749919068,
+        "onnx-int8-static-qdq-pc": 0.2727472489932552
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-52",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/52.mp4",
+      "bytes": "2016819",
+      "sha256": "118fb203a0fc7efb13c9685cf62cbea69eb238effdcb80028a200a20923657c8",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.013446377944548098,
+        "onnx-fp32": 0.013446431711557696,
+        "onnx-int8-dynamic": 0.017595023708783648,
+        "onnx-int8-static-qdq-pc": 0.011553304706794118
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.21776995799154975,
+        "onnx-fp32": 0.440316291002091,
+        "onnx-int8-dynamic": 0.23488350000116043,
+        "onnx-int8-static-qdq-pc": 0.13480191698181443
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-53",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/53.mp4",
+      "bytes": "3455472",
+      "sha256": "a758c3bda16e29621c146bab083ebe960878c4e6c8a3291b5f3d4013ea512158",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.013031279474983037,
+        "onnx-fp32": 0.0130312549437077,
+        "onnx-int8-dynamic": 0.01952619869054636,
+        "onnx-int8-static-qdq-pc": 0.012827785294597513
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3833871250099037,
+        "onnx-fp32": 0.8475300410063937,
+        "onnx-int8-dynamic": 0.4139725840068422,
+        "onnx-int8-static-qdq-pc": 0.2516803749895189
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-54",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/54.mp4",
+      "bytes": "5946404",
+      "sha256": "9dd9b7ad89bfff4bb9cd10162c68f6010d9c02f10608e79d0a50800888d3980d",
+      "subclips": 3,
+      "scores": {
+        "torch-fp32": 0.9726634332319454,
+        "onnx-fp32": 0.9726634364016342,
+        "onnx-int8-dynamic": 0.9813757037280749,
+        "onnx-int8-static-qdq-pc": 0.9705672064424469
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.49229475000174716,
+        "onnx-fp32": 1.2257202919572592,
+        "onnx-int8-dynamic": 0.5558143340458628,
+        "onnx-int8-static-qdq-pc": 0.36767766502453014
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-55",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/55.mp4",
+      "bytes": "4414038",
+      "sha256": "92243c567be3b88293f90520255b628c474b13b604d9a64fb57573119cb42e07",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.2806361860135763,
+        "onnx-fp32": 0.2806364146398143,
+        "onnx-int8-dynamic": 0.3411549350931529,
+        "onnx-int8-static-qdq-pc": 0.2782031515420364
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32749520798097365,
+        "onnx-fp32": 0.8345421240082942,
+        "onnx-int8-dynamic": 0.3541100419824943,
+        "onnx-int8-static-qdq-pc": 0.226732290990185
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-56",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/56.mp4",
+      "bytes": "3041076",
+      "sha256": "6c30741ea1957c3e0825160e4978aa98719007e9697a7b8cf2607d519ad1b04a",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.05043925997814155,
+        "onnx-fp32": 0.05043928281632938,
+        "onnx-int8-dynamic": 0.055600733325000096,
+        "onnx-int8-static-qdq-pc": 0.044275365548661405
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3584075000253506,
+        "onnx-fp32": 0.9014046249794774,
+        "onnx-int8-dynamic": 0.36725270899478346,
+        "onnx-int8-static-qdq-pc": 0.24138162398594432
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-57",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/57.mp4",
+      "bytes": "3513007",
+      "sha256": "0d3a83601affc451137484891c3b14a63c2d9237c61fe91a4cf51eea4f14eb22",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.7709228728637944,
+        "onnx-fp32": 0.7709227360228046,
+        "onnx-int8-dynamic": 0.8106312861060546,
+        "onnx-int8-static-qdq-pc": 0.7809463045482355
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.36716724999132566,
+        "onnx-fp32": 0.8056520829850342,
+        "onnx-int8-dynamic": 0.3789790839946363,
+        "onnx-int8-static-qdq-pc": 0.2654280829883646
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-58",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/58.mp4",
+      "bytes": "2402608",
+      "sha256": "c78c12868914a221313a2e9f6d1170cdccfab0e286cb9d701b22e4ec80c82269",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.005273784090052674,
+        "onnx-fp32": 0.005273775334900753,
+        "onnx-int8-dynamic": 0.005882017920846127,
+        "onnx-int8-static-qdq-pc": 0.004484849223305497
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13708695798413828,
+        "onnx-fp32": 0.3930527920019813,
+        "onnx-int8-dynamic": 0.19413183300639503,
+        "onnx-int8-static-qdq-pc": 0.11485874999198131
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-59",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/59.mp4",
+      "bytes": "3411619",
+      "sha256": "7aa5aede8f462783a5a182d2315be7a1aaf8abba6629d6681f94096cdc14686c",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.5245716514061627,
+        "onnx-fp32": 0.5245713280886194,
+        "onnx-int8-dynamic": 0.5531306239188971,
+        "onnx-int8-static-qdq-pc": 0.5264583734203621
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.31143195799086243,
+        "onnx-fp32": 0.7984322080155835,
+        "onnx-int8-dynamic": 0.41000829098629765,
+        "onnx-int8-static-qdq-pc": 0.23390937398653477
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-6",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/6.mp4",
+      "bytes": "2439123",
+      "sha256": "b18e201dd9cd332a7439c964841eb81e8900a32dfd5b828af2cb3936ab21f745",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 7.792767532141454e-05,
+        "onnx-fp32": 7.792732234101623e-05,
+        "onnx-int8-dynamic": 8.376253842540096e-05,
+        "onnx-int8-static-qdq-pc": 5.8537397811787904e-05
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1969780829967931,
+        "onnx-fp32": 0.4497266660036985,
+        "onnx-int8-dynamic": 0.19763408301514573,
+        "onnx-int8-static-qdq-pc": 0.11699704200145788
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-60",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/60.mp4",
+      "bytes": "3812128",
+      "sha256": "4275ee98ce8d59f94a794a95132ab7cd66bc60c5a1e530da2d8e38ecc3d685b7",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.4018099932892656,
+        "onnx-fp32": 0.4018103801047263,
+        "onnx-int8-dynamic": 0.438738605903808,
+        "onnx-int8-static-qdq-pc": 0.3956245747424634
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.29623287499998696,
+        "onnx-fp32": 0.7620448319939896,
+        "onnx-int8-dynamic": 0.3562104169977829,
+        "onnx-int8-static-qdq-pc": 0.21984062498086132
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-61",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/61.mp4",
+      "bytes": "2525565",
+      "sha256": "166e3eda688c4b27a2cc7acc12ca8fa8311760bd7fca55c4b3dc02010a98926a",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.3907272986561483,
+        "onnx-fp32": 0.39072725076675374,
+        "onnx-int8-dynamic": 0.4383512581636527,
+        "onnx-int8-static-qdq-pc": 0.3705956555315944
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.30538412401801907,
+        "onnx-fp32": 0.7584666670300066,
+        "onnx-int8-dynamic": 0.3499903339834418,
+        "onnx-int8-static-qdq-pc": 0.23091199996997602
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-62",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/62.mp4",
+      "bytes": "2842285",
+      "sha256": "b57a4b5d5d89d580de348d5201262164c52b21caa1a6204f9a9bc8594bd6803f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.4691772858994211,
+        "onnx-fp32": 0.469177434344768,
+        "onnx-int8-dynamic": 0.5335213759596792,
+        "onnx-int8-static-qdq-pc": 0.4212126337393597
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2762467069842387,
+        "onnx-fp32": 0.784734374989057,
+        "onnx-int8-dynamic": 0.35856954200426117,
+        "onnx-int8-static-qdq-pc": 0.22225774999242276
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-63",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/63.mp4",
+      "bytes": "3302328",
+      "sha256": "4d125fbceca7bf4781df05b2cb3de2c1efb5e19c743add6d6c1daa75a3e41ab7",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.16176289129361085,
+        "onnx-fp32": 0.1617629074578736,
+        "onnx-int8-dynamic": 0.17412722689206153,
+        "onnx-int8-static-qdq-pc": 0.16952648446348678
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.34504708298482,
+        "onnx-fp32": 0.7602839580213185,
+        "onnx-int8-dynamic": 0.33116437497665174,
+        "onnx-int8-static-qdq-pc": 0.2136791240191087
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-64",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/64.mp4",
+      "bytes": "3031353",
+      "sha256": "c61706d75451cc1f7093879e4f17fbf99990a24e68a20e2a3eb71e4d4382b189",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.017646901775629796,
+        "onnx-fp32": 0.01764693897359141,
+        "onnx-int8-dynamic": 0.017319151906001317,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.16268554201815277,
+        "onnx-fp32": 0.38501754199387506,
+        "onnx-int8-dynamic": 0.17450341599760577,
+        "onnx-int8-static-qdq-pc": 0.11827579099917784
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-65",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/65.mp4",
+      "bytes": "1943980",
+      "sha256": "62c60fe3b3ff1bf5690d2033569dce44fa4b1098daeae1a72498d9bdd48ceeba",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.8461341797122761,
+        "onnx-fp32": 0.8461339313922392,
+        "onnx-int8-dynamic": 0.875289994946558,
+        "onnx-int8-static-qdq-pc": 0.8304735239280874
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.16778474999591708,
+        "onnx-fp32": 0.4341536249849014,
+        "onnx-int8-dynamic": 0.20777912499033846,
+        "onnx-int8-static-qdq-pc": 0.12564937499701045
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-66",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/66.mp4",
+      "bytes": "2629836",
+      "sha256": "8dde89cb23bf3c8552a1dcc43164bee1b794c9688fb899156a8e65193ae4b27b",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.032812341249510185,
+        "onnx-fp32": 0.03281236773184518,
+        "onnx-int8-dynamic": 0.03686901727793713,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.36526745901210234,
+        "onnx-fp32": 0.8535737079801038,
+        "onnx-int8-dynamic": 0.3663772500003688,
+        "onnx-int8-static-qdq-pc": 0.24457024998264387
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-67",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/67.mp4",
+      "bytes": "6248079",
+      "sha256": "2656dd66a48b83f66bf4ac870c5926e782e4aa2903383469c09c0afe3b68d67c",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.37942556209996603,
+        "onnx-fp32": 0.3794256682367647,
+        "onnx-int8-dynamic": 0.474311377873341,
+        "onnx-int8-static-qdq-pc": 0.32267028079411075
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.348085000005085,
+        "onnx-fp32": 0.7845077500096522,
+        "onnx-int8-dynamic": 0.3457921660155989,
+        "onnx-int8-static-qdq-pc": 0.22455629199976102
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-68",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/68.mp4",
+      "bytes": "3918689",
+      "sha256": "4b6cf7b918a7c379bb230451625e60aed851cf643084f3ac1ad94f6998c6640c",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.30896865568688614,
+        "onnx-fp32": 0.30896863977937333,
+        "onnx-int8-dynamic": 0.3234733051895128,
+        "onnx-int8-static-qdq-pc": 0.3462430354204582
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3103047920158133,
+        "onnx-fp32": 0.7902171240129974,
+        "onnx-int8-dynamic": 0.3513586259796284,
+        "onnx-int8-static-qdq-pc": 0.23036412498913705
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-69",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/69.mp4",
+      "bytes": "3776901",
+      "sha256": "b816c8c3f80a5795214559fa01f071d1038f806869c8a0943005a09355c6c2ce",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6402436761804403,
+        "onnx-fp32": 0.6402438134688271,
+        "onnx-int8-dynamic": 0.7093514030506683,
+        "onnx-int8-static-qdq-pc": 0.6043754216945829
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3426990419975482,
+        "onnx-fp32": 0.7859465829969849,
+        "onnx-int8-dynamic": 0.35951891701552086,
+        "onnx-int8-static-qdq-pc": 0.22286995901959017
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-7",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/7.mp4",
+      "bytes": "2723181",
+      "sha256": "34e86452a18f56f33171b78fcaa90119f07f18153cac366e411d2819f3cc04fd",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0005195441237385355,
+        "onnx-fp32": 0.0005195456093960549,
+        "onnx-int8-dynamic": 0.0006247308788750528,
+        "onnx-int8-static-qdq-pc": 0.00043790550132239906
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1599576669977978,
+        "onnx-fp32": 0.37822583300294355,
+        "onnx-int8-dynamic": 0.1645231670117937,
+        "onnx-int8-static-qdq-pc": 0.10771495898370631
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-70",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/70.mp4",
+      "bytes": "1674485",
+      "sha256": "863e1083156baba178d83f0b7f89a681d23f0a28a912754dcabcacc74b8a35f4",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0005971728501532468,
+        "onnx-fp32": 0.0005971735616140637,
+        "onnx-int8-dynamic": 0.0006304215765999135,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.16210620899801143,
+        "onnx-fp32": 0.3872069159988314,
+        "onnx-int8-dynamic": 0.17010570800630376,
+        "onnx-int8-static-qdq-pc": 0.1199976250063628
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-71",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/71.mp4",
+      "bytes": "3920140",
+      "sha256": "a5d7826f6a6e77077d83fba2b0ef6b2872ba342bfeec8ce8b530a5f711baa4c7",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6606874146100092,
+        "onnx-fp32": 0.6606870204266874,
+        "onnx-int8-dynamic": 0.7005284479141671,
+        "onnx-int8-static-qdq-pc": 0.6537569645795417
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.45103620798909105,
+        "onnx-fp32": 0.8473945410223678,
+        "onnx-int8-dynamic": 0.384257999015972,
+        "onnx-int8-static-qdq-pc": 0.24485179199837148
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-72",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/72.mp4",
+      "bytes": "3613166",
+      "sha256": "000cf1d2b4e34c70ce494f5179a2574aefc882f64f81366e90c86b5bf9ae4ba6",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9416697322672476,
+        "onnx-fp32": 0.9416698239379158,
+        "onnx-int8-dynamic": 0.9603427233856396,
+        "onnx-int8-static-qdq-pc": 0.9458423385074964
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.30960999999661,
+        "onnx-fp32": 0.8280689590028487,
+        "onnx-int8-dynamic": 0.3709518749965355,
+        "onnx-int8-static-qdq-pc": 0.24236308399122208
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-73",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/73.mp4",
+      "bytes": "2712092",
+      "sha256": "b459cb72777b1f32b4d74df099b2d1aed3116d087e7f1933f4179d3f452e5c2c",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.03958443240414831,
+        "onnx-fp32": 0.039584418808031235,
+        "onnx-int8-dynamic": 0.0425605232097907,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.2187418749963399,
+        "onnx-fp32": 0.4318093750043772,
+        "onnx-int8-dynamic": 0.21577966600307263,
+        "onnx-int8-static-qdq-pc": 0.12424070900306106
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-74",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/74.mp4",
+      "bytes": "2000133",
+      "sha256": "d6716fc7c1944b7b26415dd3e625a97a086a29fd8791e552a36d38ff7ce268fb",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.18402726245928486,
+        "onnx-fp32": 0.1840272535089783,
+        "onnx-int8-dynamic": 0.20068152457768665,
+        "onnx-int8-static-qdq-pc": 0.16952648446348678
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.12585620800382458,
+        "onnx-fp32": 0.3814784999995027,
+        "onnx-int8-dynamic": 0.16180925001390278,
+        "onnx-int8-static-qdq-pc": 0.11705341600463726
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-75",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/75.mp4",
+      "bytes": "4034995",
+      "sha256": "d12f1a4eec55ee09220f05cb0bba09975bbb3d1f3e7b3452a1425ea5c4277806",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9974678910857997,
+        "onnx-fp32": 0.9974679037314048,
+        "onnx-int8-dynamic": 0.9982885382888721,
+        "onnx-int8-static-qdq-pc": 0.9973544245585287
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3602813750039786,
+        "onnx-fp32": 0.8687139170069713,
+        "onnx-int8-dynamic": 0.4446571670123376,
+        "onnx-int8-static-qdq-pc": 0.24289020797004923
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-76",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/76.mp4",
+      "bytes": "4267185",
+      "sha256": "52b895a0f75c749e5e64cb159655e0aa6d0527428bd9ee20b739979ce544f060",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9912997510468936,
+        "onnx-fp32": 0.9912996831902473,
+        "onnx-int8-dynamic": 0.9939433922289458,
+        "onnx-int8-static-qdq-pc": 0.990631857544937
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.4623030420043506,
+        "onnx-fp32": 0.8867842500039842,
+        "onnx-int8-dynamic": 0.40768624999327585,
+        "onnx-int8-static-qdq-pc": 0.244492416997673
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-77",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/77.mp4",
+      "bytes": "1810290",
+      "sha256": "6ede81c4877cd2cee5ca7a7526451527d8bc27c430bbd6127b37a3b70274f5dc",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.004456655753912905,
+        "onnx-fp32": 0.004456664216433823,
+        "onnx-int8-dynamic": 0.005032327909049199,
+        "onnx-int8-static-qdq-pc": 0.0040358756723640615
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.26188875001389533,
+        "onnx-fp32": 0.42650633299490437,
+        "onnx-int8-dynamic": 0.257868332992075,
+        "onnx-int8-static-qdq-pc": 0.16051504199276678
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-78",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/78.mp4",
+      "bytes": "2103390",
+      "sha256": "74c4b355de1ede08a8dce755ee1f0b4ac76110bef839024e8ab291135cf4cdcf",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.005710138426977184,
+        "onnx-fp32": 0.005710147902390032,
+        "onnx-int8-dynamic": 0.006230662620213593,
+        "onnx-int8-static-qdq-pc": 0.004983519204689477
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1686073330056388,
+        "onnx-fp32": 0.38183887497871183,
+        "onnx-int8-dynamic": 0.1684494579967577,
+        "onnx-int8-static-qdq-pc": 0.11544833300285973
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-79",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/79.mp4",
+      "bytes": "1616180",
+      "sha256": "09167c6a8ea2fbffb6c07472d3521901f236884352b080cab43361114515c1ea",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.25357313381988744,
+        "onnx-fp32": 0.2535729645959609,
+        "onnx-int8-dynamic": 0.24786029061207396,
+        "onnx-int8-static-qdq-pc": 0.23771336151423791
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13976704099331982,
+        "onnx-fp32": 0.4027397920144722,
+        "onnx-int8-dynamic": 0.22263924998696893,
+        "onnx-int8-static-qdq-pc": 0.1178443749959115
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-8",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/8.mp4",
+      "bytes": "4804652",
+      "sha256": "fb20b0514fb3579776da00b027f057453756e971a182466268a489800a3321b3",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6868000763240433,
+        "onnx-fp32": 0.6868002430009283,
+        "onnx-int8-dynamic": 0.7296814056547939,
+        "onnx-int8-static-qdq-pc": 0.6537569713255595
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.36084558299626224,
+        "onnx-fp32": 0.8089269159827381,
+        "onnx-int8-dynamic": 0.3388936670089606,
+        "onnx-int8-static-qdq-pc": 0.22572716700960882
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-80",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/80.mp4",
+      "bytes": "2882016",
+      "sha256": "79249c50f77d106d9d2435885638970c0ac98f64b61d951e427c1ca38b82c893",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.021053580883832853,
+        "onnx-fp32": 0.021053575969948383,
+        "onnx-int8-dynamic": 0.018978973331001615,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.19964787500794046,
+        "onnx-fp32": 0.382654957997147,
+        "onnx-int8-dynamic": 0.172236584010534,
+        "onnx-int8-static-qdq-pc": 0.10902858301415108
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-81",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/81.mp4",
+      "bytes": "3113737",
+      "sha256": "6d8e7243e0eb19ae00725d5dd04b07597ea46a622ae4f8582905c2fb9884fff1",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.9220957212990882,
+        "onnx-fp32": 0.9220958754405698,
+        "onnx-int8-dynamic": 0.9394863756109962,
+        "onnx-int8-static-qdq-pc": 0.9195646464612555
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.17743966699345037,
+        "onnx-fp32": 0.4187336250033695,
+        "onnx-int8-dynamic": 0.1808447089861147,
+        "onnx-int8-static-qdq-pc": 0.11831962497672066
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-82",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/82.mp4",
+      "bytes": "4585564",
+      "sha256": "781521a53eab2d04646e4732092d549ae2d8cb40f08c91d3d49891f4092373c6",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.06115581385906061,
+        "onnx-fp32": 0.06115592337106231,
+        "onnx-int8-dynamic": 0.09784283239320622,
+        "onnx-int8-static-qdq-pc": 0.04898065787194809
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3602073749934789,
+        "onnx-fp32": 0.7615914159978274,
+        "onnx-int8-dynamic": 0.3356698330317158,
+        "onnx-int8-static-qdq-pc": 0.2182665830187034
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-83",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/83.mp4",
+      "bytes": "4064654",
+      "sha256": "a645afe9aba88d1aa2afb079b30cc2adbc6a5d8e206565fd4183b2626619599f",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.6012487400187577,
+        "onnx-fp32": 0.6012484318876674,
+        "onnx-int8-dynamic": 0.6888502386831769,
+        "onnx-int8-static-qdq-pc": 0.5787873589950561
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3552778319863137,
+        "onnx-fp32": 0.8476590829959605,
+        "onnx-int8-dynamic": 0.41326079197460786,
+        "onnx-int8-static-qdq-pc": 0.2599725410109386
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-84",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/84.mp4",
+      "bytes": "2759916",
+      "sha256": "6158f3ad0531b0e8dffae0fa81e39203fcc77c5d35fc788de660753eb5c23fb7",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.8737636330536225,
+        "onnx-fp32": 0.8737636330536225,
+        "onnx-int8-dynamic": 0.8925533092269026,
+        "onnx-int8-static-qdq-pc": 0.882125804994226
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.43241116602439433,
+        "onnx-fp32": 0.8274055419897195,
+        "onnx-int8-dynamic": 0.3882545829983428,
+        "onnx-int8-static-qdq-pc": 0.2438116249977611
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-85",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/85.mp4",
+      "bytes": "2005380",
+      "sha256": "1ec9f66883e0ffd4def0ee3baea178a326d14e2d8360d9ed82eecb1bdf634815",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.5511166870256368,
+        "onnx-fp32": 0.5511166243576039,
+        "onnx-int8-dynamic": 0.575770012481978,
+        "onnx-int8-static-qdq-pc": 0.6043754216945829
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.15184137498727068,
+        "onnx-fp32": 0.38465904199983925,
+        "onnx-int8-dynamic": 0.16867995899519883,
+        "onnx-int8-static-qdq-pc": 0.11358037500758655
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-86",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/86.mp4",
+      "bytes": "7422403",
+      "sha256": "0b9e0bc3016f8a5225745d9146597ea24cb2951ec6a9693fe1924414e2c7921a",
+      "subclips": 3,
+      "scores": {
+        "torch-fp32": 0.9999613700923335,
+        "onnx-fp32": 0.9999613699449775,
+        "onnx-int8-dynamic": 0.999974183052946,
+        "onnx-int8-static-qdq-pc": 0.9999573987283007
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.5777359160128981,
+        "onnx-fp32": 1.2329227080044802,
+        "onnx-int8-dynamic": 0.5835937080264557,
+        "onnx-int8-static-qdq-pc": 0.35810958297224715
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-87",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/87.mp4",
+      "bytes": "5217142",
+      "sha256": "3ed3a8f1536f16025a0aea5d1aa27a4253bc9819ce7b56aea558fefb38117de6",
+      "subclips": 3,
+      "scores": {
+        "torch-fp32": 0.25916444078584716,
+        "onnx-fp32": 0.25916446367382084,
+        "onnx-int8-dynamic": 0.3143235148579536,
+        "onnx-int8-static-qdq-pc": 0.299966026524024
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.623189874982927,
+        "onnx-fp32": 1.2632539579935838,
+        "onnx-int8-dynamic": 0.6063738329685293,
+        "onnx-int8-static-qdq-pc": 0.3743744590028655
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-88",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/88.mp4",
+      "bytes": "4657088",
+      "sha256": "059d91c05a703d9f3e1e5fd96bd581b34a5dc059be1b58566033ce1cca240e61",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9784376993735185,
+        "onnx-fp32": 0.9784377697934685,
+        "onnx-int8-dynamic": 0.9867055539566107,
+        "onnx-int8-static-qdq-pc": 0.9824575510609767
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.42191233299672604,
+        "onnx-fp32": 0.8490450829849578,
+        "onnx-int8-dynamic": 0.38681229201029055,
+        "onnx-int8-static-qdq-pc": 0.2663390419911593
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-89",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/89.mp4",
+      "bytes": "4076443",
+      "sha256": "b6a96769a36bbc69257a7d84a41bbb2d0db457d52ac6675eea159156cce03ac7",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.7707137035913745,
+        "onnx-fp32": 0.7707137062246198,
+        "onnx-int8-dynamic": 0.7389094719450026,
+        "onnx-int8-static-qdq-pc": 0.7217968544424535
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.31606404201011173,
+        "onnx-fp32": 0.8167437909869477,
+        "onnx-int8-dynamic": 0.428092126006959,
+        "onnx-int8-static-qdq-pc": 0.2387470000248868
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-9",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/9.mp4",
+      "bytes": "3796799",
+      "sha256": "1ee09f90f9e36db91885b5d9f90e981cd7fe448efcbb01ddb0cc8e4595609ec3",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.98308470414371,
+        "onnx-fp32": 0.9830847200025136,
+        "onnx-int8-dynamic": 0.9857975561655808,
+        "onnx-int8-static-qdq-pc": 0.9784072543915301
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32605666600284167,
+        "onnx-fp32": 0.8128144170041196,
+        "onnx-int8-dynamic": 0.38849437498720363,
+        "onnx-int8-static-qdq-pc": 0.25120879101450555
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-90",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/90.mp4",
+      "bytes": "2815953",
+      "sha256": "5beb92eb265d5ccd88ad2e81562fe5c26a86c4ee4b4e726c6c9711d5620af9ad",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.0933205745991802,
+        "onnx-fp32": 0.0933207258970591,
+        "onnx-int8-dynamic": 0.09260084238892483,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3768220000201836,
+        "onnx-fp32": 0.8155681670177728,
+        "onnx-int8-dynamic": 0.40373687498504296,
+        "onnx-int8-static-qdq-pc": 0.29552537499694154
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-91",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/91.mp4",
+      "bytes": "3581315",
+      "sha256": "8751bac50a4a3ab71917beb6e9badc2f2563748813c2a8a7bacfffba27547eb9",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.9902012328138852,
+        "onnx-fp32": 0.990201235127201,
+        "onnx-int8-dynamic": 0.9953012954932017,
+        "onnx-int8-static-qdq-pc": 0.9924068987231249
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.41661654200288467,
+        "onnx-fp32": 0.9007566669897642,
+        "onnx-int8-dynamic": 0.42263950101914816,
+        "onnx-int8-static-qdq-pc": 0.2649097499961499
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-92",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/92.mp4",
+      "bytes": "3537505",
+      "sha256": "45c17f8228cf1dd2afbcda13d634a0846784c3a1150a69b807ad163330eed887",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.8508841282487504,
+        "onnx-fp32": 0.8508843551283154,
+        "onnx-int8-dynamic": 0.8721350191034324,
+        "onnx-int8-static-qdq-pc": 0.8304735155365132
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.34575937397312373,
+        "onnx-fp32": 0.7997716660029255,
+        "onnx-int8-dynamic": 0.3720061670173891,
+        "onnx-int8-static-qdq-pc": 0.23535366699798033
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-93",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/93.mp4",
+      "bytes": "1690082",
+      "sha256": "376146f85b2ca311b3d55561157e1b9ab0c59456c989c322f8a02e8b35a55133",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0046484325007503085,
+        "onnx-fp32": 0.004648420366435718,
+        "onnx-int8-dynamic": 0.005312685194432998,
+        "onnx-int8-static-qdq-pc": 0.004035876630708486
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.1508705000160262,
+        "onnx-fp32": 0.3801729579863604,
+        "onnx-int8-dynamic": 0.16293795901583508,
+        "onnx-int8-static-qdq-pc": 0.11314266701810993
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-94",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/94.mp4",
+      "bytes": "2365684",
+      "sha256": "bbe9e3c6deeb21d8b120cdfe31dd57f27cd3deba80f17ef7d7736f145da9adb1",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.037383420805964566,
+        "onnx-fp32": 0.03738341651611115,
+        "onnx-int8-dynamic": 0.042434920897123016,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.20721175000653602,
+        "onnx-fp32": 0.4800451670016628,
+        "onnx-int8-dynamic": 0.2302498749922961,
+        "onnx-int8-static-qdq-pc": 0.13632983298157342
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-95",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/95.mp4",
+      "bytes": "2384200",
+      "sha256": "ed1a53e1ffcfe2301ec8774570868d7832df6e871b571f935d0a483ecc011b9d",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.7732295185088169,
+        "onnx-fp32": 0.7732290063891222,
+        "onnx-int8-dynamic": 0.8024662680828663,
+        "onnx-int8-static-qdq-pc": 0.7425614471712179
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.18272337500820868,
+        "onnx-fp32": 0.3874174579977989,
+        "onnx-int8-dynamic": 0.1660126670030877,
+        "onnx-int8-static-qdq-pc": 0.10733450000407174
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-96",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/96.mp4",
+      "bytes": "2077900",
+      "sha256": "5ece21bf2f7ecc9d66763d4285760b21c2b8a449e01e087b2a7ea2c96a2a0e52",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.010289252830081745,
+        "onnx-fp32": 0.010289277109189783,
+        "onnx-int8-dynamic": 0.011159333469441004,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.13386666699079797,
+        "onnx-fp32": 0.3761220420128666,
+        "onnx-int8-dynamic": 0.18690941599197686,
+        "onnx-int8-static-qdq-pc": 0.11698383299517445
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-97",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/97.mp4",
+      "bytes": "3488228",
+      "sha256": "c6708441f85ed2eb5df0a2f770ee091b0cc48ece6a914b5874dac01bc45aec77",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.4104525224874542,
+        "onnx-fp32": 0.41045146959379686,
+        "onnx-int8-dynamic": 0.3945584270446518,
+        "onnx-int8-static-qdq-pc": 0.3462430253014316
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.32440150002366863,
+        "onnx-fp32": 0.7766287080012262,
+        "onnx-int8-dynamic": 0.360025083005894,
+        "onnx-int8-static-qdq-pc": 0.23994191698147915
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-98",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/98.mp4",
+      "bytes": "5127916",
+      "sha256": "ea0b41820c4883dd365dba91aa06ceb9ea95d2b5ec6c6300fd56dc31fa409092",
+      "subclips": 2,
+      "scores": {
+        "torch-fp32": 0.8191416549842446,
+        "onnx-fp32": 0.8191418492517515,
+        "onnx-int8-dynamic": 0.8494021375111844,
+        "onnx-int8-static-qdq-pc": 0.8150334864924295
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.3657029159658123,
+        "onnx-fp32": 0.8052563740056939,
+        "onnx-int8-dynamic": 0.36115387495374307,
+        "onnx-int8-static-qdq-pc": 0.22992216600687243
+      }
+    },
+    {
+      "dataset": "AIRTLab",
+      "source_group": "violent-99",
+      "label": 1,
+      "class": "violent",
+      "view": "cam1",
+      "path": "A-Dataset-for-Automatic-Violence-Detection-in-Videos-master/violence-detection-dataset/violent/cam1/99.mp4",
+      "bytes": "1746145",
+      "sha256": "1becb347c461a8e73fc7f901c36eca64745ea9f05fb6f50edc0bf1d8c3447e04",
+      "subclips": 1,
+      "scores": {
+        "torch-fp32": 0.0009290151042032686,
+        "onnx-fp32": 0.0009290137764720801,
+        "onnx-int8-dynamic": 0.0007655594506490532,
+        "onnx-int8-static-qdq-pc": 0.000743493111375754
+      },
+      "inference_seconds": {
+        "torch-fp32": 0.18292979101534002,
+        "onnx-fp32": 0.3804574999958277,
+        "onnx-int8-dynamic": 0.16497654098202474,
+        "onnx-int8-static-qdq-pc": 0.10900754100293852
+      }
+    }
+  ],
+  "failures": [],
+  "complete": true
+}

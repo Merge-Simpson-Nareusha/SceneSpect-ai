@@ -1,0 +1,33 @@
+{
+  "exp_id": "B1.1-AIRTLab-VID",
+  "module": "video_score",
+  "variant": "onnx-fp32",
+  "run": 1,
+  "input": "AIRTLab-VID-n697",
+  "env": "local-arm64",
+  "metrics": {
+    "model_file_mib": 119.37493515014648
+  },
+  "accuracy": {
+    "threshold": 0.5,
+    "tp": 305,
+    "fp": 48,
+    "tn": 216,
+    "fn": 128,
+    "violent_precision": 0.8640226628895185,
+    "violent_recall": 0.7043879907621247,
+    "violent_f1": 0.7760814249363867,
+    "macro_f1": 0.7433038703629302,
+    "false_positive_rate": 0.18181818181818182,
+    "pr_auc": 0.8914891452312721,
+    "roc_auc": 0.8290468192315767,
+    "accuracy": 0.7474892395982783,
+    "balanced_accuracy": 0.7612849044719714,
+    "mean_inference_seconds_per_video": 0.683885612845689,
+    "subclip_pearson": 1.0,
+    "subclip_mae": 0.0,
+    "flip_at_0.5": 0,
+    "flip_rate": 0.0
+  },
+  "notes": "Manifest SHA-256 de80af9da7eeab54bf8fe794fe69a9ddadb8a805194563f97abb1e113eca48e0; fixed threshold=0.5; all 697 samples, failed 0; no training/calibration/tuning. Per-forward time only, not target-host runtime gate. Raw scores and environment: docs/reports/261128-02-quantization-labeled-video-experiment/accuracy/airtlab-vid-r2plus1d.json."
+}

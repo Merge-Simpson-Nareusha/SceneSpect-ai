@@ -1,0 +1,30 @@
+{
+  "exp_id": "B1.1-AIRTLab",
+  "module": "video_score",
+  "variant": "onnx-int8-dynamic",
+  "run": 1,
+  "input": "AIRTLab-cam1-n175",
+  "env": "local-arm64",
+  "accuracy": {
+    "threshold": 0.5,
+    "tp": 44,
+    "fp": 9,
+    "tn": 51,
+    "fn": 71,
+    "violent_precision": 0.8301886792452831,
+    "violent_recall": 0.3826086956521739,
+    "violent_f1": 0.5238095238095238,
+    "macro_f1": 0.5421245421245422,
+    "false_positive_rate": 0.15,
+    "pr_auc": 0.8182244222330589,
+    "roc_auc": 0.7255072463768116,
+    "accuracy": 0.5428571428571428,
+    "mean_inference_seconds_per_video": 0.31644053546928,
+    "balanced_accuracy": 0.616304347826087,
+    "subclip_pearson": 0.9988461825080321,
+    "subclip_mae": 0.01063638071928686,
+    "flip_at_0.5": 2,
+    "flip_rate": 0.011428571428571429
+  },
+  "notes": "Manifest SHA-256 0e71d5b53d2a931d2d0db04de7dcfdf079b350176026ef542b4e3a5320c2ead5; fixed threshold=0.5; all 175 cam1 samples, failed 0; no training/calibration/tuning. Per-forward time only, not target-host runtime gate. See docs/reports/261128-02-quantization-labeled-video-experiment-record.md."
+}

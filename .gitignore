@@ -34,6 +34,8 @@ outputs/
 # Local-only state, datasets, checkpoints, and generated media
 /.workflow/
 /runs/
+/data/261128-01-quantization-labeled-video/raw/
+/data/261128-01-quantization-labeled-video/extracted/
 /secret-docs/
 /test-image/
 /data/1103test-folder/

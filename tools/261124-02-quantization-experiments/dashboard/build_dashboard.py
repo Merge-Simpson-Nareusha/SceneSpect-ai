@@ -395,6 +395,16 @@ def s_candidate_shortlist(res):
         if mod=="video_score":
             metric=f'상관 {a.get("subclip_pearson",float("nan")):.4f} · MAE {a.get("subclip_mae",float("nan")):.4f} · 0.5 뒤집힘 {a.get("flip_at_0.5","—")}/{a.get("n","—")} ({a.get("flip_rate",0)*100:.2f}%)'
             verdict="제안 기준 통과 · 뒤집힘 한계에 근접"
+            external=_variant(res,mod,qvar,"AIRTLab-VID-n697") or _variant(res,mod,qvar,"AIRTLab-cam1-n175")
+            if external:
+                ea=external["accuracy"]
+                label="AIRTLab+VID n=697" if external.get("input")=="AIRTLab-VID-n697" else "AIRTLab cam1 n=175"
+                fidelity=f' · MAE {ea.get("subclip_mae",float("nan")):.4f} / flip {ea.get("flip_at_0.5","—")} ({ea.get("flip_rate",0)*100:.2f}%)'
+                metric+=f' · {label} acc {ea["accuracy"]*100:.1f}% / violent recall {ea["violent_recall"]*100:.1f}%{fidelity}'
+                dyn=_variant(res,mod,"onnx-int8-dynamic",external.get("input")); da=(dyn or {}).get("accuracy",{})
+                if da:
+                    metric+=f' · Dynamic label-best acc {da["accuracy"]*100:.1f}% / recall {da["violent_recall"]*100:.1f}% / flip {da.get("flip_rate",0)*100:.2f}%'
+                verdict="Static score fidelity best · dynamic label metrics lead but flip gate hold" if external.get("input")=="AIRTLab-VID-n697" else f'FP32 점수 보존 양호 · {label} recall 확인 필요'
         elif mod=="scene_split":
             fight=_variant(res,mod,qvar,"fight-30s"); fa=(fight or {}).get("accuracy",{})
             metric=f'pilot 코사인 {a.get("cos_mean",float("nan")):.4f} · fight F1 {fa.get("cut_f1_tol0.2",float("nan")):.3f} · 컷 수 {fa.get("cuts_fp32","—")}→{fa.get("cuts_variant","—")}'
@@ -410,7 +420,7 @@ def s_candidate_shortlist(res):
         rows.append((title, f'{bsize:.1f} → {qsize:.1f} MiB' if bsize and qsize else "모델 크기 기록 없음", shrink, metric, verdict, speed))
     trs="".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td><td>{esc(e)}</td><td>{esc(f)}</td></tr>' for a,b,c,d,e,f in rows)
     body=('<div class="table-wrap"><table class="mini-table"><thead><tr><th>대표 후보 (속도 순위 아님)</th><th>FP32 → int8 파일</th><th>파일 감소</th><th>FP32 대비 정확도 관찰</th><th>현재 판정</th><th>실행 성능</th></tr></thead><tbody>'+trs+'</tbody></table></div>')
-    body += '<div class="notice">후보는 모델별 정확도·용량을 설명하는 대표 설정입니다. CLIP/YAMNet 정확도 비교는 라벨 정답 평가가 아니며 표본도 제한적입니다. 세 후보를 묶은 Fusion 조합 실험은 없습니다.</div>'
+    body += '<div class="notice">후보는 모델별 정확도·용량을 설명하는 대표 설정입니다. 외부 라벨 성능은 위에서 가장 큰 유효 입력을 표시합니다. FP32 점수 보존과 폭력 정답 탐지는 다른 질문이므로 각각 판정합니다. CLIP/YAMNet 영상 폭력 라벨 정확도는 측정할 수 없고, 세 후보를 묶은 Fusion 조합 실험도 없습니다.</div>'
     return sec("양자화 후보 3종 · 현재 가장 나은 기록", "모델별 정확도/파일 크기 대표 후보; 속도·메모리 1~3위가 아님", body)
 
 
@@ -497,6 +507,8 @@ def s_failures():
 
 def s_followup_links():
     links=[("전체 결합 구조·실험 연혁·열린 결정", "../261128-01-quantization-integration-and-experiment-history.md"),
+           ("폭력·비폭력 라벨 영상 실험 계획", "../../plans/261128-02-quantization-labeled-video-experiment-plan.md"),
+           ("라벨 영상 실행 기록·판정", "../261128-02-quantization-labeled-video-experiment-record.md"),
            ("정확도 기준·라벨 검증", "../../plans/261125-01-quantization-accuracy-followup-plan.md"),
            ("양자화 실행 성능 비교", "../../plans/261125-02-quantization-runtime-followup-plan.md"),
            ("Fusion 통합·e2e 판정", "../../plans/261125-03-quantization-integration-followup-plan.md")]

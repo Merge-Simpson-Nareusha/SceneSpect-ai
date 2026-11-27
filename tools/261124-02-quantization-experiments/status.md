@@ -38,4 +38,6 @@
 | A7 | video_score seek vs sequential decoder | Experiment Runner | A2 | done · parity exact; seek=54.44s sequential=27.10s | `261127-05-local-quantization-batch-progress.json` | 로컬 ARM64 1쌍; production 코드 변경 없음 |
 | B1.2 | R2+1D local ARM64 runtime pilot | Experiment Runner | A7, B1.1 | done · Torch FP32, ONNX FP32, static QDQ each measured once | `261127-05-local-quantization-batch-progress.json` | 한 변형 1회; Linux x86 결론 아님 |
 | B2.0 | CLIP fight-30s FP32 baseline repeat | Experiment Runner | B2.1 FP32 기준 불일치 | done · cuts across three fresh processes: [14, 14, 14] | `261127-05-local-quantization-batch-progress.json` | 같은 fight-30s 입력; 기준 재현 전용 |
+| D1 | 폭력·비폭력 외부 데이터 권한·취득·manifest | Data curator | 출처·용량 검토 | done · AIRTLab 및 VID archive checksum/manifest 완료; VID duplicate 2개 제거 | `data/261128-01-quantization-labeled-video/quant-eval-manifest.csv`, `docs/plans/261128-02-quantization-labeled-video-experiment-plan.md` | test 입력 기준 비폭력 0.844 GiB / 폭력 1.132 GiB; 원본은 로컬 전용 |
+| D2 | 외부 라벨 영상 R(2+1)D 고정 threshold 평가 | Accuracy auditor | D1 manifest 검증 | done · AIRTLab+VID 697/697, 네 후보 전부 성공, 실패 0 | `docs/reports/261128-02-quantization-labeled-video-experiment/accuracy/airtlab-vid-r2plus1d.json` | dynamic task metric 최고이나 flip 1.43%로 임시 1% 초과; static 출력 보존 우위; 모두 runtime 채택 hold |
 <!-- LOCAL_BATCH_PROGRESS_END -->

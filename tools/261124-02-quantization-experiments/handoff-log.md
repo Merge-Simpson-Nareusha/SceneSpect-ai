@@ -23,6 +23,9 @@
 - 상태: A3–A5 `done`, A6 `needs-user`. A2 video_score 디코딩·읽기 비율 약 59%로 우선순위가 기존 양자화 진행 순서와 달라질 수 있음. 사용자가 양자화 runtime 우선 진행 또는 디코딩 병목 조사 우선을 선택하기 전 Bx.2·Fusion 통합 보류.
 - 추가 gate: 정확도 기준 확정·독립 label 평가 split·CLIP FP32 기준 안정성은 후속 accuracy 계획의 미완료 선행조건. Linux x86 환경 확보 전 local-amd64 속도 결론 불가.
 - 시도 실패: validator 도움말 인자 오용은 파일 경로 `FileNotFoundError`, 집계 스크립트의 glob 패턴 오기는 결과 3개만 찾아 assertion 실패로 끝남. 인자·패턴을 바로잡아 재실행했고 A0b 및 A3–A5 결과 21개 전부 PASS. 실험 실행 실패는 아님.
+- 추가 품질 감사: public 측정 JSON의 elapsed/stage 값이 `_raw/*/result.json` 원본의 performance와 21/21회 일치. A5 t1 r02 `host_load_1m=8.41`은 시작 load gate `<6` 위반이라 유효 반복에서 제외. t1 유효 2/3회 중앙값은 16.0245초.
+- A5 t1 재측정 실패: r04 sandbox Docker socket permission denied; r05 escalated 컨테이너는 wrapper에 필수 `--module`을 넘기지 않아 종료; r06은 `--dry-run`이 `--` 뒤로 전달돼 실제 Docker 호출이 sandbox permission denied. 세 실행 모두 결과 JSON은 없고 raw 로그만 보존. 실행 지시서 재시도 한도에 도달해 중단했고, lock은 해제 상태 확인.
+- 다음 A5 실행은 새 세션에서 Docker socket 허용과 `run_pipeline.py -- ... --module audio_events` 위치를 확인한 뒤 새 run 번호로만 진행한다. 현재 t1 결과는 2회만 유효하므로 A6 확정 판정에 사용하지 않는다.
 
 ## 2026-11-24 21:40 P3 · W2(대시보드 빌더) · done
 - 한 일: build_dashboard.py 작성, 결과 없이 dashboard.html 생성, --fixtures로 6개 섹션 렌더(문자열 검사)

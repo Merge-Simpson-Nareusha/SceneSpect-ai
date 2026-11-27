@@ -15,12 +15,12 @@
 | A4 | 모델 해제·메모리 누적 | 계측자 | A1 | done (3/3 JSON 검증 PASS; GC+trim 직후 RSS 1093–1179 MiB) | `results/A4-fp32-membound-pilot-5min-r01..r03.json` | 두 모델 참조별 수명 분리 측정은 아님 |
 | A5 | YAMNet 스레드 대조군 | 계측자 | A1 | done (12/12 기존 JSON + r07 PASS; t1 r02 load gate 위반 제외, valid r01/r03/r07 중앙 18.87s [13.18,24.09]; t2/t3/t4 각 3회 PASS) | `results/A5-fp32-t{1..4}-pilot-5min-r01..r03.json`, `A5-fp32-t1-pilot-5min-r07.json` | `local-amd64`; 속도 결론 아님 |
 | A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 유효 반복 | needs-user (Phase A 분석 완료; 우선순위 선택 대기) | `docs/reports/261127-01-quantization-phase-a-analysis.md` | A2 decode 약 59% 병목으로 기존 순서 재검토 필요; 선택 전 Bx.2 보류 |
-| B1.1 | R(2+1)D int8 변환(ONNX 동적·정적 QDQ) + 오프라인 정확도 (W3) | 변환자→정확도 감사자 | – | done (정적 QDQ 제안 기준 통과·경계 근접 / 동적 탈락) | `quant-r2plus1d/`, `accuracy/r2plus1d/B1.1-*.json` 3개(검증 PASS), `runs/quantization/r2plus1d/*.onnx` | 허용 기준 확정 필요(뒤집힘 0.79%/1%) |
-| B1.2–4 | R(2+1)D 단독·파이프라인·동시 메모리 | 계측자→분석가 | B1.1 통과, A0, ONNX 추론 래퍼(W1) | todo | 결과 JSON | – |
+| B1.1 | R(2+1)D int8 변환(ONNX 동적·정적 QDQ) + 오프라인 정확도 (W3) | 변환자→정확도 감사자 | – | done (정적 dense 7/885=0.79%, 공식 1/56=1.79%로 제안 1% 초과; 동적 탈락) | `quant-r2plus1d/`, `accuracy/r2plus1d/B1.1-*.json` 3개(검증 PASS), 뒤집힘 분석 `docs/reports/261127-02-r2plus1d-flip-analysis.md` | 최종 판정은 사용자 기준·독립 label 평가 전 hold |
+| B1.2–4 | R(2+1)D 단독·파이프라인·동시 메모리 | 계측자→분석가 | B1.1 정확도 판정, A0, ONNX 추론 래퍼(W1) | needs-user | 결과 JSON | 정확도 gate·A6 우선순위 미확정 |
 | B2.1 | CLIP 동적 int8 변환 3후보 + 오프라인 정확도 (W4) | 변환자→정확도 감사자 | – | done (판정: 제안 기준 불통과, 미결) | `quant-clip/`, `accuracy/clip/*.json` 9개(검증 PASS), `runs/quantization/clip/` | 기준 미확정. fight-30s FP32가 로컬 15숏 vs 기준 13숏(F1 0.92)이라 비교 기준 자체가 흔들림 |
 | B2.2–4 | CLIP 단독·파이프라인·동시 메모리 | 계측자→분석가 | B2.1 통과 | needs-user | `queue/B2.2-*.json` 2건 대기 | 정확도 불통과 — 측정 진행 여부 사용자 결정(접기/정적 양자화/기준 재검토) |
 | B3.1 | YAMNet ONNX fp32 + 동적 int8 변환, 오프라인 정확도 (W5) | 변환자→정확도 감사자 | – | done (판정: 평균 기준 통과, 게이트 뒤집힘 기준 불통과, 미결) | `quant-yamnet/`, `accuracy/yamnet/B3.1-*.json` 2개(검증 PASS), `runs/quantization/yamnet/*.onnx` | 양성 표본 11개뿐이라 불확실. TFLite int8·59클립 보조 평가 미실시 |
-| B3.2–4 | YAMNet 단독·파이프라인·동시 메모리 | 계측자→분석가 | B3.1, A0 | todo | 결과 JSON | 변환본 출처는 로컬 확보분(다운로드 없음) |
+| B3.2–4 | YAMNet 단독·파이프라인·동시 메모리 | 계측자→분석가 | B3.1, A0 | needs-user | 결과 JSON | 제안 gate 뒤집힘 초과, 정확도 기준·A6 우선순위 미확정; 변환본 출처는 로컬 확보분 |
 | C1 | 통과본 누적 조합 | 계측자→분석가 | B3 판정 | todo | 결과 JSON | – |
 | C2 | 60분 e2e 대조 (60분 결과 폴더 생성 확인됨) | 분석가 | C1, 옆 세션 결과 존재 | todo | 대조 표 | 결과 폴더 생성 대기(읽기만) |
 | C3 | Linux 서버 반복 | 계측자 | C1, 서버 확보 | blocked | 결과 JSON | 서버 접근·사양 확인 |

@@ -262,7 +262,8 @@ def s_accuracy(res):
         cr = criteria(mod)
         body += f'<h3>{esc(title)} <small>({mod})</small></h3>'
         if not rs: body += empty("정확도 결과 없음 (미측정)"); continue
-        th = "".join(f'<th>{esc(k)}<br><small>{esc(ALIAS.get(k, k))} {op} {v}</small></th>' for k, op, v in cr)
+        metric_labels = {"subclip_pearson": "score_pearson", "subclip_mae": "score_mae"}
+        th = "".join(f'<th>{esc(metric_labels.get(k, k))}<br><small>{esc(ALIAS.get(k, k))} {op} {v}</small></th>' for k, op, v in cr)
         trs = ""
         for r in rs:
             a = r["accuracy"]; cells = ""; verdicts = []
@@ -282,7 +283,9 @@ def s_accuracy(res):
             if mod == "audio_events" and "gate_positive_ref" in a: extra = f' <small>양성 {a["gate_positive_ref"]}개</small>'
             trs += f'<tr><td>{esc(r["variant"])}{extra}</td><td>{esc(r["input"])}</td><td>{esc(r["exp_id"])} r{r["run"]}</td>{cells}<td>{ver}</td></tr>'
         body += f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>변종</th><th>입력</th><th>실험</th>{th}<th>판정</th></tr></thead><tbody>{trs}</tbody></table></div>'
-    body += '<div class="notice">정확도 JSON은 시간 지표가 없다(속도 결론에 사용 금지). R(2+1)D 뒤집힘은 JSON의 flip_rate(비율)로 판정하며 flip_at_0.5는 건수다. 전체 sub-clip 기준(official_57 아님). 시험 표본·FP32 기준 흔들림은 status.md 참고.</div>'
+    body += '<div class="notice">정확도 JSON은 시간 지표가 없다(속도 결론에 사용 금지). R(2+1)D 뒤집힘은 JSON의 flip_rate(비율)로 판정하며 flip_at_0.5는 건수다. 측정 단위는 input별로 다르다: pilot-5min은 dense subclip, RWF-2000은 labeled clips. 시험 표본·FP32 기준 흔들림은 status.md 참고.</div>'
+    if any(r.get("input") == "rwf2000-official-val" for r in acc):
+        body += '<div class="notice">RWF-2000 official val 행은 독립 라벨 400개 단위의 clip-level 비교다. threshold=0.5 고정, 해당 split threshold tuning 없음; subclip 평가와 구분해서 본다.</div>'
     return sec("5. 정확도 Δ · 후보별 판정", "FP32 기준선 대비, 기준값 병기", body)
 
 

@@ -115,3 +115,12 @@
 - 정량 시사점: 모델 추론만 제거해도 현재 video_score 단계의 최대 약 38% 절감이며, 25% 이득을 만들려면 추론 부분을 대략 2/3 이상 줄여야 한다(모델 로드/초기화 제외 단순 계산).
 - 권고: quant runtime 전에 동일 프레임 tensor를 유지한 decoder 전략 비교(per-frame seek 대 순차 디코드/선택 frame 재사용)를 분리 측정. 우선순위 선택은 사용자 결정 전이며 실행은 하지 않았다.
 - 현황: A6 remains `needs-user`; 디코더/양자화 runtime 우선 선택과 G2 정확도 gate 미결.
+
+## 2026-11-27 RWF-2000 라벨 평가 · 실험 수행자 → 정확도 감사자 → 기록관 · done
+- 지시: 사용자가 남아 있는 RWF-2000 자료를 라벨 평가에 사용하도록 결정.
+- 프로토콜: 공식 held-out val 400개(violent/non-violent 각 200), 고정 threshold 0.5, ONNX FP32/dynamic int8/static QDQ 후보 동시 입력, threshold tuning 없음. manifest+labels SHA-256 `0f840c27f864d1abe8f9a0c68dc32078d61f6bfc65620e51eb3ca2ce2eb5ed61`.
+- 실행: 전 영상 처리, 디코딩 실패 0. 후보 모델 hash·환경·400개 점수는 `docs/reports/261127-03-r2plus1d-rwf2000-official-val-once.json`; 진행 로그는 같은 이름의 `.progress.jsonl`; 평가 도구는 `quant-r2plus1d/evaluate_rwf_official_val.py`.
+- 결과: FP32 accuracy/AUC 0.8575/0.93695; dynamic 0.8550/0.93783, FP32 대비 Pearson 0.99925·MAE 0.00700·flip 5/400 (1.25%); static QDQ 0.8575/0.93554, Pearson 0.99962·MAE 0.00505·flip 0/400. 상세 지표는 `docs/reports/261127-04-r2plus1d-rwf-label-evaluation.md`와 accuracy JSON 세 건.
+- 판정: 현재 제안 기준의 RWF score-preservation gate는 static 통과, dynamic flip 초과. threshold 0.5에서 static/FP32 violent recall은 74%; 과거 recall 90%는 사용자 미확정 제안 목표다. 이번 official val은 재튜닝에 재사용하지 않는다.
+- 검증/실패: 실행 전 학습 split 샘플로 OpenCV/ORT 전처리 smoke 성공. 첫 공식 실행은 sys.path 설정 오류로 영상 읽기 전 종료, 수정 후 전체 실행 성공. PyAV 미설치 오류는 OpenCV 기반 기존 Fusion 경로로 우회했고 패키지 설치는 하지 않았다.
+- 후속 gate: G2의 정확도 기준 확정과 G1의 디코더 우선 vs 양자화 runtime 우선 선택이 필요하다. CLIP/YAMNet task label, Linux x86 runtime 호스트도 별도 미완료. 대시보드에는 RWF 3행을 더해 재생성한다.

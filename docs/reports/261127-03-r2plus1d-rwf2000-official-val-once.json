@@ -1,0 +1,4110 @@
+{
+  "exp_id": "B1.1-RWF-VAL-ONCE",
+  "protocol": "official held-out validation; one pass; no threshold tuning",
+  "input": {
+    "dataset": "RWF-2000 official val",
+    "manifest_sha256": "0f840c27f864d1abe8f9a0c68dc32078d61f6bfc65620e51eb3ca2ce2eb5ed61",
+    "rows": 400,
+    "successful": 400,
+    "failed": 0,
+    "labels": {
+      "non_violent": 200,
+      "violent": 200
+    }
+  },
+  "threshold": {
+    "value": 0.5,
+    "source": "existing fixed default; not tuned on this split"
+  },
+  "environment": {
+    "device": "CPU",
+    "torch": "2.14.0",
+    "onnxruntime": "1.32.0",
+    "intra_op_threads": 2,
+    "inter_op_threads": 1
+  },
+  "models": {
+    "onnx-fp32": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-fp32.onnx",
+      "sha256": "46353ab48d21bcd89a646ec3c56aad99e7563ff6bec5aa89cf3c9d3819fdfdf8",
+      "size_bytes": 125173692
+    },
+    "onnx-int8-dynamic": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-dynamic.onnx",
+      "sha256": "7fc68d14687adaa7fb70620966ace13ce510d44e5f802f47f9c2714b3bfb2aea",
+      "size_bytes": 31419250
+    },
+    "onnx-int8-static-qdq-pc": {
+      "path": "runs/quantization/r2plus1d/r2plus1d18-static-pc.onnx",
+      "sha256": "07b4bc8ebff1932c8cff31069f214dc3d4f1da75b77539b0b93c42fc06438328",
+      "size_bytes": 31573186
+    }
+  },
+  "metrics": {
+    "onnx-fp32": {
+      "threshold": 0.5,
+      "tp": 148,
+      "fp": 5,
+      "tn": 195,
+      "fn": 52,
+      "violent_precision": 0.9673202614379085,
+      "violent_recall": 0.74,
+      "violent_f1": 0.8385269121813032,
+      "macro_f1": 0.8555050668289066,
+      "false_positive_rate": 0.025,
+      "pr_auc": 0.9463486305991518,
+      "roc_auc": 0.93695,
+      "accuracy": 0.8575
+    },
+    "onnx-int8-dynamic": {
+      "threshold": 0.5,
+      "tp": 149,
+      "fp": 7,
+      "tn": 193,
+      "fn": 51,
+      "violent_precision": 0.9551282051282052,
+      "violent_recall": 0.745,
+      "violent_f1": 0.8370786516853933,
+      "macro_f1": 0.8532240105273814,
+      "false_positive_rate": 0.035,
+      "pr_auc": 0.946713890740325,
+      "roc_auc": 0.937825,
+      "accuracy": 0.855,
+      "vs_onnx_fp32": {
+        "pearson": 0.9992542415368335,
+        "mae": 0.007002259944364422,
+        "p95_abs_delta": 0.03513586897625331,
+        "max_abs_delta": 0.14873059032766223,
+        "flip_at_0.5": 5,
+        "flip_rate": 0.0125
+      }
+    },
+    "onnx-int8-static-qdq-pc": {
+      "threshold": 0.5,
+      "tp": 148,
+      "fp": 5,
+      "tn": 195,
+      "fn": 52,
+      "violent_precision": 0.9673202614379085,
+      "violent_recall": 0.74,
+      "violent_f1": 0.8385269121813032,
+      "macro_f1": 0.8555050668289066,
+      "false_positive_rate": 0.025,
+      "pr_auc": 0.9326695126320167,
+      "roc_auc": 0.9355375,
+      "accuracy": 0.8575,
+      "vs_onnx_fp32": {
+        "pearson": 0.9996173338141779,
+        "mae": 0.005045794302315598,
+        "p95_abs_delta": 0.0275353533123194,
+        "max_abs_delta": 0.09684246380966549,
+        "flip_at_0.5": 0,
+        "flip_rate": 0.0
+      }
+    }
+  },
+  "items": [
+    {
+      "path": "Val_Fight/0Ow4cotKOuw_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999947554838955,
+        "onnx-int8-dynamic": 0.9999961911064568,
+        "onnx-int8-static-qdq-pc": 0.9999962734726647
+      }
+    },
+    {
+      "path": "Val_Fight/0Ow4cotKOuw_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999918394854,
+        "onnx-int8-dynamic": 0.9999999967437925,
+        "onnx-int8-static-qdq-pc": 0.9999999901150073
+      }
+    },
+    {
+      "path": "Val_Fight/0Ow4cotKOuw_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999995729727,
+        "onnx-int8-dynamic": 0.999999999823636,
+        "onnx-int8-static-qdq-pc": 0.999999999542063
+      }
+    },
+    {
+      "path": "Val_Fight/0Ow4cotKOuw_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999992774999,
+        "onnx-int8-dynamic": 0.9999999996256959,
+        "onnx-int8-static-qdq-pc": 0.9999999990387265
+      }
+    },
+    {
+      "path": "Val_Fight/0Ow4cotKOuw_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999996625819151,
+        "onnx-int8-dynamic": 0.999999697106958,
+        "onnx-int8-static-qdq-pc": 0.9999996740353944
+      }
+    },
+    {
+      "path": "Val_Fight/1Kbw1bUw_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03548603785020104,
+        "onnx-int8-dynamic": 0.045397411639699334,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_Fight/1Kbw1bUw_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.016460766382081597,
+        "onnx-int8-dynamic": 0.018516335714283974,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      }
+    },
+    {
+      "path": "Val_Fight/1Kbw1bUw_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.02055855303532613,
+        "onnx-int8-dynamic": 0.021131399958271277,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      }
+    },
+    {
+      "path": "Val_Fight/1Kbw1bUw_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.010507161054832709,
+        "onnx-int8-dynamic": 0.012027692440185134,
+        "onnx-int8-static-qdq-pc": 0.01040410831624881
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8514230547256446,
+        "onnx-int8-dynamic": 0.8925069134663945,
+        "onnx-int8-static-qdq-pc": 0.8448700070082259
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.5044558302856289,
+        "onnx-int8-dynamic": 0.4922833777350475,
+        "onnx-int8-static-qdq-pc": 0.5
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.978086422207765,
+        "onnx-int8-dynamic": 0.9880048591802767,
+        "onnx-int8-static-qdq-pc": 0.9805353951969101
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.99999875709299,
+        "onnx-int8-dynamic": 0.9999994356111136,
+        "onnx-int8-static-qdq-pc": 0.9999990597809023
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999999999702599,
+        "onnx-int8-dynamic": 0.9999999999172136,
+        "onnx-int8-static-qdq-pc": 0.9999999996667361
+      }
+    },
+    {
+      "path": "Val_Fight/1MVS2QPWbHc_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.02727017054343779,
+        "onnx-int8-dynamic": 0.029136090956895188,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999999911,
+        "onnx-int8-dynamic": 0.999999999999994,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999997342,
+        "onnx-int8-dynamic": 0.9999999999998246,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9914547906830123,
+        "onnx-int8-dynamic": 0.9909243385714135,
+        "onnx-int8-static-qdq-pc": 0.990631857544937
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999623961,
+        "onnx-int8-dynamic": 0.9999999999870897,
+        "onnx-int8-static-qdq-pc": 0.9999999999764146
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999935143,
+        "onnx-int8-dynamic": 0.9999999999985887,
+        "onnx-int8-static-qdq-pc": 0.9999999999951854
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9256304073715018,
+        "onnx-int8-dynamic": 0.9418928177724207,
+        "onnx-int8-static-qdq-pc": 0.9339068441660766
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999786295317,
+        "onnx-int8-dynamic": 0.9999999863405766,
+        "onnx-int8-static-qdq-pc": 0.9999999683013167
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_7.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999921316735,
+        "onnx-int8-dynamic": 0.9999999967836339,
+        "onnx-int8-static-qdq-pc": 0.9999999890103831
+      }
+    },
+    {
+      "path": "Val_Fight/39BFeYnbu-I_8.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999999987624914,
+        "onnx-int8-dynamic": 0.9999999920829282,
+        "onnx-int8-static-qdq-pc": 0.9999999901150073
+      }
+    },
+    {
+      "path": "Val_Fight/48J5lk4QcpE_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9954971999805777,
+        "onnx-int8-dynamic": 0.9968967573511567,
+        "onnx-int8-static-qdq-pc": 0.995964124327636
+      }
+    },
+    {
+      "path": "Val_Fight/48J5lk4QcpE_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9970032950042342,
+        "onnx-int8-dynamic": 0.9958859973486023,
+        "onnx-int8-static-qdq-pc": 0.9950164807953106
+      }
+    },
+    {
+      "path": "Val_Fight/48J5lk4QcpE_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999918448952449,
+        "onnx-int8-dynamic": 0.9999179534396694,
+        "onnx-int8-static-qdq-pc": 0.9998634013157996
+      }
+    },
+    {
+      "path": "Val_Fight/48J5lk4QcpE_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.6079543388610381,
+        "onnx-int8-dynamic": 0.5802595983313623,
+        "onnx-int8-static-qdq-pc": 0.552768998811467
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10191304694656037,
+        "onnx-int8-dynamic": 0.09712961694755244,
+        "onnx-int8-static-qdq-pc": 0.08862713155163976
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4472588398079556,
+        "onnx-int8-dynamic": 0.43594941634515966,
+        "onnx-int8-static-qdq-pc": 0.4212126410049439
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.5512544901004482,
+        "onnx-int8-dynamic": 0.5769757884674752,
+        "onnx-int8-static-qdq-pc": 0.5787873589950561
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.18663382815743204,
+        "onnx-int8-dynamic": 0.1679157603434092,
+        "onnx-int8-static-qdq-pc": 0.18496651350757057
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.08664678837428823,
+        "onnx-int8-dynamic": 0.08313129225972105,
+        "onnx-int8-static-qdq-pc": 0.08862713155163976
+      }
+    },
+    {
+      "path": "Val_Fight/6Rl7q_kXYbg_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10385149876189188,
+        "onnx-int8-dynamic": 0.10750411776649202,
+        "onnx-int8-static-qdq-pc": 0.10729738354130347
+      }
+    },
+    {
+      "path": "Val_Fight/7gLKFV5voOg_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9719014268781326,
+        "onnx-int8-dynamic": 0.9720503262271586,
+        "onnx-int8-static-qdq-pc": 0.967385455785949
+      }
+    },
+    {
+      "path": "Val_Fight/7gLKFV5voOg_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.16045586715967436,
+        "onnx-int8-dynamic": 0.1509698969190223,
+        "onnx-int8-static-qdq-pc": 0.12934255096573502
+      }
+    },
+    {
+      "path": "Val_Fight/83d-16REC40_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9990185562879881,
+        "onnx-int8-dynamic": 0.9990033794905042,
+        "onnx-int8-static-qdq-pc": 0.9992565068886243
+      }
+    },
+    {
+      "path": "Val_Fight/83d-16REC40_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9754496952986482,
+        "onnx-int8-dynamic": 0.976453801844497,
+        "onnx-int8-static-qdq-pc": 0.9705672064424469
+      }
+    },
+    {
+      "path": "Val_Fight/A7FCl8G35Cs_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999955858752887,
+        "onnx-int8-dynamic": 0.999993583092032,
+        "onnx-int8-static-qdq-pc": 0.9999953940872451
+      }
+    },
+    {
+      "path": "Val_Fight/A7FCl8G35Cs_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8129208055021172,
+        "onnx-int8-dynamic": 0.7906331757399399,
+        "onnx-int8-static-qdq-pc": 0.7622866330854108
+      }
+    },
+    {
+      "path": "Val_Fight/ASGGSDG_183.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8018278321024138,
+        "onnx-int8-dynamic": 0.7941212954410509,
+        "onnx-int8-static-qdq-pc": 0.7809463121956236
+      }
+    },
+    {
+      "path": "Val_Fight/EFv961C5RgY_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999931449794,
+        "onnx-int8-dynamic": 0.9999999956173662,
+        "onnx-int8-static-qdq-pc": 0.999999994179678
+      }
+    },
+    {
+      "path": "Val_Fight/EFv961C5RgY_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999978137044,
+        "onnx-int8-dynamic": 0.9999999986080856,
+        "onnx-int8-static-qdq-pc": 0.9999999988118848
+      }
+    },
+    {
+      "path": "Val_Fight/FXC43fACfPc_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.05160150113243945,
+        "onnx-int8-dynamic": 0.04933979962252022,
+        "onnx-int8-static-qdq-pc": 0.048980663424902225
+      }
+    },
+    {
+      "path": "Val_Fight/FXC43fACfPc_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.030670346942448353,
+        "onnx-int8-dynamic": 0.029363817499769927,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      }
+    },
+    {
+      "path": "Val_Fight/FXC43fACfPc_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999969744223326,
+        "onnx-int8-dynamic": 0.9999979064270538,
+        "onnx-int8-static-qdq-pc": 0.999996648041072
+      }
+    },
+    {
+      "path": "Val_Fight/FXC43fACfPc_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999997909728,
+        "onnx-int8-dynamic": 0.9999999999159637,
+        "onnx-int8-static-qdq-pc": 0.9999999996667364
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9974080481892996,
+        "onnx-int8-dynamic": 0.9980930214199003,
+        "onnx-int8-static-qdq-pc": 0.9976197105924907
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.621612968087753,
+        "onnx-int8-dynamic": 0.6468272425222059,
+        "onnx-int8-static-qdq-pc": 0.6294043444684055
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9446336354639108,
+        "onnx-int8-dynamic": 0.9690328818145703,
+        "onnx-int8-static-qdq-pc": 0.951019342128052
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9973846546866607,
+        "onnx-int8-dynamic": 0.9979835498019591,
+        "onnx-int8-static-qdq-pc": 0.9970596592291331
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8573851017541242,
+        "onnx-int8-dynamic": 0.9250529650258581,
+        "onnx-int8-static-qdq-pc": 0.8821257925988591
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9988356291287165,
+        "onnx-int8-dynamic": 0.999255087072407,
+        "onnx-int8-static-qdq-pc": 0.9985971036025274
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9115716944357909,
+        "onnx-int8-dynamic": 0.9108771336806246,
+        "onnx-int8-static-qdq-pc": 0.9113728684483602
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_7.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9990446477172458,
+        "onnx-int8-dynamic": 0.9989953475200287,
+        "onnx-int8-static-qdq-pc": 0.9987379372289514
+      }
+    },
+    {
+      "path": "Val_Fight/I-QiUMPTWNE_8.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0809289732294398,
+        "onnx-int8-dynamic": 0.07506843149604074,
+        "onnx-int8-static-qdq-pc": 0.06609315583392332
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.01660990358221217,
+        "onnx-int8-dynamic": 0.017912034305547497,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.046202381564934246,
+        "onnx-int8-dynamic": 0.04315491265529402,
+        "onnx-int8-static-qdq-pc": 0.044275365548661405
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999765394036205,
+        "onnx-int8-dynamic": 0.999984950227786,
+        "onnx-int8-static-qdq-pc": 0.9999774370365657
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9993556261734086,
+        "onnx-int8-dynamic": 0.9996356652290408,
+        "onnx-int8-static-qdq-pc": 0.9993311886719058
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.32949395903424344,
+        "onnx-int8-dynamic": 0.3202556349826726,
+        "onnx-int8-static-qdq-pc": 0.3462430354204582
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.012599762462371763,
+        "onnx-int8-dynamic": 0.015260361733363504,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      }
+    },
+    {
+      "path": "Val_Fight/JECBfnp2ZXc_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.029159623901837843,
+        "onnx-int8-dynamic": 0.032680093208350525,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_Fight/MxkTo5F-nvU_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006647359710712831,
+        "onnx-int8-dynamic": 0.0006679423176415486,
+        "onnx-int8-static-qdq-pc": 0.0007434932885065528
+      }
+    },
+    {
+      "path": "Val_Fight/MxkTo5F-nvU_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9096356175857343,
+        "onnx-int8-dynamic": 0.9365171523936164,
+        "onnx-int8-static-qdq-pc": 0.9113728732627682
+      }
+    },
+    {
+      "path": "Val_Fight/MxkTo5F-nvU_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03228507640384991,
+        "onnx-int8-dynamic": 0.03511026635503165,
+        "onnx-int8-static-qdq-pc": 0.03261454045289854
+      }
+    },
+    {
+      "path": "Val_Fight/MxkTo5F-nvU_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9727848547334473,
+        "onnx-int8-dynamic": 0.9790613807878934,
+        "onnx-int8-static-qdq-pc": 0.9638725579560025
+      }
+    },
+    {
+      "path": "Val_Fight/MxkTo5F-nvU_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9872448344617382,
+        "onnx-int8-dynamic": 0.9869581080098039,
+        "onnx-int8-static-qdq-pc": 0.987172211686252
+      }
+    },
+    {
+      "path": "Val_Fight/OvDMIkTb4XU_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999994764813916,
+        "onnx-int8-dynamic": 0.9999995902725352,
+        "onnx-int8-static-qdq-pc": 0.9999993845317507
+      }
+    },
+    {
+      "path": "Val_Fight/OvDMIkTb4XU_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999636917478998,
+        "onnx-int8-dynamic": 0.9999761166904519,
+        "onnx-int8-static-qdq-pc": 0.9999195656284918
+      }
+    },
+    {
+      "path": "Val_Fight/OvDMIkTb4XU_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.982728744844713,
+        "onnx-int8-dynamic": 0.9858284515625441,
+        "onnx-int8-static-qdq-pc": 0.9841929514359035
+      }
+    },
+    {
+      "path": "Val_Fight/OvDMIkTb4XU_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.5816223732536706,
+        "onnx-int8-dynamic": 0.6336133221531235,
+        "onnx-int8-static-qdq-pc": 0.5787873589950561
+      }
+    },
+    {
+      "path": "Val_Fight/OvDMIkTb4XU_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999989382549,
+        "onnx-int8-dynamic": 0.9999999996437727,
+        "onnx-int8-static-qdq-pc": 0.9999999972272795
+      }
+    },
+    {
+      "path": "Val_Fight/Q0v2MB0b_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4447030635568241,
+        "onnx-int8-dynamic": 0.4871971063492057,
+        "onnx-int8-static-qdq-pc": 0.3705956590073576
+      }
+    },
+    {
+      "path": "Val_Fight/Qj3oZsaqNGE_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.12402707485900889,
+        "onnx-int8-dynamic": 0.1151623562793395,
+        "onnx-int8-static-qdq-pc": 0.1417474048134247
+      }
+    },
+    {
+      "path": "Val_Fight/Qj3oZsaqNGE_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.29875667656964094,
+        "onnx-int8-dynamic": 0.37657568715986284,
+        "onnx-int8-static-qdq-pc": 0.29996602339498263
+      }
+    },
+    {
+      "path": "Val_Fight/Qtcwz_K2Gvo_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999339239468459,
+        "onnx-int8-dynamic": 0.9999588440405628,
+        "onnx-int8-static-qdq-pc": 0.9999414626021881
+      }
+    },
+    {
+      "path": "Val_Fight/Qtcwz_K2Gvo_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9950921054558595,
+        "onnx-int8-dynamic": 0.9967163093886754,
+        "onnx-int8-static-qdq-pc": 0.9955151497122184
+      }
+    },
+    {
+      "path": "Val_Fight/RETYTDF_523.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8868366398355569,
+        "onnx-int8-dynamic": 0.9328816905903834,
+        "onnx-int8-static-qdq-pc": 0.8821257925988591
+      }
+    },
+    {
+      "path": "Val_Fight/RETYTDF_524.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999971188431674,
+        "onnx-int8-dynamic": 0.9999834982126423,
+        "onnx-int8-static-qdq-pc": 0.9999526383865904
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4384887641750165,
+        "onnx-int8-dynamic": 0.5872193545026787,
+        "onnx-int8-static-qdq-pc": 0.4212126410049439
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999998649889723,
+        "onnx-int8-dynamic": 0.9999998976367535,
+        "onnx-int8-static-qdq-pc": 0.9999998447150379
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999811886623152,
+        "onnx-int8-dynamic": 0.9999876815072358,
+        "onnx-int8-static-qdq-pc": 0.9999774370365657
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999998843951472,
+        "onnx-int8-dynamic": 0.9999999453896312,
+        "onnx-int8-static-qdq-pc": 0.9999999085676504
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999997333231682,
+        "onnx-int8-dynamic": 0.9999996916110699,
+        "onnx-int8-static-qdq-pc": 0.9999998080707517
+      }
+    },
+    {
+      "path": "Val_Fight/RIXaF_TkLlU_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999324095588066,
+        "onnx-int8-dynamic": 0.9999374448834017,
+        "onnx-int8-static-qdq-pc": 0.9999473461689636
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_697.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998890980167567,
+        "onnx-int8-dynamic": 0.9999034638772513,
+        "onnx-int8-static-qdq-pc": 0.9998771297929845
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_698.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999999999997834,
+        "onnx-int8-dynamic": 0.9999999999964058,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_699.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999999972444653,
+        "onnx-int8-dynamic": 0.999999983335237,
+        "onnx-int8-static-qdq-pc": 0.9999999683013318
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_705.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999671274347276,
+        "onnx-int8-dynamic": 0.999710601599388,
+        "onnx-int8-static-qdq-pc": 0.9996812762619222
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_706.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999964971382,
+        "onnx-int8-dynamic": 0.9999999972242872,
+        "onnx-int8-static-qdq-pc": 0.9999999935292772
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_707.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9923300579791657,
+        "onnx-int8-dynamic": 0.991662443755163,
+        "onnx-int8-static-qdq-pc": 0.9915655506065153
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_717.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999878158558885,
+        "onnx-int8-dynamic": 0.9999924207675022,
+        "onnx-int8-static-qdq-pc": 0.9999852301539606
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_718.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.99993419082461,
+        "onnx-int8-dynamic": 0.9999526686377536,
+        "onnx-int8-static-qdq-pc": 0.9999005865832582
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_719.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9979550352012126,
+        "onnx-int8-dynamic": 0.9985350455258258,
+        "onnx-int8-static-qdq-pc": 0.9982666206215506
+      }
+    },
+    {
+      "path": "Val_Fight/RTHTRS_720.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9612243766275306,
+        "onnx-int8-dynamic": 0.9464663726553215,
+        "onnx-int8-static-qdq-pc": 0.9458423324010469
+      }
+    },
+    {
+      "path": "Val_Fight/Ry5c1PbcIa0_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.337147412263402,
+        "onnx-int8-dynamic": 0.29769730718867615,
+        "onnx-int8-static-qdq-pc": 0.27820314555754655
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_972.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998365464416283,
+        "onnx-int8-dynamic": 0.999935648615846,
+        "onnx-int8-static-qdq-pc": 0.9998634012832364
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_973.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999998739183914,
+        "onnx-int8-dynamic": 0.9999999565931134,
+        "onnx-int8-static-qdq-pc": 0.999999844715112
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_974.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999252366626623,
+        "onnx-int8-dynamic": 0.999965810047067,
+        "onnx-int8-static-qdq-pc": 0.9999195656284918
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_976.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999721562966866,
+        "onnx-int8-dynamic": 0.9999900766242273,
+        "onnx-int8-static-qdq-pc": 0.9999749157667776
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_977.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999998722988962,
+        "onnx-int8-dynamic": 0.999999932883393,
+        "onnx-int8-static-qdq-pc": 0.9999998869913601
+      }
+    },
+    {
+      "path": "Val_Fight/SDFDSSDF_978.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9670398428640183,
+        "onnx-int8-dynamic": 0.9793454721180501,
+        "onnx-int8-static-qdq-pc": 0.9599969246958832
+      }
+    },
+    {
+      "path": "Val_Fight/SJRnWfHAx_E_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998687110009864,
+        "onnx-int8-dynamic": 0.9998029724657164,
+        "onnx-int8-static-qdq-pc": 0.9998311721105599
+      }
+    },
+    {
+      "path": "Val_Fight/SJRnWfHAx_E_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999992292808959,
+        "onnx-int8-dynamic": 0.9999994073332998,
+        "onnx-int8-static-qdq-pc": 0.999999446395139
+      }
+    },
+    {
+      "path": "Val_Fight/SJRnWfHAx_E_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.970210269043124,
+        "onnx-int8-dynamic": 0.9664207629722645,
+        "onnx-int8-static-qdq-pc": 0.9557246294069904
+      }
+    },
+    {
+      "path": "Val_Fight/SJRnWfHAx_E_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.41033476935247953,
+        "onnx-int8-dynamic": 0.38659124331116235,
+        "onnx-int8-static-qdq-pc": 0.39562458186837063
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1104.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0714951566087168,
+        "onnx-int8-dynamic": 0.06643018343476978,
+        "onnx-int8-static-qdq-pc": 0.05984741369925223
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1105.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9882842020752105,
+        "onnx-int8-dynamic": 0.992004348265621,
+        "onnx-int8-static-qdq-pc": 0.988446695293206
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1106.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.07456895363301738,
+        "onnx-int8-dynamic": 0.06706458782461314,
+        "onnx-int8-static-qdq-pc": 0.06609315583392332
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1109.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8802595132207882,
+        "onnx-int8-dynamic": 0.9091977494654203,
+        "onnx-int8-static-qdq-pc": 0.8582525951865754
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1110.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.44945912163987783,
+        "onnx-int8-dynamic": 0.462689902361724,
+        "onnx-int8-static-qdq-pc": 0.4212126410049439
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1112.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.49246704211508247,
+        "onnx-int8-dynamic": 0.48874446196902815,
+        "onnx-int8-static-qdq-pc": 0.395624578305417
+      }
+    },
+    {
+      "path": "Val_Fight/TYRFDVD_1113.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.928660050276629,
+        "onnx-int8-dynamic": 0.9383846251369398,
+        "onnx-int8-static-qdq-pc": 0.9113728684483602
+      }
+    },
+    {
+      "path": "Val_Fight/Wq0BuA8GM84_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9887389767200669,
+        "onnx-int8-dynamic": 0.9932177493969818,
+        "onnx-int8-static-qdq-pc": 0.9895958916837512
+      }
+    },
+    {
+      "path": "Val_Fight/XM0NI7ZmwWM_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.07900044628146073,
+        "onnx-int8-dynamic": 0.07173700712791514,
+        "onnx-int8-static-qdq-pc": 0.07294014880245452
+      }
+    },
+    {
+      "path": "Val_Fight/XM0NI7ZmwWM_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.11642927585698432,
+        "onnx-int8-dynamic": 0.1259458660215195,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_Fight/XM0NI7ZmwWM_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4578787125429569,
+        "onnx-int8-dynamic": 0.4878186924942588,
+        "onnx-int8-static-qdq-pc": 0.4472310085561271
+      }
+    },
+    {
+      "path": "Val_Fight/XM0NI7ZmwWM_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.072198231783413,
+        "onnx-int8-dynamic": 0.07652234105619225,
+        "onnx-int8-static-qdq-pc": 0.06609315583392332
+      }
+    },
+    {
+      "path": "Val_Fight/Xcd0v-KhKL4_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9454140869361797,
+        "onnx-int8-dynamic": 0.9711935365458237,
+        "onnx-int8-static-qdq-pc": 0.9458423385074964
+      }
+    },
+    {
+      "path": "Val_Fight/YDOJvzChqSg_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.43573655978157794,
+        "onnx-int8-dynamic": 0.5238206305818769,
+        "onnx-int8-static-qdq-pc": 0.39562458186837063
+      }
+    },
+    {
+      "path": "Val_Fight/YDOJvzChqSg_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.223175968079381,
+        "onnx-int8-dynamic": 0.2520678664712303,
+        "onnx-int8-static-qdq-pc": 0.2190536954517644
+      }
+    },
+    {
+      "path": "Val_Fight/YDOJvzChqSg_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9211233585458813,
+        "onnx-int8-dynamic": 0.9481828885741028,
+        "onnx-int8-static-qdq-pc": 0.9270598592584632
+      }
+    },
+    {
+      "path": "Val_Fight/YDOJvzChqSg_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.6041506574522457,
+        "onnx-int8-dynamic": 0.6707195382470513,
+        "onnx-int8-static-qdq-pc": 0.6043754181316293
+      }
+    },
+    {
+      "path": "Val_Fight/YDOJvzChqSg_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.33971576411689314,
+        "onnx-int8-dynamic": 0.3918704873406994,
+        "onnx-int8-static-qdq-pc": 0.32267027753739985
+      }
+    },
+    {
+      "path": "Val_Fight/bW2vHhYbzHM_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00544417714156565,
+        "onnx-int8-dynamic": 0.00595352503443774,
+        "onnx-int8-static-qdq-pc": 0.004983519204689477
+      }
+    },
+    {
+      "path": "Val_Fight/e5Dmmply_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.003596920741816814,
+        "onnx-int8-dynamic": 0.00377641434315485,
+        "onnx-int8-static-qdq-pc": 0.003267839946693523
+      }
+    },
+    {
+      "path": "Val_Fight/e5Dmmply_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00018213821832881958,
+        "onnx-int8-dynamic": 0.00021973526930157508,
+        "onnx-int8-static-qdq-pc": 0.00016882796992984301
+      }
+    },
+    {
+      "path": "Val_Fight/e5Dmmply_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00020729642046862312,
+        "onnx-int8-dynamic": 0.00018770155545594732,
+        "onnx-int8-static-qdq-pc": 0.0001876904147451022
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9939394439798465,
+        "onnx-int8-dynamic": 0.9957670359697155,
+        "onnx-int8-static-qdq-pc": 0.9955151507766946
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.713845181130621,
+        "onnx-int8-dynamic": 0.748195791371653,
+        "onnx-int8-static-qdq-pc": 0.7217968484579637
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.18762198686321777,
+        "onnx-int8-dynamic": 0.21622082808288023,
+        "onnx-int8-static-qdq-pc": 0.16952648446348678
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.967706646896094,
+        "onnx-int8-dynamic": 0.9752602285294163,
+        "onnx-int8-static-qdq-pc": 0.967385455785949
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998747944218903,
+        "onnx-int8-dynamic": 0.999940841996344,
+        "onnx-int8-static-qdq-pc": 0.9998894786796266
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9549494331877982,
+        "onnx-int8-dynamic": 0.957266109946949,
+        "onnx-int8-static-qdq-pc": 0.951019342128052
+      }
+    },
+    {
+      "path": "Val_Fight/etyiEs3j8x8_8.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9774020722423684,
+        "onnx-int8-dynamic": 0.9884258576283719,
+        "onnx-int8-static-qdq-pc": 0.9760521184456565
+      }
+    },
+    {
+      "path": "Val_Fight/fbtEhNq5a6E_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9243249362409166,
+        "onnx-int8-dynamic": 0.9112360825833373,
+        "onnx-int8-static-qdq-pc": 0.9113728684483602
+      }
+    },
+    {
+      "path": "Val_Fight/g-qjkePEXQA_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.3502528347862393,
+        "onnx-int8-dynamic": 0.36999370358366684,
+        "onnx-int8-static-qdq-pc": 0.32267027753739985
+      }
+    },
+    {
+      "path": "Val_Fight/g-qjkePEXQA_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.43139438946425374,
+        "onnx-int8-dynamic": 0.4363654871554296,
+        "onnx-int8-static-qdq-pc": 0.3956245747424634
+      }
+    },
+    {
+      "path": "Val_Fight/g-qjkePEXQA_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9159363205171271,
+        "onnx-int8-dynamic": 0.9404155905275473,
+        "onnx-int8-static-qdq-pc": 0.9195646464612555
+      }
+    },
+    {
+      "path": "Val_Fight/g-qjkePEXQA_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.7920943742621633,
+        "onnx-int8-dynamic": 0.8065384072427962,
+        "onnx-int8-static-qdq-pc": 0.7809462943517181
+      }
+    },
+    {
+      "path": "Val_Fight/g6jdqkcdgqk_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9927557193563046,
+        "onnx-int8-dynamic": 0.9914408135863276,
+        "onnx-int8-static-qdq-pc": 0.9931648997088071
+      }
+    },
+    {
+      "path": "Val_Fight/g6jdqkcdgqk_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9996106968543192,
+        "onnx-int8-dynamic": 0.9997143590634453,
+        "onnx-int8-static-qdq-pc": 0.9995131838973284
+      }
+    },
+    {
+      "path": "Val_Fight/g6jdqkcdgqk_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.012353099674667304,
+        "onnx-int8-dynamic": 0.014362024433537547,
+        "onnx-int8-static-qdq-pc": 0.008434449393484634
+      }
+    },
+    {
+      "path": "Val_Fight/g6jdqkcdgqk_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9684149602309106,
+        "onnx-int8-dynamic": 0.9789014740729892,
+        "onnx-int8-static-qdq-pc": 0.967385455785949
+      }
+    },
+    {
+      "path": "Val_Fight/g6jdqkcdgqk_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999795574535,
+        "onnx-int8-dynamic": 0.9999999876028486,
+        "onnx-int8-static-qdq-pc": 0.9999999743534329
+      }
+    },
+    {
+      "path": "Val_Fight/hytjfg_354.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999947562215699,
+        "onnx-int8-dynamic": 0.9999973274255088,
+        "onnx-int8-static-qdq-pc": 0.9999943071884685
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999502783994416,
+        "onnx-int8-dynamic": 0.9999490543533366,
+        "onnx-int8-static-qdq-pc": 0.9999195656284918
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999422746863323,
+        "onnx-int8-dynamic": 0.9999548426330063,
+        "onnx-int8-static-qdq-pc": 0.9999005865358589
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9993310366343577,
+        "onnx-int8-dynamic": 0.9997167678967144,
+        "onnx-int8-static-qdq-pc": 0.998864648957241
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999962069905528,
+        "onnx-int8-dynamic": 0.9999977958081897,
+        "onnx-int8-static-qdq-pc": 0.9999953940894414
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999861085573406,
+        "onnx-int8-dynamic": 0.9999923224150158,
+        "onnx-int8-static-qdq-pc": 0.9999835796940816
+      }
+    },
+    {
+      "path": "Val_Fight/mwuiYEBdkJs_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999941775655904,
+        "onnx-int8-dynamic": 0.9999963156635617,
+        "onnx-int8-static-qdq-pc": 0.999990331599594
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999998921582259,
+        "onnx-int8-dynamic": 0.9999999179188205,
+        "onnx-int8-static-qdq-pc": 0.9999998743629777
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999414269901,
+        "onnx-int8-dynamic": 0.9999999733040028,
+        "onnx-int8-static-qdq-pc": 0.9999998869914141
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8815386692083635,
+        "onnx-int8-dynamic": 0.8921720167269509,
+        "onnx-int8-static-qdq-pc": 0.798528380657918
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.008609630015259606,
+        "onnx-int8-dynamic": 0.009054973233848684,
+        "onnx-int8-static-qdq-pc": 0.006835100291192818
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.04267898911790052,
+        "onnx-int8-dynamic": 0.04183270903785008,
+        "onnx-int8-static-qdq-pc": 0.03261454421405105
+      }
+    },
+    {
+      "path": "Val_Fight/nVdn1krnTCQ_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9953807757740727,
+        "onnx-int8-dynamic": 0.9914214014223186,
+        "onnx-int8-static-qdq-pc": 0.9938477003872377
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9958313622584001,
+        "onnx-int8-dynamic": 0.9972578691742078,
+        "onnx-int8-static-qdq-pc": 0.9955151507766946
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999339713,
+        "onnx-int8-dynamic": 0.9999999999651537,
+        "onnx-int8-static-qdq-pc": 0.9999999999159164
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_10.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999094694525,
+        "onnx-int8-dynamic": 0.9999999480868698,
+        "onnx-int8-static-qdq-pc": 0.9999999177579569
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999999947,
+        "onnx-int8-dynamic": 0.9999999999999982,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999999791,
+        "onnx-int8-dynamic": 0.9999999999999964,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999999591,
+        "onnx-int8-dynamic": 0.9999999999999913,
+        "onnx-int8-static-qdq-pc": 0.9999999999981444
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999357992683,
+        "onnx-int8-dynamic": 0.9999999832315972,
+        "onnx-int8-static-qdq-pc": 0.9999999461642763
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999972223037,
+        "onnx-int8-dynamic": 0.9999999991392907,
+        "onnx-int8-static-qdq-pc": 0.9999999972272795
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_7.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998208206859153,
+        "onnx-int8-dynamic": 0.9999021875469355,
+        "onnx-int8-static-qdq-pc": 0.9997680285520463
+      }
+    },
+    {
+      "path": "Val_Fight/nuf-d5GugL0_9.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999955637722557,
+        "onnx-int8-dynamic": 0.9999981552246894,
+        "onnx-int8-static-qdq-pc": 0.9999972880155908
+      }
+    },
+    {
+      "path": "Val_Fight/qaAclucigpY_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8473260311969928,
+        "onnx-int8-dynamic": 0.8835661313923087,
+        "onnx-int8-static-qdq-pc": 0.8582525951865754
+      }
+    },
+    {
+      "path": "Val_Fight/qaAclucigpY_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8934735829292284,
+        "onnx-int8-dynamic": 0.9162009824654959,
+        "onnx-int8-static-qdq-pc": 0.8927026164586964
+      }
+    },
+    {
+      "path": "Val_Fight/qaAclucigpY_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.6695084352543309,
+        "onnx-int8-dynamic": 0.69605427136199,
+        "onnx-int8-static-qdq-pc": 0.6773297224626001
+      }
+    },
+    {
+      "path": "Val_Fight/qaAclucigpY_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.3837248968199557,
+        "onnx-int8-dynamic": 0.4753668387353283,
+        "onnx-int8-static-qdq-pc": 0.3462430286744404
+      }
+    },
+    {
+      "path": "Val_Fight/tf_X7GtOGyE_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9994491662038881,
+        "onnx-int8-dynamic": 0.9995072424871806,
+        "onnx-int8-static-qdq-pc": 0.9995131837813188
+      }
+    },
+    {
+      "path": "Val_Fight/tf_X7GtOGyE_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999951525986,
+        "onnx-int8-dynamic": 0.999999997389899,
+        "onnx-int8-static-qdq-pc": 0.9999999947647042
+      }
+    },
+    {
+      "path": "Val_Fight/tf_X7GtOGyE_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999976605749,
+        "onnx-int8-dynamic": 0.9999999989582595,
+        "onnx-int8-static-qdq-pc": 0.9999999977566651
+      }
+    },
+    {
+      "path": "Val_Fight/tf_X7GtOGyE_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9884859518042884,
+        "onnx-int8-dynamic": 0.9886111424767344,
+        "onnx-int8-static-qdq-pc": 0.989595889229026
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1039.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999980444962,
+        "onnx-int8-dynamic": 0.9999999995488178,
+        "onnx-int8-static-qdq-pc": 0.9999999975059801
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1040.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999919300803,
+        "onnx-int8-dynamic": 0.9999999991624782,
+        "onnx-int8-static-qdq-pc": 0.9999999935292772
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1048.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999969934277,
+        "onnx-int8-dynamic": 0.9999999990839046,
+        "onnx-int8-static-qdq-pc": 0.9999999979821526
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1049.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999957814,
+        "onnx-int8-dynamic": 0.9999999999986018,
+        "onnx-int8-static-qdq-pc": 0.9999999999951854
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1050.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.999999997713948,
+        "onnx-int8-dynamic": 0.999999999275939,
+        "onnx-int8-static-qdq-pc": 0.9999999983674115
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1053.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.25960973865819476,
+        "onnx-int8-dynamic": 0.2907873264068879,
+        "onnx-int8-static-qdq-pc": 0.2377133588140623
+      }
+    },
+    {
+      "path": "Val_Fight/trtrhrt_1054.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0814331382158058,
+        "onnx-int8-dynamic": 0.11101943786277967,
+        "onnx-int8-static-qdq-pc": 0.08043535353874447
+      }
+    },
+    {
+      "path": "Val_Fight/v4dhdnsxiX4_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999979509605338,
+        "onnx-int8-dynamic": 0.9999988643908133,
+        "onnx-int8-static-qdq-pc": 0.9999962734726647
+      }
+    },
+    {
+      "path": "Val_Fight/v4dhdnsxiX4_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999957583,
+        "onnx-int8-dynamic": 0.9999999999980356,
+        "onnx-int8-static-qdq-pc": 0.9999999999946474
+      }
+    },
+    {
+      "path": "Val_Fight/v4dhdnsxiX4_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999117419,
+        "onnx-int8-dynamic": 0.9999999999632809,
+        "onnx-int8-static-qdq-pc": 0.9999999998715496
+      }
+    },
+    {
+      "path": "Val_Fight/v4dhdnsxiX4_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999642148148952,
+        "onnx-int8-dynamic": 0.9999797401362872,
+        "onnx-int8-static-qdq-pc": 0.9999573987079878
+      }
+    },
+    {
+      "path": "Val_Fight/xDjgfhGt-YA_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9828436069499885,
+        "onnx-int8-dynamic": 0.988860144687409,
+        "onnx-int8-static-qdq-pc": 0.9805353951969101
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.968716197709972,
+        "onnx-int8-dynamic": 0.9808982741094102,
+        "onnx-int8-static-qdq-pc": 0.9599969246958832
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8309488786387557,
+        "onnx-int8-dynamic": 0.8904866452247984,
+        "onnx-int8-static-qdq-pc": 0.7622866330854108
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9998647640500188,
+        "onnx-int8-dynamic": 0.9999298440763386,
+        "onnx-int8-static-qdq-pc": 0.9998311720300702
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9958811807767379,
+        "onnx-int8-dynamic": 0.9963948625629874,
+        "onnx-int8-static-qdq-pc": 0.9938477003872377
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_4.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9993047740197026,
+        "onnx-int8-dynamic": 0.9995692242042197,
+        "onnx-int8-static-qdq-pc": 0.999173492579587
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_5.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9947886906748058,
+        "onnx-int8-dynamic": 0.9964243622387026,
+        "onnx-int8-static-qdq-pc": 0.9938477003872377
+      }
+    },
+    {
+      "path": "Val_Fight/y_vX9FtjLaQ_6.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999635633372,
+        "onnx-int8-dynamic": 0.9999999845233509,
+        "onnx-int8-static-qdq-pc": 0.9999999461643021
+      }
+    },
+    {
+      "path": "Val_Fight/zOqs7Oh9oDM_0.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.07300950305830936,
+        "onnx-int8-dynamic": 0.0645204946013687,
+        "onnx-int8-static-qdq-pc": 0.06609315583392332
+      }
+    },
+    {
+      "path": "Val_Fight/zOqs7Oh9oDM_1.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999993581059855,
+        "onnx-int8-dynamic": 0.9999995676734528,
+        "onnx-int8-static-qdq-pc": 0.9999992392930777
+      }
+    },
+    {
+      "path": "Val_Fight/zOqs7Oh9oDM_2.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999999999972558,
+        "onnx-int8-dynamic": 0.9999999999987499,
+        "onnx-int8-static-qdq-pc": 0.99999999999745
+      }
+    },
+    {
+      "path": "Val_Fight/zOqs7Oh9oDM_3.avi",
+      "label": 1,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9999985130786664,
+        "onnx-int8-dynamic": 0.999999475702207,
+        "onnx-int8-static-qdq-pc": 0.9999985636767132
+      }
+    },
+    {
+      "path": "Val_NonFight/10uSOcwS_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0004079262650656093,
+        "onnx-int8-dynamic": 0.00035654507317304173,
+        "onnx-int8-static-qdq-pc": 0.00039390684254652053
+      }
+    },
+    {
+      "path": "Val_NonFight/1AURh0Wj_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.026075442571192903,
+        "onnx-int8-dynamic": 0.028015044068194963,
+        "onnx-int8-static-qdq-pc": 0.021592745608469882
+      }
+    },
+    {
+      "path": "Val_NonFight/1MVS2QPWbHc_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.1615167638677158,
+        "onnx-int8-dynamic": 0.14017837024518778,
+        "onnx-int8-static-qdq-pc": 0.12934255096573502
+      }
+    },
+    {
+      "path": "Val_NonFight/1MVS2QPWbHc_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.7222598407992883,
+        "onnx-int8-dynamic": 0.7370448882600155,
+        "onnx-int8-static-qdq-pc": 0.7000339797340587
+      }
+    },
+    {
+      "path": "Val_NonFight/1W8hsVvyKt4_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.024566093698830765,
+        "onnx-int8-dynamic": 0.0289437548443482,
+        "onnx-int8-static-qdq-pc": 0.021592745608469882
+      }
+    },
+    {
+      "path": "Val_NonFight/1W8hsVvyKt4_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.28359392413603945,
+        "onnx-int8-dynamic": 0.3282697077394335,
+        "onnx-int8-static-qdq-pc": 0.2999660202659413
+      }
+    },
+    {
+      "path": "Val_NonFight/1W8hsVvyKt4_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.41148298803479255,
+        "onnx-int8-dynamic": 0.41050121565879294,
+        "onnx-int8-static-qdq-pc": 0.395624578305417
+      }
+    },
+    {
+      "path": "Val_NonFight/1W8hsVvyKt4_3.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00029425493872444933,
+        "onnx-int8-dynamic": 0.0002953501687028087,
+        "onnx-int8-static-qdq-pc": 0.0002578867690605548
+      }
+    },
+    {
+      "path": "Val_NonFight/2lrARl7utL4_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.08554101374699001,
+        "onnx-int8-dynamic": 0.07193634540026234,
+        "onnx-int8-static-qdq-pc": 0.08862713155163976
+      }
+    },
+    {
+      "path": "Val_NonFight/2lrARl7utL4_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10509731604368351,
+        "onnx-int8-dynamic": 0.08934106146710133,
+        "onnx-int8-static-qdq-pc": 0.10729739495972469
+      }
+    },
+    {
+      "path": "Val_NonFight/2lrARl7utL4_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10581406204325237,
+        "onnx-int8-dynamic": 0.08457614247907062,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_NonFight/2qFnVnnZ_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.030848865913888624,
+        "onnx-int8-dynamic": 0.029707358124003012,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_NonFight/32wXo9Dt_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.011956309212566086,
+        "onnx-int8-dynamic": 0.010933583359777265,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      }
+    },
+    {
+      "path": "Val_NonFight/39BFeYnbu-I_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9711659025873444,
+        "onnx-int8-dynamic": 0.9822589255141704,
+        "onnx-int8-static-qdq-pc": 0.9705672064424469
+      }
+    },
+    {
+      "path": "Val_NonFight/4I1DGWsh_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.014585556105679878,
+        "onnx-int8-dynamic": 0.012927754450055576,
+        "onnx-int8-static-qdq-pc": 0.01424083890398066
+      }
+    },
+    {
+      "path": "Val_NonFight/4p2iGvo8_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.12039211888518546,
+        "onnx-int8-dynamic": 0.13550848011375002,
+        "onnx-int8-static-qdq-pc": 0.12934255096573502
+      }
+    },
+    {
+      "path": "Val_NonFight/66U2c3YMjOI_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.011195297194023276,
+        "onnx-int8-dynamic": 0.009580485689369558,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      }
+    },
+    {
+      "path": "Val_NonFight/66U2c3YMjOI_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0035082986674123914,
+        "onnx-int8-dynamic": 0.0032441813868256245,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      }
+    },
+    {
+      "path": "Val_NonFight/6Rl7q_kXYbg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.6905512230026396,
+        "onnx-int8-dynamic": 0.7333564727950086,
+        "onnx-int8-static-qdq-pc": 0.6537569645795417
+      }
+    },
+    {
+      "path": "Val_NonFight/6doZoiaG9PM_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.004937051720626921,
+        "onnx-int8-dynamic": 0.009313727664612094,
+        "onnx-int8-static-qdq-pc": 0.005537327844623181
+      }
+    },
+    {
+      "path": "Val_NonFight/6doZoiaG9PM_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00034753833064495775,
+        "onnx-int8-dynamic": 0.0004122728041981031,
+        "onnx-int8-static-qdq-pc": 0.000286696528834015
+      }
+    },
+    {
+      "path": "Val_NonFight/6doZoiaG9PM_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.021747567595250372,
+        "onnx-int8-dynamic": 0.02607548495456274,
+        "onnx-int8-static-qdq-pc": 0.023947881554343537
+      }
+    },
+    {
+      "path": "Val_NonFight/6doZoiaG9PM_3.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.019635176528578876,
+        "onnx-int8-dynamic": 0.02052921442596229,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      }
+    },
+    {
+      "path": "Val_NonFight/7emxm3za_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0003868083114807864,
+        "onnx-int8-dynamic": 0.00037764962799851097,
+        "onnx-int8-static-qdq-pc": 0.00039390684254652053
+      }
+    },
+    {
+      "path": "Val_NonFight/7gLKFV5voOg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.021397814969521166,
+        "onnx-int8-dynamic": 0.020638149079949927,
+        "onnx-int8-static-qdq-pc": 0.019464604803089734
+      }
+    },
+    {
+      "path": "Val_NonFight/8SmT9rE9_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.2078444692381273,
+        "onnx-int8-dynamic": 0.2101317228534184,
+        "onnx-int8-static-qdq-pc": 0.23771336691458927
+      }
+    },
+    {
+      "path": "Val_NonFight/8m3onRfr_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0004929678652411906,
+        "onnx-int8-dynamic": 0.0005756554400793736,
+        "onnx-int8-static-qdq-pc": 0.00048681610267164137
+      }
+    },
+    {
+      "path": "Val_NonFight/8s3rES1a_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0393928828658671,
+        "onnx-int8-dynamic": 0.03973748589826676,
+        "onnx-int8-static-qdq-pc": 0.044275365548661405
+      }
+    },
+    {
+      "path": "Val_NonFight/8tWVjrUW_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.034739937634446924,
+        "onnx-int8-dynamic": 0.03161686928645884,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/9JxNZtUK_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 2.227351392185182e-06,
+        "onnx-int8-dynamic": 2.291509244075128e-06,
+        "onnx-int8-static-qdq-pc": 2.1941970934754536e-06
+      }
+    },
+    {
+      "path": "Val_NonFight/9kly-mpQczg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0066434046763492165,
+        "onnx-int8-dynamic": 0.006906264299538431,
+        "onnx-int8-static-qdq-pc": 0.006835100291192818
+      }
+    },
+    {
+      "path": "Val_NonFight/9kly-mpQczg_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.006371524867857917,
+        "onnx-int8-dynamic": 0.006673952334965336,
+        "onnx-int8-static-qdq-pc": 0.006835100291192818
+      }
+    },
+    {
+      "path": "Val_NonFight/A7FCl8G35Cs_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.004569842066671244,
+        "onnx-int8-dynamic": 0.005398968143677974,
+        "onnx-int8-static-qdq-pc": 0.0040358756723640615
+      }
+    },
+    {
+      "path": "Val_NonFight/A7FCl8G35Cs_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.8605331947242282,
+        "onnx-int8-dynamic": 0.8673050908694053,
+        "onnx-int8-static-qdq-pc": 0.882125804994226
+      }
+    },
+    {
+      "path": "Val_NonFight/Assault006_x264_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.42203878327899125,
+        "onnx-int8-dynamic": 0.38921007577597966,
+        "onnx-int8-static-qdq-pc": 0.395624578305417
+      }
+    },
+    {
+      "path": "Val_NonFight/Assault006_x264_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.2874956435245436,
+        "onnx-int8-dynamic": 0.2680702357037826,
+        "onnx-int8-static-qdq-pc": 0.2782031515420364
+      }
+    },
+    {
+      "path": "Val_NonFight/BOnEkkm1_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.008169231573120089,
+        "onnx-int8-dynamic": 0.008116424295140158,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      }
+    },
+    {
+      "path": "Val_NonFight/Bp3wCVsS_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0002562602205575911,
+        "onnx-int8-dynamic": 0.0002688843223942923,
+        "onnx-int8-static-qdq-pc": 0.0002866965971682053
+      }
+    },
+    {
+      "path": "Val_NonFight/BySljls4_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.005109634651706062,
+        "onnx-int8-dynamic": 0.0047287484570064445,
+        "onnx-int8-static-qdq-pc": 0.004983519204689477
+      }
+    },
+    {
+      "path": "Val_NonFight/CrBTbDcb_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.002357719521416644,
+        "onnx-int8-dynamic": 0.0022790929877584,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      }
+    },
+    {
+      "path": "Val_NonFight/Cw0HuNI5_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.008006831920591265,
+        "onnx-int8-dynamic": 0.007290140373954583,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      }
+    },
+    {
+      "path": "Val_NonFight/DeCoZoey_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00040936459950018686,
+        "onnx-int8-dynamic": 0.00039727143301670093,
+        "onnx-int8-static-qdq-pc": 0.00039390684254652053
+      }
+    },
+    {
+      "path": "Val_NonFight/E9SvEiNt_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.001542632840923536,
+        "onnx-int8-dynamic": 0.0014944544516627485,
+        "onnx-int8-static-qdq-pc": 0.0015594211146813235
+      }
+    },
+    {
+      "path": "Val_NonFight/EB08Cq4t_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 1.1231867772044268e-05,
+        "onnx-int8-dynamic": 1.260415726601907e-05,
+        "onnx-int8-static-qdq-pc": 1.0748799059017952e-05
+      }
+    },
+    {
+      "path": "Val_NonFight/EFv961C5RgY_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.30472305341381,
+        "onnx-int8-dynamic": 0.2509382746266336,
+        "onnx-int8-static-qdq-pc": 0.322670274280689
+      }
+    },
+    {
+      "path": "Val_NonFight/F6kgeh23_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.007787415716708943,
+        "onnx-int8-dynamic": 0.008096002449207785,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      }
+    },
+    {
+      "path": "Val_NonFight/Fds7C6sp_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.04933678586030881,
+        "onnx-int8-dynamic": 0.045152035289215395,
+        "onnx-int8-static-qdq-pc": 0.04898065787194809
+      }
+    },
+    {
+      "path": "Val_NonFight/FpDZIe2z_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.014281101550089164,
+        "onnx-int8-dynamic": 0.01042058997002646,
+        "onnx-int8-static-qdq-pc": 0.01040410831624881
+      }
+    },
+    {
+      "path": "Val_NonFight/Fwhi4UNI_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0030584513229400807,
+        "onnx-int8-dynamic": 0.003339229442729179,
+        "onnx-int8-static-qdq-pc": 0.0029403407708669437
+      }
+    },
+    {
+      "path": "Val_NonFight/GCgD8AkV_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0034228942574374695,
+        "onnx-int8-dynamic": 0.0031565087359262307,
+        "onnx-int8-static-qdq-pc": 0.0032678407232613524
+      }
+    },
+    {
+      "path": "Val_NonFight/GXvqyqYi_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.01489035165607594,
+        "onnx-int8-dynamic": 0.015031904808922017,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      }
+    },
+    {
+      "path": "Val_NonFight/GYvqfFzN_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0013502551014688566,
+        "onnx-int8-dynamic": 0.0014444400642538728,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      }
+    },
+    {
+      "path": "Val_NonFight/I-QiUMPTWNE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.125408878832917,
+        "onnx-int8-dynamic": 0.12914889825755343,
+        "onnx-int8-static-qdq-pc": 0.11787420740114088
+      }
+    },
+    {
+      "path": "Val_NonFight/I-QiUMPTWNE_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.09884872657874737,
+        "onnx-int8-dynamic": 0.09312380153133988,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_NonFight/I-QiUMPTWNE_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.2670750767389622,
+        "onnx-int8-dynamic": 0.30549674178753466,
+        "onnx-int8-static-qdq-pc": 0.2782031575265263
+      }
+    },
+    {
+      "path": "Val_NonFight/I3rTHE3L_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.06256609653209885,
+        "onnx-int8-dynamic": 0.06788046514219549,
+        "onnx-int8-static-qdq-pc": 0.06609315583392332
+      }
+    },
+    {
+      "path": "Val_NonFight/I9OYGpUd_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0009204907657795913,
+        "onnx-int8-dynamic": 0.0008673199974286321,
+        "onnx-int8-static-qdq-pc": 0.000918782123414877
+      }
+    },
+    {
+      "path": "Val_NonFight/IMA4zYs83Lo_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.016800937017869094,
+        "onnx-int8-dynamic": 0.015330096702335552,
+        "onnx-int8-static-qdq-pc": 0.012827785294597513
+      }
+    },
+    {
+      "path": "Val_NonFight/IvimSdBV_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00043201576702716867,
+        "onnx-int8-dynamic": 0.000443274325231902,
+        "onnx-int8-static-qdq-pc": 0.00043790550132239906
+      }
+    },
+    {
+      "path": "Val_NonFight/JECBfnp2ZXc_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006016048133133592,
+        "onnx-int8-dynamic": 0.000671002789189013,
+        "onnx-int8-static-qdq-pc": 0.0006016263158185381
+      }
+    },
+    {
+      "path": "Val_NonFight/JECBfnp2ZXc_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0027355621398098716,
+        "onnx-int8-dynamic": 0.0033435678011945165,
+        "onnx-int8-static-qdq-pc": 0.003267839946693523
+      }
+    },
+    {
+      "path": "Val_NonFight/JECBfnp2ZXc_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00637746715159089,
+        "onnx-int8-dynamic": 0.00642808137944826,
+        "onnx-int8-static-qdq-pc": 0.006152299612762404
+      }
+    },
+    {
+      "path": "Val_NonFight/JOMXfA1R_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00887250406632523,
+        "onnx-int8-dynamic": 0.007130406131118875,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      }
+    },
+    {
+      "path": "Val_NonFight/K4qpMWJS_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0022264477075450663,
+        "onnx-int8-dynamic": 0.002184569445367845,
+        "onnx-int8-static-qdq-pc": 0.0023802888413550446
+      }
+    },
+    {
+      "path": "Val_NonFight/LKdiIccO_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.003538038145439689,
+        "onnx-int8-dynamic": 0.0028437526653459907,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      }
+    },
+    {
+      "path": "Val_NonFight/LoQZojhn_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03689389472194491,
+        "onnx-int8-dynamic": 0.037214135199367025,
+        "onnx-int8-static-qdq-pc": 0.03261454421405105
+      }
+    },
+    {
+      "path": "Val_NonFight/LruY67tu_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0021269934226724424,
+        "onnx-int8-dynamic": 0.002080157760350358,
+        "onnx-int8-static-qdq-pc": 0.0021415479066942537
+      }
+    },
+    {
+      "path": "Val_NonFight/LtfqEsod_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 3.021454252732769e-12,
+        "onnx-int8-dynamic": 6.196784276692658e-12,
+        "onnx-int8-static-qdq-pc": 4.0056273339282593e-11
+      }
+    },
+    {
+      "path": "Val_NonFight/MrEU15Ug_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.008742850662212757,
+        "onnx-int8-dynamic": 0.010686306832227419,
+        "onnx-int8-static-qdq-pc": 0.006835100291192818
+      }
+    },
+    {
+      "path": "Val_NonFight/MxkTo5F-nvU_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.13991975749903832,
+        "onnx-int8-dynamic": 0.15877079957997073,
+        "onnx-int8-static-qdq-pc": 0.12934255767799635
+      }
+    },
+    {
+      "path": "Val_NonFight/N8M1mmW9_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00012909919767499376,
+        "onnx-int8-dynamic": 0.0001253271167794719,
+        "onnx-int8-static-qdq-pc": 0.0001228702363063707
+      }
+    },
+    {
+      "path": "Val_NonFight/NQpYodM6_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.000803340366534069,
+        "onnx-int8-dynamic": 0.0008930349574187191,
+        "onnx-int8-static-qdq-pc": 0.0008265072235212111
+      }
+    },
+    {
+      "path": "Val_NonFight/NW4ndzCa_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.2674207712793373,
+        "onnx-int8-dynamic": 0.24923279945778465,
+        "onnx-int8-static-qdq-pc": 0.2574385528287821
+      }
+    },
+    {
+      "path": "Val_NonFight/NWIc3Yat_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 4.351510706418815e-05,
+        "onnx-int8-dynamic": 3.630073925467586e-05,
+        "onnx-int8-static-qdq-pc": 3.831939447806695e-05
+      }
+    },
+    {
+      "path": "Val_NonFight/NWqRgoGh_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.012427266835963164,
+        "onnx-int8-dynamic": 0.011122073134052312,
+        "onnx-int8-static-qdq-pc": 0.011553304706794118
+      }
+    },
+    {
+      "path": "Val_NonFight/NYvOWjLU_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00022172873263486754,
+        "onnx-int8-dynamic": 0.0003072288159436615,
+        "onnx-int8-static-qdq-pc": 0.0002086597425503472
+      }
+    },
+    {
+      "path": "Val_NonFight/NeyOxUHJ_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.016370725149514532,
+        "onnx-int8-dynamic": 0.015342366750812927,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      }
+    },
+    {
+      "path": "Val_NonFight/Nlopikk0zhE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.006325239091638851,
+        "onnx-int8-dynamic": 0.00867044081886809,
+        "onnx-int8-static-qdq-pc": 0.005537327844623181
+      }
+    },
+    {
+      "path": "Val_NonFight/NnUOjff0_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.04180207217795404,
+        "onnx-int8-dynamic": 0.042716488930299876,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/NoUdd8wq_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0032907249104652298,
+        "onnx-int8-dynamic": 0.003149023899816229,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      }
+    },
+    {
+      "path": "Val_NonFight/O2rd3LTv_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0024843751118976184,
+        "onnx-int8-dynamic": 0.00243084058911196,
+        "onnx-int8-static-qdq-pc": 0.002380289407509369
+      }
+    },
+    {
+      "path": "Val_NonFight/Ob0YCDgS_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0103114165117764,
+        "onnx-int8-dynamic": 0.008966816049865118,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      }
+    },
+    {
+      "path": "Val_NonFight/PL8idmS7_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.05139174867626238,
+        "onnx-int8-dynamic": 0.048357290912380835,
+        "onnx-int8-static-qdq-pc": 0.04427537059300963
+      }
+    },
+    {
+      "path": "Val_NonFight/PNgE-OKjhgU_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.17274936313218206,
+        "onnx-int8-dynamic": 0.15535767905008796,
+        "onnx-int8-static-qdq-pc": 0.14174741206463257
+      }
+    },
+    {
+      "path": "Val_NonFight/PNgE-OKjhgU_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03920437769223345,
+        "onnx-int8-dynamic": 0.04366029946955237,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/PaTrwJbs_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0003400475682756945,
+        "onnx-int8-dynamic": 0.0003667203664359613,
+        "onnx-int8-static-qdq-pc": 0.00035432764567025086
+      }
+    },
+    {
+      "path": "Val_NonFight/QRJFLxqK_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0024666280729874184,
+        "onnx-int8-dynamic": 0.002569761092166702,
+        "onnx-int8-static-qdq-pc": 0.0023802888413550446
+      }
+    },
+    {
+      "path": "Val_NonFight/Qj3oZsaqNGE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.016224792208911133,
+        "onnx-int8-dynamic": 0.014451662071267525,
+        "onnx-int8-static-qdq-pc": 0.01424083890398066
+      }
+    },
+    {
+      "path": "Val_NonFight/RIXaF_TkLlU_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.012588184832613866,
+        "onnx-int8-dynamic": 0.014854243525828563,
+        "onnx-int8-static-qdq-pc": 0.01155330198409578
+      }
+    },
+    {
+      "path": "Val_NonFight/RIXaF_TkLlU_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.21616415079080362,
+        "onnx-int8-dynamic": 0.24470121748632293,
+        "onnx-int8-static-qdq-pc": 0.18496650452193794
+      }
+    },
+    {
+      "path": "Val_NonFight/RIXaF_TkLlU_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.02683593040089219,
+        "onnx-int8-dynamic": 0.024968836234621355,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      }
+    },
+    {
+      "path": "Val_NonFight/RQt37bnC_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006757040655419286,
+        "onnx-int8-dynamic": 0.0005823709363258215,
+        "onnx-int8-static-qdq-pc": 0.0003939069364242478
+      }
+    },
+    {
+      "path": "Val_NonFight/Ry5c1PbcIa0_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.08989878187736894,
+        "onnx-int8-dynamic": 0.08443465037095124,
+        "onnx-int8-static-qdq-pc": 0.07294014074153665
+      }
+    },
+    {
+      "path": "Val_NonFight/S8jXc3sP_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.023021981216781895,
+        "onnx-int8-dynamic": 0.02223837915286414,
+        "onnx-int8-static-qdq-pc": 0.021592745608469882
+      }
+    },
+    {
+      "path": "Val_NonFight/SJRnWfHAx_E_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 1.5759159548349226e-05,
+        "onnx-int8-dynamic": 1.7259408104899377e-05,
+        "onnx-int8-static-qdq-pc": 1.194992577988882e-05
+      }
+    },
+    {
+      "path": "Val_NonFight/SJRnWfHAx_E_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03540695163169205,
+        "onnx-int8-dynamic": 0.032553420718676465,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/SJRnWfHAx_E_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0010245911435624124,
+        "onnx-int8-dynamic": 0.0009462150099602967,
+        "onnx-int8-static-qdq-pc": 0.0010213482249178767
+      }
+    },
+    {
+      "path": "Val_NonFight/TP6mtOzL_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0012128717140047858,
+        "onnx-int8-dynamic": 0.0012223689726912404,
+        "onnx-int8-static-qdq-pc": 0.0011353510427589864
+      }
+    },
+    {
+      "path": "Val_NonFight/UoS3KEYq_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.013326784081479005,
+        "onnx-int8-dynamic": 0.011836148477627444,
+        "onnx-int8-static-qdq-pc": 0.01424083723051629
+      }
+    },
+    {
+      "path": "Val_NonFight/VF8M3gXp_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.005416931747902512,
+        "onnx-int8-dynamic": 0.0060560896634880845,
+        "onnx-int8-static-qdq-pc": 0.004983519204689477
+      }
+    },
+    {
+      "path": "Val_NonFight/VGKvz9qZ_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.011372104352046856,
+        "onnx-int8-dynamic": 0.011281673551215878,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      }
+    },
+    {
+      "path": "Val_NonFight/VIPpAkyG_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.033769631796892956,
+        "onnx-int8-dynamic": 0.03229917633184617,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_NonFight/VTOPSZvF_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0008799039989539275,
+        "onnx-int8-dynamic": 0.0008975121022286964,
+        "onnx-int8-static-qdq-pc": 0.000743493111375754
+      }
+    },
+    {
+      "path": "Val_NonFight/VVQBImyG_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0012118350026479282,
+        "onnx-int8-dynamic": 0.0011383220850580084,
+        "onnx-int8-static-qdq-pc": 0.0010213482249178767
+      }
+    },
+    {
+      "path": "Val_NonFight/VtIQbKvy_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.07669674235217996,
+        "onnx-int8-dynamic": 0.07803823889525176,
+        "onnx-int8-static-qdq-pc": 0.06609316319209929
+      }
+    },
+    {
+      "path": "Val_NonFight/VzHfmJeI_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0009221483264732292,
+        "onnx-int8-dynamic": 0.0009680326712830334,
+        "onnx-int8-static-qdq-pc": 0.000918782123414877
+      }
+    },
+    {
+      "path": "Val_NonFight/WPXtCPPS_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03027476010095223,
+        "onnx-int8-dynamic": 0.031633589919708445,
+        "onnx-int8-static-qdq-pc": 0.03612744204399748
+      }
+    },
+    {
+      "path": "Val_NonFight/Wq0BuA8GM84_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03179674569835349,
+        "onnx-int8-dynamic": 0.03146934016694011,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_NonFight/Wq0BuA8GM84_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0673883634391265,
+        "onnx-int8-dynamic": 0.07085504010308412,
+        "onnx-int8-static-qdq-pc": 0.059847420406646784
+      }
+    },
+    {
+      "path": "Val_NonFight/Xcd0v-KhKL4_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0025290036014974605,
+        "onnx-int8-dynamic": 0.0022446304676193695,
+        "onnx-int8-static-qdq-pc": 0.0021415479066942537
+      }
+    },
+    {
+      "path": "Val_NonFight/YDOJvzChqSg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.04042655592764588,
+        "onnx-int8-dynamic": 0.03702424039829147,
+        "onnx-int8-static-qdq-pc": 0.04000307530411696
+      }
+    },
+    {
+      "path": "Val_NonFight/YL1qlr23_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.01902702356960901,
+        "onnx-int8-dynamic": 0.019416914879504067,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      }
+    },
+    {
+      "path": "Val_NonFight/YYCGcBuE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.002590405804142674,
+        "onnx-int8-dynamic": 0.002440031364100642,
+        "onnx-int8-static-qdq-pc": 0.002645574812385618
+      }
+    },
+    {
+      "path": "Val_NonFight/Yf55ftZR_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0033460109935385786,
+        "onnx-int8-dynamic": 0.003341920405969054,
+        "onnx-int8-static-qdq-pc": 0.0036316844265783426
+      }
+    },
+    {
+      "path": "Val_NonFight/Yma07mlW_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0028870377120889523,
+        "onnx-int8-dynamic": 0.0031717562786467714,
+        "onnx-int8-static-qdq-pc": 0.0029403400718964307
+      }
+    },
+    {
+      "path": "Val_NonFight/YukOkfIj_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 5.691671543565535e-06,
+        "onnx-int8-dynamic": 8.355070282275848e-06,
+        "onnx-int8-static-qdq-pc": 4.142952135721453e-06
+      }
+    },
+    {
+      "path": "Val_NonFight/ZCUy99AN_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.06892331180955899,
+        "onnx-int8-dynamic": 0.06999292991332419,
+        "onnx-int8-static-qdq-pc": 0.06609316319209929
+      }
+    },
+    {
+      "path": "Val_NonFight/ZCa5f4yq_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006170447914353928,
+        "onnx-int8-dynamic": 0.0006305130607950479,
+        "onnx-int8-static-qdq-pc": 0.0005411868048181987
+      }
+    },
+    {
+      "path": "Val_NonFight/ZwhC7Kyg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0008044045544464014,
+        "onnx-int8-dynamic": 0.0008814914777833376,
+        "onnx-int8-static-qdq-pc": 0.0008265074204130451
+      }
+    },
+    {
+      "path": "Val_NonFight/aZxUVVqk_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006258578281233551,
+        "onnx-int8-dynamic": 0.0005765346711482456,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      }
+    },
+    {
+      "path": "Val_NonFight/bW2vHhYbzHM_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0026213761173373793,
+        "onnx-int8-dynamic": 0.0027222776172994493,
+        "onnx-int8-static-qdq-pc": 0.002645574812385618
+      }
+    },
+    {
+      "path": "Val_NonFight/bW2vHhYbzHM_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.002040460313661203,
+        "onnx-int8-dynamic": 0.0021900440859244905,
+        "onnx-int8-static-qdq-pc": 0.0021415479066942537
+      }
+    },
+    {
+      "path": "Val_NonFight/cpFWuHXF_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0001256716479822519,
+        "onnx-int8-dynamic": 0.00013416154309973567,
+        "onnx-int8-static-qdq-pc": 0.00015186083228475598
+      }
+    },
+    {
+      "path": "Val_NonFight/cw8fPfUL_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0021741487907164297,
+        "onnx-int8-dynamic": 0.002305671940332895,
+        "onnx-int8-static-qdq-pc": 0.0019267057790353184
+      }
+    },
+    {
+      "path": "Val_NonFight/e8jli13nLaM_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0004303166338793838,
+        "onnx-int8-dynamic": 0.00059133062719307,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      }
+    },
+    {
+      "path": "Val_NonFight/eb4Oant1_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0018746109929402947,
+        "onnx-int8-dynamic": 0.002438661010240905,
+        "onnx-int8-static-qdq-pc": 0.0017333793784494636
+      }
+    },
+    {
+      "path": "Val_NonFight/egQvmVL2_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00016108649942925965,
+        "onnx-int8-dynamic": 0.0001949126363530069,
+        "onnx-int8-static-qdq-pc": 0.00016882792968491873
+      }
+    },
+    {
+      "path": "Val_NonFight/etyiEs3j8x8_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.07539063778555664,
+        "onnx-int8-dynamic": 0.07368104525956114,
+        "onnx-int8-static-qdq-pc": 0.06609316319209929
+      }
+    },
+    {
+      "path": "Val_NonFight/etyiEs3j8x8_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.20182558913776097,
+        "onnx-int8-dynamic": 0.21810343009985972,
+        "onnx-int8-static-qdq-pc": 0.20147161934208208
+      }
+    },
+    {
+      "path": "Val_NonFight/etyiEs3j8x8_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.06457025998130125,
+        "onnx-int8-dynamic": 0.07035559643712269,
+        "onnx-int8-static-qdq-pc": 0.059847420406646784
+      }
+    },
+    {
+      "path": "Val_NonFight/fGyFpyjd_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0005568655179750867,
+        "onnx-int8-dynamic": 0.0006151258796492512,
+        "onnx-int8-static-qdq-pc": 0.0005411869337773742
+      }
+    },
+    {
+      "path": "Val_NonFight/fO2vb61DcUk_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10048628778872204,
+        "onnx-int8-dynamic": 0.10567040497380789,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_NonFight/fO2vb61DcUk_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.24785946833759095,
+        "onnx-int8-dynamic": 0.2829372198812621,
+        "onnx-int8-static-qdq-pc": 0.23771336691458927
+      }
+    },
+    {
+      "path": "Val_NonFight/g7fqR4gn_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0007353730789078078,
+        "onnx-int8-dynamic": 0.0006595948112617742,
+        "onnx-int8-static-qdq-pc": 0.0006688111687436476
+      }
+    },
+    {
+      "path": "Val_NonFight/g8SVNUCm_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00011128812222857375,
+        "onnx-int8-dynamic": 9.806603825374148e-05,
+        "onnx-int8-static-qdq-pc": 0.00011052134672088117
+      }
+    },
+    {
+      "path": "Val_NonFight/gJV3TuKF_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.011374173874544357,
+        "onnx-int8-dynamic": 0.01087211621805487,
+        "onnx-int8-static-qdq-pc": 0.010404110770974088
+      }
+    },
+    {
+      "path": "Val_NonFight/iE9hzgQD_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.031731317092222946,
+        "onnx-int8-dynamic": 0.03288051454570157,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/iJ5Q1tar_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 4.982699901317562e-05,
+        "onnx-int8-dynamic": 5.3223304438300655e-05,
+        "onnx-int8-static-qdq-pc": 5.8537397811787904e-05
+      }
+    },
+    {
+      "path": "Val_NonFight/jpYrguiW_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.004343068587980534,
+        "onnx-int8-dynamic": 0.004404043868581809,
+        "onnx-int8-static-qdq-pc": 0.004484849223305497
+      }
+    },
+    {
+      "path": "Val_NonFight/kApoSGPK_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.014230299923106267,
+        "onnx-int8-dynamic": 0.014803926700162352,
+        "onnx-int8-static-qdq-pc": 0.015807048564096517
+      }
+    },
+    {
+      "path": "Val_NonFight/kMgCk8Ku_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.012565865701818313,
+        "onnx-int8-dynamic": 0.012288904279087699,
+        "onnx-int8-static-qdq-pc": 0.011553304706794118
+      }
+    },
+    {
+      "path": "Val_NonFight/l82NDOvk_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.007713906243000392,
+        "onnx-int8-dynamic": 0.008227866120386755,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      }
+    },
+    {
+      "path": "Val_NonFight/mwuiYEBdkJs_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.22190642350309092,
+        "onnx-int8-dynamic": 0.20932683322139353,
+        "onnx-int8-static-qdq-pc": 0.20147161934208208
+      }
+    },
+    {
+      "path": "Val_NonFight/mwuiYEBdkJs_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.9881262335151888,
+        "onnx-int8-dynamic": 0.9922989763546632,
+        "onnx-int8-static-qdq-pc": 0.984192947726781
+      }
+    },
+    {
+      "path": "Val_NonFight/myaBOqJ3_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0019289889701846617,
+        "onnx-int8-dynamic": 0.00227434066216718,
+        "onnx-int8-static-qdq-pc": 0.0019267057790353184
+      }
+    },
+    {
+      "path": "Val_NonFight/nTsOksk7_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0023642039449296715,
+        "onnx-int8-dynamic": 0.002348149291788763,
+        "onnx-int8-static-qdq-pc": 0.002380289407509369
+      }
+    },
+    {
+      "path": "Val_NonFight/nVdn1krnTCQ_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.023923478874442263,
+        "onnx-int8-dynamic": 0.022002206055286414,
+        "onnx-int8-static-qdq-pc": 0.023947881554343537
+      }
+    },
+    {
+      "path": "Val_NonFight/nVdn1krnTCQ_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0012512699896621037,
+        "onnx-int8-dynamic": 0.0012711432810034533,
+        "onnx-int8-static-qdq-pc": 0.0011353510427589864
+      }
+    },
+    {
+      "path": "Val_NonFight/nVdn1krnTCQ_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.018943998536373942,
+        "onnx-int8-dynamic": 0.018870675863125824,
+        "onnx-int8-static-qdq-pc": 0.021592745608469882
+      }
+    },
+    {
+      "path": "Val_NonFight/ngv36FBY_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.024674768236653086,
+        "onnx-int8-dynamic": 0.02580459297980568,
+        "onnx-int8-static-qdq-pc": 0.029432793557553197
+      }
+    },
+    {
+      "path": "Val_NonFight/nuf-d5GugL0_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.06960284497332699,
+        "onnx-int8-dynamic": 0.08655930805511737,
+        "onnx-int8-static-qdq-pc": 0.05984741369925223
+      }
+    },
+    {
+      "path": "Val_NonFight/nuf-d5GugL0_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.43849049131504353,
+        "onnx-int8-dynamic": 0.5581011085430201,
+        "onnx-int8-static-qdq-pc": 0.3956245747424634
+      }
+    },
+    {
+      "path": "Val_NonFight/nuf-d5GugL0_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4760643351038632,
+        "onnx-int8-dynamic": 0.5415954525378275,
+        "onnx-int8-static-qdq-pc": 0.4735416191499203
+      }
+    },
+    {
+      "path": "Val_NonFight/oXeSTCLT_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0001186343620601703,
+        "onnx-int8-dynamic": 0.00016144674636989087,
+        "onnx-int8-static-qdq-pc": 0.00012287020701542647
+      }
+    },
+    {
+      "path": "Val_NonFight/ojZVUz7i_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.013457911077081913,
+        "onnx-int8-dynamic": 0.012731578669710496,
+        "onnx-int8-static-qdq-pc": 0.009368142455062999
+      }
+    },
+    {
+      "path": "Val_NonFight/q4jlVJRb_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00035392708025873453,
+        "onnx-int8-dynamic": 0.0003510534295048384,
+        "onnx-int8-static-qdq-pc": 0.0003187237380778975
+      }
+    },
+    {
+      "path": "Val_NonFight/qFfqTQm0_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.002018075899632545,
+        "onnx-int8-dynamic": 0.0018567695777885218,
+        "onnx-int8-static-qdq-pc": 0.002141547397202947
+      }
+    },
+    {
+      "path": "Val_NonFight/qaAclucigpY_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00807740026506737,
+        "onnx-int8-dynamic": 0.010871085565415129,
+        "onnx-int8-static-qdq-pc": 0.008434449393484634
+      }
+    },
+    {
+      "path": "Val_NonFight/qaAclucigpY_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0009245311343248336,
+        "onnx-int8-dynamic": 0.0013034075396458449,
+        "onnx-int8-static-qdq-pc": 0.0010213482249178767
+      }
+    },
+    {
+      "path": "Val_NonFight/qaAclucigpY_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0017617795162757253,
+        "onnx-int8-dynamic": 0.0016236915681852276,
+        "onnx-int8-static-qdq-pc": 0.0015594211146813235
+      }
+    },
+    {
+      "path": "Val_NonFight/qyRJeYN5_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.02548093878213118,
+        "onnx-int8-dynamic": 0.02729925260466864,
+        "onnx-int8-static-qdq-pc": 0.026552922485868324
+      }
+    },
+    {
+      "path": "Val_NonFight/r0mVR4J6_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.017876829761268337,
+        "onnx-int8-dynamic": 0.016574770445433203,
+        "onnx-int8-static-qdq-pc": 0.017542448939023278
+      }
+    },
+    {
+      "path": "Val_NonFight/rJbh1niy_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.04856166455694068,
+        "onnx-int8-dynamic": 0.04875585977817868,
+        "onnx-int8-static-qdq-pc": 0.04427537059300963
+      }
+    },
+    {
+      "path": "Val_NonFight/rtSWit6k_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00029195887748604475,
+        "onnx-int8-dynamic": 0.0003621978595051136,
+        "onnx-int8-static-qdq-pc": 0.000286696528834015
+      }
+    },
+    {
+      "path": "Val_NonFight/rwg8hp5X_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0008438292703798064,
+        "onnx-int8-dynamic": 0.000885302398717789,
+        "onnx-int8-static-qdq-pc": 0.000918782123414877
+      }
+    },
+    {
+      "path": "Val_NonFight/scznszmE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 7.70939829627872e-06,
+        "onnx-int8-dynamic": 7.901452909818783e-06,
+        "onnx-int8-static-qdq-pc": 7.0361971663075735e-06
+      }
+    },
+    {
+      "path": "Val_NonFight/tSk5CEXB_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00029416552992568085,
+        "onnx-int8-dynamic": 0.00040706039348146973,
+        "onnx-int8-static-qdq-pc": 0.00018769032526415745
+      }
+    },
+    {
+      "path": "Val_NonFight/tf_X7GtOGyE_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.03670572347334879,
+        "onnx-int8-dynamic": 0.03532867711745984,
+        "onnx-int8-static-qdq-pc": 0.036127446195133396
+      }
+    },
+    {
+      "path": "Val_NonFight/tf_X7GtOGyE_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.41562844613821215,
+        "onnx-int8-dynamic": 0.4464401283993084,
+        "onnx-int8-static-qdq-pc": 0.4472310085561271
+      }
+    },
+    {
+      "path": "Val_NonFight/tf_X7GtOGyE_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0943040163310325,
+        "onnx-int8-dynamic": 0.09193021885673332,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_NonFight/tivF4CAg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00016644077305546292,
+        "onnx-int8-dynamic": 0.00020000851130125283,
+        "onnx-int8-static-qdq-pc": 0.00015186083228475598
+      }
+    },
+    {
+      "path": "Val_NonFight/twBrsDhF_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.000591152555333351,
+        "onnx-int8-dynamic": 0.00047728300603026147,
+        "onnx-int8-static-qdq-pc": 0.0006016263158185381
+      }
+    },
+    {
+      "path": "Val_NonFight/u-VcErKk6Qs_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0020615296880484705,
+        "onnx-int8-dynamic": 0.0026941902926858577,
+        "onnx-int8-static-qdq-pc": 0.002141547397202947
+      }
+    },
+    {
+      "path": "Val_NonFight/uZLLdl2P_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0003510535131731259,
+        "onnx-int8-dynamic": 0.00031388065140119475,
+        "onnx-int8-static-qdq-pc": 0.0003543274767735694
+      }
+    },
+    {
+      "path": "Val_NonFight/utRmPckr_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.019954057463660857,
+        "onnx-int8-dynamic": 0.019283051029428278,
+        "onnx-int8-static-qdq-pc": 0.019464604803089734
+      }
+    },
+    {
+      "path": "Val_NonFight/v1Sb6NhU_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.002870340127862011,
+        "onnx-int8-dynamic": 0.0029935261285486143,
+        "onnx-int8-static-qdq-pc": 0.0029403407708669437
+      }
+    },
+    {
+      "path": "Val_NonFight/v4dhdnsxiX4_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0016360689967542385,
+        "onnx-int8-dynamic": 0.001893964781562752,
+        "onnx-int8-static-qdq-pc": 0.0014028963974725447
+      }
+    },
+    {
+      "path": "Val_NonFight/v4dhdnsxiX4_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0026701988281544417,
+        "onnx-int8-dynamic": 0.0032015405377047545,
+        "onnx-int8-static-qdq-pc": 0.002380289407509369
+      }
+    },
+    {
+      "path": "Val_NonFight/v4dhdnsxiX4_2.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.009676874405997501,
+        "onnx-int8-dynamic": 0.010556287261716256,
+        "onnx-int8-static-qdq-pc": 0.008434449393484634
+      }
+    },
+    {
+      "path": "Val_NonFight/vAV3vIGr_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.004089029859401735,
+        "onnx-int8-dynamic": 0.004043780128702934,
+        "onnx-int8-static-qdq-pc": 0.0040358756723640615
+      }
+    },
+    {
+      "path": "Val_NonFight/vDeu44Su_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0005393878534263319,
+        "onnx-int8-dynamic": 0.0006543349706990773,
+        "onnx-int8-static-qdq-pc": 0.0005411868048181987
+      }
+    },
+    {
+      "path": "Val_NonFight/vKUjLaXO_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 1.7605806413862348e-05,
+        "onnx-int8-dynamic": 2.2410151441210128e-05,
+        "onnx-int8-static-qdq-pc": 2.029509703009827e-05
+      }
+    },
+    {
+      "path": "Val_NonFight/vXGRa5D6_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0005477431308089196,
+        "onnx-int8-dynamic": 0.0005876097718843947,
+        "onnx-int8-static-qdq-pc": 0.00048681621868115586
+      }
+    },
+    {
+      "path": "Val_NonFight/w6VytllR_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00014106140126794996,
+        "onnx-int8-dynamic": 0.00016955385392887308,
+        "onnx-int8-static-qdq-pc": 0.00013659871676352937
+      }
+    },
+    {
+      "path": "Val_NonFight/wMcODEtzJIA_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4471439067958175,
+        "onnx-int8-dynamic": 0.4787362249873949,
+        "onnx-int8-static-qdq-pc": 0.4212126337393597
+      }
+    },
+    {
+      "path": "Val_NonFight/wMcODEtzJIA_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.010691830850992776,
+        "onnx-int8-dynamic": 0.009754144747947498,
+        "onnx-int8-static-qdq-pc": 0.007593101276875175
+      }
+    },
+    {
+      "path": "Val_NonFight/wyLoweAn_9Q_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.10286507284974415,
+        "onnx-int8-dynamic": 0.10936959762194602,
+        "onnx-int8-static-qdq-pc": 0.0975646692704165
+      }
+    },
+    {
+      "path": "Val_NonFight/wyLoweAn_9Q_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.4898669998247017,
+        "onnx-int8-dynamic": 0.46083454774254207,
+        "onnx-int8-static-qdq-pc": 0.4735416228647791
+      }
+    },
+    {
+      "path": "Val_NonFight/xRbCHA5YTi8_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.2343324939796876,
+        "onnx-int8-dynamic": 0.24894503003943377,
+        "onnx-int8-static-qdq-pc": 0.23771336691458927
+      }
+    },
+    {
+      "path": "Val_NonFight/xV69l7Vj_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0003926424649328301,
+        "onnx-int8-dynamic": 0.0004000723063857473,
+        "onnx-int8-static-qdq-pc": 0.0003939069364242478
+      }
+    },
+    {
+      "path": "Val_NonFight/y2pGPMqikJg_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.014553369445710179,
+        "onnx-int8-dynamic": 0.015776599600442847,
+        "onnx-int8-static-qdq-pc": 0.014240835557052115
+      }
+    },
+    {
+      "path": "Val_NonFight/y2pGPMqikJg_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.019445365963531754,
+        "onnx-int8-dynamic": 0.019730256582260755,
+        "onnx-int8-static-qdq-pc": 0.019464604803089734
+      }
+    },
+    {
+      "path": "Val_NonFight/yFaADLZw_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00035549681494310276,
+        "onnx-int8-dynamic": 0.000403020451409409,
+        "onnx-int8-static-qdq-pc": 0.00035432756122190005
+      }
+    },
+    {
+      "path": "Val_NonFight/yN11pFfP_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00046186191463986806,
+        "onnx-int8-dynamic": 0.00046533514540972527,
+        "onnx-int8-static-qdq-pc": 0.00048681610267164137
+      }
+    },
+    {
+      "path": "Val_NonFight/zGBzk5SeJOw_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0025599514237797895,
+        "onnx-int8-dynamic": 0.002110237470914303,
+        "onnx-int8-static-qdq-pc": 0.0023802888413550446
+      }
+    },
+    {
+      "path": "Val_NonFight/zGBzk5SeJOw_1.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.018862806921443372,
+        "onnx-int8-dynamic": 0.01727689711664715,
+        "onnx-int8-static-qdq-pc": 0.01424083890398066
+      }
+    },
+    {
+      "path": "Val_NonFight/zMbmPG71_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0021334617561775075,
+        "onnx-int8-dynamic": 0.0021768032814765323,
+        "onnx-int8-static-qdq-pc": 0.002141547397202947
+      }
+    },
+    {
+      "path": "Val_NonFight/zOqs7Oh9oDM_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.00912144733777189,
+        "onnx-int8-dynamic": 0.009027274665337032,
+        "onnx-int8-static-qdq-pc": 0.01040410831624881
+      }
+    },
+    {
+      "path": "Val_NonFight/zWevuNTR_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.003809817502120827,
+        "onnx-int8-dynamic": 0.003762207954882606,
+        "onnx-int8-static-qdq-pc": 0.004484849223305497
+      }
+    },
+    {
+      "path": "Val_NonFight/zsvJyWXp_0.avi",
+      "label": 0,
+      "subclips": 1,
+      "scores": {
+        "onnx-fp32": 0.0006827174006056491,
+        "onnx-int8-dynamic": 0.0006453045927523254,
+        "onnx-int8-static-qdq-pc": 0.00060162645917115
+      }
+    }
+  ],
+  "failures": [],
+  "complete": true
+}

@@ -1,0 +1,29 @@
+{
+  "exp_id": "B1.1",
+  "module": "video_score",
+  "variant": "onnx-int8-dynamic",
+  "run": 1,
+  "input": "rwf2000-official-val",
+  "env": "local-arm64",
+  "accuracy": {
+    "threshold": 0.5,
+    "tp": 149,
+    "fp": 7,
+    "tn": 193,
+    "fn": 51,
+    "violent_precision": 0.9551282051282052,
+    "violent_recall": 0.745,
+    "violent_f1": 0.8370786516853933,
+    "macro_f1": 0.8532240105273814,
+    "false_positive_rate": 0.035,
+    "pr_auc": 0.946713890740325,
+    "roc_auc": 0.937825,
+    "accuracy": 0.855,
+    "n": 400,
+    "subclip_pearson": 0.9992542415368335,
+    "subclip_mae": 0.007002259944364422,
+    "flip_at_0.5": 5,
+    "flip_rate": 0.0125
+  },
+  "notes": "독립 RWF-2000 공식 validation 400개; threshold 0.5 고정, 이 split으로 threshold tuning 안 함. clip-level FP32 비교."
+}

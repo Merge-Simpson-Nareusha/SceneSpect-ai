@@ -1,0 +1,5 @@
+services:
+  worker:
+    gpus: all
+    environment:
+      FUSION_REQUIRE_CUDA: "1"

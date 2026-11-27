@@ -1,0 +1,42 @@
+.venv/
+/.env
+__pycache__/
+*.py[cod]
+.DS_Store
+*.pt
+/261013-rwf-2000-data
+/261013-rwf-2000-results
+
+# 대용량 데이터셋과 재생성 가능한 미디어
+/data/rwf2000/
+/data/rwf2000-upload/
+/data/violence-dataset/sources/originals/*.mp4
+/data/violence-dataset/clips/**/*.mp4
+/data/violence-dataset/review/
+
+/docs/reports/261020-02-yolo26-pose-classification-test/pose_cache/
+
+# RWF-2000 local data and generated review artifacts
+/docs/handoff/261020-01-r2plus1d-next-steps/sample-upload/
+/docs/reports/261027-01-rwf2000-review/media/
+/docs/reports/261024-04-yolo26-pose-rwf2000-validation/run-local-cpu/pose_cache/
+/docs/reports/261024-04-yolo26-pose-rwf2000-validation/261024-03-reproducibility-bundle.zip
+work/
+outputs/
+
+# GPU 업로드 번들 (로컬 전용)
+/gpu-bundle/
+/docs/reports/261103-02-fusion-output/media/
+/docs/reports/261103-03-fusion-results-site/media/
+/data/korean-eval/videos/
+/data/261118-01-spoken-words/*.webm
+
+# Local-only state, datasets, checkpoints, and generated media
+/.workflow/
+/runs/
+/secret-docs/
+/test-image/
+/data/1103test-folder/
+/tools/261027-01-rwf2000-review/media/
+/data/261118-02-two-experiments/*.mp4
+/docs/reports/261118-04-experiment-*/*.mp4

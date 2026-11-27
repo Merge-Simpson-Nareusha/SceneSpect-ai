@@ -1,5 +1,7 @@
 # 양자화 후속 실험 계획서 (이슈 #47 → B1.2 → 뒤집힘 분석)
 
+> **현재 상태 (2026-11-28):** 이후 RWF official val 400개 평가 및 ARM64 B1.2 탐색 측정이 추가됐다. 당시 임시 정확도 통과는 최종 도입 승인이 아니며 현재 판단은 기준 미확정·Linux x86 gate 대기다. 최신 근거는 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 - 작성일: 2026-11-24
 - 브랜치: `experiment/#45-fusion-quantization` (새 worktree 만들지 않음)
 - 상위 문서: [261124-01-quantization-plan.md](261124-01-quantization-plan.md), [261124-02-quantization-experiment-order.md](261124-02-quantization-experiment-order.md)

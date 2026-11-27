@@ -1,5 +1,7 @@
 # Fusion 양자화 실험 순서 (5분 영상 기준)
 
+> **현재 상태 (2026-11-28):** 아래는 실험 설계 원본이다. A0–A7, B1–B3 완료/보류 결과와 C 단계 gate는 [결합 설계·실험 연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md) 및 [status](../../tools/261124-02-quantization-experiments/status.md)에서 확인한다. 제품 경로는 기존 모델 runtime이다.
+
 - 작성일: 2026-11-24
 - 상위 계획: [261124-01-quantization-plan.md](261124-01-quantization-plan.md) (우선순위·판정 기준은 거기를 따르고, 여기서는 **실험 실행 순서와 격리 단위**만 정한다)
 - 상태: 순서 확정안. 실험·코드 작업은 아직 시작하지 않음.

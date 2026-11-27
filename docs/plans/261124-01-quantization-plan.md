@@ -1,5 +1,7 @@
 # Fusion 모델 양자화 계획서
 
+> **현재 상태 (2026-11-28):** 이 문서는 착수 시점 계획 원본이다. 실제 결과와 결합 설계는 [양자화 결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md), 현재 상태는 [Goal 분할](261127-01-quantization-goal-breakdown.md)과 [대시보드](../reports/261124-11-quantization-experiments/dashboard.html)를 참조한다. Fusion에는 양자화 모델이 아직 연결되지 않았다.
+
 - 작성일: 2026-11-24
 - 상태: **계획만 작성.** 코드 변경·설치·다운로드·실행은 하지 않았다. 아래 수치는 저장소 문서에서 인용했고, 직접 재측정하지 않았다.
 - 목적: Fusion CPU 추론 병목(5분 구간 357초, 실시간 1.19배)을 정확도 손실 허용 범위 안에서 줄일 수 있는지 판단한다.

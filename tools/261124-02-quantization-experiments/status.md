@@ -1,5 +1,7 @@
 # 작업 현황
 
+최신 종합 설계·실험 연혁: [보고서](../../docs/reports/261128-01-quantization-integration-and-experiment-history.md) · [Mermaid 대시보드](../../docs/reports/261124-11-quantization-experiments/dashboard.html). Fusion runtime 통합은 미시작이다.
+
 상태: `todo` / `doing` / `done` / `blocked` / `needs-user`. 조정자만 수정한다(사이클당 한 작업). 선행 조건이 모두 `done`이어야 시작.
 
 | ID | 작업 | 페르소나 | 선행 | 상태 | 산출물 | 게이트 |
@@ -24,7 +26,7 @@
 | C1 | 통과본 누적 조합 | 계측자→분석가 | B3 판정 | todo | 결과 JSON | – |
 | C2 | 60분 e2e 대조 (60분 결과 폴더 생성 확인됨) | 분석가 | C1, 옆 세션 결과 존재 | todo | 대조 표 | 결과 폴더 생성 대기(읽기만) |
 | C3 | Linux 서버 반복 | 계측자 | C1, 서버 확보 | blocked | 결과 JSON | 서버 접근·사양 확인 |
-| Z1 | 대시보드 최종 생성 | 대시보드 빌더 | 가능한 모든 결과 | doing (RWF·로컬 후속 파일럿 반영 후 75개 결과; 결과 갱신 때 재생성) | `docs/reports/261124-11-quantization-experiments/dashboard.html` | 정확도·우선순위 결정 전 최종판 아님 |
+| Z1 | 대시보드 최종 생성 | 대시보드 빌더 | 가능한 모든 결과 | doing (RWF·로컬 후속 파일럿 반영 후 실험 74개 + 기준선 1개; 결과 갱신 때 재생성) | `docs/reports/261124-11-quantization-experiments/dashboard.html` | 정확도·우선순위 결정 전 최종판 아님 |
 | Z2 | 최종 보고서·결정 로그·이슈 갱신 | 기록관 | Z1 | todo | 보고서 | 검증된 작업 파일은 자동 commit, 이슈 편집·push는 사용자 요청 시 |
 
 

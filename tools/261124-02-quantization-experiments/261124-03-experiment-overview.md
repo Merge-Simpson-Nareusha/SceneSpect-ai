@@ -1,5 +1,7 @@
 # Fusion 양자화 실험 개요
 
+> **갱신 (2026-11-28):** 아래는 실험 착수 전 의의·입력·환경 설계 기록이다. 실제 결과는 [결합 설계·연혁 보고서](../../docs/reports/261128-01-quantization-integration-and-experiment-history.md), 현재 상태는 [status.md](status.md), 결과·Mermaid는 [dashboard](../../docs/reports/261124-11-quantization-experiments/dashboard.html)에 연결했다. 양자화 모델은 Fusion 경로에 통합되지 않았다.
+
 - 작성일: 2026-11-24 · 이슈: [#45](https://github.com/Merge-Simpson-Nareusha/SceneSpect-ai/issues/45) · 상태: 계획 (실험 미착수)
 - 관련 문서: 상위 계획 `docs/plans/261124-01-quantization-plan.md`, 실험 순서 `docs/plans/261124-02-quantization-experiment-order.md`, 결정 로그 `_wiki/decisions/2026-11-24-fusion-quantization-experiment-order.md`
 - 이 폴더의 나머지 문서: [페르소나](261124-04-agent-personas.md), [실행 지시서](261124-05-agent-runbook.md), [작업 현황](status.md), [인수인계 로그](handoff-log.md)

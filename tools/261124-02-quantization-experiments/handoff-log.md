@@ -133,3 +133,7 @@
 - 기록 연결: `docs/reports/261127-05-local-quantization-batch-progress.json` → `status.md` → `dashboard.html`; 결과와 제한은 `docs/reports/261127-05-local-quantization-batch.md`.
 - 계측 보완점: collector의 `host_load_1m`은 현재 실행 후 표본을 저장했고 시작 load 값은 보존하지 못했다. 성능 판정용 3회 측정 전에 시작 load capture를 수정한다. 현 결과는 exploratory only.
 - 제외: YAMNet 59-clip 자료는 AI 임시 라벨이라 새 독립 accuracy 판정에 쓰지 않음. RWF official 400은 이미 1회 소비되어 threshold tuning에 재사용하지 않음. Linux x86 및 Fusion 통합은 미실시.
+# 최신 연결 (2026-11-28)
+
+- 현재 Fusion 코드와 제안 backend 결합, A/B 실험의 상황·수치·해석·남은 gate를 [`docs/reports/261128-01-quantization-integration-and-experiment-history.md`](../../docs/reports/261128-01-quantization-integration-and-experiment-history.md)에 재구성했다.
+- 대시보드에는 전체 현재/제안 흐름의 Mermaid와 후보별 아키텍처가 있다. Fusion runtime은 기존 경로이며 실제 적용은 기준 확정 및 Linux x86 gate 뒤다.

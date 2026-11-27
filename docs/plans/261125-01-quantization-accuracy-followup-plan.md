@@ -1,5 +1,18 @@
 # 양자화 후보 정확도 판정 계획
 
+> 2026-11-28 최신 판정·실험 맥락은 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
+## 2026-11-28 최신 증거 보충
+
+| 후보 | 최신 근거 | 현 판정 |
+|---|---|---|
+| R(2+1)D static QDQ | RWF official val 400개: accuracy .8575, violent recall .740, Pearson .99962, MAE .00505, flip 0/400. ARM64 B1.2는 1회만 측정 | config 임시 score gate 통과, 운영 recall 목표·사용자 기준 확정 및 Linux runtime gate 대기 |
+| R(2+1)D dynamic int8 | RWF official val flip 5/400 (1.25%) | 임시 flip≤1% 초과 |
+| CLIP dynamic int8 | fight-30s 후보 F1 최고 .857. FP32 14 cuts가 fresh process 3회 재현됐지만 과거 12 cuts와 차이 | 임시 기준 불통과, FP32 기준 환경 차이 원인 hold |
+| YAMNet dynamic int8 | E4 mean \|Δ\| .0030, gate flip 9/624 (1.44%), 양성 11개 | 임시 flip 기준 초과 및 task label 부족 |
+
+RWF 결과는 [전용 보고서](../reports/261127-04-r2plus1d-rwf-label-evaluation.md)에 있고 official val은 threshold/후보 선택에 다시 쓰지 않는다.
+
 - 작성일: 2026-11-25
 - 목적: 대시보드의 세 후보 중 실제로 허용 가능한 후보를 라벨 평가와 재현 가능한 기준으로 결정한다.
 - 상위 계획: [양자화 전체 계획](261124-01-quantization-plan.md), [실험 순서](261124-02-quantization-experiment-order.md)

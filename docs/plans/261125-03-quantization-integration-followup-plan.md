@@ -1,5 +1,7 @@
 # 검증된 양자화 모델 Fusion 통합 계획
 
+> **현재 상태 (2026-11-28):** 통합은 미시작이며 모델별 accuracy 기준 확정 및 Linux x86 runtime gate 이후 수행한다. 현재 Fusion 코드와 제안 결합 구조는 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md)와 대시보드 Mermaid를 참조한다.
+
 - 작성일: 2026-11-25
 - 목적: 정확도와 단독 runtime 이득을 모두 확인한 후보만 Fusion에 연결하고, 기존 출력 계약과 end-to-end 동작을 확인한다.
 - 선행 계획: [정확도 판정](261125-01-quantization-accuracy-followup-plan.md) 및 [runtime 비교](261125-02-quantization-runtime-followup-plan.md)

@@ -2,6 +2,8 @@
 
 계획: `docs/plans/261124-01-quantization-plan.md`, 순서: `docs/plans/261124-02-quantization-experiment-order.md`.
 
+2026-11-28 종합 설계·실험 연혁: [보고서](../../docs/reports/261128-01-quantization-integration-and-experiment-history.md) · [대시보드](../../docs/reports/261124-11-quantization-experiments/dashboard.html). 아래 개요·실험 지시서는 작성 당시 계획/실행 절차 기록이다.
+
 | 파일 | 역할 |
 |---|---|
 | `config.json` | 입력 영상 2개(pilot-5min, fight-30s), CPU 한도, 보정 목록, 결과 경로 |

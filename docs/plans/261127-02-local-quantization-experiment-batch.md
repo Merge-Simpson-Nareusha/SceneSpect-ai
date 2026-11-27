@@ -1,5 +1,7 @@
 # 로컬 양자화 후속 실험 배치 계획
 
+> 완료 결과의 전체 맥락과 현재 Fusion/제안 결합 경계는 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 - 작성일: 2026-11-27
 - 요청: 독립된 후속 실험을 로컬 백그라운드 큐로 진행하고, 진행 JSON·status.md·dashboard.html·결과 보고서를 각 작업 단계와 연결한다.
 - 실행 경계: 현재 환경은 Darwin arm64다. CPU 경쟁으로 측정값이 오염되지 않게 벤치마크는 직렬 실행하고, 각 조건은 계획된 최소 반복만 수행한다.

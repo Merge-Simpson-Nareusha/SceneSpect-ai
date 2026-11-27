@@ -1,5 +1,7 @@
 # Phase A 후속 분석 및 다음 gate
 
+> 이후 A7/B1.2/B2.0 및 RWF label 결과를 포함한 전체 흐름은 [결합 설계·연혁 보고서](261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 - 작성일: 2026-11-27
 - 역할: 성능·메모리 분석가 (기존 에이전트 페르소나)
 - 입력: 검증 통과한 A0b, A1–A5 결과와 기존 요약. JSON 원본이 수치의 출처다.

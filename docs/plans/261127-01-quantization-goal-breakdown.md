@@ -1,5 +1,7 @@
 # 양자화 실험 잔여 작업 Goal 분할 및 순서
 
+> 2026-11-28 통합 구조·실험 서사/근거는 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md), 시각화는 [대시보드](../reports/261124-11-quantization-experiments/dashboard.html)에 연결했다.
+
 - 작성일: 2026-11-27
 - 기준: `tools/261124-02-quantization-experiments/status.md`, `261124-05-agent-runbook.md`, 후속 정확도·runtime·통합 계획
 - 활성 상위 Goal: 양자화 실험의 미완료 작업을 선행 순서에 따라 검증·실행하고, 결과와 상태를 기록해 다음 단계 및 차단 사유를 명확히 한다.
@@ -41,7 +43,7 @@
 - 이번 held-out 400개는 threshold 선택이나 후속 후보 재평가에 재사용하지 않는다. CLIP 컷 라벨과 YAMNet E4 라벨도 해결하지 않는다.
 - 다음 순서는 G1의 성능 작업 우선순위 결정, G2 정확도 기준 결정, Linux x86 호스트 확보, 통과 모델 runtime, Fusion 통합이다. 선행 승인과 호스트가 확인되기 전에는 runtime·통합을 진행하지 않는다.
 - 사용자가 로컬 탐색 실험을 지시해 별도 직렬 배치(A7 video_score decoder 1쌍, B1.2 R2+1D 후보별 runtime 1회, B2.0 CLIP FP32 기준 3회)를 시작한다. 이는 Linux x86 runtime gate나 최종 accuracy 판정을 대체하지 않는다. 진행 상태는 `tools/261124-02-quantization-experiments/status.md`와 `docs/reports/261127-05-local-quantization-batch-progress.json`에 연결한다.
-- 로컬 배치 완료: 결과 해석과 환경 한계는 `docs/reports/261127-05-local-quantization-batch.md`; 대시보드는 75개 결과로 갱신했다. A7/B1.2/B2.0 결과는 저부하 시작 gate를 확인했으나, 저장된 load fingerprint는 실행 후 값이어서 성능 재현 측정에는 시작 시 load 기록을 보완해야 한다.
+- 로컬 배치 완료: 결과 해석과 환경 한계는 `docs/reports/261127-05-local-quantization-batch.md`; 대시보드는 실험 결과 74개와 기준선 1개를 표시한다. A7/B1.2/B2.0 결과는 저부하 시작 gate를 확인했으나, 저장된 load fingerprint는 실행 후 값이어서 성능 재현 측정에는 시작 시 load 기록을 보완해야 한다.
 
 ## 다음 재개 순서
 

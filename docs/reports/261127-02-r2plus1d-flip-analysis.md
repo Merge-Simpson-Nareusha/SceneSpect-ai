@@ -1,5 +1,7 @@
 # R(2+1)D 정적 QDQ 점수 뒤집힘 분석
 
+> 이 분석 뒤 official RWF-2000 val 400개 고정 threshold 평가에서 static QDQ 0/400 flip을 추가 확인했다. 두 평가는 모집단이 다르므로 수치를 합치지 않는다. 최신 label 맥락은 [RWF 평가 보고서](261127-04-r2plus1d-rwf-label-evaluation.md), 전체 해석은 [통합·연혁 보고서](261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 - 작성일: 2026-11-27
 - 역할: 정확도 감사자
 - 입력: `docs/reports/261124-11-quantization-experiments/accuracy/r2plus1d/subclip_scores.npz`

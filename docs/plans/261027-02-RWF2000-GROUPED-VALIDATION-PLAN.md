@@ -1,5 +1,7 @@
 # RWF-2000 그룹 분할 평가 및 오류 검토 계획
 
+> 양자화 후보의 현재 label 근거와 official val 400개 재사용 제한은 [R(2+1)D label 평가](../reports/261127-04-r2plus1d-rwf-label-evaluation.md), 전체 gate와 통합 경계는 [양자화 결합 설계·연혁](../reports/261128-01-quantization-integration-and-experiment-history.md)을 참조한다.
+
 작성일: 2026-10-27
 상태: 단계 1·2 준비 완료; 새 그룹 split 재학습과 단계 3 비교는 대기
 

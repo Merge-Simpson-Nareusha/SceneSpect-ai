@@ -1,5 +1,7 @@
 # W3 done — R(2+1)D-18 변환·오프라인 정확도 (B1.1)
 
+> 이후 RWF official val 평가, ARM64 runtime 파일럿, 전체 결합 제안은 [통합·연혁 보고서](../../../docs/reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다. 임시 gate 통과는 최종 제품 승인이 아니다.
+
 ## 한 일
 - 체크포인트 `gpu-bundle/multimodal-fusion/models/r2plus1d18/best_randomsplit.pt` sha256 `6893832e...fcdf` (376 MB). `fusion/visual.py`는 호출만(수정 없음).
 - venv `runs/quantization/envs/W3/`(torch 2.14.0, onnx 1.23.2, onnxruntime 1.32.0 등, `requirements.txt`). 스레드 2.

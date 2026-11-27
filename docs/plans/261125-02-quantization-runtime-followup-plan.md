@@ -1,5 +1,11 @@
 # 양자화 후보 속도·메모리 비교 계획
 
+> 2026-11-28 기준 실제 Linux x86 3회 gate는 미완료다. ARM64 단일 실행은 탐색값이며 최신 근거와 순서는 [결합 설계·연혁 보고서](../reports/261128-01-quantization-integration-and-experiment-history.md)에 정리했다.
+
+## 현재 파일럿과 판정
+
+2026-11-27 R(2+1)D local ARM64 1회: Torch FP32 video_score 53.09s / RSS 1074.7 MiB, ONNX FP32 60.68s / 939.5 MiB, static QDQ 45.45s / 746.1 MiB. Static 대 Torch는 stage time 14.4% 감소, RSS 30.6% 감소로 보였지만 반복 n=1이고 run 시작 load가 저장되지 않았다. 이는 탐색 결과라 25% 도입 기준이나 Linux x86 성능 결론에 쓰지 않는다. 원자료·상황은 [로컬 후속 실험 보고서](../reports/261127-05-local-quantization-batch.md)에 기록했다.
+
 - 작성일: 2026-11-25
 - 목적: 정확도 gate를 통과한 변환본이 동일 조건의 FP32보다 실제로 빠르거나 메모리를 덜 쓰는지 측정한다.
 - 선행 계획: [정확도 판정](261125-01-quantization-accuracy-followup-plan.md)

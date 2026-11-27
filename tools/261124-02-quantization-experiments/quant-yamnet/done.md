@@ -1,5 +1,7 @@
 # W5 YAMNet B3.1 done (정확도 전용, 시간 지표 없음)
 
+> 평균 score gate는 통과했으나 gate-flip 비율은 초과했다. 전체 연혁과 통합 gate는 [통합·연혁 보고서](../../../docs/reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 ## 한 일
 - 가중치: `runs/quantization/yamnet/yamnet-1`(SavedModel, 로컬 확보분, 다운로드 안 함). wav: `runs/quantization/yamnet/pilot-5min.wav`(16 kHz 모노).
 - venv `runs/quantization/envs/W5/`(TF 2.20, tf2onnx 1.17, onnxruntime 1.32; `requirements.txt`).

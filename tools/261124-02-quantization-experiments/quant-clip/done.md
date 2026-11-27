@@ -1,5 +1,7 @@
 # W4 done (B2.1)
 
+> CLIP FP32 기준은 후속 3회 모두 14 cuts로 재현됐지만 기존 12-cut 기준과의 차이는 미해결이다. 전체 맥락은 [통합·연혁 보고서](../../../docs/reports/261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 ## 한 일
 - 장면 분할 경로 사실 정리: `quant-clip/NOTES.md`. venv `runs/quantization/envs/W4/`(torch 2.7.1, transformers 4.57.1, onnx 1.17.0, onnxruntime 1.20.1, opencv-headless 4.10.0.84, numpy 1.26.4; `requirements.txt`). 가중치 다운로드 없음(로컬 HF 캐시, HF_HUB_OFFLINE=1). torch 2.5.1은 캐시의 `.bin`을 못 읽어(CVE 제한) 2.7.1로 올림(자기 venv 내).
 - 변환(`convert.py`): ONNX fp32(335.3 MiB) -> 동적 int8 후보 3개(`runs/quantization/clip/`, 크기·sha256은 `models.json`). c1 `dyn-int8-matmul` 91.3 MiB, c2 `dyn-int8-matmul-pc`(per-channel) 91.7 MiB, c3 `dyn-int8-pc-skip-tail`(투영+마지막 두 층 MLP FP32 유지) 119.8 MiB. 첫 c3 시도(MatMul+Gemm)는 모델에 Gemm이 없어 c2와 바이트 동일해 폐기(파일 `clip_dyn-int8-matmul-gemm-pc.onnx`는 남아 있음, 미사용). 정적 보정 미사용.

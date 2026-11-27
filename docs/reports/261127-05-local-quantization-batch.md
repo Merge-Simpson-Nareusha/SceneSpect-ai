@@ -1,5 +1,7 @@
 # 로컬 양자화 후속 실험 배치
 
+> 전체 현재/제안 Fusion 구조와 실험의 맥락·남은 gate는 [결합 설계·연혁 보고서](261128-01-quantization-integration-and-experiment-history.md)를 참조한다.
+
 - 배치 상태: `done`
 - 호스트: `Darwin arm64`
 - 갱신: 2026-11-27T09:40:07+00:00

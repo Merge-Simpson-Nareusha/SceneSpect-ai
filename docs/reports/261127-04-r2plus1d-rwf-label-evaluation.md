@@ -1,5 +1,7 @@
 # R(2+1)D 양자화 후보 RWF 라벨 평가
 
+> 전체 통합 구조·실험 서사와 이 결과 이후의 gate는 [결합 설계·연혁 보고서](261128-01-quantization-integration-and-experiment-history.md)에 연결했다.
+
 - 작성일: 2026-11-27
 - 역할: 정확도 감사자
 - 실행 결과: `261127-03-r2plus1d-rwf2000-official-val-once.json`

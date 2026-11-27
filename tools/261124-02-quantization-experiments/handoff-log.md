@@ -23,9 +23,19 @@
 - 상태: A3–A5 `done`, A6 `needs-user`. A2 video_score 디코딩·읽기 비율 약 59%로 우선순위가 기존 양자화 진행 순서와 달라질 수 있음. 사용자가 양자화 runtime 우선 진행 또는 디코딩 병목 조사 우선을 선택하기 전 Bx.2·Fusion 통합 보류.
 - 추가 gate: 정확도 기준 확정·독립 label 평가 split·CLIP FP32 기준 안정성은 후속 accuracy 계획의 미완료 선행조건. Linux x86 환경 확보 전 local-amd64 속도 결론 불가.
 - 시도 실패: validator 도움말 인자 오용은 파일 경로 `FileNotFoundError`, 집계 스크립트의 glob 패턴 오기는 결과 3개만 찾아 assertion 실패로 끝남. 인자·패턴을 바로잡아 재실행했고 A0b 및 A3–A5 결과 21개 전부 PASS. 실험 실행 실패는 아님.
-- 추가 품질 감사: public 측정 JSON의 elapsed/stage 값이 `_raw/*/result.json` 원본의 performance와 21/21회 일치. A5 t1 r02 `host_load_1m=8.41`은 시작 load gate `<6` 위반이라 유효 반복에서 제외. t1 유효 2/3회 중앙값은 16.0245초.
+- 추가 품질 감사: public 측정 JSON의 elapsed/stage 값이 `_raw/*/result.json` 원본의 performance와 21/21회 일치. A5 t1 r02 `host_load_1m=8.41`은 시작 load gate `<6` 위반이라 유효 반복에서 제외. t1 유효 반복을 r07로 보충 완료.
 - A5 t1 재측정 실패: r04 sandbox Docker socket permission denied; r05 escalated 컨테이너는 wrapper에 필수 `--module`을 넘기지 않아 종료; r06은 `--dry-run`이 `--` 뒤로 전달돼 실제 Docker 호출이 sandbox permission denied. 세 실행 모두 결과 JSON은 없고 raw 로그만 보존. 실행 지시서 재시도 한도에 도달해 중단했고, lock은 해제 상태 확인.
-- 다음 A5 실행은 새 세션에서 Docker socket 허용과 `run_pipeline.py -- ... --module audio_events` 위치를 확인한 뒤 새 run 번호로만 진행한다. 현재 t1 결과는 2회만 유효하므로 A6 확정 판정에 사용하지 않는다.
+- 조치: `run_pipeline.py` 수정 후 새 사이클에서 A5 t1 r07 실행을 재개.
+
+## 2026-11-27 A5 재개 · Conductor / Profiler · done
+- 근거: 이전 r05 실패에서 `run_pipeline.py --module`이 측정 JSON metadata만 채우고 `wrap_module.py`로 전달되지 않음을 확인. r04/r06은 sandbox Docker socket 권한 문제.
+- 변경: `run_pipeline.py --wrap wrap_module`일 때 `--module`을 wrapper argv에 자동 추가하고, 기본값 `pipeline`이면 실행 전에 오류 처리.
+- 검증: `--dry-run`에서 `--module audio_events`가 wrapper 명령에 포함되고, 생략하면 parser 종료코드 2로 중단됨.
+- 실행: r07은 iso_matrix가 load 6.01에서 대기한 뒤 load 4.45일 때 시작. fingerprint load 4.65, 측정 락 held, cache ro, network none, 1-thread env. JSON schema PASS.
+- 결과: audio_events 단계 24.089초, elapsed 42.653초, RSS peak 1837.3 MiB. 유효 t1 r01/r03/r07은 [18.865, 13.184, 24.089]초, 중앙값 18.865초, 범위 13.184–24.089초.
+- 대조: 원본 `_raw/.../result.json`과 표준 JSON stage·elapsed 값 일치. 이전 r04–r06 실패 로그는 그대로 보존.
+- 대시보드: 생성기를 현재 64개 결과로 재생성하고, A5 r02 load gate 제외 메모를 반영. 문자열 검사 PASS, 화면 시각 검토는 미실시. Z1은 정확도·우선순위 결정 후 최종 갱신 대기.
+- 확인 메모: HTML assertion이 처음에 표시 형식을 `run 7`로 가정해 실패했지만, 실제 표기는 `r07`이다. 조건을 고쳐 결과 포함·gate 경고·요약 문자열 검증을 다시 통과했다.
 
 ## 2026-11-24 21:40 P3 · W2(대시보드 빌더) · done
 - 한 일: build_dashboard.py 작성, 결과 없이 dashboard.html 생성, --fixtures로 6개 섹션 렌더(문자열 검사)

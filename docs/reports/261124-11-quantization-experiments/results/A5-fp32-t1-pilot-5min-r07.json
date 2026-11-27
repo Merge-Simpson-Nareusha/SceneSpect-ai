@@ -1,0 +1,246 @@
+{
+  "exp_id": "A5",
+  "module": "audio_events",
+  "variant": "fp32-t1",
+  "run": 7,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-amd64",
+  "metrics": {
+    "wall_s": 47.06,
+    "cpu_series": [
+      [
+        2.16,
+        84.46
+      ],
+      [
+        5.23,
+        100.11
+      ],
+      [
+        7.3,
+        100.26
+      ],
+      [
+        9.38,
+        96.47
+      ],
+      [
+        11.46,
+        94.19
+      ],
+      [
+        13.61,
+        99.64
+      ],
+      [
+        16.7,
+        100.57
+      ],
+      [
+        18.79,
+        100.06
+      ],
+      [
+        20.86,
+        100.28
+      ],
+      [
+        22.95,
+        102.57
+      ],
+      [
+        26.02,
+        100.12
+      ],
+      [
+        28.12,
+        100.05
+      ],
+      [
+        30.23,
+        99.85
+      ],
+      [
+        32.29,
+        100.32
+      ],
+      [
+        34.4,
+        100.1
+      ],
+      [
+        36.5,
+        100.16
+      ],
+      [
+        38.56,
+        100.19
+      ],
+      [
+        40.65,
+        99.97
+      ],
+      [
+        42.73,
+        102.0
+      ],
+      [
+        45.84,
+        100.38
+      ],
+      [
+        46.97,
+        0.0
+      ]
+    ],
+    "mem_series": [
+      [
+        2.16,
+        90.62
+      ],
+      [
+        5.23,
+        291.3
+      ],
+      [
+        7.3,
+        384.9
+      ],
+      [
+        9.38,
+        486.9
+      ],
+      [
+        11.46,
+        537.7
+      ],
+      [
+        13.61,
+        566.5
+      ],
+      [
+        16.7,
+        572.1
+      ],
+      [
+        18.79,
+        628.8
+      ],
+      [
+        20.86,
+        680.0
+      ],
+      [
+        22.95,
+        727.4
+      ],
+      [
+        26.02,
+        817.0
+      ],
+      [
+        28.12,
+        873.6
+      ],
+      [
+        30.23,
+        937.2
+      ],
+      [
+        32.29,
+        1041.408
+      ],
+      [
+        34.4,
+        1282.048
+      ],
+      [
+        36.5,
+        1166.336
+      ],
+      [
+        38.56,
+        1160.192
+      ],
+      [
+        40.65,
+        1068.032
+      ],
+      [
+        42.73,
+        1149.952
+      ],
+      [
+        45.84,
+        1068.032
+      ]
+    ],
+    "elapsed_s": 42.653,
+    "stage_s": {
+      "audio_events": 24.089
+    },
+    "rss_peak_mib": 1837.3,
+    "stage_detail_s": {
+      "import_s": 10.845,
+      "torch_threads": 1,
+      "audio_extract_s": 3.06,
+      "rss_after_load_mib": 1373.3,
+      "patches": 624,
+      "model_load_cold_s": 16.529,
+      "process_s": 7.56,
+      "model_load_warm_s": 4.38,
+      "rss_before_load_mib": 612.4,
+      "wav_read_s": 0.169,
+      "wav_read_n": 1,
+      "inference_s": 7.301,
+      "inference_n": 1
+    },
+    "cgroup_peak_mib": 1282.048
+  },
+  "env_fingerprint": {
+    "git_head": "59b054fe01e38a484945692aeba2b5411be037bd",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": "sha256:33b7a7fdaf4ce4710d84eb82578f78655049772d4c087d12cf1e65ff3fe21a05",
+    "lib_versions": {
+      "torch": "2.14.1+cu126",
+      "torchvision": "0.29.1+cu126",
+      "numpy": "2.2.6",
+      "tensorflow": "2.21.0",
+      "faster_whisper": "1.2.1",
+      "ctranslate2": "4.8.3",
+      "open_clip": null,
+      "onnxruntime": "1.23.2"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "TF_NUM_INTRAOP_THREADS": "1",
+      "TF_NUM_INTEROP_THREADS": "1",
+      "FUSION_REQUIRE_CUDA": "0",
+      "WHISPER_DEVICE": "cpu",
+      "WHISPER_COMPUTE_TYPE": "int8",
+      "HF_HOME": "/cache/huggingface",
+      "TFHUB_CACHE_DIR": "/cache/tfhub",
+      "FUSION_DATA_DIR": "/data",
+      "FUSION_CHECKPOINT": "/models/r2plus1d18/best_randomsplit.pt",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "host_load_1m": 4.65,
+    "docker_ps": [
+      "reverent_ramanujan",
+      "server-wiki-mcp-1",
+      "server-qdrant-1",
+      "server-wiki-web-1",
+      "server-embeddings-1",
+      "merge-simpson-worker-1",
+      "merge-simpson-api-1",
+      "merge-simpson-nginx-1"
+    ],
+    "timestamp": "2026-11-27T01:07:44+00:00",
+    "measure_lock_held": true
+  },
+  "notes": "load_1m=4.65; docker ps=['reverent_ramanujan', 'server-wiki-mcp-1', 'server-qdrant-1', 'server-wiki-web-1', 'server-embeddings-1', 'merge-simpson-worker-1', 'merge-simpson-api-1', 'merge-simpson-nginx-1']. "
+}

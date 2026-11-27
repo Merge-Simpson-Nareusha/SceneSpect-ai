@@ -126,6 +126,10 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("fusion_args", nargs="*", help="-- 뒤의 값은 fusion.run 에 전달")
     a = ap.parse_args()
+    if a.wrap == "wrap_module":
+        if a.module == "pipeline":
+            ap.error("--wrap wrap_module requires --module")
+        a.fusion_args += ["--module", a.module]
     a.extra_env = dict(e.split('=', 1) for e in a.env)
     ckw = dict(wrap=a.wrap, extra_env=a.extra_env, video_mode=a.video_mode, network=a.network,
                hardening=not a.no_hardening, cache_mode=a.cache_mode)

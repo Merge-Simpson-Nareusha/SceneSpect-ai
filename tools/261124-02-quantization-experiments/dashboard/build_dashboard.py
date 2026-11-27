@@ -325,13 +325,13 @@ def s_experiment_story(res):
         ("1 · A0: FP32 반복", "양자화 전 반복 편차부터 확인. 기준선보다 느린 run이 나온 이유를 로그에서 추적했습니다.", f"{a0_txt}", "HF Hub 오프라인 재시도 약 69초가 섞임"),
         ("2 · 원인 수정 후 A0b", "네트워크가 막힌 컨테이너에서 모델 캐시를 조회하며 기다리지 않도록 HF_HUB_OFFLINE / TRANSFORMERS_OFFLINE을 설정했습니다.", f"{a0b_txt} · 기준선 대비 {change}", "scene_split 잔차는 기준선보다 여전히 김"),
         ("3 · A1/A2: 병목 분리", "모듈 단독 실행과 디코딩·입출력을 나눠 양자화 전에 비용이 큰 위치를 찾았습니다.", "CLIP scene_split · R(2+1)D video_score · Whisper · YAMNet", "video_score 디코딩+전처리가 약 60%"),
-        ("4 · A3/A4/A5: 대조군", "모델 간 동시 실행, 메모리 상한 조건, YAMNet 스레드 수만 바꾸는 FP32 대조를 측정했습니다.", "결과 JSON 존재 · status.md 상태 미정리", "양자화가 아닌 병목·환경 진단"),
+        ("4 · A3/A4/A5: 대조군", "모델 간 동시 실행, 메모리 상한 조건, YAMNet 스레드 수만 바꾸는 FP32 대조를 측정했습니다.", "A3 3회 · A4 3회 · A5 유효 12회 (t1 r02 제외)", "양자화가 아닌 병목·환경 진단"),
         ("5 · B1/B2/B3: 모델 후보", "같은 입력의 FP32 출력과 변환본 출력을 대조한 뒤 제안 허용 기준을 적용했습니다. 정확도 gate 실패 모델은 시간 측정으로 넘기지 않았습니다.", "R(2+1)D 정적 QDQ · CLIP 동적 · YAMNet 동적", "양자화 변환본 속도·RSS는 미측정"),
         ("6 · 다음 판정", "정확도 기준을 먼저 확정하고, 통과 후보만 FP32/ONNX FP32/양자화본을 같은 환경에서 3회 비교합니다.", "R(2+1)D B1.2 계획에 상세 절차", "Linux x86 성능 결론은 별도 필요"),
     ]
     trs = "".join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td><td>{esc(d)}</td></tr>' for a,b,c,d in rows)
     body = f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>순서</th><th>무엇을 했나 · 이유</th><th>현재 기록</th><th>해석·실패 원인</th></tr></thead><tbody>{trs}</tbody></table></div>'
-    body += '<div class="notice">A0/A0b는 오프라인 동작을 고치기 전·후 비교입니다. 기준선 당시의 host 상태 기록이 없어 절대 성능으로 일반화하지 않습니다. A3/A4/A5 JSON은 작업 트리에 있으나 status.md가 todo라 완료로 단정하지 않았습니다.</div>'
+    body += '<div class="notice">A0/A0b는 오프라인 동작을 고치기 전·후 비교입니다. 기준선 당시의 host 상태 기록이 없어 절대 성능으로 일반화하지 않습니다. A5 t1 r02는 시작 load 8.41로 load gate를 넘어서 유효 반복에서 제외했습니다. local-amd64 시간은 Linux x86 서버 성능 결론이 아닙니다.</div>'
     return sec("실험은 왜 이 순서였나", "기준선 신뢰도 → 병목 격리 → 정확도 gate → 속도·메모리 → 통합", body)
 
 

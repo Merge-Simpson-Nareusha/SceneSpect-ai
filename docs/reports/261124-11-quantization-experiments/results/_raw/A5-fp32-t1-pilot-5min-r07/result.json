@@ -1,0 +1,27 @@
+{
+  "performance": {
+    "scope": "wrap_module audio_events: stage = cold load + process",
+    "elapsed_ms": 42653,
+    "stages": {
+      "audio_events": {
+        "elapsed_ms": 24089
+      }
+    }
+  },
+  "stage_detail_s": {
+    "import_s": 10.845,
+    "torch_threads": 1,
+    "audio_extract_s": 3.06,
+    "rss_after_load_mib": 1373.3,
+    "patches": 624,
+    "model_load_cold_s": 16.529,
+    "process_s": 7.56,
+    "model_load_warm_s": 4.38,
+    "rss_before_load_mib": 612.4,
+    "wav_read_s": 0.169,
+    "wav_read_n": 1,
+    "inference_s": 7.301,
+    "inference_n": 1
+  },
+  "rss_peak_mib": 1837.3
+}

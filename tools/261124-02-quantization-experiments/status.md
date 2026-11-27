@@ -14,7 +14,7 @@
 | A3 | Whisper∥R(2+1)D 동시 vs 단독 | 계측자 | A1 | done (3/3 JSON 검증 PASS; 중앙 245.1초, RSS 3512.8 MiB) | `results/A3-fp32-concurrent-pilot-5min-r01..r03.json` | local-amd64, 속도 결론 아님 |
 | A4 | 모델 해제·메모리 누적 | 계측자 | A1 | done (3/3 JSON 검증 PASS; GC+trim 직후 RSS 1093–1179 MiB) | `results/A4-fp32-membound-pilot-5min-r01..r03.json` | 두 모델 참조별 수명 분리 측정은 아님 |
 | A5 | YAMNet 스레드 대조군 | 계측자 | A1 | done (12/12 기존 JSON + r07 PASS; t1 r02 load gate 위반 제외, valid r01/r03/r07 중앙 18.87s [13.18,24.09]; t2/t3/t4 각 3회 PASS) | `results/A5-fp32-t{1..4}-pilot-5min-r01..r03.json`, `A5-fp32-t1-pilot-5min-r07.json` | `local-amd64`; 속도 결론 아님 |
-| A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 유효 반복 | needs-user (Phase A 분석 완료; 우선순위 선택 대기) | `docs/reports/261127-01-quantization-phase-a-analysis.md` | A2 decode 약 59% 병목으로 기존 순서 재검토 필요; 선택 전 Bx.2 보류 |
+| A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 유효 반복 | needs-user (분석 완료; 근거상 디코더 분리 측정 우선 권고, 사용자 선택 대기) | `docs/reports/261127-01-quantization-phase-a-analysis.md` | A2 video_score seek/read 59%; 순차 경로와 frame 재사용 이득 미측정. 선택 전 Bx.2 보류 |
 | B1.1 | R(2+1)D int8 변환(ONNX 동적·정적 QDQ) + 오프라인 정확도 (W3) | 변환자→정확도 감사자 | – | done (정적 dense 7/885=0.79%, 공식 1/56=1.79%로 제안 1% 초과; 동적 탈락) | `quant-r2plus1d/`, `accuracy/r2plus1d/B1.1-*.json` 3개(검증 PASS), 뒤집힘 분석 `docs/reports/261127-02-r2plus1d-flip-analysis.md` | 최종 판정은 사용자 기준·독립 label 평가 전 hold |
 | B1.2–4 | R(2+1)D 단독·파이프라인·동시 메모리 | 계측자→분석가 | B1.1 정확도 판정, A0, ONNX 추론 래퍼(W1) | needs-user | 결과 JSON | 정확도 gate·A6 우선순위 미확정 |
 | B2.1 | CLIP 동적 int8 변환 3후보 + 오프라인 정확도 (W4) | 변환자→정확도 감사자 | – | done (판정: 제안 기준 불통과, 미결) | `quant-clip/`, `accuracy/clip/*.json` 9개(검증 PASS), `runs/quantization/clip/` | 기준 미확정. fight-30s FP32가 로컬 15숏 vs 기준 13숏(F1 0.92)이라 비교 기준 자체가 흔들림 |

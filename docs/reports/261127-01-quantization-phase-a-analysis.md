@@ -23,6 +23,14 @@
 3. A3는 동시 실행이 Whisper 구간을 늘리고 RSS를 높이는 양상을 보였다. 그러나 로컬 에뮬레이션·호스트 부하와 A1 하네스 차이가 있어 절대 성능 판단에는 쓰지 않는다.
 4. A5에서 t4가 가장 짧았고, t1 r02 gate 위반은 제외 후 r07로 유효 반복을 세 번 확보했다. 현 기준선은 이미 4 thread다.
 
+## A2 구현 경로 대조 및 작업 순서 권고
+
+`fusion/visual.py`에서 `score_windows`는 pilot-5min의 57개 subclip 각각에 `_read_frames`를 호출한다. 각 호출은 16개 frame index마다 `cap.set(CAP_PROP_POS_FRAMES, idx)`와 `cap.read()`를 반복하므로 912회의 seek/read 요청이 생긴다. A2에서 측정한 seek/read/RGB 변환은 중앙값 108.57초(183.8초 video_score 단계의 59.1%), 전처리는 추가 2.26초, 추론은 약 68–70초다. `shot_split`도 같은 입력을 별도 `VideoCapture`로 읽지만, 두 단계 사이 프레임 재사용의 절감량은 아직 측정되지 않았다.
+
+이 구성에서 양자화가 모델 추론만 바꾸고 디코드·전처리는 그대로 둔다고 보면, 추론 시간을 0으로 만들어도 현재 video_score 단계의 최대 약 38%만 줄일 수 있다. 25% 단계 개선을 내려면 추론 부분을 대략 3분의 2 이상 줄여야 한다(모델 로드 비용이나 ONNX 초기화 차이는 이 단순 상한 계산에서 제외). 이는 예측치이지 양자화 측정 결과가 아니다.
+
+따라서 근거 기반 권고는 **R(2+1)D runtime 비교 전에 디코더 전략을 분리 측정**하는 것이다. 기존 frame 추출과 동일한 인덱스·텐서를 유지하면서 현재 per-frame seek 경로와 순차 디코드/선택 frame 재사용 경로를 비교하면, 병목 개선 여지와 양자화 runtime 측정의 ROI를 함께 판단할 수 있다. 단, 이 권고를 우선순위 결정으로 확정하지 않았다. 사용자 선택 및 accuracy gate가 남아 있다.
+
 A5 t1 대체 run r04–r06은 JSON을 만들지 못했다. r04/r06은 sandbox Docker socket 권한 거부, r05는 wrapper의 필수 `--module` 전달 누락으로 실패했다. 이를 막기 위해 `run_pipeline.py`가 `--wrap wrap_module`에 `--module`을 자동 전달하도록 수정했다. 새 사이클의 r07은 load gate와 schema를 통과했다. 실패 로그는 `_raw/A5-fp32-t1-pilot-5min-r04..r06/`에 보존한다.
 
 Phase A의 근거는 우선순위에 **재검토가 필요함**을 보여준다. 특히 video_score의 중복 디코딩 비용을 다루지 않고 R(2+1)D 단독 속도만 측정하면 전체 지연 개선의 상한을 오해할 수 있다. 저장소 실행 지시서는 A6에서 우선순위가 달라지면 `needs-user`로 멈추도록 정하므로, 다음 중 하나를 사용자 결정으로 선택하기 전에는 runtime 비교를 시작하지 않는다.

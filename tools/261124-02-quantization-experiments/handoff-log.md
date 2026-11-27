@@ -108,3 +108,10 @@
 - 산출물: `docs/reports/261127-02-r2plus1d-flip-analysis.md`에 표와 분포 기록. B1.2–4 및 B3.2–4 상태를 사용자 gate 대기로 조정.
 - 대시보드: 64개 결과로 재생성해 B1.2–4/B3.2–4 `needs-user` 상태 반영.
 - 다음: G1 우선순위와 G2 기준·독립 label split 결정을 기다린 뒤 통과 후보만 runtime으로 진행.
+
+## 2026-11-27 A2 코드 경로 재검토 · 성능·메모리 분석가 · needs-user
+- 근거: `A2-summary.md`, A1 video_score JSON, `fusion/visual.py` 읽기 전용 대조.
+- 확인: 57개 subclip × 16개 frame index로 912회 seek/read 요청. A2 중앙 seek/read 108.57초/183.8초 단계(59.1%), 전처리 2.26초, 추론 약 68–70초. scene_split은 입력을 별도 VideoCapture로 디코드하며 재사용 절감량은 미측정.
+- 정량 시사점: 모델 추론만 제거해도 현재 video_score 단계의 최대 약 38% 절감이며, 25% 이득을 만들려면 추론 부분을 대략 2/3 이상 줄여야 한다(모델 로드/초기화 제외 단순 계산).
+- 권고: quant runtime 전에 동일 프레임 tensor를 유지한 decoder 전략 비교(per-frame seek 대 순차 디코드/선택 frame 재사용)를 분리 측정. 우선순위 선택은 사용자 결정 전이며 실행은 하지 않았다.
+- 현황: A6 remains `needs-user`; 디코더/양자화 runtime 우선 선택과 G2 정확도 gate 미결.

@@ -1,0 +1,45 @@
+{
+  "batch_id": "261127-local-quantization-pilots",
+  "status": "done",
+  "host": "Darwin arm64",
+  "created_at": "2026-11-27T09:13:21+00:00",
+  "updated_at": "2026-11-27T09:40:07+00:00",
+  "pid": 73802,
+  "jobs": {
+    "A7": {
+      "title": "video_score seek vs sequential decoder",
+      "status": "done",
+      "detail": "parity exact; seek=54.44s sequential=27.10s",
+      "runs": [
+        "A7-fp32-video-score-seek-pilot-5min-r01.json",
+        "A7-fp32-video-score-sequential-pilot-5min-r01.json"
+      ]
+    },
+    "B1.2": {
+      "title": "R2+1D local ARM64 runtime pilot",
+      "status": "done",
+      "detail": "Torch FP32, ONNX FP32, static QDQ each measured once",
+      "runs": [
+        "B1.2-local-torch-fp32-pilot-5min-r01.json",
+        "B1.2-local-ort-fp32-pilot-5min-r01.json",
+        "B1.2-local-ort-int8-static-pc-pilot-5min-r01.json"
+      ]
+    },
+    "B2.0": {
+      "title": "CLIP fight-30s FP32 baseline repeat",
+      "status": "done",
+      "detail": "cuts across three fresh processes: [14, 14, 14]",
+      "runs": [
+        "B2.0-fp32-repro-fight-30s-r01.json",
+        "B2.0-fp32-repro-fight-30s-r02.json",
+        "B2.0-fp32-repro-fight-30s-r03.json"
+      ]
+    }
+  },
+  "limitations": [
+    "Local ARM64 results are exploratory and do not satisfy Linux x86 runtime gate.",
+    "Official RWF-2000 val 400 has already been used once; this batch does not tune thresholds.",
+    "YAMNet 59-clip labels are AI temporary labels; no new pass/fail claim will be made from them.",
+    "Initial batch collectors recorded host_load_1m after each process; low-load start was checked, but its exact value was not saved. Treat B1.2 timings as noisy exploratory pilots."
+  ]
+}

@@ -124,3 +124,12 @@
 - 판정: 현재 제안 기준의 RWF score-preservation gate는 static 통과, dynamic flip 초과. threshold 0.5에서 static/FP32 violent recall은 74%; 과거 recall 90%는 사용자 미확정 제안 목표다. 이번 official val은 재튜닝에 재사용하지 않는다.
 - 검증/실패: 실행 전 학습 split 샘플로 OpenCV/ORT 전처리 smoke 성공. 첫 공식 실행은 sys.path 설정 오류로 영상 읽기 전 종료, 수정 후 전체 실행 성공. PyAV 미설치 오류는 OpenCV 기반 기존 Fusion 경로로 우회했고 패키지 설치는 하지 않았다.
 - 후속 gate: G2의 정확도 기준 확정과 G1의 디코더 우선 vs 양자화 runtime 우선 선택이 필요하다. CLIP/YAMNet task label, Linux x86 runtime 호스트도 별도 미완료. 대시보드에는 RWF 3행을 더해 재생성한다.
+
+## 2026-11-27 로컬 후속 실험 배치 · Experiment Runner → Recorder · done
+- 지시: 겹치지 않는 제안 실험을 로컬에서 수행하고 진행 상태·dashboard를 계속 연결. CPU 경쟁 방지를 위해 백그라운드 큐에서 직렬 실행; 시작 load `<6` gate를 대기하며 적용.
+- A7: video_score의 frame별 seek vs 순차 decode 1쌍. 57 subclip 점수 완전 일치, seek 54.44s·순차 27.10s. ARM64 단일 파일럿이며 Linux x86 결론 아님.
+- B1.2: local ARM64에서 Torch FP32 53.09s/RSS 1074.7MiB, ONNX FP32 60.68s/939.5MiB, static QDQ 45.45s/746.1MiB 각 1회. Static의 RSS 감소 신호는 있으나 1회이며 run 중 load 변동이 있어 25% 도입 gate 판정으로 사용하지 않음.
+- B2.0: fight-30s CLIP FP32 3개 fresh process 모두 14 cuts(15 shots), 컷 시각 일치. 기존 12 cuts(13 shots)와의 차이는 랜덤 반복 변동이 아니라 현재 환경에서 재현됨. 플랫폼/decoder/runtime 원인 분리 필요.
+- 기록 연결: `docs/reports/261127-05-local-quantization-batch-progress.json` → `status.md` → `dashboard.html`; 결과와 제한은 `docs/reports/261127-05-local-quantization-batch.md`.
+- 계측 보완점: collector의 `host_load_1m`은 현재 실행 후 표본을 저장했고 시작 load 값은 보존하지 못했다. 성능 판정용 3회 측정 전에 시작 load capture를 수정한다. 현 결과는 exploratory only.
+- 제외: YAMNet 59-clip 자료는 AI 임시 라벨이라 새 독립 accuracy 판정에 쓰지 않음. RWF official 400은 이미 1회 소비되어 threshold tuning에 재사용하지 않음. Linux x86 및 Fusion 통합은 미실시.

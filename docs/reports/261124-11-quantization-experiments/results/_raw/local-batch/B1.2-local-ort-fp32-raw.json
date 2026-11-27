@@ -1,0 +1,22 @@
+{
+ "stage": "video_score",
+ "stage_s": 60.684,
+ "elapsed_s": 63.78,
+ "rss_peak_mib": 939.5,
+ "model_file_mib": 119.37,
+ "model_sha256": "46353ab48d21bcd89a646ec3c56aad99e7563ff6bec5aa89cf3c9d3819fdfdf8",
+ "detail": {
+  "import_s": 3.096,
+  "subclips": 57,
+  "shot_score": 0.9137,
+  "subclip_scores_sum": 13.9923,
+  "model_load_s": 0.179,
+  "process_s": 60.505,
+  "decode_seek_read_rgb_s": 38.455,
+  "decode_seek_read_rgb_n": 57,
+  "preprocess_s": 1.017,
+  "preprocess_n": 57,
+  "inference_s": 20.99,
+  "inference_n": 57
+ }
+}

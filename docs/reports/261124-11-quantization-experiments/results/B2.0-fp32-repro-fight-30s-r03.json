@@ -1,0 +1,75 @@
+{
+  "exp_id": "B2.0",
+  "module": "scene_split",
+  "variant": "fp32-repro",
+  "run": 3,
+  "input": "fight-30s",
+  "cpu_limit": 2,
+  "env": "local-arm64",
+  "env_fingerprint": {
+    "git_head": "699b39a190a80b1bd9cec8ba5dc6bc16f6b800a9",
+    "branch": "experiment/#45-fusion-quantization",
+    "lib_versions": {
+      "torch": "2.7.1",
+      "opencv": "4.10.0",
+      "transformers": "4.57.1"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "2",
+      "MKL_NUM_THREADS": "2",
+      "OPENBLAS_NUM_THREADS": "2"
+    },
+    "host_load_1m": 5.73,
+    "timestamp": "2026-11-27T18:37:14+0900",
+    "measure_lock_held": true,
+    "host_load_sample": "after_run"
+  },
+  "metrics": {
+    "elapsed_s": 4.8681,
+    "stage_s": {
+      "scene_split": 4.8681
+    },
+    "rss_peak_mib": 772.33,
+    "stage_detail_s": {
+      "model_load_s": 0.4467,
+      "process_s": 4.4214,
+      "frame_count": 900,
+      "video_fps": 30.0,
+      "cuts": 14,
+      "shots": 15,
+      "reference_cuts": 12,
+      "cut_count_delta_vs_reference": 2,
+      "cut_times_s": [
+        3.5333,
+        5.6333,
+        6.7667,
+        8.4333,
+        10.7333,
+        13.7333,
+        14.2667,
+        18.2667,
+        19.0333,
+        19.7667,
+        20.5333,
+        22.0667,
+        22.9,
+        28.2333
+      ],
+      "reference_cut_times_s": [
+        3.533,
+        5.667,
+        6.767,
+        8.433,
+        10.733,
+        13.733,
+        14.267,
+        19.033,
+        19.767,
+        22.067,
+        22.9,
+        28.233
+      ]
+    }
+  },
+  "notes": "FP32 기준 재현 전용, run 3; 양자화 비교·임계값 변경 없음. input_sha256=21485a54515f21e03d38904a07b0c674f1a181568a28d29b9f01577a09f9c8c3; model=openai/clip-vit-base-patch32; local-arm64 결과로 기준 보고서(13숏)와 절대 비교하지 않고 반복 안정성 확인에 사용."
+}

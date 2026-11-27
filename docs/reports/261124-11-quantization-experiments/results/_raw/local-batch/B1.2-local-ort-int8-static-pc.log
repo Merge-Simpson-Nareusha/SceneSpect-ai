@@ -1,0 +1,2 @@
+2026-11-27 18:34:58.531 python[80020:9044542] 2026-11-27 18:34:58.530847 [W:onnxruntime:Default, telemetry_1ds.cc:613 operator()] Failed to persist telemetry device ID; using an in-memory identifier
+r2plus1d ort-int8-static-pc stage 45.45 s rss 746

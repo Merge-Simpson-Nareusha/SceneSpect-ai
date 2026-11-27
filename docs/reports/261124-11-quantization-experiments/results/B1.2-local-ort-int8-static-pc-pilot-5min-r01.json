@@ -1,0 +1,58 @@
+{
+  "exp_id": "B1.2",
+  "module": "video_score",
+  "variant": "local-ort-int8-static-pc",
+  "run": 1,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-arm64",
+  "env_fingerprint": {
+    "git_head": "699b39a190a80b1bd9cec8ba5dc6bc16f6b800a9",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": null,
+    "lib_versions": {
+      "environment": "W3",
+      "python": "3.12.0",
+      "torch": "2.14.0",
+      "onnxruntime": "1.32.0",
+      "opencv": "4.14.0"
+    },
+    "thread_env": {
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4",
+      "TORCH_NUM_THREADS": "4",
+      "ORT_INTRA_OP": "4",
+      "ORT_INTER_OP": "1"
+    },
+    "host_load_1m": 7.7,
+    "docker_ps": [],
+    "timestamp": "2026-11-27T09:35:44+00:00",
+    "measure_lock_held": true,
+    "host_load_sample": "after_run"
+  },
+  "metrics": {
+    "elapsed_s": 48.523,
+    "stage_s": {
+      "video_score": 45.448
+    },
+    "rss_peak_mib": 746.1,
+    "model_file_mib": 30.11,
+    "model_sha256": "07b4bc8ebff1932c8cff31069f214dc3d4f1da75b77539b0b93c42fc06438328",
+    "stage_detail_s": {
+      "import_s": 3.075,
+      "subclips": 57,
+      "shot_score": 0.9114,
+      "subclip_scores_sum": 14.2814,
+      "model_load_s": 0.103,
+      "process_s": 45.345,
+      "decode_seek_read_rgb_s": 38.095,
+      "decode_seek_read_rgb_n": 57,
+      "preprocess_s": 0.671,
+      "preprocess_n": 57,
+      "inference_s": 6.535,
+      "inference_n": 57
+    }
+  },
+  "notes": "One-run local ARM64 runtime pilot; CPU threads=4, no cgroup limit. Exploratory only; not a Linux x86 gate or final adoption result."
+}

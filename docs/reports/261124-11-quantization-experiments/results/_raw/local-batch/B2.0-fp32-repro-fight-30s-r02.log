@@ -1,0 +1,25 @@
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+영상 길이: 30.00초
+FPS: 30.00
+1차 분석 간격: 0.2초
+추출 프레임: 150개
+1차 검출 후보: 16개
+병합 후 후보: 14개
+2차 정밀 탐색 시작...
+
+정밀 탐색: 1/14 | 3.600s -> 3.533s
+정밀 탐색: 2/14 | 5.800s -> 5.633s
+정밀 탐색: 3/14 | 6.800s -> 6.767s
+정밀 탐색: 4/14 | 8.600s -> 8.433s
+정밀 탐색: 5/14 | 10.800s -> 10.733s
+정밀 탐색: 6/14 | 13.800s -> 13.733s
+정밀 탐색: 7/14 | 14.400s -> 14.267s
+정밀 탐색: 8/14 | 18.200s -> 18.267s
+정밀 탐색: 9/14 | 19.200s -> 19.033s
+정밀 탐색: 10/14 | 19.800s -> 19.767s
+정밀 탐색: 11/14 | 20.600s -> 20.533s
+정밀 탐색: 12/14 | 22.200s -> 22.067s
+정밀 탐색: 13/14 | 23.000s -> 22.900s
+정밀 탐색: 14/14 | 28.400s -> 28.233s
+병합 후 후보: 14개
+{"model_load_s": 0.8109, "process_s": 4.4596, "frame_count": 900, "video_fps": 30.0, "cuts": 14, "shots": 15, "reference_cuts": 12, "cut_count_delta_vs_reference": 2, "cut_times_s": [3.5333, 5.6333, 6.7667, 8.4333, 10.7333, 13.7333, 14.2667, 18.2667, 19.0333, 19.7667, 20.5333, 22.0667, 22.9, 28.2333], "reference_cut_times_s": [3.533, 5.667, 6.767, 8.433, 10.733, 13.733, 14.267, 19.033, 19.767, 22.067, 22.9, 28.233]}

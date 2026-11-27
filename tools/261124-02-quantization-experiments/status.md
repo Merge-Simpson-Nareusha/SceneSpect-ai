@@ -24,8 +24,16 @@
 | C1 | 통과본 누적 조합 | 계측자→분석가 | B3 판정 | todo | 결과 JSON | – |
 | C2 | 60분 e2e 대조 (60분 결과 폴더 생성 확인됨) | 분석가 | C1, 옆 세션 결과 존재 | todo | 대조 표 | 결과 폴더 생성 대기(읽기만) |
 | C3 | Linux 서버 반복 | 계측자 | C1, 서버 확보 | blocked | 결과 JSON | 서버 접근·사양 확인 |
-| Z1 | 대시보드 최종 생성 | 대시보드 빌더 | 가능한 모든 결과 | doing (현재 64개 결과 snapshot 생성; 후보 판정 후 최종 갱신 필요) | `docs/reports/261124-11-quantization-experiments/dashboard.html` | 정확도·우선순위 결정 전 최종판 아님 |
+| Z1 | 대시보드 최종 생성 | 대시보드 빌더 | 가능한 모든 결과 | doing (RWF·로컬 후속 파일럿 반영 후 75개 결과; 결과 갱신 때 재생성) | `docs/reports/261124-11-quantization-experiments/dashboard.html` | 정확도·우선순위 결정 전 최종판 아님 |
 | Z2 | 최종 보고서·결정 로그·이슈 갱신 | 기록관 | Z1 | todo | 보고서 | 검증된 작업 파일은 자동 commit, 이슈 편집·push는 사용자 요청 시 |
 
 
 갱신 규칙: 조정자(메인 세션)만 수정. 워커 완료 알림 후 반영. 번호·경로·소유권은 `261124-06-parallel-orchestration.md`. B1.1·B2.1은 원 순서(A6 이후)의 예외로 Wave 1 병행(오프라인, 측정 없음).
+
+<!-- LOCAL_BATCH_PROGRESS_START -->
+| ID | 작업 | 페르소나 | 선행 | 상태 | 산출물 | 게이트 |
+|---|---|---|---|---|---|---|
+| A7 | video_score seek vs sequential decoder | Experiment Runner | A2 | done · parity exact; seek=54.44s sequential=27.10s | `261127-05-local-quantization-batch-progress.json` | 로컬 ARM64 1쌍; production 코드 변경 없음 |
+| B1.2 | R2+1D local ARM64 runtime pilot | Experiment Runner | A7, B1.1 | done · Torch FP32, ONNX FP32, static QDQ each measured once | `261127-05-local-quantization-batch-progress.json` | 한 변형 1회; Linux x86 결론 아님 |
+| B2.0 | CLIP fight-30s FP32 baseline repeat | Experiment Runner | B2.1 FP32 기준 불일치 | done · cuts across three fresh processes: [14, 14, 14] | `261127-05-local-quantization-batch-progress.json` | 같은 fight-30s 입력; 기준 재현 전용 |
+<!-- LOCAL_BATCH_PROGRESS_END -->

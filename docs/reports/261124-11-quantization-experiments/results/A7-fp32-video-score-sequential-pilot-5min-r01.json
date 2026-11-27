@@ -1,0 +1,51 @@
+{
+  "exp_id": "A7",
+  "module": "video_score",
+  "variant": "single-pass-selected",
+  "run": 1,
+  "input": "pilot-5min",
+  "cpu_limit": 4,
+  "env": "local-arm64",
+  "env_fingerprint": {
+    "git_head": "699b39a190a80b1bd9cec8ba5dc6bc16f6b800a9",
+    "branch": "experiment/#45-fusion-quantization",
+    "image_id": null,
+    "lib_versions": {
+      "torch": "2.14.0",
+      "opencv": "4.14.0",
+      "numpy": "2.5.5"
+    },
+    "thread_env": {
+      "torch_num_threads": 4
+    },
+    "host_load_1m": 12.21,
+    "timestamp": "2026-11-27T18:20:49+0900",
+    "measure_lock_held": true,
+    "host_load_sample": "after_run"
+  },
+  "metrics": {
+    "elapsed_s": 27.1046,
+    "stage_s": {
+      "video_score": 27.1046
+    },
+    "rss_peak_mib": 1173.28,
+    "model_file_mib": 358.6402826309204,
+    "model_sha256": "6893832eb570a4cfd8fe1fdcc75fbe5f225baaeb9ee64d5bb1822f31a514fcdf",
+    "stage_detail_s": {
+      "decode_sequential_s": 4.8338,
+      "preprocess_selected_frames_s": 11.5628,
+      "inference_s": 10.6456,
+      "elapsed_s": 27.1046,
+      "selected_frame_reads": 912,
+      "all_frames_decoded": 9000,
+      "subclip_count": 57,
+      "score_sha256": "d2ca44c359cf1a5d5bcc564563b78b19958390849b2b9c87d757f9db876e2219",
+      "scores_match_exactly": true,
+      "max_abs_score_delta": 0.0,
+      "fps": 30.0,
+      "frame_count": 9001,
+      "input_sha256": "f29b330158af9bfac41324d087c0a91eaba73264bebece4041cbcc0298d57d89"
+    }
+  },
+  "notes": "A7 decoder isolation, local ARM64 one-pair pilot; same frame indices, preprocessing and FP32 checkpoint. Seek and sequential results must match exactly. Not a Linux x86 performance conclusion."
+}

@@ -14,6 +14,16 @@
 
 (아직 기록 없음)
 
+## 2026-11-27 Goal 분할 및 Phase A 결과 감사 · Conductor / Profiler / Perf Analyst
+- 범위: 미완료 양자화 작업을 선행 순서로 정리하고 현재 상태의 Phase A 결과를 검증·기록.
+- 페르소나 적용: 조정자는 순서·gate 관리, 계측자는 기존 결과물 감사, 성능·메모리 분석가는 A6 요약. 한 사이클에 한 역할 원칙 유지.
+- 검증: A0b 3개, A3 3개, A4 3개, A5 스레드별 3회(총 12개) 결과 JSON 모두 `harness/validate_result.py` PASS. 기존 JSON과 raw 산출물은 변경하지 않음.
+- 핵심: A0b 전체 중앙 421.53초(범위 411.20–431.17); A3 경과 중앙 245.07초/RSS 3512.8 MiB; A4 명시적 GC+trim 후 RSS 1093–1179 MiB; A5 audio_events 중앙값 t1/t2/t3/t4=14.54/11.52/11.28/10.94초. 상세·환경 한계는 `docs/reports/261127-01-quantization-phase-a-analysis.md`.
+- 계획: `docs/plans/261127-01-quantization-goal-breakdown.md`에 G0–G5와 의존성 기록.
+- 상태: A3–A5 `done`, A6 `needs-user`. A2 video_score 디코딩·읽기 비율 약 59%로 우선순위가 기존 양자화 진행 순서와 달라질 수 있음. 사용자가 양자화 runtime 우선 진행 또는 디코딩 병목 조사 우선을 선택하기 전 Bx.2·Fusion 통합 보류.
+- 추가 gate: 정확도 기준 확정·독립 label 평가 split·CLIP FP32 기준 안정성은 후속 accuracy 계획의 미완료 선행조건. Linux x86 환경 확보 전 local-amd64 속도 결론 불가.
+- 시도 실패: validator 도움말 인자 오용은 파일 경로 `FileNotFoundError`, 집계 스크립트의 glob 패턴 오기는 결과 3개만 찾아 assertion 실패로 끝남. 인자·패턴을 바로잡아 재실행했고 A0b 및 A3–A5 결과 21개 전부 PASS. 실험 실행 실패는 아님.
+
 ## 2026-11-24 21:40 P3 · W2(대시보드 빌더) · done
 - 한 일: build_dashboard.py 작성, 결과 없이 dashboard.html 생성, --fixtures로 6개 섹션 렌더(문자열 검사)
 - 산출물: tools/261124-02-quantization-experiments/dashboard/{build_dashboard.py,done.md,fixtures/}, docs/reports/261124-11-quantization-experiments/dashboard.html

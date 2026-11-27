@@ -8,13 +8,13 @@
 | P2 | 결과 JSON 스키마 검증기 (W1) | 계측자 | – | done | `validate_result.py` | – |
 | P3 | 대시보드 뼈대: 기준선 JSON을 스키마로 변환해 렌더 (W2) | 대시보드 빌더 | P2 | done | `dashboard/build_dashboard.py`, `261124-11-…/dashboard.html` (결과 없이·`--fixtures` 렌더 확인, 시각 확인은 미실시) | Z1에서 허용 기준을 config.json `acceptance_proposed`에서 읽도록 수정 필요(현재 0.95/0.05/0.02 하드코딩) |
 | P4 | 계측 하네스(단독·동시·파이프라인 호출, cgroup 수집), `fusion/` 미수정 (W1) | 계측자 | P1,P2 | done | `harness/` | – |
-| A0 | FP32 5분 영상 3회 재현 | 계측자 | P4 | done (r01~03은 허브 대기 포함이라 속도 기준에서 제외, 새 기준 A0b 1회 421.5s=기준선+20%) | A0*.json, A0b, A0-summary.md | 사용자 "계속 진행" 지시를 승인으로 해석(조정자 판단, 볼륨 ro). load(1분) ≥6이면 대기·보류 |
+| A0 | FP32 5분 영상 3회 재현 | 계측자 | P4 | done (A0 r01~03은 허브 대기 포함이라 속도 기준에서 제외; A0b 3회 중앙값 421.5s=기준선+20.0%, 범위 411.2–431.2s) | A0*.json, A0b r01–03, A0-summary.md | 사용자 "계속 진행" 지시를 승인으로 해석(조정자 판단, 볼륨 ro). load(1분) ≥6이면 대기·보류 |
 | A1 | 모듈 단독 FP32 4종 | 계측자 | A0 | done (단독 중앙값 scene 172.5/video 183.8/speech 47.3/audio 10.9s; RSS 피크 Whisper 3546·YAMNet 1847·R2+1D 1363·CLIP 1258MiB) | A1-*.json, A1-summary.md | – |
 | A2 | 디코딩·입출력·전달 오버헤드 | 계측자 | A1 | done (video_score 디코딩 59%로 5% 기준 초과, scene 16%, wav·전달 ≤0.5%; scene_split 2배 원인=오프라인 env 미설정 허브 재시도 ~70s, 잔차 +33~49% 미확인) | A2-*.json, A2-summary.md, SCENE-SPLIT-ISOLATION.md | – |
-| A3 | Whisper∥R(2+1)D 동시 vs 단독 | 계측자 | A1 | todo | 결과 JSON | – |
-| A4 | 모델 해제·메모리 누적 | 계측자 | A1 | todo | 결과 JSON | 모델 해제 계측이 `fusion/` 수정이 필요하면 `needs-user` |
-| A5 | YAMNet 스레드 대조군 | 계측자 | A1 | todo | 결과 JSON | – |
-| A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 | todo | 분석 보고 | 우선순위가 계획과 달라지면 `needs-user` |
+| A3 | Whisper∥R(2+1)D 동시 vs 단독 | 계측자 | A1 | done (3/3 JSON 검증 PASS; 중앙 245.1초, RSS 3512.8 MiB) | `results/A3-fp32-concurrent-pilot-5min-r01..r03.json` | local-amd64, 속도 결론 아님 |
+| A4 | 모델 해제·메모리 누적 | 계측자 | A1 | done (3/3 JSON 검증 PASS; GC+trim 직후 RSS 1093–1179 MiB) | `results/A4-fp32-membound-pilot-5min-r01..r03.json` | 두 모델 참조별 수명 분리 측정은 아님 |
+| A5 | YAMNet 스레드 대조군 | 계측자 | A1 | done (t1–t4 각 3회, 12/12 JSON 검증 PASS; 중앙 14.54/11.52/11.28/10.94초) | `results/A5-fp32-t{1..4}-pilot-5min-r01..r03.json` | 현 파이프라인 기준은 이미 t4 |
+| A6 | Phase A 분석·우선순위 확정 | 성능·메모리 분석가 | A0–A5 | needs-user (Phase A 보고 완료; 우선순위 선택 필요) | `docs/reports/261127-01-quantization-phase-a-analysis.md` | A2 decode 약 59% 병목으로 기존 순서 재검토 필요; 선택 전 Bx.2 보류 |
 | B1.1 | R(2+1)D int8 변환(ONNX 동적·정적 QDQ) + 오프라인 정확도 (W3) | 변환자→정확도 감사자 | – | done (정적 QDQ 제안 기준 통과·경계 근접 / 동적 탈락) | `quant-r2plus1d/`, `accuracy/r2plus1d/B1.1-*.json` 3개(검증 PASS), `runs/quantization/r2plus1d/*.onnx` | 허용 기준 확정 필요(뒤집힘 0.79%/1%) |
 | B1.2–4 | R(2+1)D 단독·파이프라인·동시 메모리 | 계측자→분석가 | B1.1 통과, A0, ONNX 추론 래퍼(W1) | todo | 결과 JSON | – |
 | B2.1 | CLIP 동적 int8 변환 3후보 + 오프라인 정확도 (W4) | 변환자→정확도 감사자 | – | done (판정: 제안 기준 불통과, 미결) | `quant-clip/`, `accuracy/clip/*.json` 9개(검증 PASS), `runs/quantization/clip/` | 기준 미확정. fight-30s FP32가 로컬 15숏 vs 기준 13숏(F1 0.92)이라 비교 기준 자체가 흔들림 |

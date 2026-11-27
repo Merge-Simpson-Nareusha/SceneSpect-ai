@@ -93,3 +93,10 @@
 ## 2026-11-25 W1c 완료 (조정자 확인)
 - #47 원인: `--network none`에서 HF 허브 조회 재시도 ~70s. `HF_HUB_OFFLINE=1`/`TRANSFORMERS_OFFLINE=1`을 run_pipeline 기본 env에 추가. A0 r01~03은 속도 기준에서 제외, A0b(421.5s, 기준선 +20%)를 새 기준으로 사용. 잔차 scene_split +33~49% 미확인.
 - 다음: W1d(A3~A5, 호스트 네이티브 ONNX 단독 비교 B1.2/B2.2/B3.2, A0b 반복). 컨테이너 내 ONNX 파이프라인(Bx.3)은 이미지에 onnxruntime 없음 → 사용자 승인 전까지 보류.
+
+## 2026-11-27 잔여 작업 재감사 · Conductor · needs-user
+- 범위: 현재 작업 트리에서 선행 가능한 미완료 항목과 상태표의 구현 일치 여부 확인.
+- 확인: `dashboard/build_dashboard.py`는 `config.json`의 `acceptance_proposed`를 읽어 판정하고 미확정 배지를 출력한다. P3 완료 기록과 `dashboard/done-update.md`에도 구현이 남아 있다.
+- 상태 정정: `status.md`의 P3 게이트가 과거 하드코딩 결함을 현재 미완료처럼 표시하고 있어 수정했다. 기준의 확정 자체는 여전히 사용자 결정 사항이며, config의 `confirmed=false`와 일치한다.
+- 다음 선행 게이트: G1 우선순위(디코딩 병목 조사 우선 또는 계획된 양자화 runtime 우선), G2 정확도 기준·독립 label split·CLIP FP32 재현 기준. 이 결정 전에는 Bx.2 runtime 및 Fusion 통합을 시작하지 않는다.
+- 미실시: 추가 양자화 runtime은 위 판정 대상과 Linux x86 호스트 조건이 해결되지 않아 실행하지 않음. 현재 가능한 A0b/A3–A5 증거 감사와 dashboard 갱신은 완료되어 추가 독립 실험은 확인되지 않음.

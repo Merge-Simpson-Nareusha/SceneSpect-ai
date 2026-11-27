@@ -6,7 +6,7 @@
 |---|---|---|---|---|---|---|
 | P1 | 환경 지문 수집 스크립트, 스레드 env·이미지 ID 확인 후 `config.json` 보완 (W1) | 계측자 | – | done | `env_fingerprint.py`, config 갱신 | – |
 | P2 | 결과 JSON 스키마 검증기 (W1) | 계측자 | – | done | `validate_result.py` | – |
-| P3 | 대시보드 뼈대: 기준선 JSON을 스키마로 변환해 렌더 (W2) | 대시보드 빌더 | P2 | done | `dashboard/build_dashboard.py`, `261124-11-…/dashboard.html` (결과 없이·`--fixtures` 렌더 확인, 시각 확인은 미실시) | Z1에서 허용 기준을 config.json `acceptance_proposed`에서 읽도록 수정 필요(현재 0.95/0.05/0.02 하드코딩) |
+| P3 | 대시보드 뼈대: 기준선 JSON을 스키마로 변환해 렌더 (W2) | 대시보드 빌더 | P2 | done | `dashboard/build_dashboard.py`, `261124-11-…/dashboard.html` (결과 없이·`--fixtures` 렌더 확인, 시각 확인은 미실시) | 기준은 `config.json` `acceptance_proposed`에서 읽음. 값 자체의 사용자 확정은 G2에서 대기 |
 | P4 | 계측 하네스(단독·동시·파이프라인 호출, cgroup 수집), `fusion/` 미수정 (W1) | 계측자 | P1,P2 | done | `harness/` | – |
 | A0 | FP32 5분 영상 3회 재현 | 계측자 | P4 | done (A0 r01~03은 허브 대기 포함이라 속도 기준에서 제외; A0b 3회 중앙값 421.5s=기준선+20.0%, 범위 411.2–431.2s) | A0*.json, A0b r01–03, A0-summary.md | 사용자 "계속 진행" 지시를 승인으로 해석(조정자 판단, 볼륨 ro). load(1분) ≥6이면 대기·보류 |
 | A1 | 모듈 단독 FP32 4종 | 계측자 | A0 | done (단독 중앙값 scene 172.5/video 183.8/speech 47.3/audio 10.9s; RSS 피크 Whisper 3546·YAMNet 1847·R2+1D 1363·CLIP 1258MiB) | A1-*.json, A1-summary.md | – |

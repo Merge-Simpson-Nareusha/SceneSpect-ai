@@ -319,13 +319,28 @@ def s_env(res):
                f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>실험</th><th>모듈/변종</th><th>입력</th><th>run</th><th>cache</th><th>env</th><th>시작 load</th><th>CPU 한도</th></tr></thead><tbody>{t}</tbody></table></div>')
 
 
-def s_reading_guide():
-    body = '''<div class="guide-grid">
-<div><b>1 · 정확도</b><p>양자화 점수가 FP32와 얼마나 달라졌는지 봅니다. 현재 기준은 제안값이며 사용자 확정 전입니다.</p></div>
-<div><b>2 · 실행 성능</b><p>R(2+1)D는 ARM64에서 각 1회 탐색 측정이 있습니다. 반복 수와 Linux x86 조건을 갖춘 도입 성능 비교는 아직 없습니다.</p></div>
-<div><b>3 · 도입 판단</b><p>정확도 gate를 통과한 후보만 실서버 속도·메모리와 Fusion 통합을 확인합니다. 파일 크기 감소는 RSS 감소나 속도 향상을 뜻하지 않습니다.</p></div>
-</div><div class="notice"><b>이 대시보드가 답하는 질문:</b> FP32와 비교해 점수 품질을 지키면서 실제 Fusion 처리 시간 또는 메모리를 줄였는가?<br>
-현재 답: R(2+1)D ARM64 1회 탐색 비교는 있으나, 반복·Linux x86·전체 Fusion 조건이 없어 도입 성능 승자는 아직 판정할 수 없습니다.</div>'''
+def s_reading_guide(res):
+    b1 = lambda v: next((r for r in res if r.get("exp_id") == "B1.2" and r.get("variant") == v), None)
+    ort32, ort8, torch = b1("local-ort-fp32"), b1("local-ort-int8-static-pc"), b1("local-torch-fp32")
+    runtime = "단독 runtime 자료 없음"
+    if ort32 and ort8 and torch:
+        a, q, t = (x["metrics"] for x in (ort32, ort8, torch))
+        stage_s, rss = a["stage_s"]["video_score"], a["rss_peak_mib"]
+        qsec, qrss = q["stage_s"]["video_score"], q["rss_peak_mib"]
+        runtime = (f'관측 최고 단독 runtime은 static QDQ: {qsec:.2f}s / {qrss:.0f} MiB. '
+                   f'ORT FP32 {stage_s:.2f}s / {rss:.0f} MiB 대비 {100*(1-qsec/stage_s):.1f}% 짧고 {100*(1-qrss/rss):.1f}% 낮습니다. '
+                   f'Torch FP32 대비는 {100*(1-qsec/t["stage_s"]["video_score"]):.1f}% / {100*(1-qrss/t["rss_peak_mib"]):.1f}% 개선입니다.')
+    image = ('<figure class="architecture-figure"><img src="261129-02-quantization-system-flow.svg" '
+             'alt="기존 Fusion의 CLIP·R(2+1)D·YAMNet·Whisper 흐름과 양자화 후보 경로, 폭력 판정 gate 및 실행 환경 비교">'
+             '<figcaption>현재 제품 흐름과 실험용 backend 후보. <a href="261129-02-quantization-system-flow.mmd">Mermaid 원문</a></figcaption></figure>')
+    body = f'''<div class="guide-grid">
+<div><b>1 · 점수 보존</b><p>Pearson은 FP32 점수와 선형 일치, MAE는 평균 절대 차, flip은 고정 판정 threshold를 넘나든 입력 비율입니다. 허용치는 제안값입니다.</p></div>
+<div><b>2 · 폭력 라벨</b><p>Accuracy는 전체 정답률, balanced accuracy는 두 클래스 recall의 평균, violent recall은 실제 폭력을 놓치지 않은 비율, F1은 precision·recall 균형, AUROC는 threshold 전반의 분리력을 봅니다.</p></div>
+<div><b>3 · 자원 성능</b><p>초는 입력 처리 시간, RSS/peak MiB는 실행 중 메모리, 파일 MiB는 저장 크기입니다. 파일 축소만으로 속도나 실행 메모리가 줄었다고 볼 수 없습니다.</p></div>
+</div>
+<div class="notice"><b>관측 최고 단독 runtime:</b> {esc(runtime)}<br>이 비교는 ARM64 단 1회이고 시작 load 7.70–8.73으로 유효 성능 승자나 제품 승인으로 볼 수 없습니다. 전체 Fusion 재측정의 바깥 wall 시간은 414.38s 중앙값(3회, Docker amd64 에뮬레이션)이고, 아래 반복표는 계측 범위가 다른 elapsed_s를 사용합니다. 둘은 직접 비교하지 않습니다. 과거 351.3s 기준선은 환경 지문이 없어 직접 성능 비교가 불가하며, Linux x86 반복 runtime 승자는 아직 없습니다.</div>
+<div class="notice"><b>정확도별 최선도 다릅니다.</b> RWF-2000 400개에서는 static QDQ가 FP32와 Accuracy 85.75%·Macro F1 0.8555를 유지하고 0/400 flip으로 점수 보존이 가장 좋았습니다. AIRTLab+VID 697개에서는 dynamic INT8이 Accuracy 75.61%·violent recall 72.06%로 가장 높았지만 FP32 flip 1.43%가 제안 1% 기준을 넘었습니다. 최선 후보와 지표 정의·브랜치 인수인계는 <a href="../../handoff/261129-02-quantization-branch-summary.md">브랜치 요약</a>을 참고하세요.</div>
+{image}'''
     return sec("읽는 방법 · 지금 말할 수 있는 결론", "품질 비교, 실행 성능, 제품 도입은 서로 다른 검증 단계", body)
 
 
@@ -500,11 +515,14 @@ def s_combined_flow():
     tiles = ''.join(f'<div class="flow-node"><b>{esc(n)}</b><small>{esc(d)}</small></div>' for n, d in nodes)
     visual = '<div class="flow-row">' + tiles + '</div>'
     source = f'<details open><summary>Mermaid 소스 (오프라인 흐름 그림)</summary><pre>{esc(mermaid)}</pre></details>'
+    image = ('<figure class="architecture-figure"><img src="261129-02-quantization-system-flow.svg" '
+             'alt="기존 Fusion 시스템과 양자화 실험 경로, 폭력 판정 및 환경 조건을 보여주는 흐름도">'
+             '<figcaption>현재 구조와 양자화 후보 구조 비교. <a href="261129-02-quantization-system-flow.mmd">Mermaid 원문</a></figcaption></figure>')
     body = ('<div class="notice" style="border-color:#3268d5"><b>현재:</b> Torch / Transformers / TensorFlow 경로 사용. '
             '<b>제안:</b> 정확도와 Linux x86 runtime gate를 통과한 backend만 하나씩 ORT로 바꾸고, '
             '전처리·병렬 제어·이벤트 gate·JSON 결과 계약은 유지합니다. 점선은 아직 연결되지 않은 후보 경로입니다.</div>'
-            + visual + source
-            + '<p class="desc">화면의 오프라인 흐름 그림은 아래 Mermaid source와 같은 순서입니다. 별도 CDN이나 네트워크 없이 dashboard를 열 수 있습니다.</p>')
+            + image + visual + source
+            + '<p class="desc">SVG는 저장소 내부 파일이라 외부 CDN 없이 dashboard에 표시됩니다.</p>')
     return sec("전체 양자화 조합 흐름 · Mermaid", "전체 결과는 모델 하나로 합치는 방식이 아니라 통과 후보별 backend를 기존 Fusion 흐름에 단계적으로 연결", body)
 
 
@@ -543,7 +561,7 @@ def build(res, fixture):
     nreal = sum(1 for r in res if not r.get("_baseline"))
     banner = ('<div class="notice" style="border-color:#cc5962">합성 fixture 데이터입니다. 실제 결과가 아닙니다.</div>' if fixture
               else f'<div class="notice">측정 결과 {nreal}개 + 기준선 {"1개" if any(r.get("_baseline") for r in res) else "없음"}. 결과가 추가되면 다시 생성하세요.</div>')
-    body = "".join([s_reading_guide(), s_combined_flow(), s_experiment_story(res), s_failures(), s_speed_evidence(res),
+    body = "".join([s_reading_guide(res), s_combined_flow(), s_experiment_story(res), s_failures(), s_speed_evidence(res),
                      s_candidate_shortlist(res), s_architecture(), s_status(status_rows(), res),
                      s_compare(res), s_series(res), s_overhead(res), s_accuracy(res), s_env(res), s_followup_links()])
     return f"""<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -559,6 +577,7 @@ def build(res, fixture):
 .flow-node{{position:relative;flex:1 0 145px;min-height:76px;display:flex;flex-direction:column;justify-content:center;gap:5px;border:1px solid #b9c8df;border-radius:10px;padding:10px;background:#f7f9fd;font-size:12px}}
 .flow-node:not(:last-child):after{{content:'→';position:absolute;right:-17px;color:#62738d;font-size:17px;font-weight:700}}
 .flow-node small{{color:var(--muted);line-height:1.35}}.flow-card details{{margin-top:8px}}.flow-card pre{{white-space:pre-wrap;overflow:auto;background:#f6f7fa;padding:12px;border-radius:8px;font-size:11px}}
+.architecture-figure{{margin:16px 0}}.architecture-figure img{{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#f8fafc}}.architecture-figure figcaption{{font-size:11px;color:var(--muted);margin-top:6px}}
 .plan-links{{margin:0;padding-left:22px}}.plan-links li{{padding:5px}}
 @media(max-width:640px){{.flow-node{{flex-basis:180px}}}}
 </style></head><body><main class="wrap"><header class="hero"><div class="eyebrow">Fusion quantization experiments · #45</div>

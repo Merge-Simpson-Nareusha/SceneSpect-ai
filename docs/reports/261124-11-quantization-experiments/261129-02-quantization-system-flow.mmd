@@ -1,0 +1,30 @@
+flowchart LR
+  subgraph OLD[기존 Fusion · 측정된 제품 경로]
+    I[입력 영상] --> C[CLIP ViT-B/32 · Transformers]
+    C --> CUT[HSV + cosine 0.88<br/>merge / refine → shot windows]
+    I --> V[R(2+1)D-18 · Torch FP32<br/>16-frame sampling]
+    CUT --> V
+    V --> VS[숏별 violent score<br/>threshold 0.5]
+    I --> WAV[ffmpeg → 16 kHz mono WAV]
+    WAV --> W[Whisper 전사<br/>표시용 transcript]
+    WAV --> Y[YAMNet · TF Hub<br/>0.96s patch / 0.48s hop]
+    CUT --> Y
+    Y --> AS[audio target score<br/>temporary threshold 0.3]
+    VS --> G{같은 shot에서<br/>visual candidate AND audio support?}
+    AS --> G
+    W --> E[전사 시각 정보 첨부<br/>판정 근거 아님]
+    G -->|yes| SHOW[표시: audio_supported event]
+    G -->|no| HIDE[미표시 / 보류]
+    E --> SHOW
+  end
+  subgraph Q[양자화 후보 · 실험 경로만]
+    C -. dynamic INT8 MatMul .-> CQ[CLIP ONNX Runtime]
+    V -. static QDQ INT8<br/>per-channel .-> VQ[R(2+1)D ONNX Runtime]
+    Y -. dynamic INT8 .-> YQ[YAMNet ONNX Runtime]
+    ENV[검증 조건: 모델별 정확도 gate<br/>→ Linux x86 반복 속도·RSS gate<br/>→ 단계적 Fusion 통합] -. 승인 후 교체 .-> CQ
+    ENV -. 승인 후 교체 .-> VQ
+    ENV -. 승인 후 교체 .-> YQ
+  end
+  CQ -. 같은 CLIP 후처리 .-> CUT
+  VQ -. 같은 score 계약 .-> VS
+  YQ -. 같은 patch 계약 .-> AS

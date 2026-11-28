@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1680" height="1130" viewBox="0 0 1680 1130" role="img" aria-labelledby="title desc">
+<title id="title">Fusion 기존 구조와 양자화 후보 흐름</title>
+<desc id="desc">기존 CLIP, R(2+1)D, Whisper, YAMNet 구조와 같은 shot의 영상·음향 조건으로 폭력 이벤트를 표시하는 gate, 그리고 아직 연결 전인 ONNX INT8 후보 및 검증 환경을 비교한다.</desc>
+<defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#64748b"/></marker>
+  <marker id="dasharrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#7c3aed"/></marker>
+  <style>
+    .bg{fill:#f8fafc}.panel{fill:#fff;stroke:#cbd5e1;stroke-width:2}.quant{fill:#faf5ff;stroke:#a78bfa;stroke-width:2;stroke-dasharray:9 6}
+    .node{fill:#eff6ff;stroke:#7b9bc8;stroke-width:2}.audio{fill:#ecfeff;stroke:#67a5b5;stroke-width:2}.gate{fill:#fff7ed;stroke:#ea9b42;stroke-width:2}
+    .out{fill:#ecfdf5;stroke:#5da989;stroke-width:2}.hold{fill:#fff1f2;stroke:#d97783;stroke-width:2}.qnode{fill:#f3e8ff;stroke:#9d73d2;stroke-width:2}
+    .title{font:700 28px system-ui,-apple-system,sans-serif;fill:#0f172a}.subtitle{font:14px system-ui,-apple-system,sans-serif;fill:#475569}
+    .head{font:700 20px system-ui,-apple-system,sans-serif;fill:#172554}.qhead{font:700 20px system-ui,-apple-system,sans-serif;fill:#581c87}
+    .label{font:700 15px system-ui,-apple-system,sans-serif;fill:#172033}.small{font:13px system-ui,-apple-system,sans-serif;fill:#475569}.tiny{font:12px system-ui,-apple-system,sans-serif;fill:#64748b}
+    .edge{fill:none;stroke:#64748b;stroke-width:2.3;marker-end:url(#arrow)}.qedge{fill:none;stroke:#8b5cc1;stroke-width:2.3;stroke-dasharray:8 6;marker-end:url(#dasharrow)}
+  </style>
+</defs>
+<rect class="bg" width="1680" height="1130"/>
+<text x="42" y="48" class="title">Fusion: 기존 판정 경로와 양자화 후보</text>
+<text x="42" y="76" class="subtitle">실선 = 현재 제품 경로 · 보라 점선 = 실험 후보(미통합) · 입력 영상의 visual/audio 근거를 같은 shot에서 결합</text>
+<rect x="30" y="100" width="1180" height="980" rx="18" class="panel"/>
+<text x="58" y="137" class="head">기존 Fusion · 현재 사용 중인 모델과 판정 관계</text>
+<rect x="1240" y="100" width="410" height="980" rx="18" class="quant"/>
+<text x="1268" y="137" class="qhead">양자화 후보 · gate 통과 후 교체</text>
+
+<!-- Input and visual/audio branches -->
+<rect x="68" y="198" width="180" height="72" rx="12" class="node"/><text x="158" y="226" text-anchor="middle" class="label">입력 영상</text><text x="158" y="249" text-anchor="middle" class="small">CLI / worker</text>
+<rect x="325" y="158" width="250" height="94" rx="12" class="node"/><text x="450" y="188" text-anchor="middle" class="label">CLIP ViT-B/32</text><text x="450" y="211" text-anchor="middle" class="small">Transformers · image tower</text><text x="450" y="232" text-anchor="middle" class="tiny">장면 변화 특징 추출</text>
+<rect x="650" y="158" width="260" height="94" rx="12" class="node"/><text x="780" y="188" text-anchor="middle" class="label">장면 분할 후처리</text><text x="780" y="211" text-anchor="middle" class="small">cosine 0.88 + HSV 조건</text><text x="780" y="232" text-anchor="middle" class="tiny">merge / refine → shot windows</text>
+<path d="M248 220 H325" class="edge"/><path d="M575 205 H650" class="edge"/>
+
+<rect x="325" y="316" width="250" height="102" rx="12" class="node"/><text x="450" y="348" text-anchor="middle" class="label">R(2+1)D-18 · Torch FP32</text><text x="450" y="372" text-anchor="middle" class="small">16-frame sampling</text><text x="450" y="395" text-anchor="middle" class="tiny">2-class logits → violent score</text>
+<path d="M158 270 V355 H325" class="edge"/><path d="M780 252 V286 H450 V316" class="edge"/>
+<rect x="650" y="316" width="260" height="102" rx="12" class="node"/><text x="780" y="350" text-anchor="middle" class="label">visual score</text><text x="780" y="374" text-anchor="middle" class="small">subclip max → shot score</text><text x="780" y="397" text-anchor="middle" class="tiny">candidate threshold = 0.5</text>
+<path d="M575 367 H650" class="edge"/>
+
+<rect x="325" y="500" width="250" height="86" rx="12" class="audio"/><text x="450" y="533" text-anchor="middle" class="label">공통 오디오 추출</text><text x="450" y="558" text-anchor="middle" class="small">ffmpeg · 16 kHz mono WAV</text>
+<path d="M158 270 V543 H325" class="edge"/>
+<rect x="650" y="472" width="260" height="92" rx="12" class="audio"/><text x="780" y="504" text-anchor="middle" class="label">Whisper</text><text x="780" y="528" text-anchor="middle" class="small">전사 및 timestamp</text><text x="780" y="550" text-anchor="middle" class="tiny">표시용 맥락 · violence gate 아님</text>
+<path d="M575 528 H650" class="edge"/>
+<rect x="650" y="600" width="260" height="104" rx="12" class="audio"/><text x="780" y="632" text-anchor="middle" class="label">YAMNet · TensorFlow Hub</text><text x="780" y="656" text-anchor="middle" class="small">0.96 s patch / 0.48 s hop</text><text x="780" y="680" text-anchor="middle" class="tiny">5 target classes → audio score</text>
+<path d="M575 557 V652 H650" class="edge"/><path d="M780 418 V452 H920 V652 H910" class="edge"/>
+<rect x="960" y="600" width="210" height="104" rx="12" class="audio"/><text x="1065" y="635" text-anchor="middle" class="label">audio support</text><text x="1065" y="660" text-anchor="middle" class="small">temporary threshold 0.3</text><text x="1065" y="682" text-anchor="middle" class="tiny">validation calibration 필요</text>
+<path d="M910 652 H960" class="edge"/>
+
+<!-- same shot gate -->
+<path d="M780 418 V760 H900" class="edge"/><path d="M1065 704 V760 H900" class="edge"/>
+<polygon points="900,730 1030,800 900,870 770,800" class="gate"/><text x="900" y="790" text-anchor="middle" class="label">같은 shot에서</text><text x="900" y="812" text-anchor="middle" class="label">visual AND audio?</text><text x="900" y="834" text-anchor="middle" class="tiny">두 조건 모두 충족</text>
+<rect x="988" y="914" width="190" height="72" rx="12" class="out"/><text x="1083" y="943" text-anchor="middle" class="label">표시</text><text x="1083" y="967" text-anchor="middle" class="small">audio_supported event</text>
+<rect x="738" y="914" width="190" height="72" rx="12" class="hold"/><text x="833" y="943" text-anchor="middle" class="label">미표시 / 보류</text><text x="833" y="967" text-anchor="middle" class="small">visual_only 등 억제</text>
+<path d="M966 820 L1083 914" class="edge"/><text x="1036" y="858" class="tiny">yes</text>
+<path d="M834 835 L833 914" class="edge"/><text x="802" y="880" class="tiny">no</text>
+<rect x="968" y="480" width="204" height="72" rx="12" class="node"/><text x="1070" y="509" text-anchor="middle" class="label">결과 JSON</text><text x="1070" y="533" text-anchor="middle" class="small">events · windows · timings</text>
+<path d="M1083 986 V1020 H1178 V516 H1172" class="edge"/>
+<text x="73" y="1042" class="tiny">threshold 0.5 = R(2+1)D candidate score · 0.3 = YAMNet audio support 가정값(미보정)</text>
+
+<!-- Quant candidates and environment -->
+<rect x="1270" y="184" width="350" height="112" rx="12" class="qnode"/><text x="1445" y="216" text-anchor="middle" class="label">CLIP image tower</text><text x="1445" y="241" text-anchor="middle" class="small">ONNX Runtime dynamic INT8</text><text x="1445" y="266" text-anchor="middle" class="tiny">전처리·cosine·HSV·cut 후처리 유지</text>
+<rect x="1270" y="334" width="350" height="112" rx="12" class="qnode"/><text x="1445" y="366" text-anchor="middle" class="label">R(2+1)D</text><text x="1445" y="391" text-anchor="middle" class="small">ONNX Runtime static QDQ INT8</text><text x="1445" y="416" text-anchor="middle" class="tiny">per-channel weight · score 계약 유지</text>
+<rect x="1270" y="484" width="350" height="112" rx="12" class="qnode"/><text x="1445" y="516" text-anchor="middle" class="label">YAMNet</text><text x="1445" y="541" text-anchor="middle" class="small">ONNX Runtime dynamic INT8</text><text x="1445" y="566" text-anchor="middle" class="tiny">patch/event 계약 유지</text>
+<path d="M910 205 H1200 V240 H1270" class="qedge"/><path d="M910 367 H1200 V390 H1270" class="qedge"/><path d="M910 652 H1200 V540 H1270" class="qedge"/>
+<rect x="1270" y="650" width="350" height="206" rx="12" class="qnode"/><text x="1445" y="684" text-anchor="middle" class="label">필수 검증 환경·도입 순서</text><text x="1294" y="718" class="small">1 · 동일 데이터로 accuracy / flip gate</text><text x="1294" y="749" class="small">2 · Linux x86에서 반복 latency / RSS</text><text x="1294" y="780" class="small">3 · 모델 하나씩 기존 Fusion에 연결</text><text x="1294" y="811" class="small">4 · 통합 정확도 및 장시간 E2E 확인</text><text x="1294" y="838" class="tiny">ARM64 단회 및 amd64 에뮬레이션은 참고값</text>
+<path d="M1445 650 V612" class="qedge"/>
+<rect x="1270" y="904" width="350" height="82" rx="12" class="hold"/><text x="1445" y="938" text-anchor="middle" class="label">현재 상태: backend 미교체</text><text x="1445" y="963" text-anchor="middle" class="small">양자화 결과는 실험 산출물</text>
+<path d="M1445 856 V904" class="qedge"/>
+<text x="1273" y="1030" class="tiny">환경 근거: local ARM64 1회 / load &gt; 6, Docker amd64 emulation</text>
+</svg>

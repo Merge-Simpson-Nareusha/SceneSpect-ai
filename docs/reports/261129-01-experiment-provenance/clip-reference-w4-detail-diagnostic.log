@@ -1,0 +1,62 @@
+영상 길이: 30.00초
+FPS: 30.00
+1차 분석 간격: 0.2초
+추출 프레임: 150개
+CLIP 임베딩 계산 시작...
+
+CLIP 진행: 16/150
+CLIP 진행: 32/150
+CLIP 진행: 48/150
+CLIP 진행: 64/150
+CLIP 진행: 80/150
+CLIP 진행: 96/150
+CLIP 진행: 112/150
+CLIP 진행: 128/150
+CLIP 진행: 144/150
+CLIP 진행: 150/150
+1차 검출 후보: 16개
+병합 후 후보: 14개
+2차 정밀 탐색 시작...
+
+정밀 탐색: 1/14 | 3.600s -> 3.533s
+정밀 탐색: 2/14 | 5.800s -> 5.633s
+정밀 탐색: 3/14 | 6.800s -> 6.767s
+정밀 탐색: 4/14 | 8.600s -> 8.433s
+정밀 탐색: 5/14 | 10.800s -> 10.733s
+정밀 탐색: 6/14 | 13.800s -> 13.733s
+정밀 탐색: 7/14 | 14.400s -> 14.267s
+정밀 탐색: 8/14 | 18.200s -> 18.267s
+정밀 탐색: 9/14 | 19.200s -> 19.033s
+정밀 탐색: 10/14 | 19.800s -> 19.767s
+정밀 탐색: 11/14 | 20.600s -> 20.533s
+정밀 탐색: 12/14 | 22.200s -> 22.067s
+정밀 탐색: 13/14 | 23.000s -> 22.900s
+정밀 탐색: 14/14 | 28.400s -> 28.233s
+병합 후 후보: 14개
+RESULT={"path": "legacy", "cut_times_s": [3.5333, 5.6333, 6.7667, 8.4333, 10.7333, 13.7333, 14.2667, 18.2667, 19.0333, 19.7667, 20.5333, 22.0667, 22.9, 28.2333], "cut_records": [{"coarse_timestamp": 3.6, "timestamp": 3.5333, "change_score": 0.196, "refinement_score": 0.2017, "cosine_similarity": 0.8669, "histogram_distance": 0.2903, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 5.8, "timestamp": 5.6333, "change_score": 0.1988, "refinement_score": 0.1079, "cosine_similarity": 0.8355, "histogram_distance": 0.2504, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 6.8, "timestamp": 6.7667, "change_score": 0.4018, "refinement_score": 0.5296, "cosine_similarity": 0.8283, "histogram_distance": 0.7469, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 8.6, "timestamp": 8.4333, "change_score": 0.2188, "refinement_score": 0.2946, "cosine_similarity": 0.8799, "histogram_distance": 0.367, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 10.8, "timestamp": 10.7333, "change_score": 0.2746, "refinement_score": 0.3685, "cosine_similarity": 0.8338, "histogram_distance": 0.437, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 13.8, "timestamp": 13.7333, "change_score": 0.3128, "refinement_score": 0.3872, "cosine_similarity": 0.8268, "histogram_distance": 0.5223, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 14.4, "timestamp": 14.2667, "change_score": 0.1525, "refinement_score": 0.1209, "cosine_similarity": 0.868, "histogram_distance": 0.1831, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 18.2, "timestamp": 18.2667, "change_score": 0.1836, "refinement_score": 0.1514, "cosine_similarity": 0.8602, "histogram_distance": 0.2495, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 19.2, "timestamp": 19.0333, "change_score": 0.2625, "refinement_score": 0.3664, "cosine_similarity": 0.8566, "histogram_distance": 0.4412, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 19.8, "timestamp": 19.7667, "change_score": 0.2886, "refinement_score": 0.3745, "cosine_similarity": 0.8466, "histogram_distance": 0.4916, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 20.6, "timestamp": 20.5333, "change_score": 0.1972, "refinement_score": 0.2998, "cosine_similarity": 0.8795, "histogram_distance": 0.3122, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 22.2, "timestamp": 22.0667, "change_score": 0.2571, "refinement_score": 0.1928, "cosine_similarity": 0.828, "histogram_distance": 0.3848, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 23.0, "timestamp": 22.9, "change_score": 0.5814, "refinement_score": 0.6845, "cosine_similarity": 0.6234, "histogram_distance": 0.8886, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 28.4, "timestamp": 28.2333, "change_score": 0.2251, "refinement_score": 0.2818, "cosine_similarity": 0.8644, "histogram_distance": 0.3594, "refinement_frames_checked": 16.0}], "reference_cut_times_s": [3.533, 5.667, 6.767, 8.433, 10.733, 13.733, 14.267, 19.033, 19.767, 22.067, 22.9, 28.233], "frame_count": 900, "fps": 30.0, "duration_s": 30.0, "input_sha256": "21485a54515f21e03d38904a07b0c674f1a181568a28d29b9f01577a09f9c8c3", "model": "openai/clip-vit-base-patch32", "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268", "model_weights_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f", "python": "3.12.0", "machine": "arm64", "torch": "2.7.1", "opencv": "4.10.0", "transformers": "4.57.1", "host_load_1m_before": 3.1767578125, "load_s": 0.5610859580338001, "process_s": 4.539700374996755}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.
+영상 길이: 30.00초
+FPS: 30.00
+1차 분석 간격: 0.2초
+추출 프레임: 150개
+1차 검출 후보: 16개
+병합 후 후보: 14개
+2차 정밀 탐색 시작...
+
+정밀 탐색: 1/14 | 3.600s -> 3.533s
+정밀 탐색: 2/14 | 5.800s -> 5.633s
+정밀 탐색: 3/14 | 6.800s -> 6.767s
+정밀 탐색: 4/14 | 8.600s -> 8.433s
+정밀 탐색: 5/14 | 10.800s -> 10.733s
+정밀 탐색: 6/14 | 13.800s -> 13.733s
+정밀 탐색: 7/14 | 14.400s -> 14.267s
+정밀 탐색: 8/14 | 18.200s -> 18.267s
+정밀 탐색: 9/14 | 19.200s -> 19.033s
+정밀 탐색: 10/14 | 19.800s -> 19.767s
+정밀 탐색: 11/14 | 20.600s -> 20.533s
+정밀 탐색: 12/14 | 22.200s -> 22.067s
+정밀 탐색: 13/14 | 23.000s -> 22.900s
+정밀 탐색: 14/14 | 28.400s -> 28.233s
+병합 후 후보: 14개
+RESULT={"path": "current", "cut_times_s": [3.5333, 5.6333, 6.7667, 8.4333, 10.7333, 13.7333, 14.2667, 18.2667, 19.0333, 19.7667, 20.5333, 22.0667, 22.9, 28.2333], "cut_records": [{"coarse_timestamp": 3.6, "timestamp": 3.5333, "change_score": 0.196, "refinement_score": 0.2017, "cosine_similarity": 0.8669, "histogram_distance": 0.2903, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 5.8, "timestamp": 5.6333, "change_score": 0.1988, "refinement_score": 0.1079, "cosine_similarity": 0.8355, "histogram_distance": 0.2504, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 6.8, "timestamp": 6.7667, "change_score": 0.4018, "refinement_score": 0.5296, "cosine_similarity": 0.8283, "histogram_distance": 0.7469, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 8.6, "timestamp": 8.4333, "change_score": 0.2188, "refinement_score": 0.2946, "cosine_similarity": 0.8799, "histogram_distance": 0.367, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 10.8, "timestamp": 10.7333, "change_score": 0.2746, "refinement_score": 0.3685, "cosine_similarity": 0.8338, "histogram_distance": 0.437, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 13.8, "timestamp": 13.7333, "change_score": 0.3128, "refinement_score": 0.3872, "cosine_similarity": 0.8268, "histogram_distance": 0.5223, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 14.4, "timestamp": 14.2667, "change_score": 0.1525, "refinement_score": 0.1209, "cosine_similarity": 0.868, "histogram_distance": 0.1831, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 18.2, "timestamp": 18.2667, "change_score": 0.1836, "refinement_score": 0.1514, "cosine_similarity": 0.8602, "histogram_distance": 0.2495, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 19.2, "timestamp": 19.0333, "change_score": 0.2625, "refinement_score": 0.3664, "cosine_similarity": 0.8566, "histogram_distance": 0.4412, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 19.8, "timestamp": 19.7667, "change_score": 0.2886, "refinement_score": 0.3745, "cosine_similarity": 0.8466, "histogram_distance": 0.4916, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 20.6, "timestamp": 20.5333, "change_score": 0.1972, "refinement_score": 0.2998, "cosine_similarity": 0.8795, "histogram_distance": 0.3122, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 22.2, "timestamp": 22.0667, "change_score": 0.2571, "refinement_score": 0.1928, "cosine_similarity": 0.828, "histogram_distance": 0.3848, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 23.0, "timestamp": 22.9, "change_score": 0.5814, "refinement_score": 0.6845, "cosine_similarity": 0.6234, "histogram_distance": 0.8886, "refinement_frames_checked": 16.0}, {"coarse_timestamp": 28.4, "timestamp": 28.2333, "change_score": 0.2251, "refinement_score": 0.2818, "cosine_similarity": 0.8644, "histogram_distance": 0.3594, "refinement_frames_checked": 16.0}], "reference_cut_times_s": [3.533, 5.667, 6.767, 8.433, 10.733, 13.733, 14.267, 19.033, 19.767, 22.067, 22.9, 28.233], "frame_count": 900, "fps": 30.0, "duration_s": 30.0, "input_sha256": "21485a54515f21e03d38904a07b0c674f1a181568a28d29b9f01577a09f9c8c3", "model": "openai/clip-vit-base-patch32", "model_revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268", "model_weights_sha256": "a63082132ba4f97a80bea76823f544493bffa8082296d62d71581a4feff1576f", "python": "3.12.0", "machine": "arm64", "torch": "2.7.1", "opencv": "4.10.0", "transformers": "4.57.1", "host_load_1m_before": 3.0693359375, "load_s": 0.5941192920436151, "process_s": 4.38326616602717}
+Using a slow image processor as `use_fast` is unset and a slow processor was saved with this model. `use_fast=True` will be the default behavior in v4.52, even if the model was saved with a slow processor. This will result in minor differences in outputs. You'll still be able to use a slow processor with `use_fast=False`.

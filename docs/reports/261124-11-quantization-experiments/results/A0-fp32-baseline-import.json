@@ -7,14 +7,15 @@
   "cpu_limit": 4,
   "env": "local-amd64",
   "env_fingerprint": {
-    "git_head": "unknown",
-    "branch": "unknown",
-    "image_id": "unknown",
+    "git_head": "not_recorded_in_source",
+    "branch": "not_recorded_in_source",
+    "image_id": "not_recorded_in_source",
     "lib_versions": {},
     "thread_env": {},
     "host_load_1m": null,
-    "timestamp": "unknown",
-    "measure_lock_held": false
+    "timestamp": "not_recorded_in_source",
+    "measure_lock_held": false,
+    "provenance_note": "Historical source summary did not record these fields; they cannot be reconstructed."
   },
   "metrics": {
     "elapsed_s": 351.258,
@@ -1480,5 +1481,5 @@
       ]
     ]
   },
-  "notes": "기준선 261124-02-pilot-5min/summary.json 변환본(재측정 아님). 지문 값은 당시 기록이 없어 unknown/null. elapsed_s=fusion.run 범위(worker 전체는 356.675s). 시계열 t 는 업로드 시작 기준."
+  "notes": "기준선 261124-02-pilot-5min/summary.json 변환본(재측정 아님). 지문 값은 당시 기록이 없어 not_recorded_in_source/null (원본 summary 미기록; 복원 불가). elapsed_s=fusion.run 범위(worker 전체는 356.675s). 시계열 t 는 업로드 시작 기준."
 }

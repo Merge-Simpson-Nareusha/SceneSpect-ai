@@ -1,0 +1,23 @@
+{
+  "state": "complete",
+  "started": 1795887500.60218,
+  "completed": [
+    "docs/reports/261124-11-quantization-experiments/results/A0c-fp32-pilot-5min-r01.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cS-fp32-pilot-5min-r01.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cY-fp32-pilot-5min-r01.json",
+    "docs/reports/261124-11-quantization-experiments/results/A0c-fp32-pilot-5min-r02.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cS-fp32-pilot-5min-r02.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cY-fp32-pilot-5min-r02.json",
+    "docs/reports/261124-11-quantization-experiments/results/A0c-fp32-pilot-5min-r03.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cS-fp32-pilot-5min-r03.json",
+    "docs/reports/261124-11-quantization-experiments/results/A1cY-fp32-pilot-5min-r03.json",
+    "docs/reports/261129-01-experiment-provenance/rwf2000-official-val-rerun.json"
+  ],
+  "clip_reference_diagnostic": "complete",
+  "clip_outputs": [
+    "docs/reports/261129-01-experiment-provenance/clip-reference-diagnostic.json",
+    "docs/reports/261129-01-experiment-provenance/clip-reference-w4-diagnostic.json",
+    "docs/reports/261129-01-experiment-provenance/clip-reference-w4-detail-diagnostic.json"
+  ],
+  "updated_utc": "2026-11-28T17:50:17Z"
+}

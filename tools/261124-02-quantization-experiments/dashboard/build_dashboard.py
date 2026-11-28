@@ -203,7 +203,7 @@ def s_compare(res):
             b = (ref["metrics"].get("cgroup_peak_mib") or ref["metrics"].get("rss_peak_mib")) if ref else None
             rows += (f'<tr><td><b>peak 메모리(MiB)</b></td><td>{"—" if not b else f"{b:.0f}"}</td><td>{" / ".join(f"{x:.0f}" for x in peak)}</td><td><b>{med(peak):.0f}</b></td>'
                      f'<td>{min(peak):.0f} ~ {max(peak):.0f}</td><td>{"—" if not b else f"×{med(peak) / b:.2f}"}</td><td></td></tr>')
-        note = '<div class="notice">기준선 = 261124-02-pilot-5min 1회(배율 분모). scene_split 행이 run마다 비슷한 배율이면 환경 효과로 일정하다는 뜻이며 편차 범위를 함께 본다.</div>' if ref else ""
+        note = '<div class="notice">기준선 = 261124-02-pilot-5min 1회(배율 분모). 해당 과거 행에는 Git/image/library/host 지문이 없어 A0c와의 배율은 숫자 대조일 뿐 원인·성능 차이의 통제 비교가 아닙니다. 반복 간 범위도 함께 본다.</div>' if ref else ""
         body += (head + '<div class="table-wrap"><table class="mini-table"><thead><tr><th>단계</th><th>기준선(초)</th><th>run별(초)</th><th>중앙값</th><th>범위</th><th>기준선 대비 배율(범위)</th><th>중앙값 막대</th></tr></thead>'
                  f'<tbody>{rows}</tbody></table></div>{note}')
     return sec("2. 실행 묶음(중앙값·범위·기준선 대비)", "exp_id·모듈·변종·입력으로 자동 그룹핑, 새 결과 JSON이 생기면 재생성만으로 포함", body)
@@ -283,6 +283,22 @@ def s_accuracy(res):
             if mod == "audio_events" and "gate_positive_ref" in a: extra = f' <small>양성 {a["gate_positive_ref"]}개</small>'
             trs += f'<tr><td>{esc(r["variant"])}{extra}</td><td>{esc(r["input"])}</td><td>{esc(r["exp_id"])} r{r["run"]}</td>{cells}<td>{ver}</td></tr>'
         body += f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>변종</th><th>입력</th><th>실험</th>{th}<th>판정</th></tr></thead><tbody>{trs}</tbody></table></div>'
+    rwf_path = ROOT / "docs/reports/261129-01-experiment-provenance/rwf2000-official-val-rerun.json"
+    rwf = load_json(rwf_path) if rwf_path.exists() else None
+    if rwf and rwf.get("complete"):
+        body += '<h3>RWF-2000 공식 validation 재현 <small>(400 clips, 200/class, threshold 0.5)</small></h3>'
+        rows = ""
+        for name, metric in rwf["metrics"].items():
+            model = rwf["models"][name]
+            flips = metric.get("vs_onnx_fp32", {}).get("flip_at_0.5")
+            flip_text = "—" if flips is None else f'{flips}/400 ({metric["vs_onnx_fp32"]["flip_rate"]:.2%})'
+            rows += (f'<tr><td>{esc(name)}</td><td>{metric["accuracy"]:.2%}</td><td>{metric["macro_f1"]:.4f}</td>'
+                     f'<td>{flip_text}</td><td>{metric["mean_inference_seconds_per_video"]:.3f}</td>'
+                     f'<td>{model["bytes"] / 2**20:.1f}</td></tr>')
+        body += ('<div class="table-wrap"><table class="mini-table"><thead><tr><th>모델</th><th>Accuracy</th><th>Macro F1</th>'
+                 '<th>FP32 ONNX 대비 flip@0.5</th><th>추론 초/clip</th><th>파일 MiB</th></tr></thead><tbody>'
+                 f'{rows}</tbody></table></div><div class="notice">이전 RWF 결과와 400개 순서·세 ONNX SHA·혼동행렬이 일치했습니다. 초/clip은 한 번의 ARM64 고정-threshold 평가에서 얻은 추론 구간으로 속도 gate 결론이 아닙니다. '
+                 f'<a href="../261129-01-experiment-provenance/rwf2000-official-val-rerun.json">전체 결과 JSON</a>.</div>')
     body += '<div class="notice">정확도 JSON은 시간 지표가 없다(속도 결론에 사용 금지). R(2+1)D 뒤집힘은 JSON의 flip_rate(비율)로 판정하며 flip_at_0.5는 건수다. 측정 단위는 input별로 다르다: pilot-5min은 dense subclip, RWF-2000은 labeled clips. 시험 표본·FP32 기준 흔들림은 status.md 참고.</div>'
     if any(r.get("input") == "rwf2000-official-val" for r in acc):
         body += '<div class="notice">RWF-2000 official val 행은 독립 라벨 400개 단위의 clip-level 비교다. threshold=0.5 고정, 해당 split threshold tuning 없음; subclip 평가와 구분해서 본다.</div>'
@@ -497,12 +513,13 @@ def s_failures():
         ("A0 FP32 반복", "격리 컨테이너에서 CLIP 로드가 Hugging Face Hub를 조회했지만 DNS/네트워크가 차단되어 1·2·4·8·8초 재시도 3묶음(약 69초)이 추가됨", "HF_HUB_OFFLINE=1 / TRANSFORMERS_OFFLINE=1 설정 후 A0b 재측정"),
         ("CLIP c3 변환 시도", "ONNX 그래프에 Gemm 노드가 없는데 Gemm을 양자화 대상으로 지정해도 c2와 같은 파일이 만들어짐", "미사용 결과로 남기고 MatMul per-channel + 민감한 projection/tail 제외로 재구성"),
         ("YAMNet ONNX 변환", "macOS TensorFlow 2.20의 Grappler 가상 CPU 클러스터 종료에서 교착이 두 차례 발생", "가상 CPU cluster 설정을 변환 스크립트에 전달해 우회"),
-        ("CLIP 정확도 판정", "fight-30s 로컬 FP32가 기준 보고서의 13숏이 아니라 15숏(14 cuts)을 내고 후보 F1 최고도 0.857", "플랫폼·디코딩 원인은 미확인. 같은 환경 기준으로만 비교"),
+        ("CLIP cut count reference", "같은 W4 환경·input SHA·model weight SHA에서 1cf4367 이전 코드와 현재 코드가 모두 14 cuts를 재현; 2026-11-18 reference는 12 cuts", "구현 최적화 변경은 원인이 아님. 옛 reference에 Git/library/model 지문이 없어 당시 원인은 복원 불가; B2.0 세 반복의 14 cuts를 current baseline으로 사용"),
+        ("RWF Docker 재실행", "Docker ORT 1.23.2가 dynamic INT8 ConvInteger CPU kernel을 제공하지 않아 scoring 전에 중단", "기존 기록 ORT 1.32.0의 native ARM64에서 다시 실행; 400/400 성공, 기존 모델 SHA·혼동행렬 일치"),
         ("YAMNet gate 판정", "평균 오차는 작지만 임계 0.3에서 9/624 패치(1.44%)가 뒤집힘; 기준 양성은 11개", "제안 1% gate-flip 기준 초과. 표본 확장 전 도입 판정 보류"),
     ]
     trs=''.join(f'<tr><td><b>{esc(a)}</b></td><td>{esc(b)}</td><td>{esc(c)}</td></tr>' for a,b,c in rows)
     body=f'<div class="table-wrap"><table class="mini-table"><thead><tr><th>작업</th><th>실패·문제 원인</th><th>후속 처리</th></tr></thead><tbody>{trs}</tbody></table></div>'
-    return sec("실패·이상과 원인", "실험 기록에서 원인이 확인된 항목만 분리", body)
+    return sec("실패·이상과 원인", "확인된 원인, 재현 결과, 과거 기록 복원 한계를 구분", body)
 
 
 def s_followup_links():
@@ -511,7 +528,11 @@ def s_followup_links():
            ("라벨 영상 실행 기록·판정", "../261128-02-quantization-labeled-video-experiment-record.md"),
            ("정확도 기준·라벨 검증", "../../plans/261125-01-quantization-accuracy-followup-plan.md"),
            ("양자화 실행 성능 비교", "../../plans/261125-02-quantization-runtime-followup-plan.md"),
-           ("Fusion 통합·e2e 판정", "../../plans/261125-03-quantization-integration-followup-plan.md")]
+           ("Fusion 통합·e2e 판정", "../../plans/261125-03-quantization-integration-followup-plan.md"),
+           ("환경 미상 재측정 계획", "../../plans/261129-01-experiment-provenance-recheck-plan.md"),
+           ("환경 미상 재측정 결과", "../261129-01-experiment-provenance/unknown-recheck-report.md"),
+           ("CLIP reference 차이 진단 계획", "../../plans/261129-02-clip-reference-mismatch-diagnostic-plan.md"),
+           ("CLIP reference 차이 원시 비교", "../261129-01-experiment-provenance/clip-reference-w4-detail-diagnostic.json")]
     body='<ul class="plan-links">'+''.join(f'<li><a href="{esc(p)}">{esc(label)}</a></li>' for label,p in links)+'</ul>'
     body+='<div class="notice">세 계획은 정확도 gate → 모델 단독 runtime → Fusion 통합 순입니다. 기존 실험 순서와 R(2+1)D 후속 계획의 측정 조건을 이어받습니다.</div>'
     return sec("아직 답을 내려면 필요한 일", "근거 없는 결론은 만들지 않고 선행 조건과 산출물을 나눔", body)

@@ -18,7 +18,8 @@ def sh(*cmd, timeout=60):
 
 def lib_versions(image=IMAGE):
     code = ("import importlib.metadata as m,json;o={}\nfor n in %r:\n try:o[n]=m.version(n.replace('_','-'))\n"
-            " except Exception:o[n]=None\nprint(json.dumps(o))" % LIBS)
+            " except m.PackageNotFoundError:o[n]='not_installed'\n"
+            " except Exception as e:o[n]='unavailable:'+type(e).__name__\nprint(json.dumps(o))" % LIBS)
     out = sh("docker", "run", "--rm", "--platform", "linux/amd64", "--network", "none", "--entrypoint", "python",
              image, "-c", code, timeout=180)
     return json.loads(out) if out else {"error": "unavailable"}

@@ -1,0 +1,33 @@
+flowchart LR
+  I[입력 영상] --> C[CLIP Transformers · 고정]
+  C --> SH[HSV + cosine 0.88<br/>merge/refine → shot windows]
+  I --> PRE[R(2+1)D 전처리<br/>16 frames · 112×112]
+  SH --> PRE
+  subgraph A[브랜치 A · experiment/#45-quantization-no-regression]
+    T[Torch FP32 checkpoint] --> TS[softmax violent score<br/>subclip max → shot score]
+  end
+  subgraph B[브랜치 B · experiment/#45-quantization-efficiency]
+    B0[기본값 Torch FP32<br/>변경 없이 유지] --> T
+    CMD[--video-backend onnx-static-pc<br/>--video-onnx 모델 경로] --> Q[ONNX Runtime CPU<br/>static QDQ INT8 per-channel]
+    Q --> QS[같은 logits / score 계약]
+  end
+  PRE --> T
+  PRE -. 동일 입력·전처리 .-> Q
+  TS --> G[기존 같은 shot 판정<br/>visual ≥ 0.5 AND audio support ≥ 0.3]
+  QS --> G
+  I --> WAV[ffmpeg · 16 kHz mono]
+  WAV --> W[Whisper · 고정]
+  WAV --> Y[YAMNet TF Hub FP32 · 고정]
+  SH --> Y
+  Y --> AS[audio patch scores]
+  AS --> G
+  W --> OUT[동일 결과 JSON<br/>events · windows · timings]
+  G --> OUT
+  subgraph TRAIN[양자화 모델 결과를 만든 조건]
+    CK[동일 checkpoint<br/>best_randomsplit.pt] --> EXP[ONNX opset 17 export]
+    CAL[calib-list.txt<br/>RWF-2000 train 200 clips] --> PTQ[MinMax static QDQ<br/>QUInt8 activation · QInt8 per-channel weight]
+    EXP --> PTQ
+    PTQ --> ART[r2plus1d18-static-pc.onnx<br/>runs/ 로컬 artifact · SHA 기록]
+    ART --> Q
+  end
+  LABEL[평가: RWF official val 400<br/>AIRTLab cam1 175 · VID 522 · 결합 697<br/>threshold 0.5 고정 · 평가 split 보정 금지] -. compare vs FP32 .-> G

@@ -9,7 +9,7 @@ flowchart LR
   subgraph B[브랜치 B · experiment/#45-quantization-efficiency]
     B0[기본값 Torch FP32<br/>변경 없이 유지] --> T
     CMD[--video-backend onnx-static-pc<br/>--video-onnx 모델 경로] --> Q[ONNX Runtime CPU<br/>static QDQ INT8 per-channel]
-    Q --> QS[같은 logits / score 계약]
+    Q --> QS[2-class logits → 동일 score 계산식]
   end
   PRE --> T
   PRE -. 동일 입력·전처리 .-> Q

@@ -1,5 +1,6 @@
 """Persistent single-worker job queue used by the Fusion HTTP service."""
 
+import json
 import os
 import shutil
 import sqlite3
@@ -50,11 +51,18 @@ def initialize() -> None:
                 updated_at TEXT NOT NULL
             )
         """)
+        columns = {row[1] for row in db.execute("PRAGMA table_info(analyses)")}
+        for name, ddl in (("external_id", "TEXT"),
+                          ("callback_status", "TEXT NOT NULL DEFAULT 'none'"),
+                          ("callback_attempts", "INTEGER NOT NULL DEFAULT 0"),
+                          ("callback_next_at", "TEXT")):
+            if name not in columns:
+                db.execute(f"ALTER TABLE analyses ADD COLUMN {name} {ddl}")
         db.execute("CREATE TABLE IF NOT EXISTS service_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
 
 def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
-            max_pending: int) -> None:
+            max_pending: int, external_id: str | None = None) -> None:
     stamp = now()
     with connect() as db:
         db.execute("BEGIN IMMEDIATE")
@@ -64,8 +72,9 @@ def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
         if count >= max_pending:
             raise OverflowError("Analysis queue is full")
         db.execute(
-            "INSERT INTO analyses VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?)",
-            (job_id, filename, str(input_path), str(result_path), stamp, stamp),
+            "INSERT INTO analyses (id, status, filename, input_path, result_path, "
+            "created_at, updated_at, external_id) VALUES (?, 'queued', ?, ?, ?, ?, ?, ?)",
+            (job_id, filename, str(input_path), str(result_path), stamp, stamp, external_id),
         )
 
 
@@ -100,7 +109,8 @@ def cleanup_expired(now: datetime | None = None) -> int:
     with connect() as db:
         expired = db.execute(
             "SELECT id FROM analyses "
-            "WHERE status IN ('succeeded', 'failed') AND updated_at < ?",
+            "WHERE status IN ('succeeded', 'failed') AND updated_at < ? "
+            "AND callback_status != 'pending'",
             (cutoff_text,),
         ).fetchall()
 
@@ -158,8 +168,32 @@ def claim_next() -> dict | None:
 
 
 def finish(job_id: str, status: str, error_code: str | None = None) -> None:
+    stamp = now()
+    pending = bool(os.environ.get("FUSION_RESULT_CALLBACK_URL"))
     with connect() as db:
         db.execute(
-            "UPDATE analyses SET status = ?, error_code = ?, updated_at = ? WHERE id = ?",
-            (status, error_code, now(), job_id),
+            "UPDATE analyses SET status = ?, error_code = ?, updated_at = ?, "
+            "callback_status = ?, callback_next_at = ? WHERE id = ?",
+            (status, error_code, stamp, "pending" if pending else "none",
+             stamp if pending else None, job_id),
         )
+
+
+def load_result(job: dict) -> dict:
+    """Stored result with the sanitized filename; same object for pull and callback."""
+    result = json.loads(Path(job["result_path"]).read_text(encoding="utf-8"))
+    result["video"] = job["filename"]
+    return result
+
+
+def set_state(key: str, value: str) -> None:
+    with connect() as db:
+        db.execute(
+            "INSERT INTO service_state VALUES (?, ?) "
+            "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (key, value))
+
+
+def get_state(key: str) -> str | None:
+    with connect() as db:
+        row = db.execute("SELECT value FROM service_state WHERE key = ?", (key,)).fetchone()
+    return row[0] if row else None

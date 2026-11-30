@@ -11,11 +11,12 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from . import jobs
+from .schemas import AnalysisJob, AnalysisResult, Capabilities, ErrorResponse, Ready
 
 
 MAX_UPLOAD_BYTES = int(os.environ.get("FUSION_MAX_UPLOAD_BYTES", str(2 * 1024**3)))
@@ -26,6 +27,8 @@ ALLOWED_EXTENSIONS = {
     ".mpg", ".mpeg", ".ts", ".mts", ".3gp",
 }
 bearer = HTTPBearer(auto_error=False)
+EXTERNAL_ID_PATTERN = r"^[A-Za-z0-9._:-]{1,128}$"
+AUTH_ERRORS = {401: {"model": ErrorResponse, "description": "Missing or invalid bearer token"}}
 
 
 @asynccontextmanager
@@ -58,6 +61,8 @@ def public_job(job: dict) -> dict:
         "status": job["status"],
         "filename": job["filename"],
         "error_code": job["error_code"],
+        "external_id": job["external_id"],
+        "callback_status": job["callback_status"],
         "created_at": job["created_at"],
         "updated_at": job["updated_at"],
         "status_url": f"/v1/analyses/{job['id']}",
@@ -82,7 +87,7 @@ def probe_duration(path: Path) -> float:
     return duration
 
 
-@app.get("/health")
+@app.get("/health", responses={503: {"model": ErrorResponse}})
 def health() -> dict:
     try:
         with jobs.connect() as db:
@@ -94,8 +99,47 @@ def health() -> dict:
     return {"status": "ok"}
 
 
-@app.post("/v1/analyses", status_code=202, dependencies=[Depends(require_api_key)])
-async def create_analysis(video: UploadFile = File(...)) -> dict:
+def video_model() -> dict:
+    return {"video_backend": jobs.get_state("video_backend"),
+            "video_model_sha256": jobs.get_state("video_model_sha256")}
+
+
+@app.get("/ready", response_model=Ready, responses={503: {"model": ErrorResponse}})
+def ready() -> dict:
+    """Readiness: DB reachable, worker heartbeat fresh, and the worker verified its model artifact."""
+    try:
+        model = video_model()
+        if not jobs.worker_is_alive() or not model["video_model_sha256"]:
+            raise RuntimeError("not ready")
+    except Exception as exc:
+        raise HTTPException(status_code=503, detail="Fusion service not ready") from exc
+    return {"status": "ready", **model}
+
+
+@app.get("/v1/capabilities", response_model=Capabilities, responses=AUTH_ERRORS,
+         dependencies=[Depends(require_api_key)])
+def capabilities() -> dict:
+    return {
+        "api_version": "v1",
+        "result_schema_version": "1.0",
+        **video_model(),
+        "allowed_extensions": sorted(ALLOWED_EXTENSIONS),
+        "max_upload_bytes": MAX_UPLOAD_BYTES,
+        "max_video_seconds": MAX_VIDEO_SECONDS,
+        "max_pending": MAX_PENDING,
+        "callback_enabled": bool(os.environ.get("FUSION_RESULT_CALLBACK_URL")),
+    }
+
+
+@app.post("/v1/analyses", status_code=202, response_model=AnalysisJob,
+          dependencies=[Depends(require_api_key)],
+          responses={**AUTH_ERRORS,
+                     **{c: {"model": ErrorResponse} for c in (400, 413, 415, 422, 429)}})
+async def create_analysis(
+    video: UploadFile = File(...),
+    external_id: str | None = Form(None, pattern=EXTERNAL_ID_PATTERN,
+                                   description="Optional BE job id echoed back in status and callback"),
+) -> dict:
     suffix = Path((video.filename or "").replace("\\", "/")).suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=415, detail="Unsupported video file extension")
@@ -127,7 +171,7 @@ async def create_analysis(video: UploadFile = File(...)) -> dict:
             raise HTTPException(status_code=400, detail="Uploaded file is not a readable video") from exc
         if duration > MAX_VIDEO_SECONDS:
             raise HTTPException(status_code=413, detail="Video exceeds maximum duration")
-        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING)
+        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING, external_id)
     except OverflowError as exc:
         shutil.rmtree(job_dir, ignore_errors=True)
         raise HTTPException(status_code=429, detail="Analysis queue is full") from exc
@@ -140,7 +184,9 @@ async def create_analysis(video: UploadFile = File(...)) -> dict:
     return public_job(jobs.get_job(job_id))
 
 
-@app.get("/v1/analyses/{analysis_id}", dependencies=[Depends(require_api_key)])
+@app.get("/v1/analyses/{analysis_id}", response_model=AnalysisJob,
+         dependencies=[Depends(require_api_key)],
+         responses={**AUTH_ERRORS, 404: {"model": ErrorResponse}})
 def get_analysis(analysis_id: str) -> dict:
     job = jobs.get_job(analysis_id)
     if not job:
@@ -148,7 +194,10 @@ def get_analysis(analysis_id: str) -> dict:
     return public_job(job)
 
 
-@app.get("/v1/analyses/{analysis_id}/result", dependencies=[Depends(require_api_key)])
+@app.get("/v1/analyses/{analysis_id}/result", response_model=AnalysisResult,
+         response_model_exclude_unset=True, dependencies=[Depends(require_api_key)],
+         responses={**AUTH_ERRORS, 404: {"model": ErrorResponse}, 409: {"model": ErrorResponse},
+                    500: {"model": ErrorResponse}})
 def get_result(analysis_id: str) -> dict:
     job = jobs.get_job(analysis_id)
     if not job:
@@ -156,8 +205,6 @@ def get_result(analysis_id: str) -> dict:
     if job["status"] != "succeeded":
         raise HTTPException(status_code=409, detail=f"Analysis is {job['status']}")
     try:
-        result = json.loads(Path(job["result_path"]).read_text(encoding="utf-8"))
+        return jobs.load_result(job)
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=500, detail="Analysis result is unavailable") from exc
-    result["video"] = job["filename"]
-    return result

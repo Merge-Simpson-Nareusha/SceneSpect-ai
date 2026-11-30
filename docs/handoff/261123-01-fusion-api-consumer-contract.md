@@ -18,7 +18,9 @@
 | 메서드·경로 | 인증 | 성공 | 오류 |
 |---|---|---|---|
 | `GET /health` | 없음 | 200 `{"status":"ok"}` | 503 |
-| `POST /v1/analyses` (multipart `video`) | Bearer | **202** 작업 객체 | 400 빈/읽을 수 없는 파일, 401, 413 크기·길이 초과, 415 확장자, 429 큐 가득 |
+| `GET /ready` | 없음 | 200 `{status, video_backend, video_model_sha256}` | 503 worker 미응답·모델 미검증 |
+| `GET /v1/capabilities` | Bearer | 200 API/스키마 버전, backend, 모델 SHA-256, 업로드 제한, `callback_enabled` | 401 |
+| `POST /v1/analyses` (multipart `video`, 선택 `external_id`: `[A-Za-z0-9._:-]{1,128}`) | Bearer | **202** 작업 객체 | 400 빈/읽을 수 없는 파일, 401, 413 크기·길이 초과, 415 확장자, 429 큐 가득 |
 | `GET /v1/analyses/{id}` | Bearer | 200 작업 객체 | 401, 404 |
 | `GET /v1/analyses/{id}/result` | Bearer | 200 결과 JSON | 401, 404, **409** 아직 `succeeded` 아님, 500 결과 파일 손상 |
 
@@ -34,6 +36,17 @@
 | `error_code` | string \| null | `failed`일 때만: `analysis_failed`, `analysis_timeout` |
 | `created_at`, `updated_at` | string | UTC ISO-8601 (초 단위) |
 | `status_url`, `result_url` | string | 상대 경로 |
+| `external_id` | string \| null | 업로드 시 받은 BE 작업 ID |
+| `callback_status` | `none` \| `pending` \| `delivered` \| `failed` | `none`=callback 미설정 |
+
+### 결과 callback (push, 선택)
+
+서버에 `FUSION_RESULT_CALLBACK_URL`(HTTPS 전용)과 `FUSION_RESULT_CALLBACK_TOKEN`이 설정된 경우에만 동작한다. 요청으로 URL을 받지 않는다. pull API는 그대로 유지된다.
+
+- `POST <URL>`, `Authorization: Bearer <callback token>`, `Idempotency-Key: <analysis_id>`. 같은 작업이 재전송될 수 있으므로 BE는 멱등 처리해야 한다.
+- 성공 본문: `{"schema_version":"1.0","event":"analysis.completed","analysis_id","external_id","status":"succeeded","result":<GET /result와 동일>}`
+- 실패 본문: `"event":"analysis.failed"`, `"status":"failed"`, `error_code`만 포함(`result` 없음).
+- 2xx = 수신 완료. 5xx·408·429·연결 오류·timeout은 30초부터 2배씩(최대 1시간) 최대 8회 재시도, 그 밖의 4xx·3xx(리다이렉트 미추적)는 `callback_status=failed`. callback 실패가 분석 `status`를 바꾸지 않으며 `/result`로 재조회할 수 있다.
 
 호출 순서: 업로드 → `status`가 `succeeded`/`failed`가 될 때까지 폴링 → `/result`. 처리 시간은 실측 약 190~220초(30초 영상, CPU 4코어)이므로 폴링 간격은 5~10초를 권장한다. 완료·실패 작업은 기본 7일 후 삭제되어 404가 된다.
 
@@ -110,5 +123,5 @@ API는 임계값·`--no-gate`·음성/음향 비활성화 옵션을 요청 파�
 
 - `docs/plans/261027-03-multimodal-fusion-flow/261027-03-model-flow.md` §5.2는 이 계약보다 오래되어 `suppressed_events` 등 키가 빠져 있다. **계약은 이 문서가 우선**한다.
 - `docs/reports/261103-02-fusion-output/api/payload.json`(`schema_version: "1.0"`, `video` 객체)은 결과 사이트용 변환물이며 API 응답이 아니다.
-- `get_result`의 응답 모델이 `dict`라서 `/docs`(OpenAPI)에는 구조가 나오지 않는다. 이 스키마를 FastAPI 응답 모델로 옮기는 일은 아직 하지 않았다.
+- 응답 모델은 `fusion/schemas.py`(Pydantic)로 OpenAPI에 노출된다. 이 문서·JSON Schema와 같은 커밋에서 갱신한다. 미지의 키는 그대로 통과한다.
 - 스키마 검증은 위 샘플 3건에서만 확인했다. 오디오 트랙이 없는 영상, 디코딩 실패 숏이 있는 영상은 실제 결과로 검증하지 못했고 코드 읽기로만 기술했다.

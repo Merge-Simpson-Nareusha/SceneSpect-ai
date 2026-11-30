@@ -9,7 +9,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import jobs
+from . import callback, jobs
 
 
 CHECKPOINT = Path(os.environ.get("FUSION_CHECKPOINT", "/models/r2plus1d18/best_randomsplit.pt"))
@@ -68,6 +68,7 @@ def run_job(job: dict) -> None:
 def main() -> None:
     if TIMEOUT <= 0 or IDLE_SECONDS <= 0:
         raise SystemExit("Fusion worker timeout and idle interval must be positive")
+    callback.validate_config()
     if not CHECKPOINT.is_file():
         raise SystemExit(f"Fusion checkpoint not found: {CHECKPOINT}")
     checksum = hashlib.sha256()
@@ -87,6 +88,8 @@ def main() -> None:
         raise SystemExit("TensorFlow and TensorFlow Hub are required for Fusion audio analysis")
     print(f"Fusion worker ready: CUDA={torch.cuda.is_available()}, checkpoint={digest}", flush=True)
     jobs.initialize()
+    jobs.set_state("video_backend", "torch")
+    jobs.set_state("video_model_sha256", digest)
     jobs.requeue_interrupted()
     jobs.mark_worker_heartbeat()
 
@@ -104,6 +107,8 @@ def main() -> None:
             if removed:
                 print(f"Removed {removed} expired analyses", flush=True)
             last_cleanup = current
+        if callback.URL:
+            callback.deliver_due()
         job = jobs.claim_next()
         if job is None:
             time.sleep(IDLE_SECONDS)

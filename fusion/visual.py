@@ -1,7 +1,18 @@
 """숏 내부 윈도우별 R(2+1)D-18 violent 점수. torch/cv2는 호출 시점에 import."""
 
 
-def load_model(ckpt_path, device):
+def load_model(ckpt_path, device, backend="onnx-static-pc", onnx_path=None):
+    if backend == "onnx-static-pc":
+        if onnx_path is None:
+            raise ValueError("onnx_path is required for onnx-static-pc")
+        import onnxruntime as ort
+
+        return ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+    if backend != "torch":
+        raise ValueError(f"unsupported video backend: {backend}")
+    if ckpt_path is None:
+        raise ValueError("ckpt_path is required for torch")
+
     import torch
     from r2plus1d_training.model import build_model
 
@@ -89,7 +100,12 @@ def score_windows(model, video_path, windows, device):
                     break
                 clip = preprocess_video(frames).unsqueeze(0).to(device)
                 with torch.no_grad():
-                    scores.append(round(torch.softmax(model(clip), dim=1)[0, 1].item(), 4))  # labels: non_violent, violent
+                    if hasattr(model, "run"):
+                        inputs = {model.get_inputs()[0].name: clip.cpu().numpy()}
+                        logits = torch.from_numpy(model.run(None, inputs)[0])
+                    else:
+                        logits = model(clip)
+                    scores.append(round(torch.softmax(logits, dim=1)[0, 1].item(), 4))  # labels: non_violent, violent
             if scores is None:
                 out.append({**w, "score": None})
             else:  # 숏 점수 = 서브클립 최댓값

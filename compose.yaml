@@ -33,8 +33,8 @@ services:
     command: ["python", "-m", "fusion.worker"]
     environment:
       FUSION_DATA_DIR: /data
-      FUSION_CHECKPOINT: /models/r2plus1d18/best_randomsplit.pt
-      FUSION_CHECKPOINT_SHA256: ${FUSION_CHECKPOINT_SHA256:-6893832eb570a4cfd8fe1fdcc75fbe5f225baaeb9ee64d5bb1822f31a514fcdf}
+      FUSION_VIDEO_ONNX: /models/r2plus1d18-static-pc.onnx
+      FUSION_VIDEO_ONNX_SHA256: ${FUSION_VIDEO_ONNX_SHA256:?Set the SHA-256 for models/r2plus1d18-static-pc.onnx in .env}
       FUSION_REQUIRE_CUDA: ${FUSION_REQUIRE_CUDA:-1}
       FUSION_JOB_TIMEOUT_SECONDS: ${FUSION_JOB_TIMEOUT_SECONDS:-21600}
       FUSION_RETENTION_DAYS: ${FUSION_RETENTION_DAYS:-7}

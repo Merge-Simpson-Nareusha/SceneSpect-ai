@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fusion E2E 재실험 · 1GB 원본 입력</title>
+<style>
+:root{color-scheme:dark;--bg:#101819;--panel:#182425;--line:#2c4040;--text:#e7efec;--muted:#a3b5af;--teal:#72d6bd;--amber:#f1c26e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,sans-serif}main{max-width:1120px;margin:auto;padding:28px 20px 60px}header,.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:16px}h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.2em 0}h2{font-size:1.2rem;margin:0 0 12px}.muted,small{color:var(--muted)}.tag{display:inline-block;background:#193e38;color:var(--teal);border-radius:99px;padding:4px 10px;font-size:.85rem}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}.card{background:#122021;border:1px solid var(--line);border-radius:12px;padding:15px}.card b{display:block;font-size:1.5rem;color:var(--teal);margin:.25em 0}.card span{color:var(--muted)}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600}code{overflow-wrap:anywhere;color:#b5e5d8}a{color:var(--teal)}.warn{border-left:3px solid var(--amber);padding-left:14px}.scroll{overflow-x:auto}@media(max-width:650px){main{padding:14px 10px 40px}th,td{padding:7px}}
+</style></head>
+<body><main>
+<header><span class="tag">완료 · 3회 반복 / 모델별</span><h1>Fusion FP32 vs Static QDQ</h1><p class="muted">폭력·비폭력 원본 각 35분, 총 0.981 GB를 각각 세 번 실행했습니다. 입력 파일은 합치지 않았고, 모델 외 pipeline 조건은 고정했습니다.</p><p><a href="261130-03-01-fp32.html">FP32 대시보드</a> · <a href="261130-03-02-static-qdq.html">Static QDQ 대시보드</a> · <a href="../261130-05-fusion-e2e-rerun.md">실험 상세 보고서</a></p></header>
+<section class="grid">
+<article class="card"><span>FP32 E2E wall p50</span><b>13:51</b><small>6회 관측 p95 22:50</small></article>
+<article class="card"><span>Static QDQ E2E wall p50</span><b>14:18</b><small>FP32 대비 3.3% 느림</small></article>
+<article class="card"><span>Video score stage p50</span><b>FP32 9:46</b><small>QDQ 10:10 · 4.2% 느림</small></article>
+<article class="card"><span>모델 파일 크기</span><b>358.6 → 30.1 MiB</b><small>비교 checkpoint/ONNX 파일 기준 −91.6%</small></article>
+</section>
+<section class="panel"><h2>반복별 E2E 실행 시간</h2><div class="scroll"><table><thead><tr><th>모델 / 입력</th><th>r1</th><th>r2</th><th>r3</th><th>판독</th></tr></thead><tbody>
+<tr><td>FP32 · 폭력</td><td>10:18</td><td>9:40</td><td>13:08</td><td>3회</td></tr><tr><td>QDQ · 폭력</td><td>14:41</td><td>8:04</td><td>6:46</td><td>3회</td></tr><tr><td>FP32 · 비폭력</td><td>23:40</td><td>20:19</td><td>14:34</td><td>3회</td></tr><tr><td>QDQ · 비폭력</td><td>23:45</td><td>18:59</td><td>13:55</td><td>3회</td></tr>
+</tbody></table></div><p class="muted">시간은 초 단위 측정값을 분:초로 반올림했습니다. 전체 중앙값은 입력 2종 × 3회씩, 총 6개 실행으로 계산했습니다.</p></section>
+<section class="panel"><h2>점수와 proxy label 지표</h2><div class="scroll"><table><thead><tr><th>지표</th><th>FP32</th><th>Static QDQ</th></tr></thead><tbody>
+<tr><td>Accuracy / balanced accuracy</td><td>94.44% / 75.00%</td><td>94.44% / 75.00%</td></tr><tr><td>폭력 precision / recall / F1</td><td>100% / 50% / 66.67%</td><td>100% / 50% / 66.67%</td></tr><tr><td>AUROC</td><td>0.6250</td><td>0.6250</td></tr><tr><td>FP32 score MAE / Pearson</td><td colspan="2">0.00326 / 0.99988 · 18 paired windows</td></tr><tr><td>threshold 0.5 판정 flip</td><td colspan="2">0 / 18</td></tr></tbody></table></div><p class="warn">label은 폭력 영상 1개와 비폭력 영상 1개에 붙인 source-level proxy입니다. 18개 window(폭력 proxy 2개·비폭력 proxy 16개)는 사람이 각각 판정한 ground truth가 아니므로 accuracy, recall, AUROC는 탐색값입니다.</p></section>
+<section class="panel"><h2>조건과 측정 범위</h2><div class="scroll"><table><tbody>
+<tr><th>실행 순서</th><td>동일 입력의 모델 순서를 반복마다 교차, 단일 프로세스 실행, 각 모델 1회 warm-up 후 본 측정 3회</td></tr><tr><th>호스트</th><td>macOS 26.4 · Apple M5 · ARM64 · RAM 16 GiB · CPU 10 cores · CUDA GPU 없음</td></tr><tr><th>thread</th><td>OMP 10 · ONNX Runtime 기본 intra-op(물리 코어 10) · Whisper 6</td></tr><tr><th>E2E 의미</th><td>로컬 Fusion CLI 전체 처리. API queue·HTTP·동시 요청 부하는 포함하지 않음</td></tr><tr><th>자원 범위</th><td>QDQ 마지막 2회는 macOS PID 열거 권한 오류로 process-only RSS/CPU sampling. tree-only RSS p50은 QDQ 4회 기준 별도 보고</td></tr>
+</tbody></table></div><p class="warn">현재 M5 CPU 실측이며 Linux x86 또는 CUDA 서비스의 성능을 나타내지 않습니다. 반복 변동과 장치 차이 때문에 QDQ 속도 개선 결론은 내리지 않습니다. QDQ 모델 파일은 더 작지만, 이번 E2E에서는 FP32보다 빨랐다는 결과가 나오지 않았습니다.</p></section>
+<footer class="muted">실험 결과는 <a href="../261130-05-fusion-e2e-rerun.md">상세 보고서</a>와 로컬 실행 원장을 함께 확인하세요.</footer>
+</main></body></html>

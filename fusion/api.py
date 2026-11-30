@@ -12,7 +12,6 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
-from fastapi.responses import RedirectResponse
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -41,11 +40,6 @@ async def lifespan(_: FastAPI):
 
 app = FastAPI(title="Fusion Analysis API", docs_url="/docs", redoc_url=None,
               openapi_url="/openapi.json", lifespan=lifespan)
-
-
-@app.get("/", include_in_schema=False)
-def root() -> RedirectResponse:
-    return RedirectResponse(url=app.docs_url)
 
 
 async def require_api_key(

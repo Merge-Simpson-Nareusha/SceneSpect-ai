@@ -44,3 +44,4 @@ outputs/
 /docs/reports/261118-04-experiment-*/*.mp4
 /data/261124-01-cpu-1gb/*.mp4
 /data/261124-01-cpu-1gb/*.info.json
+/data/261130-03-fusion-e2e-benchmark/raw/

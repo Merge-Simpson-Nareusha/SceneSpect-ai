@@ -1,6 +1,6 @@
 # Fusion FP32·static QDQ E2E 비교 계획
 
-- 상태: 사용 허가 기록·70분 합본 완료 · 두 버전 warm-up 및 본 측정 각 2회 완료; 사용자 요청으로 추가 측정 중단
+- 상태: 측정 종료 · 결과 보고서·두 대시보드 작성 완료 · 배포 브랜치에 반영
 - 비교 브랜치: `deploy` FP32 기준판 / `feature/#45-quantized-fusion-deploy` static QDQ판
 - 목적: 같은 라벨 입력으로 판정 품질과 실제 Fusion 처리 시간·자원 차이를 비교
 

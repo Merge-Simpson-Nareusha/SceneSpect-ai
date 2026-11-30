@@ -1,6 +1,6 @@
 # Fusion FP32·static QDQ E2E 비교 계획
 
-- 상태: 권리 사용 허가 확인됨 · 영상 파일 및 출처 manifest 대기
+- 상태: 사용 허가 기록·70분 합본 완료 · 두 버전 warm-up 및 본 측정 각 2회 완료; 사용자 요청으로 추가 측정 중단
 - 비교 브랜치: `deploy` FP32 기준판 / `feature/#45-quantized-fusion-deploy` static QDQ판
 - 목적: 같은 라벨 입력으로 판정 품질과 실제 Fusion 처리 시간·자원 차이를 비교
 
@@ -18,11 +18,11 @@
 |---|---|---|
 | 모델 품질 | Accuracy, balanced accuracy, violence precision/recall/F1, AUROC | 라벨 구간의 R(2+1)D 점수로 평가한다. 폭력 미탐은 recall로 따로 확인한다. |
 | FP32 대비 점수 변화 | score MAE, Pearson 상관, threshold 0.5 판정 뒤집힘 수/비율 | 라벨 정답률과 별개인 출력 보존 정도다. |
-| E2E 지연 | 입력별 전체 wall time의 중앙값·p95, Fusion stage별 시간 | 모델 추론 시간과 CLIP/오디오/전사 등 나머지 Fusion 비용을 구분한다. |
+| E2E 지연 | 전체 wall time 중앙값·관측 범위, Fusion stage별 시간 | 측정이 2회씩이므로 p95는 산출하지 않는다. 모델 추론과 나머지 Fusion 비용을 구분한다. |
 | 하드웨어 | 프로세스 peak RSS, CPU time·평균 사용률, GPU 최대 메모리·사용률 | GPU가 없는 실행은 `미사용/측정 불가`로 쓴다. |
 | 모델 크기 | FP32 checkpoint와 INT8 ONNX 파일 크기 | 디스크 크기이며 실행 RAM을 대신하지 않는다. |
 
-양 버전은 같은 입력 manifest·가중치 출처·16-frame sampling·preprocess·threshold 0.5·동시 worker 수로 실행한다. 평가 표본으로 threshold나 calibration을 조정하지 않는다. 한 번 warm-up 후 버전별 3회 반복하고, 입력마다 실행 순서를 번갈아 측정한다. 원본 비디오 ID로 결과를 짝지어 비교한다.
+양 버전은 같은 입력·가중치 출처·16-frame sampling·preprocess·threshold 0.5·동시 worker 수로 실행한다. 평가 표본으로 threshold나 calibration을 조정하지 않는다. 한 번 warm-up 후 버전별 최대 3회 반복하는 안이었으나, 사용자가 추가 실험 중단을 요청해 두 번씩 측정했다. 순서는 FP32/QDQ, QDQ/FP32로 교차했다.
 
 ## 최소 환경 정보
 
@@ -37,4 +37,6 @@
 
 ## 현재 제한
 
-현재 실행 환경은 macOS ARM64 CPU이며 Docker 엔진은 Linux ARM64, CUDA GPU와 TensorFlow가 없다. 이 조건에서 기존 697개 표본 재실행은 장시간이 예상되어 사용자가 중단시켰다. YouTube의 다른 업로더 영상을 내려받아 처리하지 않는다. 입력 파일이 준비되면 위 조건에서 가능한 전체 Fusion 실행을 시도하고, GPU/서버가 없어서 얻지 못한 값은 빈 값으로 표시한다.
+현재 실행 환경은 macOS ARM64, Apple M5 CPU, RAM 16 GB이며 NVIDIA GPU는 없다. Python 3.12, PyTorch 2.14, ONNX Runtime 1.32, TensorFlow 2.21에서 실행했다. 원본 영상은 폭력·비폭력 각각 한 개의 35분 영상이며 label은 source-level proxy다. 샷별 사람이 검수한 ground truth가 아니므로 accuracy/recall은 탐색값이다. 실행별 편차가 커 Linux/CUDA 서버 처리량으로 일반화하지 않는다.
+
+완료 보고서: [`261130-04-fusion-e2e-results.md`](../reports/261130-04-fusion-e2e-results.md). 평가 원본과 구간 합본 manifest는 `data/261130-03-fusion-e2e-benchmark/`에 있다. 원본·합본·전체 Fusion 결과는 로컬 전용으로 Git에 포함하지 않는다.

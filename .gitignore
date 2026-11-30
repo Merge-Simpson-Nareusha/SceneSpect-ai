@@ -34,9 +34,21 @@ outputs/
 # Local-only state, datasets, checkpoints, and generated media
 /.workflow/
 /runs/
+/data/261128-01-quantization-labeled-video/raw/
+/data/261128-01-quantization-labeled-video/extracted/
 /secret-docs/
 /test-image/
 /data/1103test-folder/
 /tools/261027-01-rwf2000-review/media/
 /data/261118-02-two-experiments/*.mp4
+/data/261130-03-fusion-e2e-benchmark/raw/
+/data/261130-03-fusion-e2e-benchmark/normalized/
+/data/261130-03-fusion-e2e-benchmark/composed/
+/data/261130-03-fusion-e2e-benchmark/normalized/
+/data/261130-03-fusion-e2e-benchmark/composed/
+/data/261130-03-fusion-e2e-benchmark/experiments/
+/data/261130-03-fusion-e2e-benchmark/results/
 /docs/reports/261118-04-experiment-*/*.mp4
+/data/261124-01-cpu-1gb/*.mp4
+/data/261124-01-cpu-1gb/*.info.json
+/data/261130-03-fusion-e2e-benchmark/raw/

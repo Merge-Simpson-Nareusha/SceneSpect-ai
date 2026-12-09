@@ -4,7 +4,10 @@
 기본 설정에서는 원본 영상 화면 높이의 5% 이상인 글자 영역을 사용합니다.
 macOS에서는 Apple Vision을, 그 외 환경에서는 EasyOCR을 사용합니다.
 음성 트랙은 읽지 않습니다. Gemini 검수에는 OCR로 읽은 자막 텍스트만 전송합니다.
-원문·영상·자막 파일을 자동 수정하지 않습니다. 이 모듈은 기존 서비스와 독립된 로컬 기능입니다.
+원문·영상·자막 파일을 자동 수정하지 않습니다. 터미널에서 실행하거나 Fusion 업로드 요청에서 자막 검수를 선택할 수 있습니다.
+
+- [배포 연동 및 기능 확인용 API·DB 명세](#배포-연동-및-기능-확인용-apidb-명세)
+- [배포 연동 실험 결과](#배포-연동-실험-결과)
 
 ## 구성
 
@@ -120,6 +123,118 @@ CPU 측정 하네스와 합성 영상 생성기는 `tools/261208-01-subtitle-pro
 OCR 오인식과 실제 화면 자막의 오탈자는 자동으로 구분하지 않습니다.
 ET5는 학습된 한국어 구어체 교정 모델이며 모든 오탈자를 검출하거나 고유명사·신조어를 보존한다고 보장하지 않습니다.
 수정 제안은 화면을 대조해 검토합니다. 합성 영상 결과를 실영상 전체 정확도로 해석하지 않습니다.
+
+## 배포 연동 및 기능 확인용 API·DB 명세
+
+### 작업 범위
+
+`deploy`의 `c7ca698`에서 분기한 `feat/py-subtitle-proofread`에서 작업했다. 사용자가 영상 업로드 시 자막 검수를 요청하면 Fusion 워커가 기존 분석을 수행한 뒤, 같은 영상의 화면 하단을 OCR로 읽고 Gemini로 철자를 검수한다. 이 문서는 팀 내부의 기능 확인용이다. 서비스용 API 계약은 후속 협의에서 확정한다.
+
+### 처리 흐름
+
+`영상 업로드 → SQLite 작업 등록 → Fusion 분석 → 하단 자막 OCR → Gemini 철자 검수 → 같은 분석 결과로 조회`
+
+| 위치 | 변경 내용 |
+|---|---|
+| `fusion/api.py` | 업로드 폼에 선택 필드 `subtitle_proofread` 추가. 작업 응답에 `subtitle_status` 제공 |
+| `fusion/jobs.py` | `analyses.subtitle_status`를 초기화·마이그레이션하고 작업 종료 시 갱신 |
+| `fusion/worker.py` | 요청한 작업에서만 자막 검수를 별도 프로세스로 실행. 자막 결과를 기존 결과 JSON에 저장한 뒤 작업 상태를 갱신 |
+| `Dockerfile`, `requirements-fusion-api.txt` | 자막 모듈과 EasyOCR을 기존 이미지에 포함 |
+| `compose.yaml`, `.env.example` | 워커에만 Gemini 설정과 OCR 모델 캐시 경로 전달 |
+| `tests/test_subtitle_deployment.py` | 임시 SQLite, FastAPI 테스트 클라이언트, 워커 경로를 사용해 연동 검증 |
+
+### DB와 결과 저장
+
+API와 워커가 공유하는 SQLite의 `analyses`에 `subtitle_status TEXT NOT NULL DEFAULT 'not_requested'`를 추가한다. 시작 시 기존 DB의 컬럼 유무를 확인한 뒤 필요한 경우 한 번만 추가한다. 기존 작업의 상태와 결과 경로를 보존한다. OCR 원문과 수정 제안은 같은 작업의 `result.json`에 저장하고, 기존 작업 보존 기간을 따른다.
+
+| 자막 상태 | 의미 |
+|---|---|
+| `not_requested` | 자막 검수를 요청하지 않은 작업 또는 기존 작업 |
+| `pending` | 작업 대기 중이거나 워커에서 분석 진행 중 |
+| `succeeded` | 자막 검수 완료. 읽은 자막 또는 수정 제안이 0건인 경우도 포함 |
+| `partial` | 일부 자막만 검수 완료 |
+| `failed` | 검수 실패, 시간 초과, 또는 선행 Fusion 분석 실패. OCR 결과를 이미 저장했다면 자막 원문을 제공 |
+
+자막 단계는 기존 작업 시간 한도의 남은 시간만 사용한다. 자막 검수에서 오류가 나도 완료된 Fusion 결과는 조회할 수 있다. 선행 Fusion 분석 자체가 실패하면 기존과 같이 작업 전체를 실패로 처리한다.
+
+### 기능 확인용 API
+
+기존 배포 환경의 모델·장치 설정을 사용한다. 배포의 `.env`에 `GEMINI_API_KEY`를 설정한 뒤 기존 Compose 절차로 이미지를 다시 빌드한다. `GEMINI_MODEL` 기본값은 `gemini-3.1-flash-lite`다. Linux 워커는 EasyOCR을 사용하고 OCR 가중치는 공유 모델 캐시의 `/cache/subtitle-ocr`에 저장한다. Gemini에는 OCR로 읽은 텍스트를 전송한다.
+
+```bash
+curl -fsS "http://127.0.0.1:8080/v1/analyses" \
+  -H "Authorization: Bearer ${FUSION_API_KEY}" \
+  -F "video=@/path/to/video.mp4" \
+  -F "subtitle_proofread=true"
+```
+
+업로드 응답의 `analysis_id`를 넣어 상태를 조회한다.
+
+```bash
+curl -fsS "http://127.0.0.1:8080/v1/analyses/${ANALYSIS_ID}" \
+  -H "Authorization: Bearer ${FUSION_API_KEY}"
+```
+
+작업의 `status`가 `succeeded`가 되면 결과를 조회한다.
+
+```bash
+curl -fsS "http://127.0.0.1:8080/v1/analyses/${ANALYSIS_ID}/result" \
+  -H "Authorization: Bearer ${FUSION_API_KEY}"
+```
+
+자막을 요청한 작업 결과의 `subtitle_proofread`에 상태, OCR 구간(`segments`), 검증된 수정 제안(`suggestions`), 검수 요약과 처리 시간을 담는다. 구간의 `start`·`end`는 영상 시작 기준 초다. `subtitle_proofread` 폼을 생략한 작업은 기존 분석 경로를 사용한다.
+
+실측 및 재검증 방법은 [연동 실험 결과](#배포-연동-실험-결과)에 정리했다.
+
+## 배포 연동 실험 결과
+
+### 실험 조건
+
+2026-12-09에 Apple Silicon macOS와 Python 3.11.17 환경에서 EasyOCR CPU와 Gemini를 사용했다. FastAPI 테스트 클라이언트로 영상을 실제 업로드했고, 임시 SQLite에 저장한 작업을 워커에서 실행했다. 선행 Fusion 모델 호출만 테스트 대역으로 대체했다. 자막 단계는 실제 OCR 모델 가중치와 Gemini 요청으로 실행했고 작업 상태와 결과는 기존 HTTP 경로에서 읽었다.
+
+두 입력은 저장소의 [합성 영상 생성기](../tools/261208-01-subtitle-proofread/make_fixture.py)로 만든 무음 영상이다. 파이프라인을 각각 한 번 실행했으며 OCR 모델은 기존 캐시를 사용했다. 운영 DB는 사용하지 않았다.
+
+### 처리 시간과 CPU
+
+| 입력 | 파일 크기 | 워커 처리 | OCR | Gemini 검수 | 자막 자식 프로세스 CPU 시간 | 평균 CPU 사용률 | 최대 RSS |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 4초 MP4 | 69,127 B | 43.677초 | 6.542초 | 36.783초 | 7.817초 | 17.9% | 1,852.2 MiB |
+| 8초 4K 비압축 AVI | 995,404,950 B | 14.373초 | 10.807초 | 3.073초 | 19.729초 | 137.3% | 2,855.9 MiB |
+
+워커 처리 시간은 업로드 완료 이후 측정했다. CPU 사용률은 자식 CPU 시간 ÷ 워커 경과 시간으로 계산했고 CPU 코어 하나를 100%로 본다. RSS는 측정 순서에서 종료된 자식 프로세스의 누적 최대값이다. Gemini 시간에는 네트워크 대기가 포함된다.
+
+### OCR 및 검수 결과
+
+| 입력 | OCR 원문 일치 | 수정 제안 일치 | 검수 미완료 | 상태 조회 |
+|---|---:|---:|---:|---|
+| 4초 MP4 | 2/2 | 2/2 | 0건 | `succeeded` |
+| 8초 4K AVI | 2/2 | 2/2 | 0건 | `succeeded` |
+
+| 두 영상에 넣은 정답 원문 | 실제 OCR | 기대 수정본 | 실제 수정본 |
+|---|---|---|---|
+| 오늘은 날씨가 조아요 | 오늘은 날씨가 조아요 | 오늘은 날씨가 좋아요 | 오늘은 날씨가 좋아요 |
+| 내일 학교에 갈께요 | 내일 학교에 갈께요 | 내일 학교에 갈게요 | 내일 학교에 갈게요 |
+
+분모는 두 영상에 반복 사용한 합성 자막 각각 2개다. 장시간 실영상 정확도와 GPU 배포 성능은 미측정 상태다.
+
+### 연동 검증
+
+| 확인 항목 | 결과 |
+|---|---|
+| 배포 연동 자동 테스트 | 7개 통과. 기존 DB 마이그레이션, 요청 여부, 성공·부분 완료·검수 실패·시간 초과, 선행 Fusion 실패 |
+| 기존 자막 모듈 단위 테스트 | 28개 통과 |
+| Docker Compose 설정 | 기본 및 GPU 오버레이 구성 검사 |
+| Linux 컨테이너 배포 실행 | 로컬 Docker 엔진 연결 불가로 이미지 빌드와 컨테이너 실행 미검증 |
+
+프로젝트 루트에서 자막 모듈과 Fusion API 테스트 의존성(`fastapi`, `python-multipart`, `httpx`)을 설치한 Python으로 실행한다.
+
+```bash
+python -m unittest discover -s tests -p 'test_subtitle_deployment.py' -v
+python -m unittest subtitle_proofread.test_core subtitle_proofread.test_spellcheck subtitle_proofread.test_gemini
+docker compose -f compose.yaml -f compose.gpu.yaml config --quiet
+```
+
+배포 이미지에서 재검증할 때는 [기능 확인용 API 절차](#기능-확인용-api)를 따른다.
 
 ## 참고
 

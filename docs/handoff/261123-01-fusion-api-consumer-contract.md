@@ -18,7 +18,7 @@
 | 메서드·경로 | 인증 | 성공 | 오류 |
 |---|---|---|---|
 | `GET /health` | 없음 | 200 `{"status":"ok"}` | 503 |
-| `POST /v1/analyses` (multipart `video`) | Bearer | **202** 작업 객체 | 400 빈/읽을 수 없는 파일, 401, 413 크기·길이 초과, 415 확장자, 429 큐 가득 |
+| `POST /v1/analyses` (multipart `video`, 선택 `subtitle_proofread`) | Bearer | **202** 작업 객체 | 400 빈/읽을 수 없는 파일, 401, 413 크기·길이 초과, 415 확장자, 422 폼 값 오류, 429 큐 가득 |
 | `GET /v1/analyses/{id}` | Bearer | 200 작업 객체 | 401, 404 |
 | `GET /v1/analyses/{id}/result` | Bearer | 200 결과 JSON | 401, 404, **409** 아직 `succeeded` 아님, 500 결과 파일 손상 |
 
@@ -30,6 +30,7 @@
 |---|---|---|
 | `analysis_id` | string(hex 32) | 서버 생성 ID |
 | `status` | `queued` \| `running` \| `succeeded` \| `failed` | |
+| `subtitle_status` | string | 기능 확인용 자막 검수 상태. 자세한 내용은 [배포 연동 문서](../../subtitle_proofread/README.md#배포-연동-및-기능-확인용-apidb-명세) 참고 |
 | `filename` | string | 정제된 업로드 파일명 (`[A-Za-z0-9._-]`만) |
 | `error_code` | string \| null | `failed`일 때만: `analysis_failed`, `analysis_timeout` |
 | `created_at`, `updated_at` | string | UTC ISO-8601 (초 단위) |
@@ -39,7 +40,7 @@
 
 ## 2. 결과 JSON 최상위
 
-모든 키는 **항상 존재**한다(값이 비어 있으면 `[]`). 키 부재로 분기하지 말고 값으로 분기한다.
+기존 필수 키는 항상 존재한다. 선택 키 `subtitle_proofread`는 요청한 작업 결과에 포함된다.
 
 | 키 | 타입 | 설명 | 안정성 |
 |---|---|---|---|
@@ -56,8 +57,9 @@
 | `settings` | object | 실행 조건 (§4) | 일부 안정 |
 | `performance` | object | 단계별 시간(ms). 서버 내부 계측 | 참고 |
 | `worker_timing` | object | worker 계측 | 참고 |
+| `subtitle_proofread` | object | 요청 시에만 포함되는 화면 자막 OCR 및 검수 결과 | 기능 확인용 |
 
-- 시간 단위는 전부 **밀리초 정수**, 원본 영상 시작 기준이다.
+- 기존 결과의 시간은 원본 영상 시작 기준 밀리초 정수다. `subtitle_proofread` 내부의 구간 및 처리 시간은 초 단위다.
 - 점수(`score`, `visual_score`)는 소수 실수이며 임계값 `settings.threshold`(기본 0.5)와 비교된다. 정확도·보정(calibration)은 검증된 값이 아니다. 임계값은 `run.py` 주석대로 **validation으로 정해진 값이 아니다**.
 - **안정**: 키 이름·타입·의미를 `/v1`에서 바꾸지 않는다. **참고**: 내부 계측·진단용. 값 구조가 바뀔 수 있으니 화면·로직의 의존 대상으로 쓰지 않는다.
 

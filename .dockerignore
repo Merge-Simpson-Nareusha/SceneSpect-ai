@@ -28,3 +28,7 @@ probe-code-*.zip
 .env
 .env.*
 !.env.example
+subtitle_proofread/.env*
+subtitle_proofread/.venv
+subtitle_proofread/.cache
+subtitle_proofread/videos

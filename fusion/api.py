@@ -11,7 +11,7 @@ import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import Depends, FastAPI, File, HTTPException, UploadFile
+from fastapi import Depends, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
@@ -56,6 +56,7 @@ def public_job(job: dict) -> dict:
     return {
         "analysis_id": job["id"],
         "status": job["status"],
+        "subtitle_status": job["subtitle_status"],
         "filename": job["filename"],
         "error_code": job["error_code"],
         "created_at": job["created_at"],
@@ -95,7 +96,8 @@ def health() -> dict:
 
 
 @app.post("/v1/analyses", status_code=202, dependencies=[Depends(require_api_key)])
-async def create_analysis(video: UploadFile = File(...)) -> dict:
+async def create_analysis(video: UploadFile = File(...),
+                          subtitle_proofread: bool = Form(False)) -> dict:
     suffix = Path((video.filename or "").replace("\\", "/")).suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=415, detail="Unsupported video file extension")
@@ -127,7 +129,8 @@ async def create_analysis(video: UploadFile = File(...)) -> dict:
             raise HTTPException(status_code=400, detail="Uploaded file is not a readable video") from exc
         if duration > MAX_VIDEO_SECONDS:
             raise HTTPException(status_code=413, detail="Video exceeds maximum duration")
-        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING)
+        jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING,
+                     subtitle_proofread=subtitle_proofread)
     except OverflowError as exc:
         shutil.rmtree(job_dir, ignore_errors=True)
         raise HTTPException(status_code=429, detail="Analysis queue is full") from exc

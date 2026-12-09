@@ -1,5 +1,6 @@
 """영상 프레임 샘플링과 반복 자막 병합. 음성·DB·외부 LLM을 사용하지 않는다."""
 import math
+import os
 from pathlib import Path
 
 from .config import OCRConfig
@@ -70,7 +71,7 @@ def extract_subtitles(video_path, config=None, *, cache_dir=None, start=0.0, end
 
                 ocr = AppleVisionOCR(config.min_confidence)
             else:
-                cache = cache_dir or Path(__file__).resolve().parent / ".cache"
+                cache = cache_dir or os.environ.get("SUBTITLE_OCR_CACHE_DIR") or Path(__file__).resolve().parent / ".cache"
                 ocr = SubtitleOCR(cache, config.min_confidence)
         samples = []
         frame_index = 0

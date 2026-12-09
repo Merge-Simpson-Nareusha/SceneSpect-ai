@@ -5,6 +5,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -22,6 +23,50 @@ IDLE_SECONDS = float(os.environ.get("FUSION_WORKER_IDLE_SECONDS", "2"))
 CLEANUP_INTERVAL_SECONDS = 3600
 
 
+def run_subtitle_proofread(input_path: str, job_dir: Path, env: dict, timeout: float) -> dict:
+    if timeout <= 0:
+        return {"status": "failed", "error_code": "subtitle_timeout"}
+
+    with tempfile.TemporaryDirectory(prefix="subtitles-", dir=job_dir) as directory:
+        try:
+            completed = subprocess.run(
+                [sys.executable, "-m", "subtitle_proofread", "--input", input_path,
+                 "--output", directory, "--spellcheck-backend", "gemini"],
+                cwd=Path(__file__).resolve().parents[1], env=env,
+                stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=timeout,
+            )
+        except subprocess.TimeoutExpired:
+            error_code = "subtitle_timeout"
+        except OSError:
+            error_code = "subtitle_process_failed"
+        else:
+            error_code = "subtitle_process_failed" if completed.returncode else None
+        try:
+            result = json.loads((Path(directory) / "subtitles.json").read_text(encoding="utf-8"))
+            segments = result["segments"]
+            rows = result["proofreading"]
+            spellcheck = result["spellcheck"]
+            if (not isinstance(segments, list) or not isinstance(rows, list)
+                    or not all(isinstance(row, dict) for row in rows)):
+                raise ValueError("Invalid subtitle output")
+            review_status = spellcheck["status"]
+        except (OSError, ValueError, TypeError, KeyError):
+            return {"status": "failed", "error_code": error_code or "subtitle_output_invalid"}
+
+    payload = {
+        "ocr_backend": result.get("ocr_backend"),
+        "segments": segments,
+        "suggestions": [row for row in rows if row.get("status") == "suggestion"],
+        "summary": spellcheck.get("summary", {}),
+        "performance": result.get("performance", {}),
+    }
+    if error_code or review_status not in {"completed", "partial"}:
+        return {"status": "failed", "error_code": error_code or "subtitle_proofreading_failed", **payload}
+    if rows and all(row.get("status") == "not_checked" for row in rows):
+        return {"status": "failed", "error_code": "subtitle_proofreading_failed", **payload}
+    return {"status": "succeeded" if review_status == "completed" else "partial", **payload}
+
+
 def run_job(job: dict) -> None:
     job_dir = jobs.JOBS_DIR / job["id"]
     output_path = Path(job["result_path"])
@@ -30,6 +75,8 @@ def run_job(job: dict) -> None:
     env = os.environ.copy()
     env.setdefault("HF_HOME", "/cache/huggingface")
     env.setdefault("TFHUB_CACHE_DIR", "/cache/tfhub")
+    subtitle_requested = job.get("subtitle_status") == "pending"
+    failed_subtitle_status = "failed" if subtitle_requested else None
 
     try:
         worker_started = time.perf_counter()
@@ -51,18 +98,27 @@ def run_job(job: dict) -> None:
         if not isinstance(result, dict) or not {"shots", "events", "settings"}.issubset(result):
             raise ValueError("Fusion output is missing required keys")
         validation_finished = time.perf_counter()
+        subtitle_status = None
+        if subtitle_requested:
+            subtitle = run_subtitle_proofread(
+                job["input_path"], job_dir, env, TIMEOUT - (time.perf_counter() - worker_started),
+            )
+            result["subtitle_proofread"] = subtitle
+            subtitle_status = subtitle["status"]
         result["worker_timing"] = {
             "subprocess_ms": round((subprocess_finished - worker_started) * 1000),
             "result_validation_ms": round((validation_finished - validation_started) * 1000),
-            "runtime_before_status_update_ms": round((validation_finished - worker_started) * 1000),
+            "runtime_before_status_update_ms": round((time.perf_counter() - worker_started) * 1000),
         }
-        output_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary_path = output_path.with_suffix(".tmp")
+        temporary_path.write_text(json.dumps(result, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary_path.replace(output_path)
     except subprocess.TimeoutExpired:
-        jobs.finish(job["id"], "failed", "analysis_timeout")
+        jobs.finish(job["id"], "failed", "analysis_timeout", subtitle_status=failed_subtitle_status)
     except (subprocess.CalledProcessError, OSError, ValueError, json.JSONDecodeError):
-        jobs.finish(job["id"], "failed", "analysis_failed")
+        jobs.finish(job["id"], "failed", "analysis_failed", subtitle_status=failed_subtitle_status)
     else:
-        jobs.finish(job["id"], "succeeded")
+        jobs.finish(job["id"], "succeeded", subtitle_status=subtitle_status)
 
 
 def main() -> None:

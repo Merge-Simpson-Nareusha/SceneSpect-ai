@@ -47,6 +47,31 @@
     }
   },
   "properties": {
+    "subtitle_proofread": {
+      "description": "기능 확인용 선택 결과. 구간의 start/end는 원본 영상 시작 기준 초.",
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["succeeded", "partial", "failed"]},
+        "error_code": {"type": "string"},
+        "ocr_backend": {"type": ["string", "null"]},
+        "segments": {"type": "array", "items": {
+          "type": "object",
+          "required": ["start", "end", "text"],
+          "properties": {"start": {"type": "number"}, "end": {"type": "number"}, "text": {"type": "string"}}
+        }},
+        "suggestions": {"type": "array", "items": {
+          "type": "object",
+          "required": ["start", "end", "text", "suggested_text"],
+          "properties": {
+            "start": {"type": "number"}, "end": {"type": "number"},
+            "text": {"type": "string"}, "suggested_text": {"type": "string"}
+          }
+        }},
+        "summary": {"type": "object"},
+        "performance": {"type": "object"}
+      }
+    },
     "video": {"type": "string"},
     "duration_ms": {"$ref": "#/$defs/ms"},
     "shots": {"type": "array", "items": {"$ref": "#/$defs/span"}},

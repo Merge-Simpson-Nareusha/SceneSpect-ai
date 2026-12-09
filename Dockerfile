@@ -38,6 +38,7 @@ COPY shot_split ./shot_split
 COPY r2plus1d_training ./r2plus1d_training
 COPY speech ./speech
 COPY audio_events ./audio_events
+COPY subtitle_proofread/*.py ./subtitle_proofread/
 
 USER fusion
 EXPOSE 8000

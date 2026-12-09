@@ -1,0 +1,9 @@
+# 기존 배포 requirements와 분리한 로컬 OCR 실행 의존성
+easyocr==1.7.2
+opencv-python-headless==4.14.0.94
+numpy==2.4.6
+torch==2.15.0
+torchvision==0.29.2
+transformers==4.57.6
+sentencepiece==0.2.1
+pyobjc-framework-Vision==13.1; sys_platform == "darwin"

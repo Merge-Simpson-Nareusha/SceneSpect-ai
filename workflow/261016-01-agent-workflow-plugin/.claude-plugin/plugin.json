@@ -1,7 +1,7 @@
 {
   "name": "agent-workflow-rules",
-  "version": "0.1.2",
-  "description": "Reusable workflow, development, completion, and Git rules extracted from the repository AGENTS.md workflow bundle.",
+  "version": "0.1.5",
+  "description": "Approval-first workflow, development, completion, and Git skills for this repository.",
   "author": {
     "name": "Charlotte Code"
   },

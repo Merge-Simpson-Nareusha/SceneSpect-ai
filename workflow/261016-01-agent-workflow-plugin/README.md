@@ -1,6 +1,6 @@
 # Agent Workflow Rules
 
-`AGENTS.md`가 가리키는 `agent-workflow-bundle`의 작업 규칙을 재사용 가능한 Cowork 플러그인 스킬로 분리한 플러그인이다.
+이 폴더의 `skills/`가 작업 스킬의 원본이다. 저장소 루트 `AGENTS.md`에서 현재 단계의 스킬만 선택하며, 플러그인 설치 없이 원본을 읽을 수 있다.
 
 ## 포함된 스킬
 
@@ -10,4 +10,11 @@
 - `git-management`: branch(새 worktree 생성 금지), commit, merge, 금지 명령
 - `output-summary`: 코드 변경 후 `한 일 / 하지 않은 일 (그 이유) / 실패한 일 (그 이유) / 검증 결과` 형식의 결과 출력
 
-원본 문서는 저장소의 `agent-workflow-bundle/`에 보존한다. 이 플러그인은 원본을 변경하지 않으며, 각 스킬을 필요한 작업에서만 온디맨드로 사용하도록 구성되어 있다.
+## 패키지 갱신
+
+스킬이나 manifest를 바꾸면 manifest 버전을 갱신한 뒤 이 폴더에서 패키지를 다시 만든다. 기존 ZIP을 갱신하는 대신 새로 작성하므로 삭제된 스킬이 패키지에 남지 않는다.
+
+```sh
+python3 -m zipfile -c agent-workflow-rules.plugin README.md .claude-plugin skills
+python3 -m zipfile -t agent-workflow-rules.plugin
+```

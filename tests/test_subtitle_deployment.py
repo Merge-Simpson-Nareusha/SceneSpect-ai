@@ -75,6 +75,20 @@ class SubtitleDeploymentTest(unittest.TestCase):
         self.assertEqual(saved["result_path"], "result")
         self.assertEqual(saved["status"], "succeeded")
 
+    def test_service_upload_contract(self):
+        with TestClient(api.app, headers={"Authorization": "Bearer test-only"}) as client:
+            self.assertEqual(client.get("/ready").status_code, 503)
+            jobs.mark_worker_heartbeat()
+            self.assertEqual(client.get("/ready").status_code, 200)
+            self.assertEqual(client.get("/v1/capabilities").json()["max_upload_bytes"], api.MAX_UPLOAD_BYTES)
+            response = client.post("/v1/analyses", files={"video": ("test.mp4", b"video")},
+                                   data={"external_id": "project:version", "subtitle_proofread": "true"})
+            self.assertEqual(response.status_code, 202)
+            job = response.json()
+            self.assertEqual(job["external_id"], "project:version")
+            self.assertEqual(client.get(job["status_url"]).json()["external_id"], "project:version")
+            self.assertEqual(job["subtitle_status"], "pending")
+
     def test_opt_in_returns_subtitles(self):
         state, response = self.submit_and_run()
         self.assertEqual(state["subtitle_status"], "succeeded")

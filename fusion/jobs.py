@@ -49,17 +49,20 @@ def initialize() -> None:
                 error_code TEXT,
                 created_at TEXT NOT NULL,
                 updated_at TEXT NOT NULL,
-                subtitle_status TEXT NOT NULL DEFAULT 'not_requested'
+                subtitle_status TEXT NOT NULL DEFAULT 'not_requested',
+                external_id TEXT NOT NULL DEFAULT ''
             )
         """)
         columns = {row["name"] for row in db.execute("PRAGMA table_info(analyses)")}
         if "subtitle_status" not in columns:
             db.execute("ALTER TABLE analyses ADD COLUMN subtitle_status TEXT NOT NULL DEFAULT 'not_requested'")
+        if "external_id" not in columns:
+            db.execute("ALTER TABLE analyses ADD COLUMN external_id TEXT NOT NULL DEFAULT ''")
         db.execute("CREATE TABLE IF NOT EXISTS service_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
 
 def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
-            max_pending: int, *, subtitle_proofread: bool = False) -> None:
+            max_pending: int, *, subtitle_proofread: bool = False, external_id: str = "") -> None:
     stamp = now()
     with connect() as db:
         db.execute("BEGIN IMMEDIATE")
@@ -70,10 +73,10 @@ def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
             raise OverflowError("Analysis queue is full")
         db.execute(
             "INSERT INTO analyses (id, status, filename, input_path, result_path, "
-            "error_code, created_at, updated_at, subtitle_status) "
-            "VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?, ?)",
+            "error_code, created_at, updated_at, subtitle_status, external_id) "
+            "VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?, ?, ?)",
             (job_id, filename, str(input_path), str(result_path), stamp, stamp,
-             "pending" if subtitle_proofread else "not_requested"),
+             "pending" if subtitle_proofread else "not_requested", external_id),
         )
 
 

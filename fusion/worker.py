@@ -13,11 +13,8 @@ from pathlib import Path
 from . import jobs
 
 
-CHECKPOINT = Path(os.environ.get("FUSION_CHECKPOINT", "/models/r2plus1d18/best_randomsplit.pt"))
-CHECKPOINT_SHA256 = os.environ.get(
-    "FUSION_CHECKPOINT_SHA256",
-    "6893832eb570a4cfd8fe1fdcc75fbe5f225baaeb9ee64d5bb1822f31a514fcdf",
-)
+VIDEO_ONNX = Path(os.environ.get("FUSION_VIDEO_ONNX", "/models/r2plus1d18-static-pc.onnx"))
+VIDEO_ONNX_SHA256 = os.environ.get("FUSION_VIDEO_ONNX_SHA256", "").lower()
 TIMEOUT = int(os.environ.get("FUSION_JOB_TIMEOUT_SECONDS", "21600"))
 IDLE_SECONDS = float(os.environ.get("FUSION_WORKER_IDLE_SECONDS", "2"))
 CLEANUP_INTERVAL_SECONDS = 3600
@@ -83,7 +80,8 @@ def run_job(job: dict) -> None:
         with log_path.open("a", encoding="utf-8") as log:
             subprocess.run(
                 [sys.executable, "-m", "fusion.run", job["input_path"],
-                 "--ckpt", str(CHECKPOINT), "--out", str(output_path),
+                 "--video-backend", "onnx-static-pc", "--video-onnx", str(VIDEO_ONNX),
+                 "--out", str(output_path),
                  "--work", str(work_dir)],
                 cwd=Path(__file__).resolve().parents[1],
                 env=env,
@@ -124,15 +122,25 @@ def run_job(job: dict) -> None:
 def main() -> None:
     if TIMEOUT <= 0 or IDLE_SECONDS <= 0:
         raise SystemExit("Fusion worker timeout and idle interval must be positive")
-    if not CHECKPOINT.is_file():
-        raise SystemExit(f"Fusion checkpoint not found: {CHECKPOINT}")
+    if not VIDEO_ONNX.is_file():
+        raise SystemExit(f"Fusion static QDQ ONNX model not found: {VIDEO_ONNX}")
+    if len(VIDEO_ONNX_SHA256) != 64 or any(c not in "0123456789abcdef" for c in VIDEO_ONNX_SHA256):
+        raise SystemExit("FUSION_VIDEO_ONNX_SHA256 must be a 64-character SHA-256 digest")
     checksum = hashlib.sha256()
-    with CHECKPOINT.open("rb") as checkpoint:
-        for chunk in iter(lambda: checkpoint.read(8 * 1024 * 1024), b""):
+    with VIDEO_ONNX.open("rb") as model_file:
+        for chunk in iter(lambda: model_file.read(8 * 1024 * 1024), b""):
             checksum.update(chunk)
     digest = checksum.hexdigest()
-    if digest != CHECKPOINT_SHA256:
-        raise SystemExit(f"Fusion checkpoint SHA-256 mismatch: {digest}")
+    if digest != VIDEO_ONNX_SHA256:
+        raise SystemExit(f"Fusion static QDQ model SHA-256 mismatch: {digest}")
+    import onnxruntime as ort
+
+    if "CPUExecutionProvider" not in ort.get_available_providers():
+        raise SystemExit("ONNX Runtime CPUExecutionProvider is unavailable")
+    try:
+        ort.InferenceSession(str(VIDEO_ONNX), providers=["CPUExecutionProvider"])
+    except Exception as exc:
+        raise SystemExit(f"Fusion static QDQ model cannot be loaded: {exc}") from exc
     import torch
 
     if os.environ.get("FUSION_REQUIRE_CUDA", "1") == "1" and not torch.cuda.is_available():
@@ -141,7 +149,7 @@ def main() -> None:
 
     if not yamnet.AVAILABLE:
         raise SystemExit("TensorFlow and TensorFlow Hub are required for Fusion audio analysis")
-    print(f"Fusion worker ready: CUDA={torch.cuda.is_available()}, checkpoint={digest}", flush=True)
+    print(f"Fusion worker ready: CUDA={torch.cuda.is_available()}, video_backend=onnx-static-pc, model={digest}", flush=True)
     jobs.initialize()
     jobs.requeue_interrupted()
     jobs.mark_worker_heartbeat()

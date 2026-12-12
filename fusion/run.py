@@ -1,7 +1,8 @@
-"""영상 1개 → 후보 이벤트 JSON.  python -m fusion.run VIDEO --ckpt best.pt --out out.json"""
+"""영상 1개 → 후보 이벤트 JSON. 배포 기본 영상 모델은 static QDQ ONNX다."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import os
 from pathlib import Path
 import time
 
@@ -9,6 +10,8 @@ from .evidence import AUDIO_THRESHOLD, build_events, split_presented
 from .timeline import shot_windows, shots_from_cuts, to_ms
 
 THRESHOLD = 0.5  # 기본 고정값이며 validation으로 정해진 값이 아님
+VIDEO_BACKEND = os.environ.get("FUSION_VIDEO_BACKEND", "onnx-static-pc")
+VIDEO_ONNX = Path(os.environ.get("FUSION_VIDEO_ONNX", "/models/r2plus1d18-static-pc.onnx"))
 
 
 def prepare_audio(video, work):
@@ -67,7 +70,9 @@ def run_modalities(visual, speech, whisper_device):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("video", type=Path)
-    p.add_argument("--ckpt", type=Path, required=True)
+    p.add_argument("--ckpt", type=Path, help="Torch FP32 checkpoint; only needed with --video-backend torch")
+    p.add_argument("--video-backend", choices=["torch", "onnx-static-pc"], default=VIDEO_BACKEND)
+    p.add_argument("--video-onnx", type=Path, default=VIDEO_ONNX)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--work", type=Path, default=Path("work"))
     p.add_argument("--threshold", type=float, default=THRESHOLD)
@@ -77,6 +82,10 @@ def main():
     p.add_argument("--audio-threshold", type=float, default=AUDIO_THRESHOLD)
     p.add_argument("--audio-unit", choices=["shot", "whole"], default="shot")
     a = p.parse_args()
+    if a.video_backend == "torch" and a.ckpt is None:
+        p.error("--ckpt is required with --video-backend torch")
+    if a.video_backend == "onnx-static-pc" and not a.video_onnx.is_file():
+        p.error(f"static QDQ ONNX model not found: {a.video_onnx}")
 
     pipeline_started = time.perf_counter()
     stage_timings = {}
@@ -99,6 +108,7 @@ def main():
     from .visual import CLIP_LEN, TRAIN_STRIDE_SEC, load_model, probe_video, score_windows, stride_for
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    video_device = torch.device("cpu") if a.video_backend == "onnx-static-pc" else device
 
     def split_video():
         cuts, duration = detect(a.video)
@@ -109,10 +119,10 @@ def main():
     cuts, duration, shots, meta, windows = timed("scene_split", split_video)
 
     def score_video():
-        model = load_model(a.ckpt, device)
-        result = score_windows(model, a.video, windows, device)
+        model = load_model(a.ckpt, video_device, a.video_backend, a.video_onnx)
+        result = score_windows(model, a.video, windows, video_device)
         del model
-        if device.type == "cuda":
+        if video_device.type == "cuda":
             torch.cuda.empty_cache()
         return result
 
@@ -162,6 +172,7 @@ def main():
         "speech_segments": segments,
         "audio_patches": patches, "audio_short_shots": short_shots,  # CONTRACT: fusion.ablation이 이 두 키로 재계산한다.
         "settings": {"analysis_unit": "shot", "speech_unit": "shot", "threshold": a.threshold,
+                     "video_backend": a.video_backend,
                      "gate": "none" if a.no_gate else "visual_and_audio", "yamnet": yamnet.AVAILABLE, "audio_unit": a.audio_unit, "audio_threshold": a.audio_threshold, "audio_track": wav is not None, "video_meta": meta,
                      "sampling": {"train_stride_sec": round(TRAIN_STRIDE_SEC, 4),
                                   "stride_frames": stride_for(meta["fps"]), "clip_len": CLIP_LEN}},

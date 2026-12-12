@@ -38,6 +38,7 @@ def initialize() -> None:
     JOBS_DIR.mkdir(parents=True, exist_ok=True)
     with connect() as db:
         db.execute("PRAGMA journal_mode = WAL")
+        db.execute("BEGIN IMMEDIATE")
         db.execute("""
             CREATE TABLE IF NOT EXISTS analyses (
                 id TEXT PRIMARY KEY,
@@ -47,14 +48,18 @@ def initialize() -> None:
                 result_path TEXT NOT NULL,
                 error_code TEXT,
                 created_at TEXT NOT NULL,
-                updated_at TEXT NOT NULL
+                updated_at TEXT NOT NULL,
+                subtitle_status TEXT NOT NULL DEFAULT 'not_requested'
             )
         """)
+        columns = {row["name"] for row in db.execute("PRAGMA table_info(analyses)")}
+        if "subtitle_status" not in columns:
+            db.execute("ALTER TABLE analyses ADD COLUMN subtitle_status TEXT NOT NULL DEFAULT 'not_requested'")
         db.execute("CREATE TABLE IF NOT EXISTS service_state (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
 
 
 def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
-            max_pending: int) -> None:
+            max_pending: int, *, subtitle_proofread: bool = False) -> None:
     stamp = now()
     with connect() as db:
         db.execute("BEGIN IMMEDIATE")
@@ -64,8 +69,11 @@ def add_job(job_id: str, filename: str, input_path: Path, result_path: Path,
         if count >= max_pending:
             raise OverflowError("Analysis queue is full")
         db.execute(
-            "INSERT INTO analyses VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?)",
-            (job_id, filename, str(input_path), str(result_path), stamp, stamp),
+            "INSERT INTO analyses (id, status, filename, input_path, result_path, "
+            "error_code, created_at, updated_at, subtitle_status) "
+            "VALUES (?, 'queued', ?, ?, ?, NULL, ?, ?, ?)",
+            (job_id, filename, str(input_path), str(result_path), stamp, stamp,
+             "pending" if subtitle_proofread else "not_requested"),
         )
 
 
@@ -157,9 +165,11 @@ def claim_next() -> dict | None:
         return dict(row) if row else None
 
 
-def finish(job_id: str, status: str, error_code: str | None = None) -> None:
+def finish(job_id: str, status: str, error_code: str | None = None, *,
+           subtitle_status: str | None = None) -> None:
     with connect() as db:
         db.execute(
-            "UPDATE analyses SET status = ?, error_code = ?, updated_at = ? WHERE id = ?",
-            (status, error_code, now(), job_id),
+            "UPDATE analyses SET status = ?, error_code = ?, updated_at = ?, "
+            "subtitle_status = COALESCE(?, subtitle_status) WHERE id = ?",
+            (status, error_code, now(), subtitle_status, job_id),
         )

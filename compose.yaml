@@ -41,6 +41,9 @@ services:
       FUSION_WORKER_IDLE_SECONDS: 2
       HF_HOME: /cache/huggingface
       TFHUB_CACHE_DIR: /cache/tfhub
+      SUBTITLE_OCR_CACHE_DIR: /cache/subtitle-ocr
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
       WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
       WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
       OMP_NUM_THREADS: ${FUSION_WORKER_CPUS:-4}

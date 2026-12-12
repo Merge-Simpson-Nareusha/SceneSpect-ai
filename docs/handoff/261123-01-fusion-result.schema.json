@@ -65,6 +65,8 @@
           "required": ["start", "end", "text", "suggested_text"],
           "properties": {
             "start": {"type": "number"}, "end": {"type": "number"},
+            "event_type": {"const": "subtitle_typo_candidate"},
+            "start_ms": {"$ref": "#/$defs/ms"}, "end_ms": {"$ref": "#/$defs/ms"},
             "text": {"type": "string"}, "suggested_text": {"type": "string"}
           }
         }},

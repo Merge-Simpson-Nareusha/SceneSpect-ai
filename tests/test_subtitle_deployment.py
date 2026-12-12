@@ -37,7 +37,7 @@ class SubtitleDeploymentTest(unittest.TestCase):
             if self.mode == "timeout":
                 raise subprocess.TimeoutExpired(args, kwargs["timeout"])
             result_path = Path(args[args.index("--output") + 1]) / "subtitles.json"
-            segment = {"start": 0, "end": 1, "text": "날씨가 조아요"}
+            segment = {"start": 1.125, "end": 2.75, "text": "날씨가 조아요"}
             rows = []
             if self.mode != "all_unchecked":
                 rows.append({**segment, "status": "suggestion", "suggested_text": "날씨가 좋아요"})
@@ -81,7 +81,12 @@ class SubtitleDeploymentTest(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         result = response.json()
         self.assertEqual(result["shots"], [])
-        self.assertEqual(result["subtitle_proofread"]["suggestions"][0]["suggested_text"], "날씨가 좋아요")
+        suggestion = result["subtitle_proofread"]["suggestions"][0]
+        self.assertEqual(suggestion["suggested_text"], "날씨가 좋아요")
+        self.assertEqual(suggestion["text"], "날씨가 조아요")
+        self.assertEqual(suggestion["event_type"], "subtitle_typo_candidate")
+        self.assertEqual((suggestion["start_ms"], suggestion["end_ms"]), (1125, 2750))
+        self.assertEqual((suggestion["start"], suggestion["end"]), (1.125, 2.75))
 
     def test_omitted_option_retains_existing_job_flow(self):
         state, response = self.submit_and_run(requested=False)

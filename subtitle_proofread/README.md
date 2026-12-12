@@ -184,6 +184,20 @@ curl -fsS "http://127.0.0.1:8080/v1/analyses/${ANALYSIS_ID}/result" \
 
 자막을 요청한 작업 결과의 `subtitle_proofread`에 상태, OCR 구간(`segments`), 검증된 수정 제안(`suggestions`), 검수 요약과 처리 시간을 담는다. 구간의 `start`·`end`는 영상 시작 기준 초다. `subtitle_proofread` 폼을 생략한 작업은 기존 분석 경로를 사용한다.
 
+결과 조회 API의 자막 수정 제안에는 영상 시작 기준의 `start_ms`·`end_ms`를 함께 제공한다. 영상 플레이어는 `start_ms / 1000`으로 이동할 수 있다. 자막 후보는 `subtitle_proofread.suggestions`에서 조회하며 종류는 `subtitle_typo_candidate`다.
+
+```json
+{
+  "event_type": "subtitle_typo_candidate",
+  "start": 1.125,
+  "end": 2.75,
+  "start_ms": 1125,
+  "end_ms": 2750,
+  "text": "날씨가 조아요",
+  "suggested_text": "날씨가 좋아요"
+}
+```
+
 실측 및 재검증 방법은 [연동 실험 결과](#배포-연동-실험-결과)에 정리했다.
 
 ## 배포 연동 실험 결과

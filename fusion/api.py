@@ -16,6 +16,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from . import jobs
+from .timeline import to_ms
 
 
 MAX_UPLOAD_BYTES = int(os.environ.get("FUSION_MAX_UPLOAD_BYTES", str(2 * 1024**3)))
@@ -162,5 +163,23 @@ def get_result(analysis_id: str) -> dict:
         result = json.loads(Path(job["result_path"]).read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise HTTPException(status_code=500, detail="Analysis result is unavailable") from exc
+    add_subtitle_timeline(result)
     result["video"] = job["filename"]
     return result
+
+
+def add_subtitle_timeline(result: dict) -> None:
+    """Expose subtitle seek positions for both new and previously saved results."""
+    proofread = result.get("subtitle_proofread")
+    if not isinstance(proofread, dict) or not isinstance(proofread.get("suggestions"), list):
+        return
+    for suggestion in proofread["suggestions"]:
+        if not isinstance(suggestion, dict):
+            continue
+        start, end = suggestion.get("start"), suggestion.get("end")
+        if not (type(start) in (int, float) and type(end) in (int, float)
+                and 0 <= start < end <= 2**53 / 1000):
+            continue
+        start_ms, end_ms = to_ms(start), to_ms(end)
+        suggestion.update(event_type="subtitle_typo_candidate",
+                          start_ms=start_ms, end_ms=max(start_ms + 1, end_ms))

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 import os
 import re
 import secrets
@@ -18,11 +19,17 @@ from urllib.request import Request, urlopen
 import discord
 from discord import app_commands
 
+# launchd starts agents with PATH=/usr/bin:/bin:/usr/sbin:/sbin, so docker/ngrok are not found.
+os.environ["PATH"] = os.pathsep.join(
+    [os.environ.get("PATH", ""), "/usr/local/bin", "/opt/homebrew/bin", str(Path.home() / ".docker/bin")]
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 ENV_FILE = ROOT / ".env"
 DEPLOY_SCRIPT = ROOT / "deploy" / "fusion-deploy.sh"
 COMPOSE_PROJECT = "merge-simpson"
 TUNNEL_API = "http://127.0.0.1:4040/api/tunnels"
+log = logging.getLogger("fusion-bot")
 URL_PATTERN = re.compile(r"Swagger: (https://\S+/docs)")
 
 
@@ -80,8 +87,13 @@ def tunnel_matches_port(tunnel: dict, port: int) -> bool:
 
 def close_fusion_tunnels(port: int) -> int:
     request = Request(TUNNEL_API, headers={"Accept": "application/json"})
-    with urlopen(request, timeout=5) as response:
-        tunnels = json.load(response).get("tunnels", [])
+    try:
+        with urlopen(request, timeout=5) as response:
+            tunnels = json.load(response).get("tunnels", [])
+    except URLError as error:
+        if isinstance(error.reason, ConnectionRefusedError):
+            return 0  # ngrok agent not running: nothing to close
+        raise
     removed = 0
     for tunnel in tunnels:
         if tunnel_matches_port(tunnel, port):
@@ -93,6 +105,13 @@ def close_fusion_tunnels(port: int) -> int:
                 pass
             removed += 1
     return removed
+
+
+def log_result(name: str, result: subprocess.CompletedProcess, secret: str = "") -> None:
+    output = (result.stdout or "") + (result.stderr or "")
+    if secret:
+        output = output.replace(secret, "[redacted]")
+    log.info("%s exit=%s\n%s", name, result.returncode, tail(output, 4000))
 
 
 def tail(text: str, limit: int = 1200) -> str:
@@ -114,6 +133,7 @@ async def deploy() -> tuple[str | None, str]:
     except OSError as error:
         return None, f"배포 실행 실패: {error}"
 
+    log_result("deploy", result, api_key)
     if result.returncode:
         detail = tail(result.stderr or result.stdout).replace(api_key, "[redacted]")
         return None, "배포 실패 (API 키는 공개하지 않았습니다)." + (f"\n```\n{detail}\n```" if detail else "")
@@ -140,6 +160,7 @@ async def stop_deployment() -> str:
     except (OSError, ValueError) as error:
         return f"배포 종료 실패: {error}"
 
+    log_result("compose down", result)
     if result.returncode:
         detail = tail(result.stderr or result.stdout)
         return "Docker Compose 종료 실패." + (f"\n```\n{detail}\n```" if detail else "")

@@ -43,3 +43,16 @@
 ## 키 공개 범위
 
 배포 결과는 요청한 채널에 공개 메시지로 남는다. 해당 채널을 볼 수 있는 사람은 API 키를 확인할 수 있고, 메시지 기록에도 남으므로 신뢰할 수 있는 제한 채널에서만 사용한다. 사용자 허용 목록은 명령 실행자를 제한하며 결과 메시지의 열람 권한을 제한하지 않는다.
+
+## 자동 실행 (macOS launchd)
+
+`~/Library/LaunchAgents/com.merge-simpson.discord-bot.plist`가 로그인 시 봇을 실행하고(`RunAtLoad`) 죽으면 되살린다(`KeepAlive`). launchd는 PATH가 `/usr/bin:/bin:/usr/sbin:/sbin`뿐이라 봇이 시작할 때 `docker`/`ngrok` 경로를 PATH에 보강한다. Docker Desktop은 로그인 항목에 등록해 함께 시작한다.
+
+```bash
+U=gui/$(id -u); L=com.merge-simpson.discord-bot
+launchctl bootstrap $U ~/Library/LaunchAgents/$L.plist   # 등록 + 시작
+launchctl kickstart -k $U/$L                             # 재시작
+launchctl bootout $U/$L                                  # 중지
+launchctl disable $U/$L                                  # 자동 실행 해제 (enable로 복구)
+tail -f ~/Library/Logs/merge-simpson-discord-bot-error.log
+```

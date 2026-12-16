@@ -58,6 +58,7 @@ def public_job(job: dict) -> dict:
         "analysis_id": job["id"],
         "status": job["status"],
         "subtitle_status": job["subtitle_status"],
+        "external_id": job["external_id"],
         "filename": job["filename"],
         "error_code": job["error_code"],
         "created_at": job["created_at"],
@@ -85,6 +86,7 @@ def probe_duration(path: Path) -> float:
 
 
 @app.get("/health")
+@app.get("/ready")
 def health() -> dict:
     try:
         with jobs.connect() as db:
@@ -96,9 +98,15 @@ def health() -> dict:
     return {"status": "ok"}
 
 
+@app.get("/v1/capabilities", dependencies=[Depends(require_api_key)])
+def capabilities() -> dict:
+    return {"max_upload_bytes": MAX_UPLOAD_BYTES}
+
+
 @app.post("/v1/analyses", status_code=202, dependencies=[Depends(require_api_key)])
 async def create_analysis(video: UploadFile = File(...),
-                          subtitle_proofread: bool = Form(False)) -> dict:
+                          subtitle_proofread: bool = Form(False),
+                          external_id: str = Form("", max_length=200)) -> dict:
     suffix = Path((video.filename or "").replace("\\", "/")).suffix.lower()
     if suffix not in ALLOWED_EXTENSIONS:
         raise HTTPException(status_code=415, detail="Unsupported video file extension")
@@ -131,7 +139,7 @@ async def create_analysis(video: UploadFile = File(...),
         if duration > MAX_VIDEO_SECONDS:
             raise HTTPException(status_code=413, detail="Video exceeds maximum duration")
         jobs.add_job(job_id, filename, input_path, job_dir / "result.json", MAX_PENDING,
-                     subtitle_proofread=subtitle_proofread)
+                     subtitle_proofread=subtitle_proofread, external_id=external_id)
     except OverflowError as exc:
         shutil.rmtree(job_dir, ignore_errors=True)
         raise HTTPException(status_code=429, detail="Analysis queue is full") from exc
